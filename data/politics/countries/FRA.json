@@ -99,8 +99,8 @@
   "RP"
  ],
  "laws": {
-  "work_hours": 2,
-  "dismissal": 2,
+  "work_hours": 4,
+  "dismissal": 3,
   "retirement_age": 1,
   "health_system": 2,
   "nuclear": 2,
@@ -118,7 +118,9 @@
   "sugar_tax": 1,
   "organ_donation": 1,
   "prostitution": 0,
-  "ev_bonus": 1
+  "ev_bonus": 1,
+  "min_wage": 4,
+  "co2_price": 2
  },
  "seat_method": "majoritarian",
  "turnout": 66.6,

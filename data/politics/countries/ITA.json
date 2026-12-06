@@ -111,9 +111,9 @@
  "laws": {
   "min_wage": 0,
   "health_system": 2,
-  "tuition": 1,
+  "tuition": 2,
   "nuclear": 0,
-  "speed_limit": 1,
+  "speed_limit": 2,
   "conscription": 0,
   "gun_law": 0,
   "same_sex_marriage": 1,

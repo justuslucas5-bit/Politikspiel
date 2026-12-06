@@ -151,7 +151,7 @@
   "tuition": 0,
   "nuclear": 1,
   "coal_exit": 2,
-  "speed_limit": 2,
+  "speed_limit": 3,
   "conscription": 0,
   "gun_law": 0,
   "abortion": 2,
@@ -160,7 +160,8 @@
   "debt_brake": 0,
   "sugar_tax": 1,
   "organ_donation": 1,
-  "assisted_suicide": 2
+  "assisted_suicide": 2,
+  "min_wage": 3
  },
  "seat_method": "dhondt",
  "turnout": 88.5,

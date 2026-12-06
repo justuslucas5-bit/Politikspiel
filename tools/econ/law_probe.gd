@@ -4,7 +4,7 @@ extends SceneTree
 
 func _init() -> void:
 	var defs := Definitions.load_all()
-	for pair in [["min_wage", 3], ["min_wage", 0], ["unions", 2], ["work_hours", 3], ["housing", 2]]:
+	for pair in [["min_wage", 5], ["min_wage", 0], ["unions", 2], ["work_hours", 5], ["housing", 3]]:
 		var a := Simulation.new_game(defs, "DEU")
 		var b := Simulation.new_game(defs, "DEU")
 		for s in [a, b]:

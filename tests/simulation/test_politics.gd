@@ -124,11 +124,11 @@ func test_decree_in_france() -> String:
 	var c := sim.state.country("FRA")
 	c.politics["capital"] = 100.0
 	var before := c.approval
-	if not sim.issue(ChangeLawCommand.new("FRA", "dismissal", 1, true)):
+	if not sim.issue(ChangeLawCommand.new("FRA", "dismissal", 2, true)):
 		return "Dekret abgelehnt"
-	if int(c.politics["laws"]["dismissal"]) != 1:
+	if int(c.politics["laws"]["dismissal"]) != 2:
 		return "Dekret wirkt nicht"
-	if sim.issue(ChangeLawCommand.new("GBR", "dismissal", 1, true)):
+	if sim.issue(ChangeLawCommand.new("GBR", "dismissal", 2, true)):
 		return "Dekret in Großbritannien erlaubt"
 	sim.advance_days(31)
 	if c.approval >= before:

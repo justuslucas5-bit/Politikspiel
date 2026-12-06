@@ -122,7 +122,8 @@
   "civil_service": 1,
   "joint_taxation": 0,
   "organ_donation": 1,
-  "parental_leave": 2
+  "parental_leave": 2,
+  "co2_price": 1
  },
  "seat_method": "dhondt",
  "turnout": 65.4,

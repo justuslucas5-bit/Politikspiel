@@ -96,7 +96,7 @@
   "same_sex_marriage": 0,
   "abortion": 0,
   "federalism": 0,
-  "debt_brake": 2,
+  "debt_brake": 3,
   "immigration": 1,
   "asylum": 0,
   "civil_service": 1,
@@ -104,7 +104,9 @@
   "fracking": 1,
   "sugar_tax": 1,
   "organ_donation": 1,
-  "assisted_suicide": 0
+  "assisted_suicide": 0,
+  "min_wage": 4,
+  "co2_price": 1
  },
  "seat_method": "dhondt",
  "turnout": 74.4,

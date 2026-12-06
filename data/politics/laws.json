@@ -1,5 +1,5 @@
 {
- "_info": "Gesetze. Jede Stufe hat eine Position (pos) auf der Achse econ oder social und Wirkungen. Wirkungen zählen immer relativ zur Startstufe des Landes, damit der Spielstart den echten Zahlen entspricht. Schlüssel: nat_unemp (Prozentpunkte strukturelle Arbeitslosigkeit), tfp (Prozentpunkte Produktivitätswachstum pro Jahr), invest/consume/labor/trade (% Änderung), inflation (Prozentpunkte), price_level (% einmalig), spend/revenue (% des BIP), risk (Prozentpunkte Anleihezins), confidence, okun (Anteil), pop_growth (Prozentpunkte), strike/unrest/scandal/capital (Faktoren), approval (Punkte), groups (Zufriedenheitspunkte je Gruppe), issues (Themenbewertung). sector (Zuschlag auf die Nachfrage nach Exporten einer Branche als Anteil; Schlüssel mit _cap begrenzt die Produktionskapazität).",
+ "_info": "Gesetze. Jede Stufe hat eine Position (pos) auf der Achse econ oder social und Wirkungen. Wirkungen zählen immer relativ zur Startstufe des Landes, damit der Spielstart den echten Zahlen entspricht. Schlüssel: nat_unemp (Prozentpunkte strukturelle Arbeitslosigkeit), tfp (Prozentpunkte Produktivitätswachstum pro Jahr), invest/consume/labor/trade (% Änderung), inflation (Prozentpunkte), price_level (% einmalig), spend/revenue (% des BIP), risk (Prozentpunkte Anleihezins), confidence, okun (Anteil), pop_growth (Prozentpunkte), strike/unrest/scandal/capital (Faktoren), approval (Punkte), groups (Zufriedenheitspunkte je Gruppe), issues (Themenbewertung). sector (Zuschlag auf die Nachfrage nach Exporten einer Branche als Anteil; Schlüssel mit _cap begrenzt die Produktionskapazität). ministry: zuständiges Ressort (Abschnitt im Gesetzesfenster).",
  "laws": [
   {
    "id": "min_wage",
@@ -7,8 +7,8 @@
    "category": "Arbeit",
    "axis": "econ",
    "cost": 10,
-   "default": 2,
-   "desc": "Gesetzliche Lohnuntergrenze. Ein höherer Mindestlohn gibt Geringverdienern mehr Kaufkraft (sie geben fast alles aus), erhöht aber die Lohnkosten. Betriebe geben einen Teil über die Preise weiter, verdienen weniger, investieren weniger, und bei sehr hohem Mindestlohn fallen Einstiegsjobs weg. Besonders betroffen: Handel, Gastgewerbe, Landwirtschaft.",
+   "default": 3,
+   "desc": "Gesetzliche Lohnuntergrenze, gemessen am mittleren Lohn (Deutschland 2025: 12,82 € je Stunde, etwa 50 %). Ein höherer Mindestlohn gibt Geringverdienern mehr Kaufkraft (sie geben fast alles aus), erhöht aber die Lohnkosten. Betriebe geben einen Teil über die Preise weiter, verdienen weniger, investieren weniger, und bei sehr hohem Mindestlohn fallen Einstiegsjobs weg. Jede Stufe darüber kostet mehr Jobs als die vorige. Besonders betroffen: Handel, Gastgewerbe, Landwirtschaft.",
    "levels": [
     {
      "name": "Kein Mindestlohn",
@@ -26,30 +26,59 @@
      }
     },
     {
-     "name": "Niedrig",
-     "pos": 0.3,
+     "name": "40 % vom Medianlohn",
+     "pos": 0.4,
      "effects": {
-      "low_wage": -0.5,
-      "nat_unemp": 0.1,
-      "price_level": -0.15,
+      "low_wage": -0.55,
+      "nat_unemp": 0.05,
+      "price_level": -0.17,
       "groups": {
-       "low_income": -5,
+       "low_income": -6,
        "workers": -2,
-       "entrepreneurs": 2,
+       "entrepreneurs": 3,
        "unemployed": 1
       }
      }
     },
     {
-     "name": "Mittel",
+     "name": "45 % vom Medianlohn",
+     "pos": 0.1,
+     "effects": {
+      "low_wage": -0.25,
+      "nat_unemp": 0.2,
+      "price_level": -0.08,
+      "groups": {
+       "low_income": -3,
+       "workers": -1,
+       "entrepreneurs": 1
+      }
+     }
+    },
+    {
+     "name": "50 % vom Medianlohn",
      "pos": -0.2,
      "effects": {
       "nat_unemp": 0.4
      }
     },
     {
-     "name": "Hoch",
-     "pos": -0.7,
+     "name": "55 % vom Medianlohn",
+     "pos": -0.4,
+     "effects": {
+      "low_wage": 0.45,
+      "nat_unemp": 0.65,
+      "price_level": 0.14,
+      "groups": {
+       "low_income": 4,
+       "workers": 2,
+       "entrepreneurs": -3,
+       "unemployed": -1
+      }
+     }
+    },
+    {
+     "name": "60 % vom Medianlohn",
+     "pos": -0.6,
      "effects": {
       "low_wage": 0.9,
       "nat_unemp": 1.0,
@@ -61,8 +90,24 @@
        "unemployed": -3
       }
      }
+    },
+    {
+     "name": "70 % vom Medianlohn",
+     "pos": -0.9,
+     "effects": {
+      "low_wage": 1.8,
+      "nat_unemp": 2.1,
+      "price_level": 0.65,
+      "groups": {
+       "low_income": 10,
+       "workers": 4,
+       "entrepreneurs": -12,
+       "unemployed": -7
+      }
+     }
     }
-   ]
+   ],
+   "ministry": "labor"
   },
   {
    "id": "work_hours",
@@ -70,7 +115,7 @@
    "category": "Arbeit",
    "axis": "econ",
    "cost": 10,
-   "default": 1,
+   "default": 2,
    "desc": "Gesetzliche Wochenarbeitszeit. Weniger Stunden bei teilweisem Lohnausgleich machen Beschäftigte zufriedener und je Stunde produktiver, senken aber das Arbeitsangebot und erhöhen die Lohnkosten je Stunde.",
    "levels": [
     {
@@ -88,9 +133,38 @@
      }
     },
     {
+     "name": "44 Stunden",
+     "pos": 0.3,
+     "effects": {
+      "labor": 1.3,
+      "labor_cost": -0.4,
+      "tfp": -0.015,
+      "groups": {
+       "workers": -4,
+       "entrepreneurs": 3,
+       "civil_servants": -2
+      }
+     }
+    },
+    {
      "name": "40 Stunden",
      "pos": 0.0,
      "effects": {}
+    },
+    {
+     "name": "38 Stunden",
+     "pos": -0.25,
+     "effects": {
+      "labor": -1.6,
+      "labor_cost": 0.7,
+      "price_level": 0.15,
+      "tfp": 0.015,
+      "groups": {
+       "workers": 3,
+       "entrepreneurs": -3,
+       "civil_servants": 2
+      }
+     }
     },
     {
      "name": "35 Stunden",
@@ -122,7 +196,8 @@
       }
      }
     }
-   ]
+   ],
+   "ministry": "labor"
   },
   {
    "id": "dismissal",
@@ -130,9 +205,24 @@
    "category": "Arbeit",
    "axis": "econ",
    "cost": 10,
-   "default": 1,
+   "default": 2,
    "desc": "Wie schwer Unternehmen Mitarbeitern kündigen können. Starker Schutz dämpft Entlassungen in Krisen, bremst aber Neueinstellungen.",
    "levels": [
+    {
+     "name": "Keiner (Kündigung jederzeit)",
+     "pos": 1.0,
+     "effects": {
+      "nat_unemp": -0.8,
+      "invest": 3,
+      "okun": 0.45,
+      "groups": {
+       "workers": -14,
+       "entrepreneurs": 9,
+       "unemployed": 3,
+       "low_income": -4
+      }
+     }
+    },
     {
      "name": "Schwach",
      "pos": 0.7,
@@ -165,8 +255,24 @@
        "unemployed": -2
       }
      }
+    },
+    {
+     "name": "Sehr stark (Abfindungspflicht)",
+     "pos": -0.9,
+     "effects": {
+      "nat_unemp": 1.1,
+      "invest": -3.5,
+      "okun": -0.4,
+      "labor_cost": 0.4,
+      "groups": {
+       "workers": 8,
+       "entrepreneurs": -10,
+       "unemployed": -4
+      }
+     }
     }
-   ]
+   ],
+   "ministry": "labor"
   },
   {
    "id": "unions",
@@ -211,7 +317,8 @@
       }
      }
     }
-   ]
+   ],
+   "ministry": "labor"
   },
   {
    "id": "short_time",
@@ -240,7 +347,8 @@
       "spend": 0.05
      }
     }
-   ]
+   ],
+   "ministry": "labor"
   },
   {
    "id": "basic_income",
@@ -288,7 +396,8 @@
       }
      }
     }
-   ]
+   ],
+   "ministry": "labor"
   },
   {
    "id": "housing",
@@ -297,7 +406,7 @@
    "axis": "econ",
    "cost": 10,
    "default": 1,
-   "desc": "Wie der Staat in den Wohnungsmarkt eingreift. Ein Mietendeckel senkt die Mieten sofort, schreckt aber Investoren ab: Es wird weniger gebaut, und auf lange Sicht wird Wohnraum knapper.",
+   "desc": "Wie der Staat in den Wohnungsmarkt eingreift. Je stärker die Mieten gedeckelt werden, desto weniger wird gebaut: Kurzfristig sinken die Mieten, langfristig fehlen Wohnungen. Enteignung kostet Entschädigung und schreckt Investoren ab.",
    "levels": [
     {
      "name": "Freier Markt",
@@ -320,6 +429,21 @@
      "effects": {}
     },
     {
+     "name": "Mietpreisbremse",
+     "pos": -0.35,
+     "effects": {
+      "spend": 0.05,
+      "invest": -0.8,
+      "rent": -2.5,
+      "groups": {
+       "low_income": 2,
+       "students": 3,
+       "wealthy": -3,
+       "pensioners": 1
+      }
+     }
+    },
+    {
      "name": "Mietendeckel",
      "pos": -0.7,
      "effects": {
@@ -333,8 +457,27 @@
        "pensioners": 2
       }
      }
+    },
+    {
+     "name": "Enteignung großer Vermieter",
+     "pos": -1.0,
+     "effects": {
+      "spend": 0.6,
+      "invest": -5,
+      "rent": -10,
+      "risk": 0.15,
+      "confidence": -0.02,
+      "groups": {
+       "low_income": 6,
+       "students": 8,
+       "wealthy": -18,
+       "entrepreneurs": -8,
+       "pensioners": 1
+      }
+     }
     }
-   ]
+   ],
+   "ministry": "labor"
   },
   {
    "id": "private_pension",
@@ -378,7 +521,8 @@
       }
      }
     }
-   ]
+   ],
+   "ministry": "labor"
   },
   {
    "id": "health_system",
@@ -426,7 +570,8 @@
       }
      }
     }
-   ]
+   ],
+   "ministry": "health"
   },
   {
    "id": "care_insurance",
@@ -470,7 +615,8 @@
       }
      }
     }
-   ]
+   ],
+   "ministry": "health"
   },
   {
    "id": "cannabis",
@@ -510,7 +656,8 @@
       }
      }
     }
-   ]
+   ],
+   "ministry": "health"
   },
   {
    "id": "smoking",
@@ -556,7 +703,8 @@
       }
      }
     }
-   ]
+   ],
+   "ministry": "health"
   },
   {
    "id": "tuition",
@@ -565,7 +713,7 @@
    "axis": "econ",
    "cost": 10,
    "default": 0,
-   "desc": "Gebühren für das Studium an Hochschulen.",
+   "desc": "Gebühren für das Studium an Hochschulen. Bringen Geld, halten aber Kinder aus ärmeren Familien vom Studium ab: weniger Fachkräfte, langfristig weniger Produktivität.",
    "levels": [
     {
      "name": "Keine",
@@ -573,23 +721,35 @@
      "effects": {}
     },
     {
-     "name": "Moderat",
-     "pos": 0.3,
+     "name": "500 € je Semester",
+     "pos": 0.1,
      "effects": {
-      "revenue": 0.08,
-      "tfp": -0.02,
+      "revenue": 0.04,
+      "tfp": -0.01,
       "groups": {
-       "students": -10,
+       "students": -6,
+       "low_income": -1
+      }
+     }
+    },
+    {
+     "name": "1.500 € je Semester",
+     "pos": 0.4,
+     "effects": {
+      "revenue": 0.1,
+      "tfp": -0.025,
+      "groups": {
+       "students": -12,
        "wealthy": 1,
        "low_income": -2
       }
      }
     },
     {
-     "name": "Hoch",
+     "name": "5.000 € je Semester",
      "pos": 0.8,
      "effects": {
-      "revenue": 0.2,
+      "revenue": 0.22,
       "tfp": -0.05,
       "groups": {
        "students": -20,
@@ -597,8 +757,23 @@
        "low_income": -4
       }
      }
+    },
+    {
+     "name": "Wie USA (über 10.000 €)",
+     "pos": 1.0,
+     "effects": {
+      "revenue": 0.35,
+      "tfp": -0.08,
+      "pop_growth": -0.02,
+      "groups": {
+       "students": -28,
+       "wealthy": 3,
+       "low_income": -7
+      }
+     }
     }
-   ]
+   ],
+   "ministry": "education"
   },
   {
    "id": "school_system",
@@ -638,7 +813,8 @@
       }
      }
     }
-   ]
+   ],
+   "ministry": "education"
   },
   {
    "id": "digital_schools",
@@ -677,7 +853,8 @@
       }
      }
     }
-   ]
+   ],
+   "ministry": "education"
   },
   {
    "id": "research_credit",
@@ -719,7 +896,8 @@
       }
      }
     }
-   ]
+   ],
+   "ministry": "education"
   },
   {
    "id": "immigration",
@@ -782,7 +960,8 @@
       }
      }
     }
-   ]
+   ],
+   "ministry": "interior"
   },
   {
    "id": "asylum",
@@ -830,7 +1009,8 @@
       }
      }
     }
-   ]
+   ],
+   "ministry": "interior"
   },
   {
    "id": "citizenship",
@@ -868,7 +1048,8 @@
       }
      }
     }
-   ]
+   ],
+   "ministry": "interior"
   },
   {
    "id": "integration",
@@ -908,7 +1089,8 @@
       }
      }
     }
-   ]
+   ],
+   "ministry": "interior"
   },
   {
    "id": "co2_price",
@@ -916,8 +1098,8 @@
    "category": "Umwelt",
    "axis": "econ",
    "cost": 15,
-   "default": 1,
-   "desc": "Preis für den Ausstoß von Treibhausgasen. Bringt Einnahmen und Klimaschutz, verteuert aber Energie.",
+   "default": 2,
+   "desc": "Preis für den Ausstoß von Treibhausgasen (Deutschland 2025: 55 €). Bringt Einnahmen und Klimaschutz, verteuert aber Heizen, Tanken und Lebensmittel. Trifft Geringverdiener und Bauern am stärksten.",
    "levels": [
     {
      "name": "Keiner",
@@ -935,7 +1117,20 @@
      }
     },
     {
-     "name": "45 € je Tonne",
+     "name": "25 € je Tonne",
+     "pos": 0.3,
+     "effects": {
+      "revenue": -0.2,
+      "price_level": -0.2,
+      "groups": {
+       "farmers": 3,
+       "low_income": 1,
+       "students": -3
+      }
+     }
+    },
+    {
+     "name": "55 € je Tonne",
      "pos": 0.0,
      "effects": {}
     },
@@ -946,11 +1141,32 @@
       "revenue": 0.5,
       "price_level": 0.5,
       "tfp": -0.02,
+      "issues": {
+       "environment": 0.04
+      },
       "groups": {
        "farmers": -5,
        "low_income": -3,
        "workers": -2,
        "students": 4
+      }
+     }
+    },
+    {
+     "name": "150 € je Tonne",
+     "pos": -0.6,
+     "effects": {
+      "revenue": 0.85,
+      "price_level": 0.95,
+      "tfp": -0.035,
+      "issues": {
+       "environment": 0.07
+      },
+      "groups": {
+       "farmers": -8,
+       "low_income": -5,
+       "workers": -3,
+       "students": 6
       }
      }
     },
@@ -961,6 +1177,9 @@
       "revenue": 1.2,
       "price_level": 1.4,
       "tfp": -0.05,
+      "issues": {
+       "environment": 0.1
+      },
       "groups": {
        "farmers": -12,
        "low_income": -8,
@@ -969,7 +1188,8 @@
       }
      }
     }
-   ]
+   ],
+   "ministry": "environment"
   },
   {
    "id": "coal_exit",
@@ -1008,7 +1228,8 @@
       }
      }
     }
-   ]
+   ],
+   "ministry": "environment"
   },
   {
    "id": "nuclear",
@@ -1050,7 +1271,8 @@
       }
      }
     }
-   ]
+   ],
+   "ministry": "environment"
   },
   {
    "id": "renewables",
@@ -1090,7 +1312,8 @@
       }
      }
     }
-   ]
+   ],
+   "ministry": "environment"
   },
   {
    "id": "combustion_ban",
@@ -1132,7 +1355,8 @@
       }
      }
     }
-   ]
+   ],
+   "ministry": "transport"
   },
   {
    "id": "speed_limit",
@@ -1140,8 +1364,8 @@
    "category": "Umwelt",
    "axis": "social",
    "cost": 6,
-   "default": 1,
-   "desc": "Höchstgeschwindigkeit auf Autobahnen.",
+   "default": 2,
+   "desc": "Höchstgeschwindigkeit auf Autobahnen. Weniger Unfälle und Ausstoß, aber längere Fahrzeiten.",
    "levels": [
     {
      "name": "Keines",
@@ -1151,6 +1375,18 @@
        "students": -2,
        "workers": 1,
        "wealthy": 2
+      }
+     }
+    },
+    {
+     "name": "150 km/h",
+     "pos": 0.25,
+     "effects": {
+      "issues": {
+       "environment": 0.01
+      },
+      "groups": {
+       "wealthy": 1
       }
      }
     },
@@ -1167,17 +1403,34 @@
      "name": "120 km/h",
      "pos": -0.4,
      "effects": {
+      "issues": {
+       "environment": 0.04
+      },
       "groups": {
        "students": 2,
        "workers": -2,
        "wealthy": -2
-      },
+      }
+     }
+    },
+    {
+     "name": "100 km/h",
+     "pos": -0.7,
+     "effects": {
       "issues": {
-       "environment": 0.04
+       "environment": 0.06
+      },
+      "consume": -0.05,
+      "groups": {
+       "students": 3,
+       "workers": -4,
+       "wealthy": -4,
+       "farmers": -2
       }
      }
     }
-   ]
+   ],
+   "ministry": "transport"
   },
   {
    "id": "state_companies",
@@ -1224,7 +1477,8 @@
       }
      }
     }
-   ]
+   ],
+   "ministry": "finance"
   },
   {
    "id": "bureaucracy",
@@ -1266,7 +1520,8 @@
       }
      }
     }
-   ]
+   ],
+   "ministry": "economy"
   },
   {
    "id": "subsidies",
@@ -1308,7 +1563,8 @@
       }
      }
     }
-   ]
+   ],
+   "ministry": "economy"
   },
   {
    "id": "trade",
@@ -1354,7 +1610,8 @@
       }
      }
     }
-   ]
+   ],
+   "ministry": "foreign"
   },
   {
    "id": "banking",
@@ -1394,7 +1651,8 @@
       }
      }
     }
-   ]
+   ],
+   "ministry": "finance"
   },
   {
    "id": "transaction_tax",
@@ -1422,7 +1680,8 @@
       }
      }
     }
-   ]
+   ],
+   "ministry": "finance"
   },
   {
    "id": "debt_brake",
@@ -1447,12 +1706,25 @@
      }
     },
     {
-     "name": "Locker",
+     "name": "Locker (3 % Defizit)",
      "pos": 0.0,
      "effects": {}
     },
     {
-     "name": "Streng",
+     "name": "Mittel (1 % Defizit)",
+     "pos": 0.3,
+     "effects": {
+      "risk": -0.12,
+      "confidence": 0.005,
+      "groups": {
+       "wealthy": 1,
+       "entrepreneurs": 1,
+       "students": -1
+      }
+     }
+    },
+    {
+     "name": "Streng (0,35 % Defizit)",
      "pos": 0.6,
      "effects": {
       "risk": -0.25,
@@ -1463,8 +1735,23 @@
        "students": -2
       }
      }
+    },
+    {
+     "name": "Ausgeglichener Haushalt",
+     "pos": 0.9,
+     "effects": {
+      "risk": -0.35,
+      "confidence": 0.012,
+      "groups": {
+       "wealthy": 4,
+       "entrepreneurs": 2,
+       "students": -3,
+       "civil_servants": -2
+      }
+     }
     }
-   ]
+   ],
+   "ministry": "finance"
   },
   {
    "id": "surveillance",
@@ -1509,7 +1796,8 @@
       }
      }
     }
-   ]
+   ],
+   "ministry": "interior"
   },
   {
    "id": "police_powers",
@@ -1555,7 +1843,8 @@
       }
      }
     }
-   ]
+   ],
+   "ministry": "interior"
   },
   {
    "id": "conscription",
@@ -1564,7 +1853,7 @@
    "axis": "social",
    "cost": 15,
    "default": 1,
-   "desc": "Ob junge Menschen Wehrdienst leisten müssen.",
+   "desc": "Ob junge Menschen Wehrdienst leisten müssen. Mehr Wehrdienst stärkt die Einsatzbereitschaft, kostet aber Geld und entzieht dem Arbeitsmarkt junge Leute.",
    "levels": [
     {
      "name": "Keine",
@@ -1586,11 +1875,28 @@
      "effects": {}
     },
     {
+     "name": "Auswahlwehrdienst (Teil eines Jahrgangs)",
+     "pos": 0.3,
+     "effects": {
+      "spend": 0.12,
+      "labor": -0.2,
+      "mil_readiness": 0.03,
+      "issues": {
+       "security": 0.02
+      },
+      "groups": {
+       "students": -5,
+       "pensioners": 2
+      }
+     }
+    },
+    {
      "name": "Allgemeine Wehrpflicht",
      "pos": 0.6,
      "effects": {
       "spend": 0.3,
       "labor": -0.5,
+      "mil_readiness": 0.06,
       "issues": {
        "security": 0.05
       },
@@ -1600,8 +1906,26 @@
        "workers": -2
       }
      }
+    },
+    {
+     "name": "Wehrpflicht für alle Geschlechter",
+     "pos": 0.75,
+     "effects": {
+      "spend": 0.55,
+      "labor": -0.9,
+      "mil_readiness": 0.1,
+      "issues": {
+       "security": 0.07
+      },
+      "groups": {
+       "students": -16,
+       "pensioners": 3,
+       "workers": -3
+      }
+     }
     }
-   ]
+   ],
+   "ministry": "defense"
   },
   {
    "id": "gun_law",
@@ -1645,7 +1969,8 @@
       }
      }
     }
-   ]
+   ],
+   "ministry": "interior"
   },
   {
    "id": "referendums",
@@ -1677,7 +2002,8 @@
       "capital": -0.25
      }
     }
-   ]
+   ],
+   "ministry": "interior"
   },
   {
    "id": "press_freedom",
@@ -1722,7 +2048,8 @@
       }
      }
     }
-   ]
+   ],
+   "ministry": "interior"
   },
   {
    "id": "civil_service",
@@ -1762,7 +2089,8 @@
      "pos": -0.3,
      "effects": {}
     }
-   ]
+   ],
+   "ministry": "interior"
   },
   {
    "id": "same_sex_marriage",
@@ -1806,7 +2134,8 @@
       }
      }
     }
-   ]
+   ],
+   "ministry": "interior"
   },
   {
    "id": "abortion",
@@ -1844,7 +2173,8 @@
       }
      }
     }
-   ]
+   ],
+   "ministry": "interior"
   },
   {
    "id": "federalism",
@@ -1878,7 +2208,8 @@
       "approval": 0.5
      }
     }
-   ]
+   ],
+   "ministry": "interior"
   },
   {
    "id": "temp_work",
@@ -1925,7 +2256,8 @@
       }
      }
     }
-   ]
+   ],
+   "ministry": "labor"
   },
   {
    "id": "paid_leave",
@@ -1969,7 +2301,8 @@
       }
      }
     }
-   ]
+   ],
+   "ministry": "labor"
   },
   {
    "id": "sick_pay",
@@ -2018,7 +2351,8 @@
      "pos": 0.0,
      "effects": {}
     }
-   ]
+   ],
+   "ministry": "labor"
   },
   {
    "id": "parental_leave",
@@ -2061,7 +2395,8 @@
       }
      }
     }
-   ]
+   ],
+   "ministry": "labor"
   },
   {
    "id": "holidays",
@@ -2103,7 +2438,8 @@
       }
      }
     }
-   ]
+   ],
+   "ministry": "labor"
   },
   {
    "id": "early_retirement",
@@ -2145,7 +2481,8 @@
       }
      }
     }
-   ]
+   ],
+   "ministry": "labor"
   },
   {
    "id": "joint_taxation",
@@ -2174,7 +2511,8 @@
      "pos": 0.3,
      "effects": {}
     }
-   ]
+   ],
+   "ministry": "finance"
   },
   {
    "id": "commuter",
@@ -2220,7 +2558,8 @@
       }
      }
     }
-   ]
+   ],
+   "ministry": "finance"
   },
   {
    "id": "sugar_tax",
@@ -2253,7 +2592,8 @@
       }
      }
     }
-   ]
+   ],
+   "ministry": "finance"
   },
   {
    "id": "organ_donation",
@@ -2281,7 +2621,8 @@
       }
      }
     }
-   ]
+   ],
+   "ministry": "health"
   },
   {
    "id": "assisted_suicide",
@@ -2317,7 +2658,8 @@
       }
      }
     }
-   ]
+   ],
+   "ministry": "health"
   },
   {
    "id": "prostitution",
@@ -2354,7 +2696,8 @@
       }
      }
     }
-   ]
+   ],
+   "ministry": "interior"
   },
   {
    "id": "voting_age",
@@ -2380,7 +2723,8 @@
       }
      }
     }
-   ]
+   ],
+   "ministry": "interior"
   },
   {
    "id": "lobby_register",
@@ -2421,7 +2765,8 @@
       }
      }
     }
-   ]
+   ],
+   "ministry": "interior"
   },
   {
    "id": "criminal_law",
@@ -2465,7 +2810,8 @@
       }
      }
     }
-   ]
+   ],
+   "ministry": "interior"
   },
   {
    "id": "death_penalty",
@@ -2497,7 +2843,8 @@
       }
      }
     }
-   ]
+   ],
+   "ministry": "interior"
   },
   {
    "id": "skilled_migration",
@@ -2540,7 +2887,8 @@
       }
      }
     }
-   ]
+   ],
+   "ministry": "interior"
   },
   {
    "id": "return_aid",
@@ -2565,7 +2913,8 @@
       "labor": -0.1
      }
     }
-   ]
+   ],
+   "ministry": "interior"
   },
   {
    "id": "shop_hours",
@@ -2610,7 +2959,8 @@
       }
      }
     }
-   ]
+   ],
+   "ministry": "economy"
   },
   {
    "id": "competition",
@@ -2653,7 +3003,8 @@
       }
      }
     }
-   ]
+   ],
+   "ministry": "economy"
   },
   {
    "id": "industry_power",
@@ -2685,7 +3036,8 @@
       }
      }
     }
-   ]
+   ],
+   "ministry": "economy"
   },
   {
    "id": "farm_subsidies",
@@ -2729,7 +3081,8 @@
       }
      }
     }
-   ]
+   ],
+   "ministry": "environment"
   },
   {
    "id": "ev_bonus",
@@ -2762,7 +3115,8 @@
       }
      }
     }
-   ]
+   ],
+   "ministry": "transport"
   },
   {
    "id": "arms_exports",
@@ -2805,7 +3159,8 @@
       }
      }
     }
-   ]
+   ],
+   "ministry": "defense"
   },
   {
    "id": "fracking",
@@ -2842,7 +3197,8 @@
       }
      }
     }
-   ]
+   ],
+   "ministry": "economy"
   },
   {
    "id": "supply_chain",
@@ -2883,7 +3239,8 @@
       }
      }
     }
-   ]
+   ],
+   "ministry": "foreign"
   },
   {
    "id": "public_transport_ticket",
@@ -2924,7 +3281,8 @@
       }
      }
     }
-   ]
+   ],
+   "ministry": "transport"
   },
   {
    "id": "all_day_school",
@@ -2964,7 +3322,8 @@
       }
      }
     }
-   ]
+   ],
+   "ministry": "education"
   },
   {
    "id": "school_holidays",
@@ -3004,6 +3363,912 @@
       },
       "groups": {
        "students": 4
+      }
+     }
+    }
+   ],
+   "ministry": "education"
+  },
+  {
+   "id": "insolvency",
+   "name": "Insolvenzrecht",
+   "category": "Wirtschaft",
+   "axis": "econ",
+   "cost": 10,
+   "default": 1,
+   "desc": "Was mit Firmen in Zahlungsnot passiert. Sanierungsfreundliches Recht rettet Betriebe und Jobs, lässt aber auch schwache Firmen länger leben (weniger Produktivität).",
+   "ministry": "economy",
+   "levels": [
+    {
+     "name": "Gläubigerfreundlich (schnelle Abwicklung)",
+     "pos": 0.6,
+     "effects": {
+      "tfp": 0.02,
+      "okun": 0.1,
+      "risk": -0.03,
+      "groups": {
+       "workers": -3,
+       "wealthy": 2
+      }
+     }
+    },
+    {
+     "name": "Normal",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Sanierungsfreundlich",
+     "pos": -0.4,
+     "effects": {
+      "tfp": -0.02,
+      "okun": -0.1,
+      "nat_unemp": -0.05,
+      "groups": {
+       "workers": 3,
+       "entrepreneurs": 2,
+       "wealthy": -1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "master_craft",
+   "name": "Meisterpflicht im Handwerk",
+   "category": "Wirtschaft",
+   "axis": "econ",
+   "cost": 10,
+   "default": 1,
+   "desc": "Ob man für ein Handwerk einen Meisterbrief braucht. Ohne Pflicht gibt es mehr Betriebe und günstigere Preise, aber weniger Ausbildung und schwankende Qualität.",
+   "ministry": "economy",
+   "levels": [
+    {
+     "name": "Abgeschafft",
+     "pos": 0.6,
+     "effects": {
+      "price_level": -0.1,
+      "nat_unemp": -0.05,
+      "tfp": -0.01,
+      "groups": {
+       "entrepreneurs": -2,
+       "workers": 1
+      }
+     }
+    },
+    {
+     "name": "Für gefahrgeneigte Berufe",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Für alle Handwerke",
+     "pos": -0.3,
+     "effects": {
+      "price_level": 0.1,
+      "tfp": 0.01,
+      "nat_unemp": 0.05,
+      "groups": {
+       "entrepreneurs": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "startups",
+   "name": "Firmengründung",
+   "category": "Wirtschaft",
+   "axis": "econ",
+   "cost": 10,
+   "default": 1,
+   "desc": "Wie leicht man ein Unternehmen gründen kann. Schnelle, digitale Gründung bringt mehr junge Firmen und Innovation.",
+   "ministry": "economy",
+   "levels": [
+    {
+     "name": "Bürokratisch (Wochen)",
+     "pos": -0.2,
+     "effects": {
+      "tfp": -0.02,
+      "invest": -0.5,
+      "groups": {
+       "entrepreneurs": -4,
+       "students": -2
+      }
+     }
+    },
+    {
+     "name": "Normal",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Digital an einem Tag",
+     "pos": 0.4,
+     "effects": {
+      "tfp": 0.025,
+      "invest": 0.6,
+      "spend": 0.02,
+      "groups": {
+       "entrepreneurs": 4,
+       "students": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "investment_screening",
+   "name": "Kontrolle ausländischer Übernahmen",
+   "category": "Wirtschaft",
+   "axis": "social",
+   "cost": 10,
+   "default": 1,
+   "desc": "Ob der Staat Käufe heimischer Firmen durch ausländische Investoren prüft und verbieten kann.",
+   "ministry": "foreign",
+   "levels": [
+    {
+     "name": "Offen für alle",
+     "pos": -0.5,
+     "effects": {
+      "invest": 1.0,
+      "trade": 0.5,
+      "issues": {
+       "security": -0.03
+      },
+      "groups": {
+       "entrepreneurs": 3,
+       "wealthy": 2
+      }
+     }
+    },
+    {
+     "name": "Prüfung bei kritischer Infrastruktur",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Streng (Vetorecht bei 10 %)",
+     "pos": 0.6,
+     "effects": {
+      "invest": -1.2,
+      "trade": -0.5,
+      "issues": {
+       "security": 0.03
+      },
+      "groups": {
+       "entrepreneurs": -3,
+       "wealthy": -2,
+       "workers": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "visa_policy",
+   "name": "Visa-Politik",
+   "category": "Migration",
+   "axis": "social",
+   "cost": 10,
+   "default": 1,
+   "desc": "Für wie viele Länder Reisende ein Visum brauchen. Lockere Regeln bringen Touristen und Geschäftsreisende.",
+   "ministry": "foreign",
+   "levels": [
+    {
+     "name": "Streng",
+     "pos": 0.6,
+     "effects": {
+      "sector": {
+       "tourism": -0.04
+      },
+      "trade": -0.3,
+      "issues": {
+       "security": 0.02
+      }
+     }
+    },
+    {
+     "name": "Normal (Schengen)",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Visafrei für viele Länder",
+     "pos": -0.5,
+     "effects": {
+      "sector": {
+       "tourism": 0.04
+      },
+      "trade": 0.3,
+      "issues": {
+       "security": -0.02
+      },
+      "groups": {
+       "entrepreneurs": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "dual_citizenship",
+   "name": "Doppelte Staatsbürgerschaft",
+   "category": "Migration",
+   "axis": "social",
+   "cost": 10,
+   "default": 1,
+   "desc": "Ob Eingebürgerte ihren alten Pass behalten dürfen. Erleichtert Einbürgerung und Integration.",
+   "ministry": "foreign",
+   "levels": [
+    {
+     "name": "Nicht erlaubt",
+     "pos": 0.6,
+     "effects": {
+      "labor": -0.1,
+      "groups": {
+       "pensioners": 2,
+       "students": -2
+      }
+     }
+    },
+    {
+     "name": "Mit Ausnahmen",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Generell erlaubt",
+     "pos": -0.5,
+     "effects": {
+      "labor": 0.1,
+      "groups": {
+       "pensioners": -2,
+       "students": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "defense_procurement",
+   "name": "Rüstungsbeschaffung",
+   "category": "Sicherheit",
+   "axis": "social",
+   "cost": 10,
+   "default": 1,
+   "desc": "Wo die Armee kauft. National sichert heimische Rüstungsjobs, ist aber teurer und langsamer.",
+   "ministry": "defense",
+   "levels": [
+    {
+     "name": "Weltmarkt (am günstigsten)",
+     "pos": -0.3,
+     "effects": {
+      "spend": -0.05,
+      "sector": {
+       "defense": -0.06
+      },
+      "mil_readiness": 0.02,
+      "groups": {
+       "workers": -1
+      }
+     }
+    },
+    {
+     "name": "Europäisch",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "National",
+     "pos": 0.5,
+     "effects": {
+      "spend": 0.1,
+      "sector": {
+       "defense": 0.08
+      },
+      "mil_readiness": -0.01,
+      "groups": {
+       "workers": 1,
+       "entrepreneurs": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "reservists",
+   "name": "Reserve",
+   "category": "Sicherheit",
+   "axis": "social",
+   "cost": 10,
+   "default": 1,
+   "desc": "Wie stark ehemalige Soldaten regelmäßig üben müssen. Eine starke Reserve erhöht die Einsatzbereitschaft im Ernstfall.",
+   "ministry": "defense",
+   "levels": [
+    {
+     "name": "Kaum Übungen",
+     "pos": -0.3,
+     "effects": {
+      "spend": -0.03,
+      "mil_readiness": -0.02
+     }
+    },
+    {
+     "name": "Standard",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Starke Reserve (Pflichtübungen)",
+     "pos": 0.5,
+     "effects": {
+      "spend": 0.08,
+      "labor": -0.1,
+      "mil_readiness": 0.04,
+      "groups": {
+       "workers": -2,
+       "entrepreneurs": -1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "min_corp_tax",
+   "name": "Mindeststeuer für Konzerne",
+   "category": "Wirtschaft",
+   "axis": "econ",
+   "cost": 10,
+   "default": 1,
+   "desc": "Untergrenze für die Steuer großer Konzerne, egal wo sie Gewinne verbuchen. Höher bringt Geld, kann aber Investitionen vertreiben.",
+   "ministry": "finance",
+   "levels": [
+    {
+     "name": "Keine",
+     "pos": 0.6,
+     "effects": {
+      "revenue": -0.1,
+      "invest": 0.4,
+      "groups": {
+       "wealthy": 2,
+       "students": -2
+      }
+     }
+    },
+    {
+     "name": "15 % (OECD)",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "25 % im Alleingang",
+     "pos": -0.6,
+     "effects": {
+      "revenue": 0.15,
+      "invest": -1.2,
+      "trade": -0.3,
+      "groups": {
+       "wealthy": -3,
+       "entrepreneurs": -2,
+       "students": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "cash_limit",
+   "name": "Bargeldobergrenze",
+   "category": "Wirtschaft",
+   "axis": "social",
+   "cost": 10,
+   "default": 0,
+   "desc": "Höchstbetrag für Barzahlungen. Erschwert Schwarzarbeit und Geldwäsche, verärgert aber Bargeldfreunde.",
+   "ministry": "finance",
+   "levels": [
+    {
+     "name": "Keine",
+     "pos": 0.3,
+     "effects": {}
+    },
+    {
+     "name": "10.000 €",
+     "pos": 0.0,
+     "effects": {
+      "revenue": 0.03,
+      "groups": {
+       "pensioners": -1,
+       "wealthy": -1
+      }
+     }
+    },
+    {
+     "name": "1.000 €",
+     "pos": -0.4,
+     "effects": {
+      "revenue": 0.07,
+      "consume": -0.05,
+      "groups": {
+       "pensioners": -4,
+       "wealthy": -2,
+       "entrepreneurs": -1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "truck_toll",
+   "name": "Lkw-Maut",
+   "category": "Umwelt",
+   "axis": "econ",
+   "cost": 10,
+   "default": 1,
+   "desc": "Gebühr für Lastwagen auf Fernstraßen. Bringt Geld für die Straßen, verteuert aber Transporte.",
+   "ministry": "transport",
+   "levels": [
+    {
+     "name": "Keine",
+     "pos": 0.6,
+     "effects": {
+      "revenue": -0.15,
+      "price_level": -0.05,
+      "sector": {
+       "logistics": 0.01
+      },
+      "groups": {
+       "entrepreneurs": 2
+      }
+     }
+    },
+    {
+     "name": "Normal",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Mit CO₂-Aufschlag",
+     "pos": -0.4,
+     "effects": {
+      "revenue": 0.1,
+      "price_level": 0.1,
+      "sector": {
+       "logistics": -0.01
+      },
+      "issues": {
+       "environment": 0.02
+      },
+      "groups": {
+       "entrepreneurs": -2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "diesel_privilege",
+   "name": "Steuervorteil für Diesel",
+   "category": "Umwelt",
+   "axis": "econ",
+   "cost": 10,
+   "default": 0,
+   "desc": "Diesel wird niedriger besteuert als Benzin. Abschaffen bringt Geld und Klimaschutz, trifft Pendler, Bauern und Spediteure.",
+   "ministry": "transport",
+   "levels": [
+    {
+     "name": "Vorhanden",
+     "pos": 0.3,
+     "effects": {}
+    },
+    {
+     "name": "Abgeschafft",
+     "pos": -0.3,
+     "effects": {
+      "revenue": 0.08,
+      "price_level": 0.05,
+      "sector": {
+       "logistics": -0.005
+      },
+      "issues": {
+       "environment": 0.01
+      },
+      "groups": {
+       "farmers": -4,
+       "workers": -2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "city_speed",
+   "name": "Tempo in Städten",
+   "category": "Umwelt",
+   "axis": "social",
+   "cost": 10,
+   "default": 0,
+   "desc": "Regelgeschwindigkeit innerorts.",
+   "ministry": "transport",
+   "levels": [
+    {
+     "name": "50 km/h",
+     "pos": 0.3,
+     "effects": {}
+    },
+    {
+     "name": "30 km/h",
+     "pos": -0.4,
+     "effects": {
+      "issues": {
+       "environment": 0.015,
+       "security": 0.01
+      },
+      "groups": {
+       "workers": -2,
+       "students": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "heating_law",
+   "name": "Heizungsgesetz",
+   "category": "Umwelt",
+   "axis": "econ",
+   "cost": 10,
+   "default": 1,
+   "desc": "Vorgaben für neue und alte Heizungen. Strenge Regeln senken den Ausstoß und bringen Aufträge fürs Handwerk, kosten Hausbesitzer aber viel.",
+   "ministry": "environment",
+   "levels": [
+    {
+     "name": "Keine Vorgaben",
+     "pos": 0.5,
+     "effects": {
+      "issues": {
+       "environment": -0.03
+      },
+      "groups": {
+       "pensioners": 2,
+       "wealthy": 1
+      }
+     }
+    },
+    {
+     "name": "Neue Heizungen mit 65 % erneuerbar",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Austauschpflicht für alte Heizungen",
+     "pos": -0.6,
+     "effects": {
+      "invest": 1.0,
+      "spend": 0.25,
+      "price_level": 0.3,
+      "rent": 1.5,
+      "issues": {
+       "environment": 0.06
+      },
+      "groups": {
+       "pensioners": -10,
+       "low_income": -5,
+       "wealthy": -3,
+       "students": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "plastic_ban",
+   "name": "Einwegplastik",
+   "category": "Umwelt",
+   "axis": "social",
+   "cost": 10,
+   "default": 1,
+   "desc": "Verbote für Plastiktüten, -besteck und Einwegverpackungen.",
+   "ministry": "environment",
+   "levels": [
+    {
+     "name": "Erlaubt",
+     "pos": 0.4,
+     "effects": {
+      "issues": {
+       "environment": -0.01
+      }
+     }
+    },
+    {
+     "name": "EU-Verbot (Besteck, Tüten)",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Weitgehendes Verbot",
+     "pos": -0.5,
+     "effects": {
+      "price_level": 0.05,
+      "issues": {
+       "environment": 0.02
+      },
+      "sector": {
+       "chemicals": -0.005
+      },
+      "groups": {
+       "students": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "pesticides",
+   "name": "Pflanzenschutzmittel",
+   "category": "Umwelt",
+   "axis": "econ",
+   "cost": 10,
+   "default": 1,
+   "desc": "Wie stark Pestizide wie Glyphosat eingeschränkt werden.",
+   "ministry": "environment",
+   "levels": [
+    {
+     "name": "Locker",
+     "pos": 0.5,
+     "effects": {
+      "price_level": -0.05,
+      "sector": {
+       "agriculture": 0.01
+      },
+      "issues": {
+       "environment": -0.02
+      },
+      "groups": {
+       "farmers": 4,
+       "students": -2
+      }
+     }
+    },
+    {
+     "name": "Normal",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Verbot von Glyphosat und Co.",
+     "pos": -0.5,
+     "effects": {
+      "price_level": 0.1,
+      "sector": {
+       "agriculture": -0.015
+      },
+      "issues": {
+       "environment": 0.02,
+       "health": 0.01
+      },
+      "groups": {
+       "farmers": -6,
+       "students": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "drug_prices",
+   "name": "Arzneimittelpreise",
+   "category": "Gesundheit",
+   "axis": "econ",
+   "cost": 10,
+   "default": 1,
+   "desc": "Wie stark der Staat die Preise neuer Medikamente begrenzt. Strenge Grenzen sparen Geld, schrecken aber Pharmafirmen ab.",
+   "ministry": "health",
+   "levels": [
+    {
+     "name": "Frei (Hersteller bestimmt)",
+     "pos": 0.6,
+     "effects": {
+      "spend": 0.2,
+      "sector": {
+       "pharma": 0.02
+      },
+      "issues": {
+       "health": 0.01
+      },
+      "groups": {
+       "entrepreneurs": 1
+      }
+     }
+    },
+    {
+     "name": "Verhandelt",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Streng gedeckelt",
+     "pos": -0.6,
+     "effects": {
+      "spend": -0.2,
+      "sector": {
+       "pharma": -0.03
+      },
+      "invest": -0.3,
+      "issues": {
+       "health": -0.01
+      },
+      "groups": {
+       "entrepreneurs": -1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "copayment",
+   "name": "Zuzahlung beim Arzt",
+   "category": "Gesundheit",
+   "axis": "econ",
+   "cost": 10,
+   "default": 0,
+   "desc": "Gebühr pro Arztbesuch. Senkt unnötige Besuche, hält aber Arme vom Arzt fern.",
+   "ministry": "health",
+   "levels": [
+    {
+     "name": "Keine",
+     "pos": -0.3,
+     "effects": {}
+    },
+    {
+     "name": "10 € je Quartal",
+     "pos": 0.3,
+     "effects": {
+      "spend": -0.05,
+      "issues": {
+       "health": -0.02
+      },
+      "groups": {
+       "low_income": -3,
+       "pensioners": -2
+      }
+     }
+    },
+    {
+     "name": "20 € je Besuch",
+     "pos": 0.7,
+     "effects": {
+      "spend": -0.15,
+      "issues": {
+       "health": -0.05
+      },
+      "groups": {
+       "low_income": -7,
+       "pensioners": -6
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "vaccination",
+   "name": "Impfpflicht",
+   "category": "Gesundheit",
+   "axis": "social",
+   "cost": 10,
+   "default": 1,
+   "desc": "Ob Kinder gegen Masern und andere Krankheiten geimpft sein müssen.",
+   "ministry": "health",
+   "levels": [
+    {
+     "name": "Keine",
+     "pos": 0.4,
+     "effects": {
+      "issues": {
+       "health": -0.01
+      }
+     }
+    },
+    {
+     "name": "Masern für Kita und Schule",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Umfassend",
+     "pos": -0.3,
+     "effects": {
+      "issues": {
+       "health": 0.01
+      },
+      "unrest": 0.5,
+      "groups": {
+       "students": -1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "student_aid",
+   "name": "Studienförderung",
+   "category": "Bildung",
+   "axis": "econ",
+   "cost": 10,
+   "default": 1,
+   "desc": "Staatliche Unterstützung für Studierende (in Deutschland: BAföG). Mehr Förderung bringt mehr Akademiker.",
+   "ministry": "education",
+   "levels": [
+    {
+     "name": "Gering",
+     "pos": 0.5,
+     "effects": {
+      "spend": -0.05,
+      "tfp": -0.01,
+      "groups": {
+       "students": -8,
+       "low_income": -2
+      }
+     }
+    },
+    {
+     "name": "Normal",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Elternunabhängig",
+     "pos": -0.5,
+     "effects": {
+      "spend": 0.2,
+      "tfp": 0.015,
+      "labor": -0.1,
+      "groups": {
+       "students": 10,
+       "low_income": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "daycare_fees",
+   "name": "Kita-Gebühren",
+   "category": "Bildung",
+   "axis": "econ",
+   "cost": 10,
+   "default": 1,
+   "desc": "Was Eltern für die Kinderbetreuung zahlen. Kostenlose Kitas entlasten Familien und Mütter arbeiten mehr.",
+   "ministry": "education",
+   "levels": [
+    {
+     "name": "Voll (Marktpreis)",
+     "pos": 0.6,
+     "effects": {
+      "spend": -0.1,
+      "labor": -0.4,
+      "pop_growth": -0.02,
+      "groups": {
+       "workers": -5,
+       "low_income": -4
+      }
+     }
+    },
+    {
+     "name": "Einkommensabhängig",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Kostenlos",
+     "pos": -0.5,
+     "effects": {
+      "spend": 0.2,
+      "labor": 0.3,
+      "pop_growth": 0.02,
+      "groups": {
+       "workers": 4,
+       "low_income": 3
       }
      }
     }

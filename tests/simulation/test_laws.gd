@@ -17,7 +17,7 @@ func test_min_wage_tradeoff() -> String:
 	var p := _pair()
 	var a: Simulation = p[0]
 	var b: Simulation = p[1]
-	ChangeLawCommand.new("DEU", "min_wage", 3, true).execute(a.state, a.defs)
+	ChangeLawCommand.new("DEU", "min_wage", 5, true).execute(a.state, a.defs)
 	a.advance_days(730)
 	b.advance_days(730)
 	var ca := a.state.country("DEU")
@@ -44,7 +44,7 @@ func test_rent_cap() -> String:
 	var p := _pair()
 	var a: Simulation = p[0]
 	var b: Simulation = p[1]
-	ChangeLawCommand.new("DEU", "housing", 2, true).execute(a.state, a.defs)
+	ChangeLawCommand.new("DEU", "housing", 3, true).execute(a.state, a.defs)
 	a.advance_days(730)
 	b.advance_days(730)
 	var ca := a.state.country("DEU")
@@ -116,4 +116,19 @@ func test_harsh_consequences() -> String:
 		return "Bevölkerung schrumpft nicht"
 	if float(cb.politics.get("emigration", 0.0)) > 0.05:
 		return "Abwanderung ohne Grund"
+	return ""
+
+
+## Jedes Gesetz gehört zu einem Ressort, Startstufen liegen im gültigen Bereich
+func test_law_data_consistent() -> String:
+	var defs := Definitions.load_all()
+	for law in defs.laws:
+		if not PoliticsSystem.MINISTRIES.has(law.get("ministry", "")):
+			return "Gesetz ohne Ressort: " + String(law["id"])
+	var sim := Simulation.new_game(defs, "DEU")
+	for c in sim.state.countries.values():
+		for law in defs.laws:
+			var lvl := int(c.politics["laws"][law["id"]])
+			if lvl < 0 or lvl >= (law["levels"] as Array).size():
+				return "%s: Startstufe von %s außerhalb" % [c.id, law["id"]]
 	return ""

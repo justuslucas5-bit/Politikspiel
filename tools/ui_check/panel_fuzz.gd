@@ -35,7 +35,8 @@ func _run() -> void:
 			pp._set_tab(tab)
 			await _frames(1)
 		pp._set_tab("laws")
-		var law: Dictionary = Game.defs.laws[month % Game.defs.laws.size()]
+		var law: Dictionary = Game.defs.laws[(month * 3) % Game.defs.laws.size()]
+		pp._ministry = law["ministry"]
 		for lvl in law["levels"].size():
 			pp._sel_law = law["id"]
 			pp._sel_level = lvl
@@ -50,9 +51,11 @@ func _run() -> void:
 		pp._submit(Game.state.player(), law["id"], nl, month % 2 == 0)
 		pp._set_tab("vote")
 		await _frames(1)
-		for cat in ["Alle", "Arbeit", "Gesellschaft", "Wirtschaft"]:
+		for mid in PoliticsSystem.MINISTRIES:
 			pp._set_tab("laws")
-			pp._law_cat = cat
+			pp._ministry = mid
+			pp._law_cat = "Alle"
+			pp._open_ministry = mid if month % 5 == 0 else ""
 			pp.refresh()
 			await _frames(1)
 		if month % 6 == 0:

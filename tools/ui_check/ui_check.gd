@@ -107,11 +107,12 @@ func _run() -> void:
 	pp._set_tab("parl")
 	await _shot("07b_politik_parlament")
 	pp._set_tab("laws")
+	pp._ministry = "labor"
 	pp._sel_law = "min_wage"
 	pp._sel_level = 3
 	pp.refresh()
 	await _shot("07c_politik_gesetze")
-	pp._law_cat = "Wirtschaft"
+	pp._ministry = "environment"
 	pp._sel_law = "farm_subsidies"
 	pp._sel_level = 0
 	pp.refresh()

@@ -2,7 +2,7 @@ class_name PoliticsPanel
 extends SidePanel
 ## Politik: Regierung und Kabinett, Parlament, Gesetze, Wahlen und Stimmung.
 
-const TABS := [["gov", "Regierung"], ["parl", "Parlament"], ["laws", "Gesetze"], ["vote", "Wahlen"]]
+const TABS := [["gov", "Regierung"], ["parl", "Parlament"], ["laws", "Ministerien"], ["vote", "Wahlen"]]
 const EFFECT_TEXT := {
 	"nat_unemp": ["Strukturelle Arbeitslosigkeit", " Pp.", false],
 	"tfp": ["Produktivitätswachstum", " Pp. pro Jahr", true],
@@ -26,12 +26,14 @@ const EFFECT_TEXT := {
 	"low_wage": ["Löhne der Geringverdiener (Kaufkraft, Kosten für Betriebe)", " % der Lohnsumme", true],
 	"labor_cost": ["Lohnkosten der Unternehmen", " % der Lohnsumme", false],
 	"rent": ["Mieten", " %", false],
+	"mil_readiness": ["Einsatzbereitschaft der Armee", " (Anteil)", true],
 }
 
 var _tab := "gov"
 var _tab_buttons := {}
 var _body: VBoxContainer
-var _law_cat := "Alle"
+var _law_cat := "Alle"          ## Unterthema innerhalb des Ressorts ("Alle" = alles)
+var _ministry := "labor"        ## ausgewähltes Ressort im Gesetzesfenster
 var _sel_law := ""
 var _sel_level := -1
 var _open_ministry := ""
@@ -258,31 +260,77 @@ func _build_parl(c: CountryState) -> void:
 
 func _build_laws(c: CountryState) -> void:
 	var p := c.politics
+	if not PoliticsSystem.MINISTRIES.has(_ministry):
+		_ministry = "labor"
 	var top := HBoxContainer.new()
-	var opt := OptionButton.new()
-	var cats := ["Alle"]
-	for law in Game.defs.laws:
-		if not (law["category"] in cats):
-			cats.append(law["category"])
-	for i in cats.size():
-		opt.add_item(cats[i])
-		if cats[i] == _law_cat:
-			opt.select(i)
-	opt.item_selected.connect(func(i: int): _law_cat = cats[i]; refresh())
-	top.add_child(opt)
+	top.add_child(GameTheme.label("Wähle ein Ministerium. Jedes Ressort hat eigene Gesetze.", 12, GameTheme.MUTED))
 	var cap := GameTheme.label("Kapital: %d" % floori(float(p["capital"])), 14, GameTheme.GOLD, "SemiBold")
 	cap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	cap.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	top.add_child(cap)
 	_body.add_child(top)
+	# Ressortwahl als Kacheln: Name, Zahl der Gesetze, davon geändert
+	var grid := GridContainer.new()
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", 6)
+	grid.add_theme_constant_override("v_separation", 6)
+	for mid in PoliticsSystem.MINISTRIES:
+		var n := 0
+		var changed := 0
+		for law in Game.defs.laws:
+			if law.get("ministry", "") == mid:
+				n += 1
+				if int(p["laws"][law["id"]]) != int(p["law_start"][law["id"]]):
+					changed += 1
+		var txt := "%s  ·  %d" % [PoliticsSystem.MINISTRIES[mid], n]
+		if changed > 0:
+			txt += "  (%d geändert)" % changed
+		var b := GameTheme.button(txt, func():
+			_ministry = mid
+			_law_cat = "Alle"
+			_sel_law = ""
+			refresh(), "FlatButton")
+		b.toggle_mode = true
+		b.set_pressed_no_signal(_ministry == mid)
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		grid.add_child(b)
+	_body.add_child(grid)
+
+	# Abschnitt des gewählten Ressorts: Minister, Unterthemen, Gesetze
+	_body.add_child(_gap(4))
+	_body.add_child(GameTheme.heading("Ministerium für " + String(PoliticsSystem.MINISTRIES[_ministry])))
+	if p["cabinet"].has(_ministry):
+		_body.add_child(_minister_row(c, _ministry))
+		if _open_ministry == _ministry:
+			_body.add_child(_candidates(c, _ministry))
+	var cats := ["Alle"]
+	for law in Game.defs.laws:
+		if law.get("ministry", "") == _ministry and not (law["category"] in cats):
+			cats.append(law["category"])
+	if not (_law_cat in cats):
+		_law_cat = "Alle"
+	if cats.size() > 2:
+		var seg := HBoxContainer.new()
+		seg.add_theme_constant_override("separation", 4)
+		for cat in cats:
+			var cb := GameTheme.button(cat, func():
+				_law_cat = cat
+				refresh(), "FlatButton")
+			cb.toggle_mode = true
+			cb.set_pressed_no_signal(_law_cat == cat)
+			seg.add_child(cb)
+		_body.add_child(seg)
 	var last_cat := ""
 	for law in Game.defs.laws:
+		if law.get("ministry", "") != _ministry:
+			continue
 		if _law_cat != "Alle" and law["category"] != _law_cat:
 			continue
-		if law["category"] != last_cat:
+		if law["category"] != last_cat and cats.size() > 2:
 			last_cat = law["category"]
 			_body.add_child(_gap(2))
-			_body.add_child(GameTheme.heading(last_cat))
+			_body.add_child(GameTheme.label(last_cat.to_upper(), 11, GameTheme.MUTED, "SemiBold"))
 		_body.add_child(_law_row(c, law))
 		if _sel_law == law["id"]:
 			_body.add_child(_law_detail(c, law))
