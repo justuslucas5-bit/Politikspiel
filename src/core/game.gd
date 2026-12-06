@@ -49,6 +49,8 @@ func save_game(slot_name: String) -> bool:
 
 func set_player_country(id: String) -> void:
 	sim.state.player_country = id
+	# Zu Spielbeginn stellt der Spieler seine Regierung selbst zusammen
+	sim.state.country(id).flags["formation_until"] = sim.state.date.month_index() + 2
 	EventBus.state_changed.emit()
 
 
@@ -95,6 +97,9 @@ func _set_sim(s: Simulation) -> void:
 	sim.month_passed.connect(_on_month)
 	sim.sim_event.connect(_on_sim_event)
 	sim.command_rejected.connect(func(t: String): EventBus.notification.emit("", t, 1))
+	sim.formation_open.connect(func(id: String):
+		set_paused(true)
+		EventBus.formation_open.emit(id))
 	sim.government_changed.connect(func(id: String, t: String):
 		set_paused(true)
 		EventBus.government_changed.emit(id, t))

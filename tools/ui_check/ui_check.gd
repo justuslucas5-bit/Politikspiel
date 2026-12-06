@@ -36,9 +36,15 @@ func _run() -> void:
 	game.country_select.choose("DEU")
 	await _shot("03_land_gewaehlt")
 	game._on_country_confirmed("DEU")
+	game.coalition_dialog._selected = ["CD", "LIB", "SD"]
+	game.coalition_dialog._rebuild()
+	await _shot("03b_regierungsbildung")
+	game.coalition_dialog._confirm()
+	game.coalition_dialog.hide()
 	Game.sim.advance_days(400)
 	EventBus.month_processed.emit(Game.state.date)
 	game.gov_dialog.hide()   # die Bundestagswahl 2025 hat die Regierung gewechselt
+	game.coalition_dialog.hide()
 	await _shot("04_spiel")
 	game._toggle_panel("economy")
 	await _shot("05_wirtschaft")

@@ -13,6 +13,7 @@ var country_select: CountrySelect
 var pause_menu: PauseMenu
 var side_nav: SideNav
 var gov_dialog: GovernmentDialog
+var coalition_dialog: CoalitionDialog
 var military_layer: MilitaryLayer
 var unit_info: UnitInfo
 var _picking_army := ""
@@ -112,8 +113,14 @@ func _ready() -> void:
 
 	gov_dialog = GovernmentDialog.new()
 	ui.add_child(gov_dialog)
-	EventBus.government_changed.connect(func(id: String, text: String):
+	coalition_dialog = CoalitionDialog.new()
+	ui.add_child(coalition_dialog)
+	EventBus.formation_open.connect(func(id: String):
 		if id == Game.state.player_country:
+			gov_dialog.hide()
+			coalition_dialog.open(id))
+	EventBus.government_changed.connect(func(id: String, text: String):
+		if id == Game.state.player_country and not coalition_dialog.visible:
 			gov_dialog.open(text))
 
 	camera.fit_map()
@@ -166,6 +173,7 @@ func _on_country_confirmed(country_id: String) -> void:
 	map.select_province(-1)
 	EventBus.notification.emit(country_id, "Willkommen im Amt. Drücke die Leertaste, um die Zeit laufen zu lassen.", 0)
 	top_bar.refresh()
+	coalition_dialog.open(country_id)
 
 
 func _focus_country(country_id: String) -> void:
@@ -203,7 +211,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			_toggle_panel("")
 		else:
 			pause_menu.open()
-	elif country_select.visible or pause_menu.visible or gov_dialog.visible:
+	elif country_select.visible or pause_menu.visible or gov_dialog.visible or coalition_dialog.visible:
 		return
 	elif k == KEY_SPACE:
 		Game.toggle_pause()

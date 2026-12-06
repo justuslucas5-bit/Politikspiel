@@ -19,3 +19,6 @@ signal game_loaded
 
 ## Die Regierung des Spielerlandes hat gewechselt (nach einer Wahl).
 signal government_changed(country_id: String, text: String)
+
+## Der Spieler darf eine Regierung bilden (Spielbeginn oder nach einer Wahl).
+signal formation_open(country_id: String)

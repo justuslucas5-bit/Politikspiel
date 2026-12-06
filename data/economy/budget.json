@@ -1,21 +1,176 @@
 {
   "_info": "Haushaltsposten. kind: purchase = Staat kauft Güter/Leistungen im Inland, transfer = Geld an Haushalte, abroad = fließt ins Ausland. lag_years = wie lange es dauert, bis die Wirkung voll da ist. max_pct = Obergrenze in Prozent des BIP.",
   "items": [
-    {"id": "education", "name": "Bildung", "kind": "purchase", "lag_years": 8.0, "max_pct": 12.0, "effect": "Mehr Produktivität nach einigen Jahren, Zufriedenheit von Studenten"},
-    {"id": "health", "name": "Gesundheit", "kind": "purchase", "lag_years": 2.0, "max_pct": 15.0, "effect": "Arbeitskraft und Zufriedenheit, besonders Rentner"},
-    {"id": "social", "name": "Soziales", "kind": "transfer", "lag_years": 0.5, "max_pct": 20.0, "effect": "Einkommen von Arbeitslosen und Geringverdienern, steigt automatisch bei Arbeitslosigkeit"},
-    {"id": "pensions", "name": "Renten", "kind": "transfer", "lag_years": 0.5, "max_pct": 20.0, "effect": "Einkommen und Zufriedenheit der Rentner"},
-    {"id": "defense", "name": "Verteidigung", "kind": "purchase", "lag_years": 1.0, "max_pct": 10.0, "effect": "Rüstungsindustrie, später Streitkräfte"},
-    {"id": "police", "name": "Polizei und Justiz", "kind": "purchase", "lag_years": 1.0, "max_pct": 5.0, "effect": "Sicherheitsgefühl"},
-    {"id": "infrastructure", "name": "Infrastruktur", "kind": "purchase", "lag_years": 6.0, "max_pct": 10.0, "effect": "Bauwirtschaft sofort, Produktivität nach Jahren"},
-    {"id": "research", "name": "Forschung", "kind": "purchase", "lag_years": 5.0, "max_pct": 6.0, "effect": "Produktivitätswachstum nach Jahren"},
-    {"id": "administration", "name": "Verwaltung", "kind": "purchase", "lag_years": 1.0, "max_pct": 12.0, "effect": "Steuereintreibung und Gehälter der Beamten"},
-    {"id": "development_aid", "name": "Entwicklungshilfe", "kind": "abroad", "lag_years": 1.0, "max_pct": 3.0, "effect": "Fließt ins Ausland, später diplomatischer Einfluss"}
+    {
+      "id": "education",
+      "name": "Bildung",
+      "kind": "purchase",
+      "lag_years": 8.0,
+      "max_pct": 12.0,
+      "effect": "Mehr Produktivität nach einigen Jahren, Zufriedenheit von Studenten"
+    },
+    {
+      "id": "health",
+      "name": "Gesundheit",
+      "kind": "purchase",
+      "lag_years": 2.0,
+      "max_pct": 15.0,
+      "effect": "Arbeitskraft und Zufriedenheit, besonders Rentner"
+    },
+    {
+      "id": "social",
+      "name": "Soziales",
+      "kind": "transfer",
+      "lag_years": 0.5,
+      "max_pct": 20.0,
+      "effect": "Einkommen von Arbeitslosen und Geringverdienern, steigt automatisch bei Arbeitslosigkeit"
+    },
+    {
+      "id": "pensions",
+      "name": "Renten",
+      "kind": "transfer",
+      "lag_years": 0.5,
+      "max_pct": 20.0,
+      "effect": "Einkommen und Zufriedenheit der Rentner"
+    },
+    {
+      "id": "defense",
+      "name": "Verteidigung",
+      "kind": "purchase",
+      "lag_years": 1.0,
+      "max_pct": 10.0,
+      "effect": "Rüstungsindustrie, später Streitkräfte"
+    },
+    {
+      "id": "police",
+      "name": "Polizei und Justiz",
+      "kind": "purchase",
+      "lag_years": 1.0,
+      "max_pct": 5.0,
+      "effect": "Sicherheitsgefühl"
+    },
+    {
+      "id": "infrastructure",
+      "name": "Infrastruktur",
+      "kind": "purchase",
+      "lag_years": 6.0,
+      "max_pct": 10.0,
+      "effect": "Bauwirtschaft sofort, Produktivität nach Jahren"
+    },
+    {
+      "id": "research",
+      "name": "Forschung",
+      "kind": "purchase",
+      "lag_years": 5.0,
+      "max_pct": 6.0,
+      "effect": "Produktivitätswachstum nach Jahren"
+    },
+    {
+      "id": "administration",
+      "name": "Verwaltung",
+      "kind": "purchase",
+      "lag_years": 1.0,
+      "max_pct": 12.0,
+      "effect": "Steuereintreibung und Gehälter der Beamten"
+    },
+    {
+      "id": "development_aid",
+      "name": "Entwicklungshilfe",
+      "kind": "abroad",
+      "lag_years": 1.0,
+      "max_pct": 3.0,
+      "effect": "Fließt ins Ausland, später diplomatischer Einfluss"
+    }
   ],
   "taxes": [
-    {"id": "income", "name": "Einkommensteuer", "hint": "Durchschnittlicher Steuersatz auf Arbeitseinkommen", "min": 0.0, "max": 0.6},
-    {"id": "social", "name": "Sozialabgaben", "hint": "Beiträge zu Renten-, Kranken- und Arbeitslosenversicherung", "min": 0.0, "max": 0.45},
-    {"id": "corporate", "name": "Körperschaftsteuer", "hint": "Steuer auf Unternehmensgewinne", "min": 0.0, "max": 0.6},
-    {"id": "vat", "name": "Mehrwertsteuer", "hint": "Steuer auf Konsum", "min": 0.0, "max": 0.4}
-  ]
+    {
+      "id": "income",
+      "name": "Einkommensteuer",
+      "hint": "Durchschnittlicher Steuersatz auf Arbeitseinkommen",
+      "min": 0.0,
+      "max": 0.6,
+      "step": 0.03
+    },
+    {
+      "id": "social",
+      "name": "Sozialabgaben",
+      "hint": "Beiträge zu Renten-, Kranken- und Arbeitslosenversicherung",
+      "min": 0.0,
+      "max": 0.45,
+      "step": 0.02
+    },
+    {
+      "id": "corporate",
+      "name": "Körperschaftsteuer",
+      "hint": "Steuer auf Unternehmensgewinne",
+      "min": 0.0,
+      "max": 0.6,
+      "step": 0.05
+    },
+    {
+      "id": "vat",
+      "name": "Mehrwertsteuer",
+      "hint": "Steuer auf Konsum",
+      "min": 0.0,
+      "max": 0.4,
+      "step": 0.03
+    },
+    {
+      "id": "capital_gains",
+      "name": "Kapitalertragsteuer",
+      "hint": "Steuer auf Zinsen, Dividenden und Kursgewinne",
+      "min": 0.0,
+      "max": 0.6,
+      "step": 0.05,
+      "defaults": {
+        "DEU": 0.26,
+        "FRA": 0.3,
+        "ITA": 0.26,
+        "ESP": 0.21,
+        "NLD": 0.31,
+        "BEL": 0.3,
+        "AUT": 0.275,
+        "CZE": 0.15,
+        "POL": 0.19,
+        "DNK": 0.35,
+        "GBR": 0.2,
+        "CHE": 0.1
+      },
+      "default": 0.25
+    },
+    {
+      "id": "energy",
+      "name": "Energiesteuer",
+      "hint": "Steueranteil am Preis von Strom, Heizöl, Gas und Kraftstoff",
+      "min": 0.0,
+      "max": 0.7,
+      "step": 0.05,
+      "defaults": {
+        "DEU": 0.35,
+        "FRA": 0.38,
+        "ITA": 0.4,
+        "NLD": 0.4,
+        "DNK": 0.45,
+        "GBR": 0.33,
+        "ESP": 0.28,
+        "BEL": 0.3,
+        "AUT": 0.3,
+        "CZE": 0.3,
+        "POL": 0.25,
+        "CHE": 0.3
+      },
+      "default": 0.33
+    },
+    {
+      "id": "excise",
+      "name": "Verbrauchsteuern",
+      "hint": "Steuern auf Tabak, Alkohol und Zucker (Anteil am Verkaufspreis)",
+      "min": 0.0,
+      "max": 0.8,
+      "step": 0.1,
+      "defaults": {},
+      "default": 0.5
+    }
+  ],
+  "_rules": "Änderungsregeln: step = größte Änderung je Beschluss. Jede Steuer und jeder Haushaltsposten kann höchstens einmal pro Quartal geändert werden. Änderungen kosten politisches Kapital."
 }

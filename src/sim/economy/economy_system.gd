@@ -21,7 +21,13 @@ const CONSUMPTION_SHARE := 0.52
 const INVESTMENT_SHARE := 0.21
 const VAT_BASE := 0.75         ## Anteil des Konsums, auf den der volle Satz fällt
 const TERM_PREMIUM := 0.5
-const OTHER_REVENUE_SHARE := 0.05
+const OTHER_REVENUE_SHARE := 0.03
+const ENERGY_SHARE := 0.07      ## Anteil von Energie am Konsum (Bemessung der Energiesteuer)
+const EXCISE_SHARE := 0.023     ## Anteil von Tabak, Alkohol und Zucker am Konsum
+const CAPITAL_INCOME := 0.03    ## Kapitalerträge der Haushalte als Anteil am BIP
+const CONSUMPTION_SMOOTHING := 0.2  ## Haushalte passen ihren Konsum pro Monat zu 20 % an das neue Einkommen an
+const CAPACITY_MARGIN := 0.05   ## so weit kann die Wirtschaft kurzfristig über ihrem Potenzial arbeiten
+const BUDGET_EXECUTION := 0.18  ## Anteil pro Monat, mit dem Ministerien neue Haushaltsbeschlüsse umsetzen
 const INFLATION_TARGET := 2.0
 const STOCK_ITEMS: PackedStringArray = [
 	"education", "health", "social", "pensions", "defense", "police", "infrastructure",
@@ -65,7 +71,9 @@ func _init_country(c: CountryState) -> void:
 	c.policy_rate = float(src["policy_rate"])
 	c.debt = float(src["debt_pct_gdp"]) / 100.0 * y0
 	c.taxes = (src["taxes"] as Dictionary).duplicate()
+	_add_missing_taxes(c)
 	c.budget = (src["budget_pct_gdp"] as Dictionary).duplicate()
+	c.budget_eff = c.budget.duplicate()
 	c.sectors = (src["sectors_pct_gdp"] as Dictionary).duplicate()
 	c.investment_share = INVESTMENT_SHARE
 	c.confidence = 1.0
@@ -110,15 +118,20 @@ func _init_country(c: CountryState) -> void:
 	var spend0: float = parts["purchases"] + parts["social"] + parts["pensions"] + parts["aid"] + interest
 	var deficit0 := float(src["deficit_pct_gdp"]) / 100.0 * y0
 	var vat0 := _vat_revenue(c, c0)
+	var extra0 := _extra_taxes(c, y0, c0)
+	var extra_sum: float = extra0["capital_gains"] + extra0["energy"] + extra0["excise"]
 	var modeled: float = flows["income_tax"] + flows["social_contrib"] + flows["corporate_tax"] + vat0
 	# Unterschiede zwischen vereinfachtem Steuermodell und echten Einnahmen werden zu gleichen
 	# Teilen auf die Steuern verteilt (Erhebungsfaktor). Sonstige Einnahmen: 5 % des BIP.
 	k["other_revenue_share"] = OTHER_REVENUE_SHARE
-	k["tax_scale"] = (spend0 - deficit0 - OTHER_REVENUE_SHARE * y0) / modeled
+	k["tax_scale"] = (spend0 - deficit0 - OTHER_REVENUE_SHARE * y0 - extra_sum) / modeled
 	flows = _income_flows(c, y0, parts)
 	vat0 = _vat_revenue(c, c0)
 	k["c_rate"] = c0 / flows["disposable"]
 
+	k["ypot_prev"] = y0
+	k["labor_tax_factor"] = 1.0
+	k["demand_pressure"] = 0.0
 	c.consumption = c0
 	c.investment = i0
 	c.government = parts["purchases"]
@@ -128,7 +141,7 @@ func _init_country(c: CountryState) -> void:
 	c.wages = flows["wages"]
 	c.profits = flows["profits"]
 	c.disposable_income = flows["disposable"]
-	_update_budget(c, parts, flows, vat0, interest)
+	_update_budget(c, parts, flows, vat0, interest, extra0)
 
 	# Verlauf der letzten 12 Monate rückwärts ergänzen, damit Jahresraten sofort stimmen
 	c.recent_real_gdp.clear()
@@ -185,11 +198,17 @@ func _start_imports(c: CountryState) -> float:
 func _step_country(state: GameState, c: CountryState, partner_idx: float, p_world: float) -> void:
 	var k := c.calib
 	var ex := {}
+	_migrate(c)
+
+	# 0) Ministerien setzen Haushaltsbeschlüsse schrittweise um (Ausschreibungen, Personal, Projekte)
+	for item in c.budget:
+		var cur := float(c.budget_eff.get(item, c.budget[item]))
+		c.budget_eff[item] = cur + (float(c.budget[item]) - cur) * BUDGET_EXECUTION
 
 	# 1) Verzögerte Wirkung der Haushaltsposten
 	for item in STOCK_ITEMS:
 		var base: float = k["base_budget"].get(item, 0.0)
-		var ratio: float = c.budget[item] / base if base > 0.0 else 1.0
+		var ratio: float = _bud(c, item) / base if base > 0.0 else 1.0
 		var lag := float(defs.budget_index[item]["lag_years"])
 		c.stocks[item] += (ratio - c.stocks[item]) * DT / lag
 
@@ -220,26 +239,41 @@ func _step_country(state: GameState, c: CountryState, partner_idx: float, p_worl
 	c.vat_shock_pending -= vat_part
 	c.price_level *= pow(1.0 + c.underlying_inflation / 100.0, DT) * (1.0 + vat_part)
 
-	# 5) Nachfrage: BIP als Gleichgewicht von Einkommen und Ausgaben (Multiplikator)
+	# 5) Nachfrage: BIP als Gleichgewicht von Einkommen und Ausgaben (Multiplikator).
+	#    Haushalte passen ihren Konsum nur langsam an ein neues Einkommen an.
 	var ypot_n := c.potential_real * c.price_level
 	var parts := _spending_parts(c, ypot_n)
 	var export_market := partner_idx * ypot_n / float(k["y0"])
 	var x := float(k["x0"]) * export_market * pow(p_world / c.price_level, 0.5) * (1.0 + c.mod("trade") / 100.0)
 	var rate_effect := exp(-0.01 * (real_rate - k["r_real0"]))
 	var conf_c := 1.0 + 0.5 * (c.confidence - 1.0)
+	var cons_prev := c.consumption * ypot_n / float(k.get("ypot_prev", ypot_n))
+	k["ypot_prev"] = ypot_n
 	var y := c.gdp
 	var flows := {}
 	var cons := 0.0
 	var inv := 0.0
 	var imp := 0.0
-	for i in 10:
+	for i in 12:
 		flows = _income_flows(c, y, parts)
-		cons = float(k["c_rate"]) * flows["disposable"] * conf_c * rate_effect * (1.0 + c.mod("consume") / 100.0)
+		var cons_target: float = float(k["c_rate"]) * flows["disposable"] * conf_c * rate_effect * (1.0 + c.mod("consume") / 100.0)
+		cons = cons_prev + (cons_target - cons_prev) * CONSUMPTION_SMOOTHING
 		inv = c.investment_share * y
 		imp = float(k["m_share"]) * (cons + inv + parts["purchases"]) * pow(c.price_level / p_world, 0.3)
 		var y_new: float = cons + inv + parts["purchases"] + x - imp \
 			+ (float(k["auto_share"]) + c.demand_adjustment) * ypot_n
 		y = 0.5 * y + 0.5 * y_new
+
+	# Kapazitätsgrenze: Mehr als etwa 5 % über dem Potenzial kann die Wirtschaft nicht liefern.
+	# Überschüssige Nachfrage fließt zur Hälfte in Importe, der Rest treibt die Preise.
+	var demand_ratio := y / ypot_n
+	var output_ratio := demand_ratio
+	if demand_ratio > 1.0:
+		output_ratio = 1.0 + CAPACITY_MARGIN * tanh((demand_ratio - 1.0) / CAPACITY_MARGIN)
+	var excess := (demand_ratio - output_ratio) * ypot_n
+	imp += 0.5 * excess
+	y = output_ratio * ypot_n
+	k["demand_pressure"] = demand_ratio - output_ratio
 	flows = _income_flows(c, y, parts)
 
 	c.gdp = y
@@ -261,14 +295,17 @@ func _step_country(state: GameState, c: CountryState, partner_idx: float, p_worl
 	# 6) Investitionen passen sich langsam an Steuern, Zinsen und Vertrauen an
 	var t_corp: float = c.taxes["corporate"]
 	var t_corp0: float = k["base_taxes"]["corporate"]
-	var f_tax := pow((1.0 - t_corp) / (1.0 - t_corp0), 1.2)
+	var t_cg: float = c.taxes["capital_gains"]
+	var t_cg0: float = k["base_taxes"]["capital_gains"]
+	var f_tax: float = pow((1.0 - t_corp) / (1.0 - t_corp0), 1.2) * pow((1.0 - t_cg) / (1.0 - t_cg0), 0.3) \
+		* (1.0 - 0.15 * (c.taxes["energy"] - k["base_taxes"]["energy"]))
 	var f_rate := exp(-0.04 * (real_rate - k["r_real0"]))
 	var f_conf := clampf(1.0 + 1.0 * (c.confidence - 1.0), 0.6, 1.3)
 	var f_law := 1.0 + c.mod("invest") / 100.0
-	var inv_target := INVESTMENT_SHARE * f_tax * f_rate * f_conf * f_law
+	var inv_target: float = INVESTMENT_SHARE * f_tax * f_rate * f_conf * f_law
 	c.investment_share += (inv_target - c.investment_share) * 0.08
 	ex["investment"] = [
-		["Körperschaftsteuer", (f_tax - 1.0) * 100.0],
+		["Unternehmens-, Kapital- und Energiesteuern", (f_tax - 1.0) * 100.0],
 		["Zinsniveau", (f_rate - 1.0) * 100.0],
 		["Wirtschaftsvertrauen", (f_conf - 1.0) * 100.0],
 		["Gesetze", (f_law - 1.0) * 100.0],
@@ -284,7 +321,11 @@ func _step_country(state: GameState, c: CountryState, partner_idx: float, p_worl
 	]
 
 	# 8) Inflation (Phillips-Kurve): Erwartungen + Auslastung
-	var pi_star := c.expected_inflation + 0.3 * gap * 100.0 + c.mod("inflation")
+	var pressure := float(k.get("demand_pressure", 0.0))
+	var pi_star := c.expected_inflation + 0.3 * gap * 100.0 + 0.25 * pressure * 100.0 + c.mod("inflation")
+	# Löhne und Preise sinken nur widerwillig: Deflation bleibt schwach
+	if pi_star < 0.0:
+		pi_star *= 0.35
 	c.underlying_inflation += (pi_star - c.underlying_inflation) * 0.12
 	c.expected_inflation += (0.75 * INFLATION_TARGET + 0.25 * c.inflation - c.expected_inflation) * 0.05
 	_push_recent(c.recent_prices, c.price_level)
@@ -294,6 +335,7 @@ func _step_country(state: GameState, c: CountryState, partner_idx: float, p_worl
 	ex["inflation"] = [
 		["Inflationserwartung", c.expected_inflation],
 		["Auslastung der Wirtschaft", 0.3 * gap * 100.0],
+		["Übernachfrage (mehr Nachfrage als Produktion)", 0.25 * pressure * 100.0],
 		["Mehrwertsteuer und Sondereffekte", c.inflation - c.underlying_inflation],
 	]
 	ex["growth"] = [
@@ -303,7 +345,7 @@ func _step_country(state: GameState, c: CountryState, partner_idx: float, p_worl
 
 	# 9) Staatshaushalt und Schulden
 	var vat := _vat_revenue(c, cons)
-	_update_budget(c, parts, flows, vat, interest)
+	_update_budget(c, parts, flows, vat, interest, _extra_taxes(c, y, cons))
 	c.debt = maxf(0.0, c.debt + c.deficit * DT)
 	ex["bond_yield"] = [
 		["Leitzins der Zentralbank", c.policy_rate],
@@ -313,6 +355,7 @@ func _step_country(state: GameState, c: CountryState, partner_idx: float, p_worl
 
 	# 10) Vertrauen
 	var conf_target := 1.0 + 0.5 * gap - 0.02 * maxf(0.0, c.inflation - 4.0) - 0.3 * maxf(0.0, c.debt_ratio() - 1.3) \
+		- 0.012 * maxf(0.0, c.deficit_pct() - 4.0) \
 		+ c.mod("confidence")
 	c.confidence = clampf(c.confidence + (conf_target - c.confidence) * 0.1, 0.7, 1.2)
 
@@ -327,12 +370,13 @@ func _step_country(state: GameState, c: CountryState, partner_idx: float, p_worl
 # ---------------------------------------------------------------------------
 
 func _labor(c: CountryState) -> float:
-	return c.population * LABOR_FORCE_SHARE * (1.0 - c.natural_unemployment / 100.0) * (1.0 + c.mod("labor") / 100.0)
+	return c.population * LABOR_FORCE_SHARE * (1.0 - c.natural_unemployment / 100.0) * (1.0 + c.mod("labor") / 100.0) \
+		* float(c.calib.get("labor_tax_factor", 1.0))
 
 
 func _bond_yield(c: CountryState, deficit_pct: float) -> float:
-	var risk := 2.0 * pow(maxf(0.0, c.debt_ratio() - 0.9), 1.5) + 0.1 * clampf(deficit_pct - 3.0, 0.0, 10.0)
-	risk = maxf(0.0, minf(risk, 6.0) + c.mod("risk"))
+	var risk := 2.0 * pow(maxf(0.0, c.debt_ratio() - 0.9), 1.5) + 0.25 * clampf(deficit_pct - 3.0, 0.0, 20.0)
+	risk = maxf(0.0, minf(risk, 12.0) + c.mod("risk"))
 	return c.policy_rate + TERM_PREMIUM + risk
 
 
@@ -342,14 +386,14 @@ func _spending_parts(c: CountryState, ypot_n: float) -> Dictionary:
 	var purchases := 0.0
 	var items := {}
 	for item in PURCHASE_ITEMS:
-		var v: float = c.budget[item] / 100.0 * ypot_n
+		var v: float = _bud(c, item) / 100.0 * ypot_n
 		items[item] = v
 		purchases += v
 	var u0: float = c.calib.get("u0", c.unemployment)
 	# Soziales steigt automatisch, wenn mehr Menschen arbeitslos sind
-	var social: float = c.budget["social"] / 100.0 * ypot_n * maxf(0.5, 1.0 + 0.04 * (c.unemployment - u0))
-	var pensions: float = c.budget["pensions"] / 100.0 * ypot_n
-	var aid: float = c.budget["development_aid"] / 100.0 * ypot_n
+	var social: float = _bud(c, "social") / 100.0 * ypot_n * maxf(0.5, 1.0 + 0.04 * (c.unemployment - u0))
+	var pensions: float = _bud(c, "pensions") / 100.0 * ypot_n
+	var aid: float = _bud(c, "development_aid") / 100.0 * ypot_n
 	items["social"] = social
 	items["pensions"] = pensions
 	items["development_aid"] = aid
@@ -388,13 +432,16 @@ func _vat_revenue(c: CountryState, cons: float) -> float:
 	return float(c.calib.get("tax_scale", 1.0)) * t / (1.0 + t) * cons * VAT_BASE * exp(-1.0 * (t - t0))
 
 
-func _update_budget(c: CountryState, parts: Dictionary, flows: Dictionary, vat: float, interest: float) -> void:
+func _update_budget(c: CountryState, parts: Dictionary, flows: Dictionary, vat: float, interest: float, extra: Dictionary) -> void:
 	var admin := 1.0 + 0.1 * clampf(c.stocks.get("administration", 1.0) - 1.0, -0.5, 0.5)
 	c.revenue = {
 		"income": flows["income_tax"],
 		"social": flows["social_contrib"],
 		"corporate": flows["corporate_tax"],
 		"vat": vat,
+		"capital_gains": extra["capital_gains"],
+		"energy": extra["energy"],
+		"excise": extra["excise"],
 		"other": float(c.calib["other_revenue_share"]) * c.gdp * admin,
 		"laws": c.mod("revenue") / 100.0 * c.gdp,
 	}
@@ -407,6 +454,47 @@ func _update_budget(c: CountryState, parts: Dictionary, flows: Dictionary, vat: 
 	for v in c.spending.values():
 		c.total_spending += v
 	c.deficit = c.total_spending - c.total_revenue
+
+
+## Kapitalertrag-, Energie- und Verbrauchsteuern. Höhere Sätze verkleinern die Bemessungsgrundlage
+## (Kapital wandert ab, weniger Energie- und Tabakverbrauch).
+func _extra_taxes(c: CountryState, y: float, cons: float) -> Dictionary:
+	var bt: Dictionary = c.calib.get("base_taxes", c.taxes)
+	var t_cg: float = c.taxes["capital_gains"]
+	var t_en: float = c.taxes["energy"]
+	var t_ex: float = c.taxes["excise"]
+	return {
+		"capital_gains": t_cg * CAPITAL_INCOME * y * exp(-1.5 * (t_cg - float(bt.get("capital_gains", t_cg)))),
+		"energy": t_en / (1.0 + t_en) * ENERGY_SHARE * cons * exp(-0.6 * (t_en - float(bt.get("energy", t_en)))),
+		"excise": t_ex / (1.0 + t_ex) * EXCISE_SHARE * cons * exp(-1.0 * (t_ex - float(bt.get("excise", t_ex)))),
+	}
+
+
+func _add_missing_taxes(c: CountryState) -> void:
+	for t in defs.taxes:
+		if not c.taxes.has(t["id"]):
+			c.taxes[t["id"]] = float(t.get("defaults", {}).get(c.id, t.get("default", 0.0)))
+
+
+## Ältere Spielstände nachrüsten (neue Steuern, Haushaltsumsetzung)
+func _migrate(c: CountryState) -> void:
+	if c.taxes.size() < defs.taxes.size():
+		_add_missing_taxes(c)
+	var bt: Dictionary = c.calib["base_taxes"]
+	for t in c.taxes:
+		if not bt.has(t):
+			bt[t] = c.taxes[t]
+	if c.budget_eff.is_empty():
+		c.budget_eff = c.budget.duplicate()
+	# Arbeitsangebot reagiert langsam auf die Abgabenlast (Steuern und Sozialabgaben auf Arbeit)
+	var wedge: float = c.taxes["income"] + c.taxes["social"] - bt["income"] - bt["social"]
+	var target := clampf(1.0 - 0.2 * wedge, 0.92, 1.06)
+	c.calib["labor_tax_factor"] = float(c.calib.get("labor_tax_factor", 1.0)) + (target - float(c.calib.get("labor_tax_factor", 1.0))) * 0.03
+
+
+## Tatsächlich ausgegebener Anteil eines Haushaltspostens (in % des BIP)
+func _bud(c: CountryState, item: String) -> float:
+	return float(c.budget_eff.get(item, c.budget.get(item, 0.0)))
 
 
 func _potential_growth(c: CountryState) -> float:

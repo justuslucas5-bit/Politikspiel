@@ -1,6 +1,6 @@
 # Entwicklungsstand
 
-Stand: 6. Dezember 2026 · aktuelle Phase: **Phase 4 (Militär) umgesetzt, wartet auf Test durch Lucas**
+Stand: 6. Dezember 2026 · aktuelle Phase: **Überarbeitung nach Lucas' Rückmeldung (realistischere Wirtschaft, Regierungsbildung); danach Phase 5**
 
 ## Meilenstein 1 – „Die Welt läuft“
 
@@ -99,6 +99,23 @@ Stand: 6. Dezember 2026 · aktuelle Phase: **Phase 4 (Militär) umgesetzt, warte
 - [x] Frieden stellt die Kontrolle wieder her; Speichern und Laden mitten im Krieg ist exakt
 - [x] Krieg kostet Zustimmung und Wirtschaftsleistung
 
+## Überarbeitung 1 – Realistischere Wirtschaft und Regierungsbildung
+
+| Bereich | Stand |
+| --- | --- |
+| Kapazitätsgrenze: höchstens etwa 5 % über dem Potenzial, Übernachfrage wird zu Importen und Inflation | fertig |
+| Haushalte passen ihren Konsum langsam an (20 % pro Monat), Steuerwirkungen bauen sich über Monate auf | fertig |
+| Haushaltsbeschlüsse werden von den Ministerien über mehrere Monate umgesetzt | fertig |
+| Änderungsregeln: begrenzter Schritt je Beschluss, eine Änderung pro Quartal, Kosten in politischem Kapital (Minderheit doppelt) | fertig |
+| Neue Steuern: Kapitalertragsteuer, Energiesteuer, Verbrauchsteuern (8 Steuerarten inkl. Vermögen und Erbschaft über Gesetze) | fertig |
+| Arbeitsangebot reagiert langsam auf die Abgabenlast, stärkerer Risikoaufschlag bei hohen Defiziten, schwache Deflation | fertig |
+| Regierungsbildung zu Spielbeginn und nach jeder Wahl: Koalition wählen, Profil und rote Linien sehen | fertig |
+| Koalitionspartner blockieren Steuer- und Haushaltsänderungen gegen ihr Programm (Toleranz wächst mit Zustimmung) | fertig |
+| Tests: 5 neue Tests (Extremfälle, Wirkungsverzögerung, Regeln, Koalition), zusammen 35 | fertig |
+
+Gemessen: Alle Steuern auf 0 % (ohne Spielregeln erzwungen) ergeben höchstens etwa 8 % Wachstum, danach Inflation,
+höhere Zinsen und eine Schuldenquote von über 180 % nach drei Jahren. Einkommensteuer −3 Prozentpunkte: etwa +1 % BIP nach einem Jahr.
+
 ## Bekannte Grenzen (bewusst, kommen später)
 
 - Wirtschaft wird pro Land gerechnet; Provinzen haben noch keine eigenen Wirtschaftsdaten.
@@ -113,11 +130,13 @@ Stand: 6. Dezember 2026 · aktuelle Phase: **Phase 4 (Militär) umgesetzt, warte
 
 ## Nächste Schritte
 
-1. Rückmeldung von Lucas zu Phase 4 einarbeiten (Balance der Kriege, Bedienung der Truppen).
-2. Phase 5 – Diplomatie und KI: Bündnisse, Verträge, Sanktionen, Nutzen-KI mit Persönlichkeiten.
+1. Überarbeitung 2: Haushalt feiner (Unterposten je Ressort, neue Ressorts Umwelt und Wirtschaftsförderung) mit eigenen Wirkungen.
+2. Überarbeitung 3: Militär detaillierter, Verteidigungshaushalt in Personal, Beschaffung, Ausbildung, Forschung und Logistik.
+3. Phase 5 – Diplomatie und KI: Bündnisse, Verträge, Sanktionen, Nutzen-KI mit Persönlichkeiten.
 
 ## Änderungsprotokoll
 
+- 2026-12-06: Überarbeitung 1: realistischere Wirtschaft, Änderungsregeln, Regierungsbildung mit Koalitionsregeln.
 - 2026-12-06: Phase 4 Militär (Simulation, Karte, Panel).
 - 2026-12-06: Phase 3 Politik und neues Design.
 - 2026-12-06: Meilenstein 1: Kern, Karte, Wirtschaft, Bevölkerung, Oberfläche, Speichern, Tests.

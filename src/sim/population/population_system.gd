@@ -113,8 +113,11 @@ func _issue_scores(c: CountryState) -> Dictionary:
 		"prices": clampf(-(c.inflation - 2.0) / 6.0, -1.0, 0.3),
 		"jobs": clampf(-(c.unemployment - 5.0) / 8.0, -1.0, 0.4),
 		"income_tax": clampf(-(c.taxes["income"] - bt["income"]) * 5.0 - (c.taxes["social"] - bt["social"]) * 4.0, -1.0, 1.0),
-		"corporate_tax": clampf(-(c.taxes["corporate"] - bt["corporate"]) * 4.0, -1.0, 1.0),
-		"vat": clampf(-(c.taxes["vat"] - bt["vat"]) * 6.0, -1.0, 1.0),
+		"corporate_tax": clampf(-(c.taxes["corporate"] - bt["corporate"]) * 4.0
+			- (float(c.taxes.get("capital_gains", 0.0)) - float(bt.get("capital_gains", 0.0))) * 1.5, -1.0, 1.0),
+		"vat": clampf(-(c.taxes["vat"] - bt["vat"]) * 6.0
+			- (float(c.taxes.get("energy", 0.0)) - float(bt.get("energy", 0.0))) * 2.0
+			- (float(c.taxes.get("excise", 0.0)) - float(bt.get("excise", 0.0))) * 0.8, -1.0, 1.0),
 		"pensions": clampf((c.stocks["pensions"] - 1.0) * 3.0, -1.0, 1.0),
 		"social": clampf((c.stocks["social"] - 1.0) * 3.0, -1.0, 1.0),
 		"health": clampf((c.stocks["health"] - 1.0) * 3.0, -1.0, 1.0),

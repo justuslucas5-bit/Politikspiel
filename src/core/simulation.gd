@@ -9,6 +9,7 @@ signal sim_event(country_id: String, text: String, level: int)
 signal command_rejected(text: String)
 signal command_applied(cmd: Command)
 signal government_changed(country_id: String, text: String)
+signal formation_open(country_id: String)
 
 var defs: Definitions
 var state: GameState
@@ -27,6 +28,7 @@ func _init(p_defs: Definitions, p_state: GameState) -> void:
 	ai = SimpleAI.new(defs)
 	politics = PoliticsSystem.new(defs)
 	politics.government_changed.connect(func(id: String, t: String): government_changed.emit(id, t))
+	politics.formation_open.connect(func(id: String): formation_open.emit(id))
 	military = MilitarySystem.new(defs)
 	# Ältere Spielstände ohne Politik nachrüsten
 	if not state.countries.is_empty():
@@ -64,6 +66,8 @@ static func new_game(p_defs: Definitions, player_country: String = "", seed_valu
 	sim.population.initialize(s)
 	sim.politics.initialize(s, seed_value)
 	sim.military.initialize(s)
+	if player_country != "":
+		s.country(player_country).flags["formation_until"] = s.date.month_index() + 2
 	return sim
 
 
@@ -71,7 +75,9 @@ static func new_game(p_defs: Definitions, player_country: String = "", seed_valu
 func issue(cmd: Command) -> bool:
 	var err := cmd.validate(state, defs)
 	if err != "":
-		command_rejected.emit(err)
+		# Abgelehnte KI-Befehle (z. B. von der Koalition blockiert) nicht als Meldung zeigen
+		if state.is_player(cmd.country_id) or state.player_country == "":
+			command_rejected.emit(err)
 		return false
 	cmd.execute(state, defs)
 	state.log_command(cmd.describe(defs))

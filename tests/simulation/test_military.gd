@@ -55,7 +55,7 @@ func test_production_fills_stock() -> String:
 	var a := _sim("POL")
 	var b := _sim("POL")
 	var start := float(a.state.country("POL").military["stock"]["tanks"])
-	a.issue(SetBudgetCommand.new("POL", "defense", float(a.state.country("POL").budget["defense"]) * 2.0))
+	SetBudgetCommand.new("POL", "defense", float(a.state.country("POL").budget["defense"]) * 2.0).execute(a.state, a.defs)
 	a.advance_days(365)
 	b.advance_days(365)
 	var ta := float(a.state.country("POL").military["stock"]["tanks"]) - start

@@ -26,7 +26,8 @@ func _init() -> void:
 	add_section("Einnahmen")
 	var rgrid := add_grid()
 	for row in [["income", "Einkommensteuer"], ["social", "Sozialabgaben"], ["corporate", "Körperschaftsteuer"],
-			["vat", "Mehrwertsteuer"], ["other", "Sonstige Einnahmen"], ["laws", "Durch Gesetze (z. B. CO2-Preis)"]]:
+			["vat", "Mehrwertsteuer"], ["capital_gains", "Kapitalertragsteuer"], ["energy", "Energiesteuer"],
+			["excise", "Verbrauchsteuern"], ["other", "Sonstige Einnahmen"], ["laws", "Durch Gesetze (z. B. CO2-Preis)"]]:
 		_revenue[row[0]] = add_kpi(rgrid, row[1], "Anteil an den Einnahmen siehe Tooltip")
 
 	add_section("Ausgaben in % des BIP")
@@ -46,7 +47,7 @@ func _init() -> void:
 		var s := HSlider.new()
 		s.min_value = 0.0
 		s.max_value = float(item["max_pct"])
-		s.step = 0.01
+		s.step = 0.0
 		s.custom_minimum_size = Vector2(170, 20)
 		s.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		s.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -96,7 +97,15 @@ func _reset() -> void:
 	if c == null:
 		return
 	for id in _sliders:
-		_sliders[id].set_value_no_signal(float(c.budget[id]))
+		var r := FiscalRules.budget_range(Game.defs, c, id)
+		var s: HSlider = _sliders[id]
+		var wait := FiscalRules.cooldown_left(Game.state, c, "budget_" + id)
+		s.editable = wait == 0
+		s.min_value = r.x
+		s.max_value = r.y
+		s.set_value_no_signal(float(c.budget[id]))
+		s.tooltip_text = ("Gerade geändert: wieder änderbar in %d Monat(en)" % wait) if wait > 0 else \
+			"Pro Beschluss höchstens ±%s %% des BIP" % Fmt.number(FiscalRules.budget_step(c, id), 2)
 	_update_preview()
 
 
@@ -122,6 +131,9 @@ func _update_preview() -> void:
 		delta += (v - old) / 100.0 * ypot_n
 		var l: Label = _values[id]
 		l.text = "%s  %s" % [Fmt.pct(v, 2), Fmt.bn(c.spending.get(id, 0.0) * (v / old if old > 0.0 else 1.0))]
+		var eff := float(c.budget_eff.get(id, old))
+		l.tooltip_text = "Beschlossen: %s des BIP\nTatsächlich ausgegeben: %s des BIP (Ministerien setzen Änderungen über mehrere Monate um)" % [Fmt.pct(old, 2), Fmt.pct(eff, 2)]
+		l.mouse_filter = Control.MOUSE_FILTER_PASS
 		l.add_theme_color_override("font_color", GameTheme.ACCENT if absf(v - old) > 0.001 else GameTheme.TEXT)
 	var changed := _changed()
 	_apply_btn.disabled = changed.is_empty()
@@ -129,15 +141,30 @@ func _update_preview() -> void:
 		_preview.text = ""
 	else:
 		var new_deficit := (c.deficit + delta) / c.gdp * 100.0
-		_preview.text = "Geplante Änderung: %s %s pro Jahr. Defizit danach etwa %s des BIP (ohne Folgewirkungen)." % [
-			"Mehrausgaben" if delta >= 0.0 else "Einsparungen", Fmt.bn(absf(delta)), Fmt.pct(new_deficit)]
+		var cost := 0.0
+		var blocks := []
+		for id in changed:
+			cost += FiscalRules.budget_cost(c, id, changed[id])
+			var b := Coalition.check_budget(c, id, changed[id])
+			if b != "":
+				blocks.append(Game.defs.budget_name(id) + ": " + b)
+		var cap := FiscalRules.capital(c)
+		_preview.text = "Geplante Änderung: %s %s pro Jahr. Defizit danach etwa %s des BIP (ohne Folgewirkungen). Kosten: %d politisches Kapital (vorhanden: %d)." % [
+			"Mehrausgaben" if delta >= 0.0 else "Einsparungen", Fmt.bn(absf(delta)), Fmt.pct(new_deficit), ceili(cost), int(cap)]
+		if not blocks.is_empty():
+			_preview.text += "\n" + "\n".join(blocks)
+		_preview.add_theme_color_override("font_color", GameTheme.BAD if not blocks.is_empty() or cost > cap else GameTheme.MUTED)
+		_apply_btn.disabled = not blocks.is_empty() or cost > cap
 
 
 func _apply() -> void:
 	var c := player()
+	var ok := 0
 	for id in _changed():
-		Game.issue(SetBudgetCommand.new(c.id, id, _sliders[id].value))
-	EventBus.notification.emit(c.id, "Haushaltsänderung beschlossen.", 0)
+		if Game.issue(SetBudgetCommand.new(c.id, id, _sliders[id].value)):
+			ok += 1
+	if ok > 0:
+		EventBus.notification.emit(c.id, "Haushaltsänderung beschlossen. Die Ministerien setzen sie in den nächsten Monaten um.", 0)
 	refresh()
 
 

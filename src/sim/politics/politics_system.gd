@@ -24,6 +24,8 @@ var defs: Definitions
 var rng := RandomNumberGenerator.new()
 ## Wird beim Regierungswechsel ausgelöst (für den Dialog beim Spieler).
 signal government_changed(country_id: String, text: String)
+## Nach einer Wahl im Spielerland: der Spieler darf die Koalition selbst bilden.
+signal formation_open(country_id: String)
 
 
 func _init(p_defs: Definitions) -> void:
@@ -246,6 +248,9 @@ func hold_election(state: GameState, c: CountryState) -> void:
 	if changed:
 		p["cabinet"] = _new_cabinet(c)
 		p["capital"] = maxf(float(p["capital"]), CAPITAL_START)
+	if state.is_player(c.id):
+		c.flags["formation_until"] = state.date.month_index() + 2
+		formation_open.emit(c.id)
 	var text := "Wahl in %s: %s gewinnt %.1f %%. Regierung: %s." % [
 		c.name, party_name(c, _largest(votes)), votes[_largest(votes)], coalition_text(c)]
 	state.add_event(c.id, text, 1 if state.is_player(c.id) else 0)
@@ -562,6 +567,14 @@ static func mod(c: CountryState, key: String) -> float:
 # ---------------------------------------------------------------------------
 # Kabinett
 # ---------------------------------------------------------------------------
+
+## Neues Kabinett mit dem gespeicherten Zufallsgenerator (für Befehle von außen)
+func new_cabinet(state: GameState, c: CountryState) -> Dictionary:
+	_load_rng(state)
+	var cab := _new_cabinet(c)
+	state.world["rng_state"] = rng.state
+	return cab
+
 
 func _new_cabinet(c: CountryState) -> Dictionary:
 	var p := c.politics

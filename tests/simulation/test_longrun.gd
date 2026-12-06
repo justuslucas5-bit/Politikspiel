@@ -39,7 +39,7 @@ func test_corporate_tax_hike_effects() -> String:
 	var defs := Definitions.load_all()
 	var base := Simulation.new_game(defs, "DEU")
 	var hike := Simulation.new_game(defs, "DEU")
-	hike.issue(SetTaxCommand.new("DEU", "corporate", 0.50))
+	SetTaxCommand.new("DEU", "corporate", 0.50).execute(hike.state, defs)   # Modelltest: ohne Spielregeln
 	base.advance_days(90)
 	hike.advance_days(90)
 	var rev_base: float = base.state.country("DEU").revenue["corporate"]
@@ -65,7 +65,7 @@ func test_deficit_raises_debt_and_interest() -> String:
 	var c := sim.state.country("ITA")
 	var debt0 := c.debt_ratio()
 	var interest0: float = c.spending["interest"] / c.gdp
-	sim.issue(SetBudgetCommand.new("ITA", "pensions", c.budget["pensions"] + 3.0))
+	SetBudgetCommand.new("ITA", "pensions", c.budget["pensions"] + 3.0).execute(sim.state, defs)
 	_years(sim, 8)
 	if c.debt_ratio() <= debt0 + 0.05:
 		return "Schuldenquote steigt nicht: %.0f -> %.0f %%" % [debt0 * 100, c.debt_ratio() * 100]
@@ -79,7 +79,7 @@ func test_inflation_hurts_approval() -> String:
 	var defs := Definitions.load_all()
 	var a := Simulation.new_game(defs, "ESP")
 	var b := Simulation.new_game(defs, "ESP")
-	b.issue(SetTaxCommand.new("ESP", "vat", 0.30))
+	SetTaxCommand.new("ESP", "vat", 0.30).execute(b.state, defs)
 	_years(a, 1)
 	_years(b, 1)
 	if b.state.country("ESP").approval >= a.state.country("ESP").approval:
