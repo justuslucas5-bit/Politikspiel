@@ -1,5 +1,5 @@
 {
- "_info": "Gesetze. Jede Stufe hat eine Position (pos) auf der Achse econ oder social und Wirkungen. Wirkungen zählen immer relativ zur Startstufe des Landes, damit der Spielstart den echten Zahlen entspricht. Schlüssel: nat_unemp (Prozentpunkte strukturelle Arbeitslosigkeit), tfp (Prozentpunkte Produktivitätswachstum pro Jahr), invest/consume/labor/trade (% Änderung), inflation (Prozentpunkte), price_level (% einmalig), spend/revenue (% des BIP), risk (Prozentpunkte Anleihezins), confidence, okun (Anteil), pop_growth (Prozentpunkte), strike/unrest/scandal/capital (Faktoren), approval (Punkte), groups (Zufriedenheitspunkte je Gruppe), issues (Themenbewertung). sector (Zuschlag auf die Nachfrage nach Exporten einer Branche als Anteil; Schlüssel mit _cap begrenzt die Produktionskapazität). ministry: zuständiges Ressort (Abschnitt im Gesetzesfenster).",
+ "_info": "Gesetze. Jede Stufe hat eine Position (pos) auf der Achse econ oder social und Wirkungen. Wirkungen zählen immer relativ zur Startstufe des Landes, damit der Spielstart den echten Zahlen entspricht. Schlüssel: nat_unemp (Prozentpunkte strukturelle Arbeitslosigkeit), tfp (Prozentpunkte Produktivitätswachstum pro Jahr), invest/consume/labor/trade (% Änderung), inflation (Prozentpunkte), price_level (% einmalig), spend/revenue (% des BIP), risk (Prozentpunkte Anleihezins), confidence, okun (Anteil), pop_growth (Prozentpunkte), strike/unrest/scandal/capital (Faktoren), approval (Punkte), groups (Zufriedenheitspunkte je Gruppe), issues (Themenbewertung). sector (Zuschlag auf die Nachfrage nach Exporten einer Branche als Anteil; Schlüssel mit _cap begrenzt die Produktionskapazität). ministry: zuständiges Ressort (Abschnitt im Gesetzesfenster). cond: lageabhängige Wirkung je Schlüssel (slack: zusätzliche Arbeitskräfte wirken weniger, wenn Jobs fehlen; health: Gesundheit der Älteren; margin: dünne Gewinnmargen verstärken Jobverluste; confidence: Investitionen reagieren stärker bei gutem Wirtschaftsklima).",
  "laws": [
   {
    "id": "min_wage",
@@ -23,7 +23,8 @@
        "entrepreneurs": 5,
        "unemployed": 2
       }
-     }
+     },
+     "median_share": 0
     },
     {
      "name": "40 % vom Medianlohn",
@@ -38,7 +39,8 @@
        "entrepreneurs": 3,
        "unemployed": 1
       }
-     }
+     },
+     "median_share": 0.4
     },
     {
      "name": "45 % vom Medianlohn",
@@ -52,14 +54,16 @@
        "workers": -1,
        "entrepreneurs": 1
       }
-     }
+     },
+     "median_share": 0.45
     },
     {
      "name": "50 % vom Medianlohn",
      "pos": -0.2,
      "effects": {
       "nat_unemp": 0.4
-     }
+     },
+     "median_share": 0.5
     },
     {
      "name": "55 % vom Medianlohn",
@@ -74,7 +78,8 @@
        "entrepreneurs": -3,
        "unemployed": -1
       }
-     }
+     },
+     "median_share": 0.55
     },
     {
      "name": "60 % vom Medianlohn",
@@ -89,7 +94,8 @@
        "entrepreneurs": -6,
        "unemployed": -3
       }
-     }
+     },
+     "median_share": 0.6
     },
     {
      "name": "70 % vom Medianlohn",
@@ -104,10 +110,14 @@
        "entrepreneurs": -12,
        "unemployed": -7
       }
-     }
+     },
+     "median_share": 0.7
     }
    ],
-   "ministry": "labor"
+   "ministry": "labor",
+   "cond": {
+    "nat_unemp": "margin"
+   }
   },
   {
    "id": "work_hours",
@@ -197,7 +207,10 @@
      }
     }
    ],
-   "ministry": "labor"
+   "ministry": "labor",
+   "cond": {
+    "labor": "slack"
+   }
   },
   {
    "id": "dismissal",
@@ -482,7 +495,7 @@
   {
    "id": "private_pension",
    "name": "Private Altersvorsorge",
-   "category": "Soziales",
+   "category": "Rente",
    "axis": "econ",
    "cost": 10,
    "default": 1,
@@ -897,7 +910,10 @@
      }
     }
    ],
-   "ministry": "education"
+   "ministry": "education",
+   "cond": {
+    "invest": "confidence"
+   }
   },
   {
    "id": "immigration",
@@ -961,7 +977,10 @@
      }
     }
    ],
-   "ministry": "interior"
+   "ministry": "interior",
+   "cond": {
+    "labor": "slack"
+   }
   },
   {
    "id": "asylum",
@@ -1478,7 +1497,10 @@
      }
     }
    ],
-   "ministry": "finance"
+   "ministry": "finance",
+   "cond": {
+    "invest": "confidence"
+   }
   },
   {
    "id": "bureaucracy",
@@ -1521,7 +1543,10 @@
      }
     }
    ],
-   "ministry": "economy"
+   "ministry": "economy",
+   "cond": {
+    "invest": "confidence"
+   }
   },
   {
    "id": "subsidies",
@@ -1564,7 +1589,10 @@
      }
     }
    ],
-   "ministry": "economy"
+   "ministry": "economy",
+   "cond": {
+    "invest": "confidence"
+   }
   },
   {
    "id": "trade",
@@ -2302,7 +2330,10 @@
      }
     }
    ],
-   "ministry": "labor"
+   "ministry": "labor",
+   "cond": {
+    "labor": "slack"
+   }
   },
   {
    "id": "sick_pay",
@@ -2352,7 +2383,10 @@
      "effects": {}
     }
    ],
-   "ministry": "labor"
+   "ministry": "labor",
+   "cond": {
+    "labor": "slack"
+   }
   },
   {
    "id": "parental_leave",
@@ -2439,12 +2473,15 @@
      }
     }
    ],
-   "ministry": "labor"
+   "ministry": "labor",
+   "cond": {
+    "labor": "slack"
+   }
   },
   {
    "id": "early_retirement",
    "name": "Frührente nach langer Beitragszeit",
-   "category": "Soziales",
+   "category": "Rente",
    "axis": "econ",
    "cost": 10,
    "default": 1,
@@ -2482,7 +2519,10 @@
      }
     }
    ],
-   "ministry": "labor"
+   "ministry": "labor",
+   "cond": {
+    "labor": "health"
+   }
   },
   {
    "id": "joint_taxation",
@@ -2888,7 +2928,10 @@
      }
     }
    ],
-   "ministry": "interior"
+   "ministry": "interior",
+   "cond": {
+    "labor": "slack"
+   }
   },
   {
    "id": "return_aid",
@@ -4269,6 +4312,968 @@
       "groups": {
        "workers": 4,
        "low_income": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "overtime",
+   "name": "Steuerfreie Überstunden",
+   "category": "Arbeit",
+   "axis": "econ",
+   "cost": 10,
+   "default": 0,
+   "desc": "Ob Überstunden oder Zuschläge steuerfrei sind. Mehr Arbeitsstunden steigern die Produktion, kosten aber Steuern und auf Dauer Gesundheit.",
+   "ministry": "labor",
+   "levels": [
+    {
+     "name": "Nein",
+     "pos": -0.2,
+     "effects": {}
+    },
+    {
+     "name": "Zuschläge steuerfrei",
+     "pos": 0.3,
+     "effects": {
+      "labor": 0.4,
+      "revenue": -0.08,
+      "groups": {
+       "workers": 3,
+       "entrepreneurs": 2
+      }
+     }
+    },
+    {
+     "name": "Alle Überstunden steuerfrei",
+     "pos": 0.6,
+     "effects": {
+      "labor": 0.9,
+      "revenue": -0.22,
+      "issues": {
+       "health": -0.02
+      },
+      "groups": {
+       "workers": 5,
+       "entrepreneurs": 3,
+       "unemployed": -2
+      }
+     }
+    }
+   ],
+   "cond": {
+    "labor": "slack"
+   }
+  },
+  {
+   "id": "part_time",
+   "name": "Teilzeitrecht",
+   "category": "Arbeit",
+   "axis": "econ",
+   "cost": 10,
+   "default": 1,
+   "desc": "Recht auf Teilzeit und Rückkehr in Vollzeit. Erleichtert vor allem Eltern und Pflegenden das Arbeiten, Betriebe müssen umplanen.",
+   "ministry": "labor",
+   "levels": [
+    {
+     "name": "Kein Anspruch",
+     "pos": 0.6,
+     "effects": {
+      "labor": -0.3,
+      "labor_cost": -0.2,
+      "groups": {
+       "workers": -4,
+       "entrepreneurs": 3
+      }
+     }
+    },
+    {
+     "name": "Recht auf Teilzeit",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Mit Rückkehrrecht und Zuschuss",
+     "pos": -0.5,
+     "effects": {
+      "labor": 0.35,
+      "labor_cost": 0.25,
+      "spend": 0.06,
+      "groups": {
+       "workers": 4,
+       "entrepreneurs": -3
+      }
+     }
+    }
+   ],
+   "cond": {
+    "labor": "slack"
+   }
+  },
+  {
+   "id": "collective_wages",
+   "name": "Tarifbindung",
+   "category": "Arbeit",
+   "axis": "econ",
+   "cost": 10,
+   "default": 1,
+   "desc": "Ob Tarifverträge für ganze Branchen gelten und ob der Staat nur Firmen mit Tarif beauftragt. Höhere Löhne unten, aber höhere Kosten.",
+   "ministry": "labor",
+   "levels": [
+    {
+     "name": "Nur freiwillig",
+     "pos": 0.6,
+     "effects": {
+      "labor_cost": -0.5,
+      "low_wage": -0.3,
+      "groups": {
+       "workers": -4,
+       "entrepreneurs": 3
+      }
+     }
+    },
+    {
+     "name": "Tariftreue bei Staatsaufträgen",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Allgemeinverbindlich für Branchen",
+     "pos": -0.6,
+     "effects": {
+      "labor_cost": 0.8,
+      "low_wage": 0.5,
+      "nat_unemp": 0.2,
+      "price_level": 0.15,
+      "spend": 0.03,
+      "groups": {
+       "workers": 5,
+       "low_income": 3,
+       "entrepreneurs": -5
+      }
+     }
+    }
+   ],
+   "cond": {
+    "nat_unemp": "margin"
+   }
+  },
+  {
+   "id": "startup_tax",
+   "name": "Steuerliche Gründungsförderung",
+   "category": "Arbeit",
+   "axis": "econ",
+   "cost": 10,
+   "default": 0,
+   "desc": "Steuerrabatt in den ersten Jahren nach einer Gründung.",
+   "ministry": "economy",
+   "levels": [
+    {
+     "name": "Keine",
+     "pos": -0.2,
+     "effects": {}
+    },
+    {
+     "name": "Drei Jahre halber Steuersatz",
+     "pos": 0.4,
+     "effects": {
+      "revenue": -0.05,
+      "tfp": 0.015,
+      "invest": 0.4,
+      "nat_unemp": -0.05,
+      "groups": {
+       "entrepreneurs": 4,
+       "students": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "min_pension",
+   "name": "Mindestrente",
+   "category": "Rente",
+   "axis": "econ",
+   "cost": 10,
+   "default": 1,
+   "desc": "Untergrenze für Renten langjährig Versicherter. Schützt vor Altersarmut, kostet aber viel und mindert den Anreiz, länger einzuzahlen.",
+   "ministry": "labor",
+   "levels": [
+    {
+     "name": "Keine",
+     "pos": 0.6,
+     "effects": {
+      "spend": -0.1,
+      "consume": -0.05,
+      "groups": {
+       "pensioners": -5,
+       "low_income": -3
+      }
+     }
+    },
+    {
+     "name": "Grundrente mit Prüfung",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Mindestrente für alle (60 % vom Median)",
+     "pos": -0.7,
+     "effects": {
+      "spend": 0.55,
+      "consume": 0.25,
+      "labor": -0.1,
+      "groups": {
+       "pensioners": 9,
+       "low_income": 3,
+       "entrepreneurs": -2,
+       "wealthy": -2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "retirement_link",
+   "name": "Rentenalter an Lebenserwartung koppeln",
+   "category": "Rente",
+   "axis": "econ",
+   "cost": 10,
+   "default": 0,
+   "desc": "Das Rentenalter steigt automatisch mit der Lebenserwartung (zwei Drittel jedes gewonnenen Jahres). Entlastet die Rentenkasse dauerhaft, ist bei Arbeitnehmern unbeliebt.",
+   "ministry": "labor",
+   "levels": [
+    {
+     "name": "Nein",
+     "pos": -0.2,
+     "effects": {}
+    },
+    {
+     "name": "Ja, automatisch",
+     "pos": 0.5,
+     "effects": {
+      "labor": 0.45,
+      "spend": -0.3,
+      "risk": -0.05,
+      "confidence": 0.004,
+      "groups": {
+       "workers": -5,
+       "pensioners": -2,
+       "entrepreneurs": 3
+      }
+     }
+    }
+   ],
+   "cond": {
+    "labor": "health"
+   }
+  },
+  {
+   "id": "pension_tax",
+   "name": "Besteuerung von Renten",
+   "category": "Rente",
+   "axis": "econ",
+   "cost": 10,
+   "default": 1,
+   "desc": "Wie stark Renten besteuert werden.",
+   "ministry": "finance",
+   "levels": [
+    {
+     "name": "Steuerfrei",
+     "pos": -0.4,
+     "effects": {
+      "revenue": -0.4,
+      "consume": 0.15,
+      "groups": {
+       "pensioners": 8
+      }
+     }
+    },
+    {
+     "name": "Nachgelagert (wachsender Anteil)",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Voll wie Löhne",
+     "pos": 0.5,
+     "effects": {
+      "revenue": 0.3,
+      "consume": -0.12,
+      "groups": {
+       "pensioners": -7
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "state_pension_fund",
+   "name": "Staatlicher Rentenfonds",
+   "category": "Rente",
+   "axis": "econ",
+   "cost": 10,
+   "default": 0,
+   "desc": "Der Staat legt Geld am Kapitalmarkt an, um künftige Renten zu stützen. Kostet heute, stärkt Investitionen und später die Rentenkasse.",
+   "ministry": "labor",
+   "levels": [
+    {
+     "name": "Keiner",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Klein (0,25 % des BIP pro Jahr)",
+     "pos": 0.3,
+     "effects": {
+      "spend": 0.25,
+      "invest": 0.8,
+      "tfp": 0.004,
+      "confidence": 0.002,
+      "groups": {
+       "students": 2
+      }
+     }
+    },
+    {
+     "name": "Groß (0,6 % des BIP pro Jahr)",
+     "pos": 0.5,
+     "effects": {
+      "spend": 0.6,
+      "invest": 1.8,
+      "tfp": 0.008,
+      "risk": 0.04,
+      "groups": {
+       "students": 3,
+       "pensioners": -1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "disability_pension",
+   "name": "Erwerbsminderungsrente",
+   "category": "Rente",
+   "axis": "econ",
+   "cost": 10,
+   "default": 1,
+   "desc": "Rente für Menschen, die aus gesundheitlichen Gründen nicht mehr voll arbeiten können, etwa in körperlich harten Berufen. Wichtig, wenn das Rentenalter steigt.",
+   "ministry": "labor",
+   "levels": [
+    {
+     "name": "Streng",
+     "pos": 0.5,
+     "effects": {
+      "spend": -0.1,
+      "labor": 0.2,
+      "issues": {
+       "health": -0.02
+      },
+      "groups": {
+       "workers": -4,
+       "low_income": -3
+      }
+     }
+    },
+    {
+     "name": "Normal",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Großzügig",
+     "pos": -0.5,
+     "effects": {
+      "spend": 0.2,
+      "labor": -0.3,
+      "issues": {
+       "health": 0.01
+      },
+      "groups": {
+       "workers": 4,
+       "low_income": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "job_placement",
+   "name": "Vermittlung und Qualifizierung",
+   "category": "Soziales",
+   "axis": "econ",
+   "cost": 10,
+   "default": 1,
+   "desc": "Wie stark Jobcenter vermitteln und Arbeitslose weiterbilden. Kostet erst Geld und senkt später die Arbeitslosigkeit.",
+   "ministry": "labor",
+   "levels": [
+    {
+     "name": "Minimal",
+     "pos": 0.5,
+     "effects": {
+      "spend": -0.08,
+      "nat_unemp": 0.3,
+      "groups": {
+       "unemployed": -4
+      }
+     }
+    },
+    {
+     "name": "Standard",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Offensive",
+     "pos": -0.4,
+     "effects": {
+      "spend": 0.25,
+      "nat_unemp": -0.4,
+      "tfp": 0.01,
+      "groups": {
+       "unemployed": 5,
+       "workers": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "training_budget",
+   "name": "Weiterbildungsbudget",
+   "category": "Soziales",
+   "axis": "econ",
+   "cost": 10,
+   "default": 0,
+   "desc": "Ein persönliches Budget für Weiterbildung für alle Erwerbstätigen.",
+   "ministry": "education",
+   "levels": [
+    {
+     "name": "Keins",
+     "pos": 0.2,
+     "effects": {}
+    },
+    {
+     "name": "1.000 € alle fünf Jahre",
+     "pos": -0.2,
+     "effects": {
+      "spend": 0.15,
+      "tfp": 0.02,
+      "nat_unemp": -0.1,
+      "groups": {
+       "workers": 3
+      }
+     }
+    },
+    {
+     "name": "5.000 € alle fünf Jahre",
+     "pos": -0.5,
+     "effects": {
+      "spend": 0.4,
+      "tfp": 0.035,
+      "nat_unemp": -0.2,
+      "labor": -0.1,
+      "groups": {
+       "workers": 5,
+       "entrepreneurs": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "child_bonus",
+   "name": "Kinderbonus",
+   "category": "Soziales",
+   "axis": "econ",
+   "cost": 10,
+   "default": 0,
+   "desc": "Jährliche Einmalzahlung je Kind zusätzlich zum Kindergeld (Kindergeld selbst im Sozialfenster).",
+   "ministry": "labor",
+   "levels": [
+    {
+     "name": "Keiner",
+     "pos": 0.2,
+     "effects": {}
+    },
+    {
+     "name": "300 € je Kind",
+     "pos": -0.3,
+     "effects": {
+      "spend": 0.15,
+      "consume": 0.25,
+      "pop_growth": 0.01,
+      "groups": {
+       "workers": 2,
+       "low_income": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "work_credit",
+   "name": "Zuschuss für Geringverdiener",
+   "category": "Soziales",
+   "axis": "econ",
+   "cost": 10,
+   "default": 0,
+   "desc": "Steuergutschrift für Menschen mit kleinem Arbeitseinkommen. Arbeit lohnt sich mehr, ohne die Lohnkosten zu erhöhen.",
+   "ministry": "finance",
+   "levels": [
+    {
+     "name": "Keiner",
+     "pos": 0.2,
+     "effects": {}
+    },
+    {
+     "name": "Erwerbstätigenzuschuss",
+     "pos": -0.3,
+     "effects": {
+      "spend": 0.3,
+      "consume": 0.3,
+      "labor": 0.3,
+      "nat_unemp": -0.15,
+      "groups": {
+       "low_income": 6,
+       "workers": 2
+      }
+     }
+    }
+   ],
+   "cond": {
+    "labor": "slack"
+   }
+  },
+  {
+   "id": "progression",
+   "name": "Steuerprogression",
+   "category": "Steuern",
+   "axis": "econ",
+   "cost": 10,
+   "default": 1,
+   "desc": "Wie stark der Steuersatz mit dem Einkommen steigt (der Durchschnittssatz bleibt im Haushaltsfenster). Flache Steuern belohnen Leistung oben, starke Progression entlastet unten.",
+   "ministry": "finance",
+   "levels": [
+    {
+     "name": "Flat Tax (ein Satz für alle)",
+     "pos": 0.8,
+     "effects": {
+      "revenue": -0.3,
+      "labor": 0.3,
+      "invest": 0.6,
+      "consume": -0.2,
+      "groups": {
+       "wealthy": 8,
+       "entrepreneurs": 4,
+       "low_income": -7,
+       "workers": -2
+      }
+     }
+    },
+    {
+     "name": "Moderat",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Stark progressiv (Spitzensatz 55 %)",
+     "pos": -0.6,
+     "effects": {
+      "revenue": 0.25,
+      "labor": -0.25,
+      "invest": -0.6,
+      "consume": 0.2,
+      "groups": {
+       "wealthy": -9,
+       "entrepreneurs": -3,
+       "low_income": 4,
+       "workers": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "investment_allowance",
+   "name": "Investitionsprämie",
+   "category": "Steuern",
+   "axis": "econ",
+   "cost": 10,
+   "default": 0,
+   "desc": "Sonderabschreibung für neue Maschinen und Anlagen. Zieht Investitionen vor und kostet Steuern.",
+   "ministry": "finance",
+   "levels": [
+    {
+     "name": "Keine",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "10 % Sonderabschreibung",
+     "pos": 0.4,
+     "effects": {
+      "revenue": -0.15,
+      "invest": 2.5,
+      "tfp": 0.01,
+      "groups": {
+       "entrepreneurs": 4,
+       "wealthy": 1
+      }
+     }
+    },
+    {
+     "name": "30 % (Superabschreibung)",
+     "pos": 0.7,
+     "effects": {
+      "revenue": -0.4,
+      "invest": 5,
+      "tfp": 0.02,
+      "groups": {
+       "entrepreneurs": 7,
+       "wealthy": 2,
+       "students": -1
+      }
+     }
+    }
+   ],
+   "cond": {
+    "invest": "confidence"
+   }
+  },
+  {
+   "id": "digital_tax",
+   "name": "Digitalsteuer",
+   "category": "Steuern",
+   "axis": "econ",
+   "cost": 10,
+   "default": 0,
+   "desc": "Abgabe auf Umsätze großer Internetkonzerne. Bringt etwas Geld, provoziert aber Gegenzölle.",
+   "ministry": "finance",
+   "levels": [
+    {
+     "name": "Keine",
+     "pos": 0.3,
+     "effects": {}
+    },
+    {
+     "name": "3 % auf Werbe- und Plattformumsätze",
+     "pos": -0.3,
+     "effects": {
+      "revenue": 0.05,
+      "trade": -0.3,
+      "sector": {
+       "it": -0.01
+      },
+      "groups": {
+       "students": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "auto_support",
+   "name": "Förderung der Autoindustrie",
+   "category": "Wirtschaft",
+   "axis": "econ",
+   "cost": 10,
+   "default": 0,
+   "desc": "Zuschüsse für Werke, Batterien und Umbau zur E-Mobilität.",
+   "ministry": "economy",
+   "levels": [
+    {
+     "name": "Keine",
+     "pos": 0.4,
+     "effects": {}
+    },
+    {
+     "name": "Gezielt",
+     "pos": 0.0,
+     "effects": {
+      "spend": 0.1,
+      "sector": {
+       "automotive": 0.03
+      },
+      "groups": {
+       "workers": 1,
+       "entrepreneurs": 1
+      }
+     }
+    },
+    {
+     "name": "Umfangreich",
+     "pos": -0.3,
+     "effects": {
+      "spend": 0.3,
+      "sector": {
+       "automotive": 0.07
+      },
+      "tfp": -0.01,
+      "groups": {
+       "workers": 2,
+       "entrepreneurs": 2,
+       "students": -1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "machinery_support",
+   "name": "Förderung des Maschinenbaus",
+   "category": "Wirtschaft",
+   "axis": "econ",
+   "cost": 10,
+   "default": 0,
+   "desc": "Exportkredite, Forschung und Zuschüsse für Maschinen- und Anlagenbau.",
+   "ministry": "economy",
+   "levels": [
+    {
+     "name": "Keine",
+     "pos": 0.4,
+     "effects": {}
+    },
+    {
+     "name": "Gezielt",
+     "pos": 0.0,
+     "effects": {
+      "spend": 0.08,
+      "sector": {
+       "machinery": 0.03
+      },
+      "groups": {
+       "entrepreneurs": 1
+      }
+     }
+    },
+    {
+     "name": "Umfangreich",
+     "pos": -0.3,
+     "effects": {
+      "spend": 0.22,
+      "sector": {
+       "machinery": 0.06
+      },
+      "tfp": -0.005,
+      "groups": {
+       "entrepreneurs": 2,
+       "workers": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "chip_support",
+   "name": "Förderung der Halbleiterindustrie",
+   "category": "Wirtschaft",
+   "axis": "econ",
+   "cost": 10,
+   "default": 0,
+   "desc": "Milliardenhilfen für Chipfabriken. Teuer, aber strategisch wichtig und mit Folgeinvestitionen.",
+   "ministry": "economy",
+   "levels": [
+    {
+     "name": "Keine",
+     "pos": 0.4,
+     "effects": {}
+    },
+    {
+     "name": "Eine Fabrik (10 Mrd. €)",
+     "pos": 0.0,
+     "effects": {
+      "spend": 0.12,
+      "invest": 0.6,
+      "sector": {
+       "electronics": 0.05
+      },
+      "tfp": 0.005
+     }
+    },
+    {
+     "name": "Großes Programm",
+     "pos": -0.3,
+     "effects": {
+      "spend": 0.35,
+      "invest": 1.5,
+      "sector": {
+       "electronics": 0.12
+      },
+      "tfp": 0.01,
+      "groups": {
+       "students": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "pharma_support",
+   "name": "Förderung der Pharmaindustrie",
+   "category": "Wirtschaft",
+   "axis": "econ",
+   "cost": 10,
+   "default": 0,
+   "desc": "Forschungszulagen und schnellere Zulassung für Arzneimittel.",
+   "ministry": "economy",
+   "levels": [
+    {
+     "name": "Keine",
+     "pos": 0.4,
+     "effects": {}
+    },
+    {
+     "name": "Forschungszulage",
+     "pos": 0.0,
+     "effects": {
+      "spend": 0.06,
+      "sector": {
+       "pharma": 0.03
+      },
+      "tfp": 0.005
+     }
+    },
+    {
+     "name": "Umfangreich",
+     "pos": -0.3,
+     "effects": {
+      "spend": 0.15,
+      "sector": {
+       "pharma": 0.06
+      },
+      "tfp": 0.01,
+      "issues": {
+       "health": 0.01
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "investment_fund",
+   "name": "Nationaler Investitionsfonds",
+   "category": "Wirtschaft",
+   "axis": "econ",
+   "cost": 10,
+   "default": 0,
+   "desc": "Kreditfinanzierter Fonds für Infrastruktur und Zukunftstechnik außerhalb des normalen Haushalts.",
+   "ministry": "finance",
+   "levels": [
+    {
+     "name": "Keiner",
+     "pos": 0.4,
+     "effects": {}
+    },
+    {
+     "name": "100 Mrd. € über 10 Jahre",
+     "pos": -0.2,
+     "effects": {
+      "spend": 0.25,
+      "invest": 1.5,
+      "tfp": 0.02,
+      "risk": 0.03,
+      "groups": {
+       "entrepreneurs": 2,
+       "workers": 1
+      }
+     }
+    },
+    {
+     "name": "500 Mrd. € über 10 Jahre",
+     "pos": -0.5,
+     "effects": {
+      "spend": 1.2,
+      "invest": 4,
+      "tfp": 0.05,
+      "risk": 0.15,
+      "confidence": -0.003,
+      "groups": {
+       "entrepreneurs": 3,
+       "workers": 2,
+       "wealthy": -2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "export_promotion",
+   "name": "Exportförderung",
+   "category": "Wirtschaft",
+   "axis": "econ",
+   "cost": 10,
+   "default": 1,
+   "desc": "Staatliche Bürgschaften und Messeförderung für Exporteure.",
+   "ministry": "foreign",
+   "levels": [
+    {
+     "name": "Gering",
+     "pos": 0.3,
+     "effects": {
+      "trade": -0.5,
+      "spend": -0.02
+     }
+    },
+    {
+     "name": "Normal",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Stark",
+     "pos": -0.2,
+     "effects": {
+      "trade": 1.0,
+      "spend": 0.05,
+      "risk": 0.01,
+      "groups": {
+       "entrepreneurs": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "crisis_aid",
+   "name": "Krisenhilfen für Unternehmen",
+   "category": "Wirtschaft",
+   "axis": "econ",
+   "cost": 10,
+   "default": 1,
+   "desc": "Ob der Staat angeschlagene Firmen in Krisen rettet. Rettungen erhalten Jobs, halten aber auch Firmen ohne Zukunft am Leben.",
+   "ministry": "economy",
+   "levels": [
+    {
+     "name": "Keine (Marktbereinigung)",
+     "pos": 0.8,
+     "effects": {
+      "okun": 0.15,
+      "tfp": 0.02,
+      "groups": {
+       "workers": -4,
+       "entrepreneurs": -1,
+       "wealthy": 2
+      }
+     }
+    },
+    {
+     "name": "Fallweise",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Garantiert für strategische Industrien",
+     "pos": -0.5,
+     "effects": {
+      "okun": -0.15,
+      "spend": 0.1,
+      "tfp": -0.02,
+      "risk": 0.03,
+      "groups": {
+       "workers": 4,
+       "entrepreneurs": 2
       }
      }
     }

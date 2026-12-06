@@ -244,7 +244,8 @@ func effects(c: CountryState) -> Dictionary:
 	var rules0 := clampi(int(base["basic_rules"]), 0, 3)
 
 	var fx := {"groups": {}, "issues": {}}
-	fx["labor"] = d_age * LABOR_PER_YEAR - 0.02 * maxf(0.0, d_level)
+	# Wie viel ein höheres Rentenalter bringt, hängt von Gesundheit und Arbeitsmarkt ab
+	fx["labor"] = d_age * LABOR_PER_YEAR * PoliticsSystem.condition(c, "health", d_age) - 0.02 * maxf(0.0, d_level)
 	fx["nat_unemp"] = clampf(0.035 * d_ub + 0.04 * d_months + clampf(1.6 * (basic_rel - 1.0), -1.2, 4.0) \
 		+ float(RULES_UNEMP[rules]) - float(RULES_UNEMP[rules0]), -2.0, 6.0)
 	fx["pop_growth"] = clampf(0.05 * (child_rel - 1.0), -0.05, 0.15)

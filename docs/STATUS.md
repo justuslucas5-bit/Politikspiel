@@ -273,3 +273,18 @@ höhere Zinsen und eine Schuldenquote von über 180 % nach drei Jahren. Einkomme
 | Startstände je Land, wo bekannt (z. B. Ehegattensplitting, Widerspruchslösung, Frührente, Sonntagsöffnung, Deutschlandticket) | fertig |
 | Harte Folgen (`PoliticsSystem.consequences`): Abwanderung von Fachkräften (hohe Abgaben auf Arbeit, Arbeitslosigkeit, Unruhe), Kapitalflucht (Unternehmens-, Kapital-, Vermögensteuern), Unruhe durch steigende Ungleichheit und hohe Inflation; Meldung an den Spieler | fertig |
 | Prüfung mit `tools/econ/law_probe2.gd`; Tests: Frührente, Branchengesetz, harte Folgen (74 Tests) | fertig |
+
+## Gesetzgebungssystem (Vorgabe vom 6.12.2026)
+
+| Bereich | Stand |
+| --- | --- |
+| Absturz im Politikfenster (Haushaltsbeschlüsse unter „Letzte Abstimmungen“) behoben; Klicktest `tools/ui_check/panel_fuzz.tscn` | fertig |
+| Fenster „Ministerien“: jedes der 10 Ressorts als eigener Abschnitt mit Minister, Unterthemen und Gesetzen | fertig |
+| 116 Gesetze, viele mit mehr Stufen (Mindestlohn 7 Stufen in % vom Medianlohn, mit Betrag in €; Arbeitszeit, Kündigungsschutz, Wohnen, CO₂-Preis, Schuldenbremse, Wehrdienst …) | fertig |
+| Gesetzesvorlage (`Legislation`): gilt heute/neu, betroffene Gruppen, Wirkungskette, Prognose kurz/mittel/lang (Haushalt, BIP, Beliebtheit), Verbände, erwartete Abstimmung | fertig |
+| Parlament: Beratung bis zum Folgemonat (Pakete mit mehr als zwei Gesetzen zwei Monate), Zurückziehen, Zugeständnisse an Parteien, Reformpakete (15 % weniger Kapital) | fertig |
+| 12 Verbände (`data/politics/interest_groups.json`): Reaktion aus den Wirkungen, Einfluss auf nahestehende Parteien, Proteste und Streiks nach dem Beschluss | fertig |
+| Lageabhängige Wirkung (`cond` in laws.json, `PoliticsSystem.condition`): mehr Arbeitskräfte wirken weniger bei hoher Arbeitslosigkeit, Rentenalter hängt an Gesundheit, Mindestlohn kostet bei dünnen Margen mehr Jobs, Investitionsanreize hängen am Wirtschaftsklima | fertig |
+| Neue Gesetze Arbeit/Rente/Soziales/Steuern/Wirtschaft: Überstunden, Teilzeit, Tarifbindung, Gründungsförderung, Mindestrente, Kopplung an Lebenserwartung, Rentenbesteuerung, Rentenfonds, Erwerbsminderungsrente, Vermittlung, Weiterbildungsbudget, Kinderbonus, Erwerbstätigenzuschuss, Progression, Investitionsprämie, Digitalsteuer, Branchenförderung (Auto, Maschinenbau, Chips, Pharma), Investitionsfonds, Exportförderung, Krisenhilfen | fertig |
+| Steuersätze und Sozialleistungen (Rentenalter, Rentenniveau, Bürgergeld, Arbeitslosengeld, Kindergeld) bleiben in Haushalts- und Sozialfenster; große Änderungen gehen dort schon durchs Parlament | vorhanden |
+| Nächster Schritt: Steuern und Sozialleistungen ebenfalls als Vorlagen mit Karte und Paket; übrige Bereiche (Gesundheit, Wohnen, Energie, Migration, Justiz, Staat) weiter ausbauen | offen |

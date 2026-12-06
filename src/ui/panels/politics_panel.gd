@@ -367,7 +367,7 @@ func _law_row(c: CountryState, law: Dictionary) -> Control:
 	n.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_child(n)
 	var changed := cur != int(p["law_start"][law["id"]])
-	var v := GameTheme.label(law["levels"][cur]["name"], 14, GameTheme.ACCENT if changed else GameTheme.MUTED, "Medium")
+	var v := GameTheme.label(level_name(c, law, cur), 14, GameTheme.ACCENT if changed else GameTheme.MUTED, "Medium")
 	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_child(v)
 	return b
@@ -389,11 +389,11 @@ func _law_detail(c: CountryState, law: Dictionary) -> Control:
 	col.add_child(lv)
 	var levels: Array = law["levels"]
 	for i in levels.size():
-		var b := GameTheme.button(levels[i]["name"], func(): _sel_level = i; refresh())
+		var b := GameTheme.button(String(levels[i]["name"]).replace(" vom Medianlohn", ""), func(): _sel_level = i; refresh())
 		b.toggle_mode = true
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.clip_text = true
-		b.tooltip_text = levels[i]["name"]
+		b.tooltip_text = level_name(c, law, i)
 		b.add_theme_font_size_override("font_size", 12)
 		b.set_pressed_no_signal(i == cur or i == _sel_level)
 		b.disabled = absi(i - cur) != 1 and i != cur
@@ -470,8 +470,8 @@ func _bill_sheet(c: CountryState, col: VBoxContainer, items: Array) -> void:
 		var n := GameTheme.label(law["name"], 13)
 		n.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		g.add_child(n)
-		g.add_child(GameTheme.label(law["levels"][int(c.politics["laws"][it["law"]])]["name"], 13, GameTheme.MUTED))
-		g.add_child(GameTheme.label(law["levels"][int(it["level"])]["name"], 13, GameTheme.ACCENT, "Medium"))
+		g.add_child(GameTheme.label(level_name(c, law, int(c.politics["laws"][it["law"]])), 13, GameTheme.MUTED))
+		g.add_child(GameTheme.label(level_name(c, law, int(it["level"])), 13, GameTheme.ACCENT, "Medium"))
 	# Betroffene Bevölkerungsgruppen
 	var grp := []
 	for gid in delta["groups"]:
@@ -534,6 +534,19 @@ func _bill_sheet(c: CountryState, col: VBoxContainer, items: Array) -> void:
 	for pid in t["by_party"]:
 		parts.append("%s %s" % [PoliticsSystem.party_name(c, pid), "✓" if t["by_party"][pid] else "✗"])
 	col.add_child(_wrap(" · ".join(parts) + ". Verbände beeinflussen Parteien, die ihnen nahestehen. Im Parlament kannst du mit Zugeständnissen Stimmen gewinnen.", 12, GameTheme.MUTED))
+
+
+## Name einer Stufe; beim Mindestlohn mit Betrag in Euro je Stunde (aus der Lohnsumme der Simulation
+## geschätzt: mittlerer Bruttostundenlohn etwa 56 % der Arbeitnehmerentgelte je Arbeitsstunde, 1.350 Stunden im Jahr)
+static func level_name(c: CountryState, law: Dictionary, idx: int) -> String:
+	var lv: Dictionary = law["levels"][idx]
+	var n := String(lv["name"])
+	if lv.has("median_share") and float(lv["median_share"]) > 0.0:
+		var emp := SectorSystem.employed_total(c)
+		if emp > 0.0:
+			var median := 0.56 * c.wages * 1e9 / (emp * 1e6 * 1350.0)
+			n += " (≈ %s €/Std.)" % Fmt.number(median * float(lv["median_share"]), 2)
+	return n
 
 
 static func _reaction_word(sc: float) -> String:

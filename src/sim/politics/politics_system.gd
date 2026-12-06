@@ -523,9 +523,12 @@ func target_mods(c: CountryState) -> Dictionary:
 			continue
 		var ec: Dictionary = law["levels"][cur]["effects"]
 		var es: Dictionary = law["levels"][start]["effects"]
+		var cond: Dictionary = law.get("cond", {})
 		for k in SCALAR_MODS:
 			var d := float(ec.get(k, 0.0)) - float(es.get(k, 0.0))
 			if d != 0.0:
+				if cond.has(k):
+					d *= condition(c, String(cond[k]), d)
 				t[k] = float(t.get(k, 0.0)) + d
 		for sub in ["groups", "issues", "sector"]:
 			var a: Dictionary = ec.get(sub, {})
@@ -556,6 +559,25 @@ func target_mods(c: CountryState) -> Dictionary:
 	# Unruhe drückt auf das Vertrauen der Wirtschaft
 	t["confidence"] = float(t["confidence"]) - 0.0015 * maxf(0.0, float(p["unrest"]) - 10.0)
 	return t
+
+
+## Lageabhängige Stärke einer Gesetzeswirkung (Faktor, 1 = wie im Datensatz). d: Vorzeichen der Wirkung.
+static func condition(c: CountryState, name: String, d: float) -> float:
+	match name:
+		"slack":
+			# Zusätzliche Arbeitskräfte finden nur Jobs, wenn es welche gibt; weniger Arbeitskräfte wirken immer
+			return clampf(1.0 - maxf(0.0, c.unemployment - 6.0) / 12.0, 0.4, 1.0) if d > 0.0 else 1.0
+		"health":
+			# Länger arbeiten können nur Gesunde; bei Arbeitslosigkeit finden Ältere schwer Jobs
+			var h := clampf(0.5 + 0.5 * float(c.stocks.get("health", 1.0)), 0.6, 1.1)
+			return h * (clampf(1.0 - maxf(0.0, c.unemployment - 6.0) / 12.0, 0.4, 1.0) if d > 0.0 else 1.0)
+		"margin":
+			# Dünne Gewinnmargen: höhere Lohnkosten kosten mehr Jobs; dicke Margen federn ab
+			var ratio := c.profits / maxf(1.0, EconomySystem.PROFIT_SHARE * c.gdp)
+			return clampf(1.0 + 1.5 * (1.0 - ratio), 0.6, 1.6) if d > 0.0 else 1.0
+		"confidence":
+			return clampf(1.0 + 1.5 * (c.confidence - 1.0), 0.5, 1.4)
+	return 1.0
 
 
 func _update_mods(c: CountryState, rate: float) -> void:
