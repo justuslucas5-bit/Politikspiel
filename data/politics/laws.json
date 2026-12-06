@@ -1,0 +1,2100 @@
+{
+ "_info": "Gesetze. Jede Stufe hat eine Position (pos) auf der Achse econ oder social und Wirkungen. Wirkungen zählen immer relativ zur Startstufe des Landes, damit der Spielstart den echten Zahlen entspricht. Schlüssel: nat_unemp (Prozentpunkte strukturelle Arbeitslosigkeit), tfp (Prozentpunkte Produktivitätswachstum pro Jahr), invest/consume/labor/trade (% Änderung), inflation (Prozentpunkte), price_level (% einmalig), spend/revenue (% des BIP), risk (Prozentpunkte Anleihezins), confidence, okun (Anteil), pop_growth (Prozentpunkte), strike/unrest/scandal/capital (Faktoren), approval (Punkte), groups (Zufriedenheitspunkte je Gruppe), issues (Themenbewertung).",
+ "laws": [
+  {
+   "id": "min_wage",
+   "name": "Mindestlohn",
+   "category": "Arbeit",
+   "axis": "econ",
+   "cost": 10,
+   "default": 2,
+   "desc": "Gesetzliche Lohnuntergrenze. Höher heißt mehr Kaufkraft für Geringverdiener, aber weniger Einstiegsjobs.",
+   "levels": [
+    {
+     "name": "Kein Mindestlohn",
+     "pos": 0.8,
+     "effects": {
+      "nat_unemp": -0.3,
+      "consume": -0.8,
+      "groups": {
+       "low_income": -12,
+       "workers": -5,
+       "entrepreneurs": 5,
+       "unemployed": 2
+      }
+     }
+    },
+    {
+     "name": "Niedrig",
+     "pos": 0.3,
+     "effects": {
+      "consume": -0.3,
+      "groups": {
+       "low_income": -5,
+       "workers": -2,
+       "entrepreneurs": 2,
+       "unemployed": 1
+      }
+     }
+    },
+    {
+     "name": "Mittel",
+     "pos": -0.2,
+     "effects": {
+      "nat_unemp": 0.4
+     }
+    },
+    {
+     "name": "Hoch",
+     "pos": -0.7,
+     "effects": {
+      "nat_unemp": 1.0,
+      "consume": 0.8,
+      "groups": {
+       "low_income": 7,
+       "workers": 3,
+       "entrepreneurs": -6,
+       "unemployed": -3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "work_hours",
+   "name": "Höchstarbeitszeit",
+   "category": "Arbeit",
+   "axis": "econ",
+   "cost": 10,
+   "default": 1,
+   "desc": "Gesetzliche Wochenarbeitszeit. Weniger Stunden machen Beschäftigte zufriedener, senken aber das Arbeitsangebot.",
+   "levels": [
+    {
+     "name": "48 Stunden",
+     "pos": 0.6,
+     "effects": {
+      "labor": 2.5,
+      "tfp": -0.03,
+      "groups": {
+       "workers": -8,
+       "entrepreneurs": 6,
+       "civil_servants": -4
+      }
+     }
+    },
+    {
+     "name": "40 Stunden",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "35 Stunden",
+     "pos": -0.5,
+     "effects": {
+      "labor": -3.5,
+      "tfp": 0.03,
+      "groups": {
+       "workers": 5,
+       "entrepreneurs": -6,
+       "civil_servants": 3
+      }
+     }
+    },
+    {
+     "name": "32 Stunden (4-Tage-Woche)",
+     "pos": -0.8,
+     "effects": {
+      "labor": -6,
+      "tfp": 0.05,
+      "groups": {
+       "workers": 8,
+       "entrepreneurs": -10,
+       "civil_servants": 5
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "dismissal",
+   "name": "Kündigungsschutz",
+   "category": "Arbeit",
+   "axis": "econ",
+   "cost": 10,
+   "default": 1,
+   "desc": "Wie schwer Unternehmen Mitarbeitern kündigen können. Starker Schutz dämpft Entlassungen in Krisen, bremst aber Neueinstellungen.",
+   "levels": [
+    {
+     "name": "Schwach",
+     "pos": 0.7,
+     "effects": {
+      "nat_unemp": -0.5,
+      "invest": 2,
+      "okun": 0.25,
+      "groups": {
+       "workers": -7,
+       "entrepreneurs": 6,
+       "unemployed": 2
+      }
+     }
+    },
+    {
+     "name": "Mittel",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Stark",
+     "pos": -0.6,
+     "effects": {
+      "nat_unemp": 0.6,
+      "invest": -2,
+      "okun": -0.25,
+      "groups": {
+       "workers": 5,
+       "entrepreneurs": -5,
+       "unemployed": -2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "unions",
+   "name": "Gewerkschaftsrechte",
+   "category": "Arbeit",
+   "axis": "econ",
+   "cost": 10,
+   "default": 1,
+   "desc": "Streikrecht und Tarifbindung. Starke Gewerkschaften setzen höhere Löhne durch, Streiks werden häufiger.",
+   "levels": [
+    {
+     "name": "Eingeschränkt",
+     "pos": 0.6,
+     "effects": {
+      "inflation": -0.15,
+      "strike": -0.5,
+      "invest": 1,
+      "groups": {
+       "workers": -8,
+       "civil_servants": -5,
+       "entrepreneurs": 5
+      }
+     }
+    },
+    {
+     "name": "Normal",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Stark",
+     "pos": -0.6,
+     "effects": {
+      "inflation": 0.2,
+      "strike": 0.6,
+      "invest": -1,
+      "groups": {
+       "workers": 6,
+       "civil_servants": 4,
+       "entrepreneurs": -5
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "retirement_age",
+   "name": "Renteneintrittsalter",
+   "category": "Arbeit",
+   "axis": "econ",
+   "cost": 18,
+   "default": 2,
+   "desc": "Ab wann es die volle Rente gibt. Ein höheres Alter entlastet die Rentenkasse und erhöht das Arbeitsangebot, ist aber unbeliebt.",
+   "levels": [
+    {
+     "name": "63 Jahre",
+     "pos": -0.6,
+     "effects": {
+      "labor": -4,
+      "spend": 1.4,
+      "groups": {
+       "pensioners": 8,
+       "workers": 6,
+       "wealthy": -2
+      }
+     }
+    },
+    {
+     "name": "65 Jahre",
+     "pos": -0.2,
+     "effects": {
+      "labor": -2,
+      "spend": 0.7,
+      "groups": {
+       "pensioners": 4,
+       "workers": 3,
+       "wealthy": -1
+      }
+     }
+    },
+    {
+     "name": "67 Jahre",
+     "pos": 0.2,
+     "effects": {}
+    },
+    {
+     "name": "70 Jahre",
+     "pos": 0.7,
+     "effects": {
+      "labor": 3.5,
+      "spend": -1.2,
+      "groups": {
+       "pensioners": -12,
+       "workers": -10,
+       "wealthy": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "short_time",
+   "name": "Kurzarbeitergeld",
+   "category": "Arbeit",
+   "axis": "econ",
+   "cost": 10,
+   "default": 1,
+   "desc": "Der Staat zahlt Löhne teilweise weiter, wenn Firmen in einer Krise die Arbeitszeit kürzen. Weniger Entlassungen bei Abschwung.",
+   "levels": [
+    {
+     "name": "Nicht vorhanden",
+     "pos": 0.5,
+     "effects": {
+      "groups": {
+       "workers": -4,
+       "entrepreneurs": -2
+      }
+     }
+    },
+    {
+     "name": "Vorhanden",
+     "pos": -0.2,
+     "effects": {
+      "okun": -0.35,
+      "spend": 0.05
+     }
+    }
+   ]
+  },
+  {
+   "id": "unemployment_benefit",
+   "name": "Arbeitslosengeld",
+   "category": "Soziales",
+   "axis": "econ",
+   "cost": 10,
+   "default": 1,
+   "desc": "Höhe und Dauer der Unterstützung bei Arbeitslosigkeit.",
+   "levels": [
+    {
+     "name": "Minimal",
+     "pos": 0.7,
+     "effects": {
+      "spend": -0.5,
+      "nat_unemp": -0.5,
+      "consume": -0.4,
+      "groups": {
+       "unemployed": -15,
+       "low_income": -5,
+       "wealthy": 3,
+       "entrepreneurs": 2
+      }
+     }
+    },
+    {
+     "name": "Mittel",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Großzügig",
+     "pos": -0.6,
+     "effects": {
+      "spend": 0.6,
+      "nat_unemp": 0.6,
+      "consume": 0.4,
+      "groups": {
+       "unemployed": 12,
+       "low_income": 4,
+       "wealthy": -3,
+       "entrepreneurs": -2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "basic_income",
+   "name": "Grundeinkommen",
+   "category": "Soziales",
+   "axis": "econ",
+   "cost": 25,
+   "default": 0,
+   "desc": "Ein Einkommen für alle ohne Bedingungen. Sehr teuer, sehr beliebt bei Ärmeren.",
+   "levels": [
+    {
+     "name": "Nein",
+     "pos": 0.3,
+     "effects": {}
+    },
+    {
+     "name": "Modellprojekte",
+     "pos": -0.2,
+     "effects": {
+      "spend": 0.15,
+      "consume": 0.1,
+      "groups": {
+       "low_income": 2,
+       "unemployed": 3,
+       "students": 3,
+       "wealthy": -1,
+       "entrepreneurs": -1
+      }
+     }
+    },
+    {
+     "name": "Bedingungslos für alle",
+     "pos": -1.0,
+     "effects": {
+      "spend": 7.0,
+      "labor": -3.5,
+      "consume": 4.5,
+      "groups": {
+       "low_income": 18,
+       "unemployed": 22,
+       "students": 12,
+       "wealthy": -15,
+       "entrepreneurs": -10,
+       "workers": 4
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "child_benefit",
+   "name": "Kindergeld",
+   "category": "Soziales",
+   "axis": "econ",
+   "cost": 10,
+   "default": 1,
+   "desc": "Monatliche Zahlung für Familien mit Kindern.",
+   "levels": [
+    {
+     "name": "Niedrig",
+     "pos": 0.4,
+     "effects": {
+      "spend": -0.3,
+      "consume": -0.3,
+      "pop_growth": -0.03,
+      "groups": {
+       "workers": -3,
+       "low_income": -5,
+       "farmers": -2
+      }
+     }
+    },
+    {
+     "name": "Mittel",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Hoch",
+     "pos": -0.4,
+     "effects": {
+      "spend": 0.4,
+      "consume": 0.4,
+      "pop_growth": 0.04,
+      "groups": {
+       "workers": 3,
+       "low_income": 5,
+       "farmers": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "housing",
+   "name": "Wohnungspolitik",
+   "category": "Soziales",
+   "axis": "econ",
+   "cost": 10,
+   "default": 1,
+   "desc": "Wie der Staat in den Wohnungsmarkt eingreift. Ein Mietendeckel hilft Mietern sofort, schreckt aber Investoren ab.",
+   "levels": [
+    {
+     "name": "Freier Markt",
+     "pos": 0.7,
+     "effects": {
+      "spend": -0.1,
+      "invest": 1.5,
+      "inflation": 0.05,
+      "groups": {
+       "low_income": -6,
+       "students": -5,
+       "wealthy": 4,
+       "pensioners": -1
+      }
+     }
+    },
+    {
+     "name": "Sozialer Wohnungsbau",
+     "pos": -0.1,
+     "effects": {}
+    },
+    {
+     "name": "Mietendeckel",
+     "pos": -0.7,
+     "effects": {
+      "spend": 0.1,
+      "invest": -2.5,
+      "inflation": -0.1,
+      "groups": {
+       "low_income": 5,
+       "students": 7,
+       "wealthy": -7,
+       "pensioners": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "private_pension",
+   "name": "Private Altersvorsorge",
+   "category": "Soziales",
+   "axis": "econ",
+   "cost": 10,
+   "default": 1,
+   "desc": "Zusätzliche Vorsorge neben der staatlichen Rente. Pflicht-Sparen erhöht Investitionen, schmälert aber den Konsum.",
+   "levels": [
+    {
+     "name": "Keine Förderung",
+     "pos": -0.2,
+     "effects": {
+      "invest": -1,
+      "consume": 0.3,
+      "spend": -0.1,
+      "groups": {
+       "workers": 1,
+       "wealthy": -2,
+       "pensioners": -1
+      }
+     }
+    },
+    {
+     "name": "Staatlich gefördert",
+     "pos": 0.3,
+     "effects": {}
+    },
+    {
+     "name": "Verpflichtend",
+     "pos": 0.5,
+     "effects": {
+      "invest": 2,
+      "consume": -0.8,
+      "spend": -0.05,
+      "groups": {
+       "workers": -4,
+       "wealthy": 2,
+       "pensioners": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "health_system",
+   "name": "Gesundheitssystem",
+   "category": "Gesundheit",
+   "axis": "econ",
+   "cost": 20,
+   "default": 1,
+   "desc": "Wer Behandlungen bezahlt. Ein staatliches System kostet mehr, versorgt aber alle.",
+   "levels": [
+    {
+     "name": "Überwiegend privat",
+     "pos": 0.8,
+     "effects": {
+      "spend": -1.5,
+      "issues": {
+       "health": -0.25
+      },
+      "groups": {
+       "low_income": -12,
+       "unemployed": -8,
+       "wealthy": 5,
+       "pensioners": -6
+      }
+     }
+    },
+    {
+     "name": "Gemischt",
+     "pos": 0.1,
+     "effects": {}
+    },
+    {
+     "name": "Staatlich für alle",
+     "pos": -0.6,
+     "effects": {
+      "spend": 1.5,
+      "issues": {
+       "health": 0.15
+      },
+      "groups": {
+       "low_income": 7,
+       "unemployed": 5,
+       "wealthy": -4,
+       "pensioners": 4
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "care_insurance",
+   "name": "Pflegeversicherung",
+   "category": "Gesundheit",
+   "axis": "econ",
+   "cost": 10,
+   "default": 1,
+   "desc": "Absicherung bei Pflegebedürftigkeit im Alter.",
+   "levels": [
+    {
+     "name": "Minimal",
+     "pos": 0.5,
+     "effects": {
+      "spend": -0.4,
+      "issues": {
+       "health": -0.1
+      },
+      "groups": {
+       "pensioners": -9,
+       "workers": 1
+      }
+     }
+    },
+    {
+     "name": "Standard",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Ausgebaut",
+     "pos": -0.5,
+     "effects": {
+      "spend": 0.5,
+      "issues": {
+       "health": 0.1
+      },
+      "groups": {
+       "pensioners": 7,
+       "workers": -1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "cannabis",
+   "name": "Cannabis",
+   "category": "Gesundheit",
+   "axis": "social",
+   "cost": 10,
+   "default": 0,
+   "desc": "Umgang mit Cannabis. Legalisierung bringt Steuereinnahmen und spart Polizeiarbeit.",
+   "levels": [
+    {
+     "name": "Verboten",
+     "pos": 0.7,
+     "effects": {
+      "spend": 0.02,
+      "groups": {
+       "students": -5,
+       "pensioners": 3,
+       "farmers": 2
+      }
+     }
+    },
+    {
+     "name": "Entkriminalisiert",
+     "pos": -0.1,
+     "effects": {}
+    },
+    {
+     "name": "Legal mit Fachgeschäften",
+     "pos": -0.7,
+     "effects": {
+      "revenue": 0.05,
+      "groups": {
+       "students": 7,
+       "pensioners": -5,
+       "farmers": -3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "smoking",
+   "name": "Rauchverbot",
+   "category": "Gesundheit",
+   "axis": "social",
+   "cost": 10,
+   "default": 1,
+   "desc": "Rauchverbote in öffentlichen Räumen.",
+   "levels": [
+    {
+     "name": "Keines",
+     "pos": 0.5,
+     "effects": {
+      "revenue": 0.02,
+      "issues": {
+       "health": -0.05
+      },
+      "groups": {
+       "workers": 2,
+       "farmers": 2,
+       "students": -1
+      }
+     }
+    },
+    {
+     "name": "In Gaststätten",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Umfassend",
+     "pos": -0.3,
+     "effects": {
+      "revenue": -0.02,
+      "issues": {
+       "health": 0.05
+      },
+      "groups": {
+       "workers": -2,
+       "farmers": -2,
+       "students": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "tuition",
+   "name": "Studiengebühren",
+   "category": "Bildung",
+   "axis": "econ",
+   "cost": 10,
+   "default": 0,
+   "desc": "Gebühren für das Studium an Hochschulen.",
+   "levels": [
+    {
+     "name": "Keine",
+     "pos": -0.5,
+     "effects": {}
+    },
+    {
+     "name": "Moderat",
+     "pos": 0.3,
+     "effects": {
+      "revenue": 0.08,
+      "tfp": -0.02,
+      "groups": {
+       "students": -10,
+       "wealthy": 1,
+       "low_income": -2
+      }
+     }
+    },
+    {
+     "name": "Hoch",
+     "pos": 0.8,
+     "effects": {
+      "revenue": 0.2,
+      "tfp": -0.05,
+      "groups": {
+       "students": -20,
+       "wealthy": 2,
+       "low_income": -4
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "school_system",
+   "name": "Schulsystem",
+   "category": "Bildung",
+   "axis": "social",
+   "cost": 10,
+   "default": 1,
+   "desc": "Ob Kinder früh nach Leistung getrennt werden oder lange gemeinsam lernen.",
+   "levels": [
+    {
+     "name": "Gegliedert",
+     "pos": 0.5,
+     "effects": {
+      "tfp": -0.01,
+      "groups": {
+       "wealthy": 3,
+       "low_income": -2,
+       "students": -2
+      }
+     }
+    },
+    {
+     "name": "Gemischt",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Gemeinschaftsschule",
+     "pos": -0.5,
+     "effects": {
+      "tfp": 0.01,
+      "groups": {
+       "wealthy": -3,
+       "low_income": 3,
+       "students": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "digital_schools",
+   "name": "Digitale Schulen",
+   "category": "Bildung",
+   "axis": "econ",
+   "cost": 10,
+   "default": 1,
+   "desc": "Geräte, Netz und Fortbildung für Schulen. Wirkt langfristig auf die Produktivität.",
+   "levels": [
+    {
+     "name": "Wenig Mittel",
+     "pos": 0.3,
+     "effects": {
+      "spend": -0.1,
+      "tfp": -0.03,
+      "groups": {
+       "students": -3
+      }
+     }
+    },
+    {
+     "name": "Standard",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Digitaloffensive",
+     "pos": -0.2,
+     "effects": {
+      "spend": 0.3,
+      "tfp": 0.06,
+      "groups": {
+       "students": 5,
+       "workers": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "research_credit",
+   "name": "Forschungsförderung",
+   "category": "Bildung",
+   "axis": "econ",
+   "cost": 10,
+   "default": 1,
+   "desc": "Steuerliche Förderung von Forschung in Unternehmen.",
+   "levels": [
+    {
+     "name": "Keine",
+     "pos": 0.2,
+     "effects": {
+      "revenue": 0.1,
+      "tfp": -0.04,
+      "invest": -1,
+      "groups": {
+       "entrepreneurs": -3,
+       "students": -1
+      }
+     }
+    },
+    {
+     "name": "Standard",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Stark",
+     "pos": 0.1,
+     "effects": {
+      "revenue": -0.25,
+      "tfp": 0.07,
+      "invest": 2,
+      "groups": {
+       "entrepreneurs": 5,
+       "students": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "immigration",
+   "name": "Arbeitsmigration",
+   "category": "Migration",
+   "axis": "social",
+   "cost": 15,
+   "default": 2,
+   "desc": "Wie viele ausländische Arbeitskräfte kommen dürfen. Mehr Zuwanderung lindert den Fachkräftemangel.",
+   "levels": [
+    {
+     "name": "Geschlossen",
+     "pos": 0.9,
+     "effects": {
+      "labor": -2.5,
+      "pop_growth": -0.3,
+      "groups": {
+       "workers": 3,
+       "entrepreneurs": -7,
+       "pensioners": 5,
+       "students": -6,
+       "farmers": -2,
+       "low_income": 3
+      }
+     }
+    },
+    {
+     "name": "Begrenzt",
+     "pos": 0.4,
+     "effects": {
+      "labor": -1.2,
+      "pop_growth": -0.15,
+      "groups": {
+       "workers": 1,
+       "entrepreneurs": -3,
+       "pensioners": 2,
+       "students": -2,
+       "low_income": 1
+      }
+     }
+    },
+    {
+     "name": "Gesteuert",
+     "pos": -0.1,
+     "effects": {}
+    },
+    {
+     "name": "Offen",
+     "pos": -0.8,
+     "effects": {
+      "labor": 2.5,
+      "pop_growth": 0.35,
+      "groups": {
+       "workers": -4,
+       "entrepreneurs": 5,
+       "pensioners": -6,
+       "students": 4,
+       "farmers": 1,
+       "low_income": -3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "asylum",
+   "name": "Asylrecht",
+   "category": "Migration",
+   "axis": "social",
+   "cost": 15,
+   "default": 1,
+   "desc": "Aufnahme von Geflüchteten.",
+   "levels": [
+    {
+     "name": "Restriktiv",
+     "pos": 0.8,
+     "effects": {
+      "spend": -0.1,
+      "issues": {
+       "security": 0.05
+      },
+      "groups": {
+       "pensioners": 5,
+       "workers": 2,
+       "students": -6,
+       "low_income": 2
+      }
+     }
+    },
+    {
+     "name": "Standard",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Großzügig",
+     "pos": -0.7,
+     "effects": {
+      "spend": 0.2,
+      "issues": {
+       "security": -0.05
+      },
+      "groups": {
+       "pensioners": -5,
+       "workers": -3,
+       "students": 5,
+       "low_income": -3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "citizenship",
+   "name": "Einbürgerung",
+   "category": "Migration",
+   "axis": "social",
+   "cost": 10,
+   "default": 1,
+   "desc": "Wie schnell Zugewanderte Staatsbürger werden können.",
+   "levels": [
+    {
+     "name": "Nach 10 Jahren",
+     "pos": 0.6,
+     "effects": {
+      "labor": -0.3,
+      "groups": {
+       "pensioners": 2,
+       "students": -2
+      }
+     }
+    },
+    {
+     "name": "Nach 8 Jahren",
+     "pos": 0.1,
+     "effects": {}
+    },
+    {
+     "name": "Nach 5 Jahren",
+     "pos": -0.5,
+     "effects": {
+      "labor": 0.3,
+      "groups": {
+       "pensioners": -3,
+       "students": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "integration",
+   "name": "Integrationskurse",
+   "category": "Migration",
+   "axis": "social",
+   "cost": 10,
+   "default": 1,
+   "desc": "Sprach- und Berufskurse für Zugewanderte.",
+   "levels": [
+    {
+     "name": "Keine",
+     "pos": 0.5,
+     "effects": {
+      "spend": -0.05,
+      "labor": -0.3,
+      "nat_unemp": 0.15,
+      "issues": {
+       "security": -0.03
+      }
+     }
+    },
+    {
+     "name": "Standard",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Umfassend",
+     "pos": -0.3,
+     "effects": {
+      "spend": 0.12,
+      "labor": 0.3,
+      "nat_unemp": -0.15,
+      "issues": {
+       "security": 0.03
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "co2_price",
+   "name": "CO2-Preis",
+   "category": "Umwelt",
+   "axis": "econ",
+   "cost": 15,
+   "default": 1,
+   "desc": "Preis für den Ausstoß von Treibhausgasen. Bringt Einnahmen und Klimaschutz, verteuert aber Energie.",
+   "levels": [
+    {
+     "name": "Keiner",
+     "pos": 0.6,
+     "effects": {
+      "revenue": -0.4,
+      "price_level": -0.4,
+      "tfp": 0.01,
+      "groups": {
+       "farmers": 5,
+       "low_income": 3,
+       "workers": 2,
+       "students": -6
+      }
+     }
+    },
+    {
+     "name": "45 € je Tonne",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "100 € je Tonne",
+     "pos": -0.4,
+     "effects": {
+      "revenue": 0.5,
+      "price_level": 0.5,
+      "tfp": -0.02,
+      "groups": {
+       "farmers": -5,
+       "low_income": -3,
+       "workers": -2,
+       "students": 4
+      }
+     }
+    },
+    {
+     "name": "200 € je Tonne",
+     "pos": -0.8,
+     "effects": {
+      "revenue": 1.2,
+      "price_level": 1.4,
+      "tfp": -0.05,
+      "groups": {
+       "farmers": -12,
+       "low_income": -8,
+       "workers": -5,
+       "students": 7
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "coal_exit",
+   "name": "Kohleausstieg",
+   "category": "Umwelt",
+   "axis": "econ",
+   "cost": 10,
+   "default": 1,
+   "desc": "Wann die letzten Kohlekraftwerke abgeschaltet werden.",
+   "levels": [
+    {
+     "name": "Kein Ausstieg",
+     "pos": 0.6,
+     "effects": {
+      "price_level": -0.2,
+      "groups": {
+       "workers": 3,
+       "students": -6
+      }
+     }
+    },
+    {
+     "name": "Bis 2038",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Bis 2030",
+     "pos": -0.5,
+     "effects": {
+      "spend": 0.2,
+      "price_level": 0.5,
+      "groups": {
+       "workers": -4,
+       "students": 5
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "nuclear",
+   "name": "Atomkraft",
+   "category": "Umwelt",
+   "axis": "social",
+   "cost": 15,
+   "default": 1,
+   "desc": "Zukunft der Kernenergie.",
+   "levels": [
+    {
+     "name": "Ausstieg",
+     "pos": -0.4,
+     "effects": {
+      "price_level": 0.3,
+      "groups": {
+       "students": 4,
+       "entrepreneurs": -3,
+       "farmers": 1
+      }
+     }
+    },
+    {
+     "name": "Bestand erhalten",
+     "pos": 0.1,
+     "effects": {}
+    },
+    {
+     "name": "Neue Kraftwerke",
+     "pos": 0.5,
+     "effects": {
+      "spend": 0.3,
+      "price_level": -0.3,
+      "invest": 1,
+      "groups": {
+       "students": -6,
+       "entrepreneurs": 4,
+       "farmers": -2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "renewables",
+   "name": "Ausbau Erneuerbare",
+   "category": "Umwelt",
+   "axis": "econ",
+   "cost": 10,
+   "default": 1,
+   "desc": "Förderung von Wind- und Solarenergie.",
+   "levels": [
+    {
+     "name": "Gering",
+     "pos": 0.4,
+     "effects": {
+      "spend": -0.2,
+      "invest": -1,
+      "groups": {
+       "students": -4
+      }
+     }
+    },
+    {
+     "name": "Mittel",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Stark gefördert",
+     "pos": -0.3,
+     "effects": {
+      "spend": 0.4,
+      "invest": 1.5,
+      "tfp": 0.02,
+      "groups": {
+       "students": 5,
+       "farmers": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "combustion_ban",
+   "name": "Verbrennerverbot",
+   "category": "Umwelt",
+   "axis": "social",
+   "cost": 10,
+   "default": 1,
+   "desc": "Ab wann keine neuen Benzin- und Dieselautos mehr verkauft werden dürfen.",
+   "levels": [
+    {
+     "name": "Kein Verbot",
+     "pos": 0.5,
+     "effects": {
+      "consume": 0.2,
+      "groups": {
+       "workers": 3,
+       "students": -4,
+       "entrepreneurs": 2,
+       "farmers": 2
+      }
+     }
+    },
+    {
+     "name": "Ab 2035",
+     "pos": -0.1,
+     "effects": {}
+    },
+    {
+     "name": "Ab 2030",
+     "pos": -0.6,
+     "effects": {
+      "consume": -0.6,
+      "groups": {
+       "workers": -5,
+       "students": 5,
+       "entrepreneurs": -4,
+       "farmers": -4
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "speed_limit",
+   "name": "Tempolimit",
+   "category": "Umwelt",
+   "axis": "social",
+   "cost": 6,
+   "default": 1,
+   "desc": "Höchstgeschwindigkeit auf Autobahnen.",
+   "levels": [
+    {
+     "name": "Keines",
+     "pos": 0.5,
+     "effects": {
+      "groups": {
+       "students": -2,
+       "workers": 1,
+       "wealthy": 2
+      }
+     }
+    },
+    {
+     "name": "130 km/h",
+     "pos": -0.1,
+     "effects": {}
+    },
+    {
+     "name": "120 km/h",
+     "pos": -0.4,
+     "effects": {
+      "groups": {
+       "students": 2,
+       "workers": -2,
+       "wealthy": -2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "state_companies",
+   "name": "Staatsunternehmen",
+   "category": "Wirtschaft",
+   "axis": "econ",
+   "cost": 25,
+   "default": 1,
+   "desc": "Ob Bahn, Energie und Post in Staatshand sind.",
+   "levels": [
+    {
+     "name": "Weitgehend privatisiert",
+     "pos": 0.8,
+     "effects": {
+      "tfp": 0.05,
+      "revenue": -0.2,
+      "invest": 3,
+      "groups": {
+       "entrepreneurs": 6,
+       "wealthy": 4,
+       "workers": -3,
+       "civil_servants": -6
+      }
+     }
+    },
+    {
+     "name": "Gemischt",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Verstaatlicht",
+     "pos": -0.9,
+     "effects": {
+      "tfp": -0.08,
+      "revenue": 0.4,
+      "spend": 0.3,
+      "invest": -5,
+      "groups": {
+       "entrepreneurs": -12,
+       "wealthy": -10,
+       "workers": 4,
+       "civil_servants": 6
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "bureaucracy",
+   "name": "Bürokratie",
+   "category": "Wirtschaft",
+   "axis": "econ",
+   "cost": 10,
+   "default": 1,
+   "desc": "Menge an Vorschriften und Genehmigungen für Unternehmen.",
+   "levels": [
+    {
+     "name": "Stark reguliert",
+     "pos": -0.5,
+     "effects": {
+      "tfp": -0.05,
+      "invest": -2,
+      "groups": {
+       "civil_servants": 3,
+       "entrepreneurs": -5,
+       "students": 1
+      }
+     }
+    },
+    {
+     "name": "Normal",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Dereguliert",
+     "pos": 0.6,
+     "effects": {
+      "tfp": 0.06,
+      "invest": 2,
+      "groups": {
+       "civil_servants": -7,
+       "entrepreneurs": 7,
+       "students": -1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "subsidies",
+   "name": "Industriesubventionen",
+   "category": "Wirtschaft",
+   "axis": "econ",
+   "cost": 10,
+   "default": 1,
+   "desc": "Staatliche Zuschüsse an Industrie und Mittelstand.",
+   "levels": [
+    {
+     "name": "Keine",
+     "pos": 0.6,
+     "effects": {
+      "spend": -0.3,
+      "invest": -1,
+      "tfp": 0.02,
+      "groups": {
+       "entrepreneurs": -4,
+       "workers": -2
+      }
+     }
+    },
+    {
+     "name": "Gezielt",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Umfangreich",
+     "pos": -0.3,
+     "effects": {
+      "spend": 0.8,
+      "invest": 2,
+      "tfp": -0.02,
+      "groups": {
+       "entrepreneurs": 5,
+       "workers": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "trade",
+   "name": "Handelspolitik",
+   "category": "Wirtschaft",
+   "axis": "econ",
+   "cost": 15,
+   "default": 1,
+   "desc": "Zölle und Handelsabkommen. Freihandel steigert Exporte, setzt aber Landwirte unter Druck.",
+   "levels": [
+    {
+     "name": "Schutzzölle",
+     "pos": -0.2,
+     "effects": {
+      "trade": -5,
+      "price_level": 0.6,
+      "tfp": -0.05,
+      "groups": {
+       "farmers": 6,
+       "workers": 3,
+       "entrepreneurs": -5,
+       "wealthy": -2
+      }
+     }
+    },
+    {
+     "name": "Normal",
+     "pos": 0.2,
+     "effects": {}
+    },
+    {
+     "name": "Freihandel",
+     "pos": 0.7,
+     "effects": {
+      "trade": 3,
+      "price_level": -0.2,
+      "tfp": 0.03,
+      "groups": {
+       "farmers": -6,
+       "workers": -2,
+       "entrepreneurs": 4,
+       "wealthy": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "banking",
+   "name": "Bankenregulierung",
+   "category": "Wirtschaft",
+   "axis": "econ",
+   "cost": 10,
+   "default": 1,
+   "desc": "Eigenkapitalregeln und Aufsicht über Banken. Locker heißt mehr Kredite, aber höheres Krisenrisiko.",
+   "levels": [
+    {
+     "name": "Locker",
+     "pos": 0.7,
+     "effects": {
+      "invest": 2,
+      "risk": 0.15,
+      "groups": {
+       "wealthy": 3,
+       "low_income": -1
+      }
+     }
+    },
+    {
+     "name": "Normal",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Streng",
+     "pos": -0.5,
+     "effects": {
+      "invest": -1.5,
+      "risk": -0.1,
+      "groups": {
+       "wealthy": -3,
+       "low_income": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "wealth_tax",
+   "name": "Vermögensteuer",
+   "category": "Wirtschaft",
+   "axis": "econ",
+   "cost": 20,
+   "default": 0,
+   "desc": "Jährliche Steuer auf große Vermögen.",
+   "levels": [
+    {
+     "name": "Keine",
+     "pos": 0.5,
+     "effects": {}
+    },
+    {
+     "name": "1 % ab 2 Mio. €",
+     "pos": -0.4,
+     "effects": {
+      "revenue": 0.5,
+      "invest": -1.5,
+      "groups": {
+       "wealthy": -14,
+       "entrepreneurs": -5,
+       "low_income": 4,
+       "workers": 2,
+       "unemployed": 2
+      }
+     }
+    },
+    {
+     "name": "2 % ab 1 Mio. €",
+     "pos": -0.8,
+     "effects": {
+      "revenue": 0.9,
+      "invest": -3.5,
+      "groups": {
+       "wealthy": -24,
+       "entrepreneurs": -9,
+       "low_income": 6,
+       "workers": 3,
+       "unemployed": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "inheritance_tax",
+   "name": "Erbschaftsteuer",
+   "category": "Wirtschaft",
+   "axis": "econ",
+   "cost": 10,
+   "default": 1,
+   "desc": "Steuer auf Erbschaften und Schenkungen.",
+   "levels": [
+    {
+     "name": "Niedrig",
+     "pos": 0.5,
+     "effects": {
+      "revenue": -0.15,
+      "invest": 0.3,
+      "groups": {
+       "wealthy": 6,
+       "farmers": 3,
+       "low_income": -1
+      }
+     }
+    },
+    {
+     "name": "Mittel",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Hoch",
+     "pos": -0.6,
+     "effects": {
+      "revenue": 0.25,
+      "invest": -0.4,
+      "groups": {
+       "wealthy": -9,
+       "farmers": -4,
+       "low_income": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "transaction_tax",
+   "name": "Finanztransaktionssteuer",
+   "category": "Wirtschaft",
+   "axis": "econ",
+   "cost": 10,
+   "default": 0,
+   "desc": "Kleine Steuer auf jeden Aktien- und Devisenhandel.",
+   "levels": [
+    {
+     "name": "Nein",
+     "pos": 0.3,
+     "effects": {}
+    },
+    {
+     "name": "Ja",
+     "pos": -0.5,
+     "effects": {
+      "revenue": 0.12,
+      "invest": -0.6,
+      "groups": {
+       "wealthy": -5,
+       "students": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "debt_brake",
+   "name": "Schuldenbremse",
+   "category": "Wirtschaft",
+   "axis": "econ",
+   "cost": 20,
+   "default": 1,
+   "desc": "Gesetzliche Grenze für neue Schulden. Anleger vertrauen einem Land mit strenger Regel mehr.",
+   "levels": [
+    {
+     "name": "Keine",
+     "pos": -0.6,
+     "effects": {
+      "risk": 0.35,
+      "confidence": -0.01,
+      "groups": {
+       "wealthy": -3,
+       "entrepreneurs": -2,
+       "students": 1
+      }
+     }
+    },
+    {
+     "name": "Locker",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Streng",
+     "pos": 0.6,
+     "effects": {
+      "risk": -0.25,
+      "confidence": 0.01,
+      "groups": {
+       "wealthy": 3,
+       "entrepreneurs": 2,
+       "students": -2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "surveillance",
+   "name": "Videoüberwachung",
+   "category": "Sicherheit",
+   "axis": "social",
+   "cost": 10,
+   "default": 1,
+   "desc": "Kameras an öffentlichen Plätzen.",
+   "levels": [
+    {
+     "name": "Gering",
+     "pos": -0.5,
+     "effects": {
+      "issues": {
+       "security": -0.1
+      },
+      "groups": {
+       "students": 4,
+       "pensioners": -3,
+       "wealthy": -1
+      }
+     }
+    },
+    {
+     "name": "Mittel",
+     "pos": 0.1,
+     "effects": {}
+    },
+    {
+     "name": "Umfassend",
+     "pos": 0.7,
+     "effects": {
+      "spend": 0.05,
+      "issues": {
+       "security": 0.12
+      },
+      "groups": {
+       "students": -7,
+       "pensioners": 4,
+       "wealthy": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "police_powers",
+   "name": "Polizeibefugnisse",
+   "category": "Sicherheit",
+   "axis": "social",
+   "cost": 10,
+   "default": 1,
+   "desc": "Was die Polizei darf, zum Beispiel bei Durchsuchungen und Versammlungen.",
+   "levels": [
+    {
+     "name": "Eingeschränkt",
+     "pos": -0.6,
+     "effects": {
+      "issues": {
+       "security": -0.15
+      },
+      "unrest": 3,
+      "groups": {
+       "students": 5,
+       "pensioners": -4,
+       "civil_servants": -2
+      }
+     }
+    },
+    {
+     "name": "Normal",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Erweitert",
+     "pos": 0.7,
+     "effects": {
+      "issues": {
+       "security": 0.12
+      },
+      "unrest": -3,
+      "groups": {
+       "students": -7,
+       "pensioners": 4,
+       "civil_servants": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "conscription",
+   "name": "Wehrpflicht",
+   "category": "Sicherheit",
+   "axis": "social",
+   "cost": 15,
+   "default": 1,
+   "desc": "Ob junge Menschen Wehrdienst leisten müssen.",
+   "levels": [
+    {
+     "name": "Keine",
+     "pos": -0.3,
+     "effects": {
+      "spend": -0.05,
+      "issues": {
+       "security": -0.03
+      },
+      "groups": {
+       "students": 3,
+       "pensioners": -2
+      }
+     }
+    },
+    {
+     "name": "Freiwilliger Dienst",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Allgemeine Wehrpflicht",
+     "pos": 0.6,
+     "effects": {
+      "spend": 0.3,
+      "labor": -0.5,
+      "issues": {
+       "security": 0.05
+      },
+      "groups": {
+       "students": -12,
+       "pensioners": 4,
+       "workers": -2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "gun_law",
+   "name": "Waffenrecht",
+   "category": "Sicherheit",
+   "axis": "social",
+   "cost": 10,
+   "default": 0,
+   "desc": "Wer Schusswaffen besitzen darf.",
+   "levels": [
+    {
+     "name": "Streng",
+     "pos": -0.3,
+     "effects": {
+      "issues": {
+       "security": 0.05
+      },
+      "groups": {
+       "farmers": -3,
+       "students": 2,
+       "pensioners": 1
+      }
+     }
+    },
+    {
+     "name": "Normal",
+     "pos": 0.1,
+     "effects": {}
+    },
+    {
+     "name": "Locker",
+     "pos": 0.7,
+     "effects": {
+      "issues": {
+       "security": -0.12
+      },
+      "groups": {
+       "farmers": 4,
+       "students": -4,
+       "pensioners": -3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "referendums",
+   "name": "Volksabstimmungen",
+   "category": "Staat",
+   "axis": "social",
+   "cost": 10,
+   "default": 1,
+   "desc": "Ob die Bürger direkt über Gesetze abstimmen. Macht das Regieren schwerer, aber die Regierung beliebter.",
+   "levels": [
+    {
+     "name": "Keine",
+     "pos": 0.2,
+     "effects": {
+      "approval": -1.5,
+      "capital": 0.15
+     }
+    },
+    {
+     "name": "Kommunal",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Landesweit",
+     "pos": -0.1,
+     "effects": {
+      "approval": 2,
+      "capital": -0.25
+     }
+    }
+   ]
+  },
+  {
+   "id": "press_freedom",
+   "name": "Medienaufsicht",
+   "category": "Staat",
+   "axis": "social",
+   "cost": 25,
+   "default": 1,
+   "desc": "Wie frei Presse und Rundfunk berichten. Gelenkte Medien verdecken Skandale, empören aber viele.",
+   "levels": [
+    {
+     "name": "Staatlich gelenkt",
+     "pos": 0.9,
+     "effects": {
+      "capital": 0.3,
+      "scandal": -0.5,
+      "unrest": 6,
+      "groups": {
+       "students": -12,
+       "wealthy": -3,
+       "workers": -3,
+       "civil_servants": -3
+      }
+     }
+    },
+    {
+     "name": "Unabhängig",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Stark geschützt",
+     "pos": -0.3,
+     "effects": {
+      "capital": -0.05,
+      "scandal": 0.15,
+      "unrest": -1,
+      "groups": {
+       "students": 3,
+       "wealthy": 1,
+       "civil_servants": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "civil_service",
+   "name": "Beamtentum",
+   "category": "Staat",
+   "axis": "econ",
+   "cost": 18,
+   "default": 2,
+   "desc": "Ob Staatsbedienstete verbeamtet sind (Unkündbarkeit, Pensionen).",
+   "levels": [
+    {
+     "name": "Abgeschafft",
+     "pos": 0.6,
+     "effects": {
+      "spend": -0.5,
+      "tfp": 0.02,
+      "groups": {
+       "civil_servants": -18,
+       "entrepreneurs": 2
+      }
+     }
+    },
+    {
+     "name": "Begrenzt",
+     "pos": 0.1,
+     "effects": {
+      "spend": -0.2,
+      "tfp": 0.01,
+      "groups": {
+       "civil_servants": -6,
+       "entrepreneurs": 1
+      }
+     }
+    },
+    {
+     "name": "Umfassend",
+     "pos": -0.3,
+     "effects": {}
+    }
+   ]
+  },
+  {
+   "id": "same_sex_marriage",
+   "name": "Gleichgeschlechtliche Ehe",
+   "category": "Staat",
+   "axis": "social",
+   "cost": 10,
+   "default": 2,
+   "desc": "Ob gleichgeschlechtliche Paare heiraten dürfen.",
+   "levels": [
+    {
+     "name": "Nicht erlaubt",
+     "pos": 0.8,
+     "effects": {
+      "groups": {
+       "students": -6,
+       "pensioners": 3,
+       "farmers": 2
+      }
+     }
+    },
+    {
+     "name": "Eingetragene Partnerschaft",
+     "pos": 0.2,
+     "effects": {
+      "groups": {
+       "students": -2,
+       "pensioners": 1,
+       "farmers": 1
+      }
+     }
+    },
+    {
+     "name": "Ehe für alle",
+     "pos": -0.6,
+     "effects": {
+      "groups": {
+       "students": 3,
+       "pensioners": -2,
+       "farmers": -2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "abortion",
+   "name": "Schwangerschaftsabbruch",
+   "category": "Staat",
+   "axis": "social",
+   "cost": 15,
+   "default": 1,
+   "desc": "Rechtliche Regeln zum Schwangerschaftsabbruch.",
+   "levels": [
+    {
+     "name": "Verboten",
+     "pos": 0.9,
+     "effects": {
+      "groups": {
+       "students": -8,
+       "pensioners": 3,
+       "farmers": 3
+      }
+     }
+    },
+    {
+     "name": "Eingeschränkt",
+     "pos": 0.2,
+     "effects": {}
+    },
+    {
+     "name": "Liberal",
+     "pos": -0.6,
+     "effects": {
+      "groups": {
+       "students": 4,
+       "pensioners": -2,
+       "farmers": -2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "federalism",
+   "name": "Föderalismus",
+   "category": "Staat",
+   "axis": "social",
+   "cost": 10,
+   "default": 1,
+   "desc": "Wie viel die Regionen selbst entscheiden.",
+   "levels": [
+    {
+     "name": "Zentralstaat",
+     "pos": 0.3,
+     "effects": {
+      "spend": -0.2,
+      "tfp": 0.01,
+      "approval": -0.5
+     }
+    },
+    {
+     "name": "Gemischt",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Stark föderal",
+     "pos": -0.1,
+     "effects": {
+      "spend": 0.3,
+      "tfp": -0.01,
+      "approval": 0.5
+     }
+    }
+   ]
+  }
+ ]
+}

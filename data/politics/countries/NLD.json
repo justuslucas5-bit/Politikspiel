@@ -1,0 +1,139 @@
+{
+ "id": "NLD",
+ "government_type": "parliamentary",
+ "electoral_system": "proportional",
+ "threshold": 0.67,
+ "seat_power": 1.0,
+ "term_years": 4,
+ "next_election": [
+  2028,
+  3
+ ],
+ "names": "nl",
+ "parties": [
+  {
+   "id": "RP",
+   "family": "right_pop",
+   "name": "Freiheitspartei",
+   "seats": 37,
+   "poll": 24,
+   "econ": 0.15,
+   "social": 0.85,
+   "color": "3bb3e0",
+   "fragmented": false
+  },
+  {
+   "id": "GL",
+   "family": "socdem",
+   "name": "Grün-Links",
+   "seats": 25,
+   "poll": 16,
+   "econ": -0.5,
+   "social": -0.6,
+   "color": "e3342f",
+   "fragmented": false
+  },
+  {
+   "id": "LIB",
+   "family": "liberal",
+   "name": "Volkspartei für Freiheit",
+   "seats": 24,
+   "poll": 15,
+   "econ": 0.6,
+   "social": -0.35,
+   "color": "f5d000",
+   "fragmented": false
+  },
+  {
+   "id": "NSC",
+   "family": "christdem",
+   "name": "Neuer Sozialvertrag",
+   "seats": 20,
+   "poll": 4,
+   "econ": 0.3,
+   "social": 0.35,
+   "color": "8ea3b8",
+   "fragmented": false
+  },
+  {
+   "id": "D",
+   "family": "liberal",
+   "name": "Demokraten",
+   "seats": 9,
+   "poll": 6,
+   "econ": 0.2,
+   "social": -0.7,
+   "color": "b09500",
+   "fragmented": false
+  },
+  {
+   "id": "BB",
+   "family": "agrarian",
+   "name": "Bürger-Bauern-Bewegung",
+   "seats": 7,
+   "poll": 4,
+   "econ": 0.2,
+   "social": 0.55,
+   "color": "2e8b57",
+   "fragmented": false
+  },
+  {
+   "id": "CD",
+   "family": "christdem",
+   "name": "Christdemokraten",
+   "seats": 5,
+   "poll": 11,
+   "econ": 0.3,
+   "social": 0.35,
+   "color": "667584",
+   "fragmented": false
+  },
+  {
+   "id": "LI",
+   "family": "left",
+   "name": "Sozialisten",
+   "seats": 5,
+   "poll": 5,
+   "econ": -0.8,
+   "social": -0.5,
+   "color": "b5123b",
+   "fragmented": false
+  },
+  {
+   "id": "SO",
+   "family": "regional",
+   "name": "Sonstige",
+   "seats": 18,
+   "poll": 15,
+   "econ": -0.1,
+   "social": 0.0,
+   "color": "c0a060",
+   "fragmented": true
+  }
+ ],
+ "government": [
+  "RP",
+  "LIB",
+  "NSC",
+  "BB"
+ ],
+ "head_party": "RP",
+ "support": [],
+ "isolated": [],
+ "laws": {
+  "min_wage": 3,
+  "health_system": 1,
+  "tuition": 1,
+  "cannabis": 1,
+  "nuclear": 2,
+  "coal_exit": 1,
+  "speed_limit": 2,
+  "conscription": 0,
+  "gun_law": 0,
+  "abortion": 2,
+  "federalism": 0,
+  "referendums": 0,
+  "immigration": 1,
+  "civil_service": 0
+ }
+}

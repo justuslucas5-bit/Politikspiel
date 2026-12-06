@@ -1,0 +1,122 @@
+{
+ "id": "DEU",
+ "government_type": "parliamentary",
+ "electoral_system": "proportional",
+ "threshold": 5.0,
+ "seat_power": 1.0,
+ "term_years": 4,
+ "next_election": [
+  2025,
+  2
+ ],
+ "names": "de",
+ "parties": [
+  {
+   "id": "SD",
+   "family": "socdem",
+   "name": "Sozialdemokraten",
+   "seats": 206,
+   "poll": 16,
+   "econ": -0.45,
+   "social": -0.2,
+   "color": "e3342f",
+   "fragmented": false
+  },
+  {
+   "id": "CD",
+   "family": "christdem",
+   "name": "Christliche Union",
+   "seats": 197,
+   "poll": 31,
+   "econ": 0.3,
+   "social": 0.35,
+   "color": "8ea3b8",
+   "fragmented": false
+  },
+  {
+   "id": "GR",
+   "family": "green",
+   "name": "Grüne",
+   "seats": 118,
+   "poll": 13,
+   "econ": -0.45,
+   "social": -0.8,
+   "color": "3fa34d",
+   "fragmented": false
+  },
+  {
+   "id": "LIB",
+   "family": "liberal",
+   "name": "Liberale",
+   "seats": 92,
+   "poll": 4,
+   "econ": 0.6,
+   "social": -0.35,
+   "color": "f5d000",
+   "fragmented": false
+  },
+  {
+   "id": "RP",
+   "family": "right_pop",
+   "name": "Rechtspopulisten",
+   "seats": 83,
+   "poll": 20,
+   "econ": 0.15,
+   "social": 0.85,
+   "color": "3bb3e0",
+   "fragmented": false
+  },
+  {
+   "id": "LI",
+   "family": "left",
+   "name": "Linke",
+   "seats": 39,
+   "poll": 4,
+   "econ": -0.8,
+   "social": -0.5,
+   "color": "b5123b",
+   "fragmented": false
+  },
+  {
+   "id": "LK",
+   "family": "left_pop",
+   "name": "Linkskonservative",
+   "seats": 0,
+   "poll": 5,
+   "econ": -0.55,
+   "social": 0.4,
+   "color": "8e44ad",
+   "fragmented": false
+  },
+  {
+   "id": "REG",
+   "family": "regional",
+   "name": "Regionale Minderheit",
+   "seats": 1,
+   "poll": 1,
+   "econ": -0.1,
+   "social": 0.0,
+   "color": "c0a060",
+   "fragmented": false
+  }
+ ],
+ "government": [
+  "SD",
+  "GR"
+ ],
+ "head_party": "SD",
+ "support": [],
+ "isolated": [
+  "RP"
+ ],
+ "laws": {
+  "cannabis": 1,
+  "nuclear": 0,
+  "speed_limit": 0,
+  "same_sex_marriage": 2,
+  "federalism": 2,
+  "debt_brake": 2,
+  "school_system": 0,
+  "gun_law": 0
+ }
+}

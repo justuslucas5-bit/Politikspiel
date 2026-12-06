@@ -73,6 +73,10 @@ var recent_real_gdp: Array = []    ## letzte 13 Monate reales BIP
 var recent_prices: Array = []      ## letzte 13 Monate Preisniveau
 var flags: Dictionary = {}
 
+# --- Politik ---
+var politics: Dictionary = {}      ## Parteien, Regierung, Gesetze, Kabinett, Kapital (siehe PoliticsSystem)
+var mods: Dictionary = {}          ## Wirkungen von Gesetzen, Ministern und Unruhe auf Wirtschaft und Gruppen
+
 ## Erklärungen für Tooltips: Kennzahl -> Array von [Ursache, Beitrag]. Wird nicht gespeichert.
 var explain: Dictionary = {}
 
@@ -86,7 +90,7 @@ const SAVE_FIELDS: PackedStringArray = [
 	"profits", "disposable_income",
 	"taxes", "budget", "revenue", "spending", "total_revenue", "total_spending", "deficit", "stocks",
 	"sectors", "groups", "approval", "gini", "calib", "history", "recent_real_gdp", "recent_prices",
-	"flags",
+	"flags", "politics", "mods",
 ]
 
 
@@ -105,6 +109,11 @@ func gdp_per_capita() -> float:
 
 func output_gap() -> float:
 	return gdp_real / potential_real - 1.0 if potential_real > 0.0 else 0.0
+
+
+## Wirkung aus der Politik (0, wenn nicht gesetzt)
+func mod(key: String) -> float:
+	return float(mods.get(key, 0.0))
 
 
 func push_history(key: String, value: float, max_len: int = 1200) -> void:

@@ -1,0 +1,120 @@
+{
+ "id": "CHE",
+ "government_type": "konkordanz",
+ "electoral_system": "proportional",
+ "threshold": 0.0,
+ "seat_power": 1.0,
+ "term_years": 4,
+ "next_election": [
+  2027,
+  10
+ ],
+ "names": "de",
+ "parties": [
+  {
+   "id": "VP",
+   "family": "right_pop",
+   "name": "Volkspartei",
+   "seats": 62,
+   "poll": 29,
+   "econ": 0.5,
+   "social": 0.75,
+   "color": "3bb3e0",
+   "fragmented": false
+  },
+  {
+   "id": "SD",
+   "family": "socdem",
+   "name": "Sozialdemokraten",
+   "seats": 41,
+   "poll": 18,
+   "econ": -0.45,
+   "social": -0.2,
+   "color": "e3342f",
+   "fragmented": false
+  },
+  {
+   "id": "LIB",
+   "family": "liberal",
+   "name": "Freisinnige",
+   "seats": 28,
+   "poll": 14,
+   "econ": 0.6,
+   "social": -0.35,
+   "color": "f5d000",
+   "fragmented": false
+  },
+  {
+   "id": "MI",
+   "family": "christdem",
+   "name": "Die Mitte",
+   "seats": 29,
+   "poll": 14,
+   "econ": 0.3,
+   "social": 0.35,
+   "color": "8ea3b8",
+   "fragmented": false
+  },
+  {
+   "id": "GR",
+   "family": "green",
+   "name": "Grüne",
+   "seats": 23,
+   "poll": 9,
+   "econ": -0.45,
+   "social": -0.8,
+   "color": "3fa34d",
+   "fragmented": false
+  },
+  {
+   "id": "GLP",
+   "family": "liberal",
+   "name": "Grünliberale",
+   "seats": 10,
+   "poll": 7,
+   "econ": 0.3,
+   "social": -0.6,
+   "color": "b09500",
+   "fragmented": false
+  },
+  {
+   "id": "SO",
+   "family": "regional",
+   "name": "Sonstige",
+   "seats": 7,
+   "poll": 9,
+   "econ": -0.1,
+   "social": 0.0,
+   "color": "c0a060",
+   "fragmented": true
+  }
+ ],
+ "government": [
+  "VP",
+  "SD",
+  "LIB",
+  "MI"
+ ],
+ "head_party": "VP",
+ "support": [],
+ "isolated": [],
+ "laws": {
+  "min_wage": 0,
+  "dismissal": 0,
+  "unions": 0,
+  "retirement_age": 1,
+  "tuition": 1,
+  "nuclear": 1,
+  "coal_exit": 2,
+  "speed_limit": 2,
+  "conscription": 2,
+  "gun_law": 2,
+  "abortion": 2,
+  "federalism": 2,
+  "referendums": 2,
+  "debt_brake": 2,
+  "civil_service": 0,
+  "state_companies": 1,
+  "health_system": 1
+ }
+}

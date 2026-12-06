@@ -1,0 +1,124 @@
+{
+ "id": "CZE",
+ "government_type": "parliamentary",
+ "electoral_system": "proportional",
+ "threshold": 5.0,
+ "seat_power": 1.0,
+ "term_years": 4,
+ "next_election": [
+  2025,
+  10
+ ],
+ "names": "cs",
+ "parties": [
+  {
+   "id": "ANO",
+   "family": "centre",
+   "name": "Bewegung der Unzufriedenen",
+   "seats": 72,
+   "poll": 34,
+   "econ": 0.0,
+   "social": 0.45,
+   "color": "f08c00",
+   "fragmented": false
+  },
+  {
+   "id": "KON",
+   "family": "conservative",
+   "name": "Bürgerbündnis",
+   "seats": 71,
+   "poll": 20,
+   "econ": 0.5,
+   "social": 0.5,
+   "color": "2f6fd6",
+   "fragmented": false
+  },
+  {
+   "id": "BM",
+   "family": "centre",
+   "name": "Bürgermeister",
+   "seats": 33,
+   "poll": 10,
+   "econ": 0.15,
+   "social": -0.1,
+   "color": "ac6400",
+   "fragmented": false
+  },
+  {
+   "id": "PI",
+   "family": "liberal",
+   "name": "Piraten",
+   "seats": 4,
+   "poll": 8,
+   "econ": -0.1,
+   "social": -0.6,
+   "color": "f5d000",
+   "fragmented": false
+  },
+  {
+   "id": "RP",
+   "family": "right_pop",
+   "name": "Freiheit und direkte Demokratie",
+   "seats": 20,
+   "poll": 7,
+   "econ": 0.15,
+   "social": 0.85,
+   "color": "3bb3e0",
+   "fragmented": false
+  },
+  {
+   "id": "LI",
+   "family": "left_pop",
+   "name": "Genug!",
+   "seats": 0,
+   "poll": 5,
+   "econ": -0.55,
+   "social": 0.4,
+   "color": "8e44ad",
+   "fragmented": false
+  },
+  {
+   "id": "MO",
+   "family": "right_pop",
+   "name": "Autofahrer",
+   "seats": 0,
+   "poll": 4,
+   "econ": 0.6,
+   "social": 0.5,
+   "color": "2a80a1",
+   "fragmented": false
+  },
+  {
+   "id": "SO",
+   "family": "regional",
+   "name": "Sonstige",
+   "seats": 0,
+   "poll": 12,
+   "econ": -0.1,
+   "social": 0.0,
+   "color": "c0a060",
+   "fragmented": true
+  }
+ ],
+ "government": [
+  "KON",
+  "BM"
+ ],
+ "head_party": "KON",
+ "support": [],
+ "isolated": [],
+ "laws": {
+  "min_wage": 1,
+  "retirement_age": 1,
+  "health_system": 2,
+  "cannabis": 1,
+  "nuclear": 2,
+  "conscription": 0,
+  "gun_law": 2,
+  "same_sex_marriage": 1,
+  "abortion": 2,
+  "federalism": 0,
+  "referendums": 0,
+  "civil_service": 1
+ }
+}

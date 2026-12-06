@@ -1,0 +1,117 @@
+{
+ "id": "GBR",
+ "government_type": "westminster",
+ "electoral_system": "majoritarian",
+ "threshold": 0.0,
+ "seat_power": 2.2,
+ "term_years": 5,
+ "next_election": [
+  2029,
+  7
+ ],
+ "names": "en",
+ "parties": [
+  {
+   "id": "SD",
+   "family": "socdem",
+   "name": "Arbeiterpartei",
+   "seats": 411,
+   "poll": 27,
+   "econ": -0.45,
+   "social": -0.2,
+   "color": "e3342f",
+   "fragmented": false
+  },
+  {
+   "id": "KON",
+   "family": "conservative",
+   "name": "Konservative",
+   "seats": 121,
+   "poll": 23,
+   "econ": 0.5,
+   "social": 0.5,
+   "color": "2f6fd6",
+   "fragmented": false
+  },
+  {
+   "id": "LIB",
+   "family": "liberal",
+   "name": "Liberaldemokraten",
+   "seats": 72,
+   "poll": 13,
+   "econ": -0.1,
+   "social": -0.4,
+   "color": "f5d000",
+   "fragmented": false
+  },
+  {
+   "id": "RP",
+   "family": "right_pop",
+   "name": "Reformpartei",
+   "seats": 5,
+   "poll": 24,
+   "econ": 0.15,
+   "social": 0.85,
+   "color": "3bb3e0",
+   "fragmented": false
+  },
+  {
+   "id": "GR",
+   "family": "green",
+   "name": "Grüne",
+   "seats": 4,
+   "poll": 9,
+   "econ": -0.45,
+   "social": -0.8,
+   "color": "3fa34d",
+   "fragmented": false
+  },
+  {
+   "id": "REG",
+   "family": "regional",
+   "name": "Schottische Nationalisten",
+   "seats": 19,
+   "poll": 4,
+   "econ": -0.3,
+   "social": -0.2,
+   "color": "c0a060",
+   "fragmented": false
+  },
+  {
+   "id": "NI",
+   "family": "regional",
+   "name": "Nordirische Parteien",
+   "seats": 18,
+   "poll": 1.5,
+   "econ": -0.1,
+   "social": 0.0,
+   "color": "8a7345",
+   "fragmented": false
+  }
+ ],
+ "government": [
+  "SD"
+ ],
+ "head_party": "SD",
+ "support": [],
+ "isolated": [],
+ "laws": {
+  "dismissal": 0,
+  "unions": 0,
+  "retirement_age": 1,
+  "health_system": 2,
+  "tuition": 2,
+  "school_system": 2,
+  "coal_exit": 2,
+  "nuclear": 2,
+  "speed_limit": 2,
+  "conscription": 0,
+  "gun_law": 0,
+  "state_companies": 0,
+  "civil_service": 1,
+  "abortion": 2,
+  "surveillance": 2,
+  "short_time": 0,
+  "debt_brake": 1
+ }
+}

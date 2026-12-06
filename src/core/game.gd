@@ -28,7 +28,7 @@ var state: GameState:
 
 
 func new_game() -> void:
-	_set_sim(Simulation.new_game(defs, ""))
+	_set_sim(Simulation.new_game(defs, "", randi_range(1, 1 << 30)))
 	paused = true
 	EventBus.game_started.emit()
 
@@ -95,6 +95,9 @@ func _set_sim(s: Simulation) -> void:
 	sim.month_passed.connect(_on_month)
 	sim.sim_event.connect(_on_sim_event)
 	sim.command_rejected.connect(func(t: String): EventBus.notification.emit("", t, 1))
+	sim.government_changed.connect(func(id: String, t: String):
+		set_paused(true)
+		EventBus.government_changed.emit(id, t))
 
 
 func _on_month(d: GameDate) -> void:

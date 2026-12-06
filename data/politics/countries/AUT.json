@@ -1,0 +1,102 @@
+{
+ "id": "AUT",
+ "government_type": "parliamentary",
+ "electoral_system": "proportional",
+ "threshold": 4.0,
+ "seat_power": 1.0,
+ "term_years": 5,
+ "next_election": [
+  2029,
+  9
+ ],
+ "names": "de",
+ "parties": [
+  {
+   "id": "RP",
+   "family": "right_pop",
+   "name": "Freiheitliche",
+   "seats": 57,
+   "poll": 35,
+   "econ": 0.15,
+   "social": 0.85,
+   "color": "3bb3e0",
+   "fragmented": false
+  },
+  {
+   "id": "VP",
+   "family": "christdem",
+   "name": "Volkspartei",
+   "seats": 51,
+   "poll": 21,
+   "econ": 0.3,
+   "social": 0.35,
+   "color": "8ea3b8",
+   "fragmented": false
+  },
+  {
+   "id": "SD",
+   "family": "socdem",
+   "name": "Sozialdemokraten",
+   "seats": 41,
+   "poll": 19,
+   "econ": -0.45,
+   "social": -0.2,
+   "color": "e3342f",
+   "fragmented": false
+  },
+  {
+   "id": "NEO",
+   "family": "liberal",
+   "name": "Neue Liberale",
+   "seats": 18,
+   "poll": 9,
+   "econ": 0.6,
+   "social": -0.35,
+   "color": "f5d000",
+   "fragmented": false
+  },
+  {
+   "id": "GR",
+   "family": "green",
+   "name": "Grüne",
+   "seats": 16,
+   "poll": 9,
+   "econ": -0.45,
+   "social": -0.8,
+   "color": "3fa34d",
+   "fragmented": false
+  },
+  {
+   "id": "SO",
+   "family": "regional",
+   "name": "Sonstige",
+   "seats": 0,
+   "poll": 7,
+   "econ": -0.1,
+   "social": 0.0,
+   "color": "c0a060",
+   "fragmented": true
+  }
+ ],
+ "government": [
+  "VP",
+  "SD",
+  "NEO"
+ ],
+ "head_party": "VP",
+ "support": [],
+ "isolated": [
+  "RP"
+ ],
+ "laws": {
+  "min_wage": 0,
+  "retirement_age": 1,
+  "health_system": 2,
+  "nuclear": 0,
+  "coal_exit": 2,
+  "conscription": 2,
+  "gun_law": 1,
+  "federalism": 2,
+  "debt_brake": 1
+ }
+}

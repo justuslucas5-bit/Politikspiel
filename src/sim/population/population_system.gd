@@ -108,7 +108,8 @@ func _income_sources(c: CountryState) -> Dictionary:
 ## Bewertung der Themen von -1 (sehr schlecht) bis +1 (sehr gut).
 func _issue_scores(c: CountryState) -> Dictionary:
 	var bt: Dictionary = c.calib["base_taxes"]
-	return {
+	var law_issues: Dictionary = c.mods.get("issues", {})
+	var scores := {
 		"prices": clampf(-(c.inflation - 2.0) / 6.0, -1.0, 0.3),
 		"jobs": clampf(-(c.unemployment - 5.0) / 8.0, -1.0, 0.4),
 		"income_tax": clampf(-(c.taxes["income"] - bt["income"]) * 5.0 - (c.taxes["social"] - bt["social"]) * 4.0, -1.0, 1.0),
@@ -122,6 +123,11 @@ func _issue_scores(c: CountryState) -> Dictionary:
 		"debt": clampf(-(c.debt_ratio() - 0.9), -1.0, 0.5),
 		"growth": clampf(c.growth / 3.0, -1.0, 1.0),
 	}
+	# Gesetze und Minister verschieben einzelne Themen (z. B. Sicherheit, Gesundheit)
+	for issue in law_issues:
+		if scores.has(issue):
+			scores[issue] = clampf(float(scores[issue]) + float(law_issues[issue]), -1.0, 1.0)
+	return scores
 
 
 func _target_satisfaction(c: CountryState, gid: String, issues: Dictionary, income_idx: float) -> Dictionary:
@@ -142,6 +148,11 @@ func _target_satisfaction(c: CountryState, gid: String, issues: Dictionary, inco
 		var points := clampf((income_idx - 1.0) * 5.0, -1.0, 1.0) * 10.0
 		value += points
 		parts.append([defs.issues["income"], points])
+	# Gesetze wirken direkt auf einzelne Gruppen
+	var law_points := float(c.mods.get("groups", {}).get(gid, 0.0)) + c.mod("approval")
+	if absf(law_points) > 0.05:
+		value += law_points
+		parts.append(["Gesetze und Reformen", law_points])
 	parts.sort_custom(func(a, b): return absf(a[1]) > absf(b[1]))
 	return {"value": clampf(value, 0.0, 100.0), "parts": parts}
 

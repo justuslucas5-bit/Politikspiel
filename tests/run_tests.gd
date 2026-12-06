@@ -11,6 +11,12 @@ var passed := 0
 
 func _initialize() -> void:
 	var only := OS.get_environment("TEST_FILTER")
+	# Zuerst: lässt sich jedes Skript übersetzen? Sonst laufen Tests mit halbem Code "grün".
+	for path in _scripts("res://src"):
+		var s: Script = load(path)
+		if s == null or not s.can_instantiate():
+			failures += 1
+			print("  FEHLER Skript lässt sich nicht übersetzen: %s" % path)
 	for dir_path in DIRS:
 		var dir := DirAccess.open(dir_path)
 		if dir == null:
@@ -40,3 +46,17 @@ func _initialize() -> void:
 					print("  FEHLER %s.%s: %s" % [file.get_basename(), name, why])
 	print("\n%d bestanden, %d fehlgeschlagen" % [passed, failures])
 	quit(1 if failures > 0 else 0)
+
+
+func _scripts(path: String) -> Array:
+	var out := []
+	var dir := DirAccess.open(path)
+	if dir == null:
+		return out
+	for f in dir.get_files():
+		if f.ends_with(".gd"):
+			out.append(path + "/" + f)
+	for d in dir.get_directories():
+		out.append_array(_scripts(path + "/" + d))
+	return out
+

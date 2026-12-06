@@ -8,12 +8,14 @@ signal month_passed(date: GameDate)
 signal sim_event(country_id: String, text: String, level: int)
 signal command_rejected(text: String)
 signal command_applied(cmd: Command)
+signal government_changed(country_id: String, text: String)
 
 var defs: Definitions
 var state: GameState
 var economy: EconomySystem
 var population: PopulationSystem
 var ai: SimpleAI
+var politics: PoliticsSystem
 
 
 func _init(p_defs: Definitions, p_state: GameState) -> void:
@@ -22,10 +24,20 @@ func _init(p_defs: Definitions, p_state: GameState) -> void:
 	economy = EconomySystem.new(defs)
 	population = PopulationSystem.new(defs)
 	ai = SimpleAI.new(defs)
+	politics = PoliticsSystem.new(defs)
+	politics.government_changed.connect(func(id: String, t: String): government_changed.emit(id, t))
+	# Ältere Spielstände ohne Politik nachrüsten
+	if not state.countries.is_empty():
+		var missing := false
+		for c in state.countries.values():
+			if (c as CountryState).politics.is_empty():
+				missing = true
+		if missing:
+			politics.initialize(state, int(state.world.get("rng_seed", 20250101)))
 
 
 ## Neues Spiel ab 1. Januar 2025 mit den Startwerten aus data/.
-static func new_game(p_defs: Definitions, player_country: String = "") -> Simulation:
+static func new_game(p_defs: Definitions, player_country: String = "", seed_value: int = 20250101) -> Simulation:
 	var s := GameState.new()
 	s.date = GameDate.new(2025, 1, 1)
 	s.player_country = player_country
@@ -46,6 +58,7 @@ static func new_game(p_defs: Definitions, player_country: String = "") -> Simula
 	var sim := Simulation.new(p_defs, s)
 	sim.economy.initialize(s)
 	sim.population.initialize(s)
+	sim.politics.initialize(s, seed_value)
 	return sim
 
 
@@ -77,13 +90,16 @@ func advance_days(n: int) -> void:
 		advance_day()
 
 
-## Feste Reihenfolge: Wirtschaft -> Bevölkerung -> KI
+## Feste Reihenfolge: Wirtschaft -> Bevölkerung -> Politik -> KI
 func _monthly() -> void:
 	for c in state.countries.values():
 		(c as CountryState).explain.clear()
 	economy.monthly(state)
 	population.monthly(state)
+	politics.monthly(state)
 	for cmd in ai.monthly(state):
+		issue(cmd)
+	for cmd in politics.ai_commands(state):
 		issue(cmd)
 
 

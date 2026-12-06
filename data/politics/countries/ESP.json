@@ -1,0 +1,93 @@
+{
+ "id": "ESP",
+ "government_type": "parliamentary",
+ "electoral_system": "proportional",
+ "threshold": 3.0,
+ "seat_power": 1.0,
+ "term_years": 4,
+ "next_election": [
+  2027,
+  7
+ ],
+ "names": "es",
+ "parties": [
+  {
+   "id": "KON",
+   "family": "conservative",
+   "name": "Volkspartei",
+   "seats": 137,
+   "poll": 34,
+   "econ": 0.5,
+   "social": 0.5,
+   "color": "2f6fd6",
+   "fragmented": false
+  },
+  {
+   "id": "SD",
+   "family": "socdem",
+   "name": "Sozialdemokraten",
+   "seats": 121,
+   "poll": 29,
+   "econ": -0.45,
+   "social": -0.2,
+   "color": "e3342f",
+   "fragmented": false
+  },
+  {
+   "id": "RP",
+   "family": "right_pop",
+   "name": "Rechtspopulisten",
+   "seats": 33,
+   "poll": 14,
+   "econ": 0.15,
+   "social": 0.85,
+   "color": "3bb3e0",
+   "fragmented": false
+  },
+  {
+   "id": "LI",
+   "family": "left",
+   "name": "Linksbündnis",
+   "seats": 31,
+   "poll": 11,
+   "econ": -0.8,
+   "social": -0.5,
+   "color": "b5123b",
+   "fragmented": false
+  },
+  {
+   "id": "REG",
+   "family": "regional",
+   "name": "Regionalparteien",
+   "seats": 28,
+   "poll": 7,
+   "econ": -0.1,
+   "social": 0.0,
+   "color": "c0a060",
+   "fragmented": false
+  }
+ ],
+ "government": [
+  "SD",
+  "LI"
+ ],
+ "head_party": "SD",
+ "support": [
+  "REG"
+ ],
+ "isolated": [],
+ "laws": {
+  "health_system": 2,
+  "tuition": 1,
+  "cannabis": 1,
+  "nuclear": 0,
+  "coal_exit": 2,
+  "speed_limit": 2,
+  "conscription": 0,
+  "gun_law": 0,
+  "abortion": 2,
+  "federalism": 2,
+  "referendums": 0,
+  "debt_brake": 1
+ }
+}

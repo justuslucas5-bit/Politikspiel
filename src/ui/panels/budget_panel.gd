@@ -7,6 +7,7 @@ var _revenue := {}
 var _sliders := {}
 var _values := {}
 var _interest: Label
+var _law_spend: Label
 var _preview: Label
 var _apply_btn: Button
 
@@ -25,7 +26,7 @@ func _init() -> void:
 	add_section("Einnahmen")
 	var rgrid := add_grid()
 	for row in [["income", "Einkommensteuer"], ["social", "Sozialabgaben"], ["corporate", "Körperschaftsteuer"],
-			["vat", "Mehrwertsteuer"], ["other", "Sonstige Einnahmen"]]:
+			["vat", "Mehrwertsteuer"], ["other", "Sonstige Einnahmen"], ["laws", "Durch Gesetze (z. B. CO2-Preis)"]]:
 		_revenue[row[0]] = add_kpi(rgrid, row[1], "Anteil an den Einnahmen siehe Tooltip")
 
 	add_section("Ausgaben in % des BIP")
@@ -59,6 +60,7 @@ func _init() -> void:
 		_values[item["id"]] = v
 	var igrid := add_grid()
 	_interest = add_kpi(igrid, "Zinsen auf Staatsschulden", "Ergibt sich aus Schuldenstand und Zinsniveau. Nicht direkt einstellbar.")
+	_law_spend = add_kpi(igrid, "Mehrkosten durch Gesetze", "Ausgaben, die durch geänderte Gesetze entstehen (z. B. Grundeinkommen, früheres Rentenalter). Negativ = Einsparung.")
 	_preview = GameTheme.label("", 13, GameTheme.MUTED)
 	_preview.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	content.add_child(_preview)
@@ -85,6 +87,7 @@ func refresh() -> void:
 		_revenue[id].text = Fmt.bn(v)
 		_revenue[id].tooltip_text = "%s der Einnahmen" % Fmt.pct(v / c.total_revenue * 100.0)
 	_interest.text = "%s (%s)" % [Fmt.bn(c.spending.get("interest", 0.0)), Fmt.pct(c.spending.get("interest", 0.0) / c.gdp * 100.0, 2)]
+	_law_spend.text = Fmt.bn(c.spending.get("laws", 0.0))
 	_reset()
 
 

@@ -1,0 +1,33 @@
+{
+ "_info": "Regierungsformen. capital_rate: wie schnell politisches Kapital wächst.",
+ "types": {
+  "parliamentary": {
+   "name": "Parlamentarische Demokratie",
+   "capital_rate": 1.0,
+   "decree": false,
+   "early_election": true,
+   "desc": "Die Regierung braucht eine Mehrheit im Parlament. Koalitionen sind die Regel."
+  },
+  "semi_presidential": {
+   "name": "Semipräsidentielles System",
+   "capital_rate": 1.1,
+   "decree": true,
+   "early_election": true,
+   "desc": "Ein starker Präsident ernennt die Regierung. Gesetze können notfalls ohne Abstimmung durchgesetzt werden, das kostet aber Zustimmung."
+  },
+  "westminster": {
+   "name": "Westminster-System",
+   "capital_rate": 1.2,
+   "decree": false,
+   "early_election": true,
+   "desc": "Mehrheitswahlrecht: Die stärkste Partei bekommt meist eine klare Mehrheit und regiert allein."
+  },
+  "konkordanz": {
+   "name": "Konkordanzdemokratie",
+   "capital_rate": 0.8,
+   "decree": false,
+   "early_election": false,
+   "desc": "Alle großen Parteien regieren gemeinsam. Wahlen ändern die Regierung kaum, Reformen brauchen Geduld."
+  }
+ }
+}

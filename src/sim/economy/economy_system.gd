@@ -197,12 +197,16 @@ func _step_country(state: GameState, c: CountryState, partner_idx: float, p_worl
 	var edu := clampf(c.stocks["education"] - 1.0, -0.5, 1.0)
 	var res := clampf(c.stocks["research"] - 1.0, -0.5, 1.5)
 	var infra := clampf(c.stocks["infrastructure"] - 1.0, -0.5, 1.0)
-	var g_tfp: float = k["trend_tfp"] + 0.006 * edu + 0.008 * res + 0.004 * infra
+	var g_tfp: float = k["trend_tfp"] + 0.006 * edu + 0.008 * res + 0.004 * infra + c.mod("tfp") / 100.0
 	c.tfp *= pow(1.0 + g_tfp, DT)
-	c.population *= pow(1.0 + c.population_growth / 100.0, DT)
+	c.population *= pow(1.0 + (c.population_growth + c.mod("pop_growth")) / 100.0, DT)
+	# Gesetze verschieben die strukturelle Arbeitslosigkeit langsam
+	var u_nat_target := float(k.get("u0", c.natural_unemployment)) + c.mod("nat_unemp")
+	c.natural_unemployment += (u_nat_target - c.natural_unemployment) * 0.04
 	c.capital += (c.investment / c.price_level - DEPRECIATION * c.capital) * DT
 	var health_factor := 1.0 + 0.04 * clampf(c.stocks["health"] - 1.0, -0.5, 1.0)
-	c.potential_real = c.tfp * pow(c.capital, ALPHA) * pow(_labor(c), 1.0 - ALPHA) * health_factor
+	c.potential_real = c.tfp * pow(c.capital, ALPHA) * pow(_labor(c), 1.0 - ALPHA) * health_factor \
+		* (1.0 - c.mod("strike"))
 
 	# 3) Zinsen
 	c.policy_rate = state.world["central_banks"][_area_of(c)]["rate"]
@@ -220,7 +224,7 @@ func _step_country(state: GameState, c: CountryState, partner_idx: float, p_worl
 	var ypot_n := c.potential_real * c.price_level
 	var parts := _spending_parts(c, ypot_n)
 	var export_market := partner_idx * ypot_n / float(k["y0"])
-	var x := float(k["x0"]) * export_market * pow(p_world / c.price_level, 0.5)
+	var x := float(k["x0"]) * export_market * pow(p_world / c.price_level, 0.5) * (1.0 + c.mod("trade") / 100.0)
 	var rate_effect := exp(-0.01 * (real_rate - k["r_real0"]))
 	var conf_c := 1.0 + 0.5 * (c.confidence - 1.0)
 	var y := c.gdp
@@ -230,7 +234,7 @@ func _step_country(state: GameState, c: CountryState, partner_idx: float, p_worl
 	var imp := 0.0
 	for i in 10:
 		flows = _income_flows(c, y, parts)
-		cons = float(k["c_rate"]) * flows["disposable"] * conf_c * rate_effect
+		cons = float(k["c_rate"]) * flows["disposable"] * conf_c * rate_effect * (1.0 + c.mod("consume") / 100.0)
 		inv = c.investment_share * y
 		imp = float(k["m_share"]) * (cons + inv + parts["purchases"]) * pow(c.price_level / p_world, 0.3)
 		var y_new: float = cons + inv + parts["purchases"] + x - imp \
@@ -260,16 +264,19 @@ func _step_country(state: GameState, c: CountryState, partner_idx: float, p_worl
 	var f_tax := pow((1.0 - t_corp) / (1.0 - t_corp0), 1.2)
 	var f_rate := exp(-0.04 * (real_rate - k["r_real0"]))
 	var f_conf := clampf(1.0 + 1.0 * (c.confidence - 1.0), 0.6, 1.3)
-	var inv_target := INVESTMENT_SHARE * f_tax * f_rate * f_conf
+	var f_law := 1.0 + c.mod("invest") / 100.0
+	var inv_target := INVESTMENT_SHARE * f_tax * f_rate * f_conf * f_law
 	c.investment_share += (inv_target - c.investment_share) * 0.08
 	ex["investment"] = [
 		["Körperschaftsteuer", (f_tax - 1.0) * 100.0],
 		["Zinsniveau", (f_rate - 1.0) * 100.0],
 		["Wirtschaftsvertrauen", (f_conf - 1.0) * 100.0],
+		["Gesetze", (f_law - 1.0) * 100.0],
 	]
 
 	# 7) Arbeitsmarkt (Okun-Gesetz): Unterauslastung kostet Arbeitsplätze
-	var u_target := clampf(c.natural_unemployment - 0.45 * gap * 100.0, 1.0, 45.0)
+	var okun := 0.45 * maxf(0.2, 1.0 + c.mod("okun"))
+	var u_target := clampf(c.natural_unemployment - okun * gap * 100.0, 1.0, 45.0)
 	c.unemployment += (u_target - c.unemployment) * 0.2
 	ex["unemployment"] = [
 		["Strukturelle Arbeitslosigkeit", c.natural_unemployment],
@@ -277,7 +284,7 @@ func _step_country(state: GameState, c: CountryState, partner_idx: float, p_worl
 	]
 
 	# 8) Inflation (Phillips-Kurve): Erwartungen + Auslastung
-	var pi_star := c.expected_inflation + 0.3 * gap * 100.0
+	var pi_star := c.expected_inflation + 0.3 * gap * 100.0 + c.mod("inflation")
 	c.underlying_inflation += (pi_star - c.underlying_inflation) * 0.12
 	c.expected_inflation += (0.75 * INFLATION_TARGET + 0.25 * c.inflation - c.expected_inflation) * 0.05
 	_push_recent(c.recent_prices, c.price_level)
@@ -305,7 +312,8 @@ func _step_country(state: GameState, c: CountryState, partner_idx: float, p_worl
 	]
 
 	# 10) Vertrauen
-	var conf_target := 1.0 + 0.5 * gap - 0.02 * maxf(0.0, c.inflation - 4.0) - 0.3 * maxf(0.0, c.debt_ratio() - 1.3)
+	var conf_target := 1.0 + 0.5 * gap - 0.02 * maxf(0.0, c.inflation - 4.0) - 0.3 * maxf(0.0, c.debt_ratio() - 1.3) \
+		+ c.mod("confidence")
 	c.confidence = clampf(c.confidence + (conf_target - c.confidence) * 0.1, 0.7, 1.2)
 
 	_update_sectors(c)
@@ -319,12 +327,12 @@ func _step_country(state: GameState, c: CountryState, partner_idx: float, p_worl
 # ---------------------------------------------------------------------------
 
 func _labor(c: CountryState) -> float:
-	return c.population * LABOR_FORCE_SHARE * (1.0 - c.natural_unemployment / 100.0)
+	return c.population * LABOR_FORCE_SHARE * (1.0 - c.natural_unemployment / 100.0) * (1.0 + c.mod("labor") / 100.0)
 
 
 func _bond_yield(c: CountryState, deficit_pct: float) -> float:
 	var risk := 2.0 * pow(maxf(0.0, c.debt_ratio() - 0.9), 1.5) + 0.1 * clampf(deficit_pct - 3.0, 0.0, 10.0)
-	risk = minf(risk, 6.0)
+	risk = maxf(0.0, minf(risk, 6.0) + c.mod("risk"))
 	return c.policy_rate + TERM_PREMIUM + risk
 
 
@@ -345,6 +353,10 @@ func _spending_parts(c: CountryState, ypot_n: float) -> Dictionary:
 	items["social"] = social
 	items["pensions"] = pensions
 	items["development_aid"] = aid
+	# Zusatzkosten durch Gesetze (z. B. Grundeinkommen), wirken wie Staatsausgaben
+	var law_cost := c.mod("spend") / 100.0 * ypot_n
+	items["laws"] = law_cost
+	purchases += law_cost
 	return {"purchases": purchases, "social": social, "pensions": pensions, "aid": aid, "items": items}
 
 
@@ -384,6 +396,7 @@ func _update_budget(c: CountryState, parts: Dictionary, flows: Dictionary, vat: 
 		"corporate": flows["corporate_tax"],
 		"vat": vat,
 		"other": float(c.calib["other_revenue_share"]) * c.gdp * admin,
+		"laws": c.mod("revenue") / 100.0 * c.gdp,
 	}
 	c.spending = (parts["items"] as Dictionary).duplicate()
 	c.spending["interest"] = interest

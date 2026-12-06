@@ -15,6 +15,12 @@ var budget_index: Dictionary = {}
 var taxes: Array = []
 var tax_index: Dictionary = {}
 var map: Dictionary = {}             ## Inhalt von provinces.json
+var laws: Array = []                 ## Gesetze (data/politics/laws.json)
+var law_index: Dictionary = {}
+var families: Dictionary = {}        ## Parteifamilien
+var government_types: Dictionary = {}
+var politics: Dictionary = {}        ## Land-ID -> Startwerte Politik (Parteien, Regierung, Gesetze)
+var names: Dictionary = {}           ## Sprache -> {first, last}
 
 
 static func load_all() -> Definitions:
@@ -41,6 +47,14 @@ static func load_all() -> Definitions:
 	for tax in d.taxes:
 		d.tax_index[tax["id"]] = tax
 	d.map = load_json(DATA_DIR + "/map/provinces.json")
+	d.laws = load_json(DATA_DIR + "/politics/laws.json")["laws"]
+	for law in d.laws:
+		d.law_index[law["id"]] = law
+	d.families = load_json(DATA_DIR + "/politics/families.json")["families"]
+	d.government_types = load_json(DATA_DIR + "/politics/government_types.json")["types"]
+	d.names = load_json(DATA_DIR + "/politics/names.json")["names"]
+	for id in d.countries:
+		d.politics[id] = load_json(DATA_DIR + "/politics/countries/" + id + ".json")
 	return d
 
 

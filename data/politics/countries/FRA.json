@@ -1,0 +1,115 @@
+{
+ "id": "FRA",
+ "government_type": "semi_presidential",
+ "electoral_system": "majoritarian",
+ "threshold": 0.0,
+ "seat_power": 1.6,
+ "term_years": 5,
+ "next_election": [
+  2029,
+  6
+ ],
+ "names": "fr",
+ "parties": [
+  {
+   "id": "LI",
+   "family": "left",
+   "name": "Unbeugsame Linke",
+   "seats": 72,
+   "poll": 11,
+   "econ": -0.8,
+   "social": -0.5,
+   "color": "b5123b",
+   "fragmented": false
+  },
+  {
+   "id": "SD",
+   "family": "socdem",
+   "name": "Sozialdemokraten",
+   "seats": 66,
+   "poll": 9,
+   "econ": -0.45,
+   "social": -0.2,
+   "color": "e3342f",
+   "fragmented": false
+  },
+  {
+   "id": "GR",
+   "family": "green",
+   "name": "Grüne",
+   "seats": 38,
+   "poll": 6,
+   "econ": -0.45,
+   "social": -0.8,
+   "color": "3fa34d",
+   "fragmented": false
+  },
+  {
+   "id": "Z",
+   "family": "centre",
+   "name": "Republikanische Mitte",
+   "seats": 163,
+   "poll": 19,
+   "econ": 0.15,
+   "social": -0.1,
+   "color": "f08c00",
+   "fragmented": false
+  },
+  {
+   "id": "KON",
+   "family": "conservative",
+   "name": "Republikaner",
+   "seats": 47,
+   "poll": 10,
+   "econ": 0.5,
+   "social": 0.5,
+   "color": "2f6fd6",
+   "fragmented": false
+  },
+  {
+   "id": "RP",
+   "family": "right_pop",
+   "name": "Nationale Sammlung",
+   "seats": 142,
+   "poll": 33,
+   "econ": 0.15,
+   "social": 0.85,
+   "color": "3bb3e0",
+   "fragmented": false
+  },
+  {
+   "id": "REG",
+   "family": "regional",
+   "name": "Sonstige",
+   "seats": 49,
+   "poll": 12,
+   "econ": -0.1,
+   "social": 0.0,
+   "color": "c0a060",
+   "fragmented": true
+  }
+ ],
+ "government": [
+  "Z",
+  "KON"
+ ],
+ "head_party": "Z",
+ "support": [],
+ "isolated": [
+  "RP"
+ ],
+ "laws": {
+  "work_hours": 2,
+  "dismissal": 2,
+  "retirement_age": 1,
+  "health_system": 2,
+  "nuclear": 2,
+  "coal_exit": 2,
+  "school_system": 2,
+  "federalism": 0,
+  "transaction_tax": 1,
+  "abortion": 2,
+  "gun_law": 0,
+  "debt_brake": 0
+ }
+}

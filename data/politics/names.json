@@ -1,0 +1,275 @@
+{
+ "_info": "Namen für Minister je Sprache.",
+ "names": {
+  "de": {
+   "first": [
+    "Anna",
+    "Thomas",
+    "Julia",
+    "Michael",
+    "Katrin",
+    "Stefan",
+    "Sabine",
+    "Markus",
+    "Claudia",
+    "Jan",
+    "Lena",
+    "Tobias"
+   ],
+   "last": [
+    "Becker",
+    "Hofmann",
+    "Wagner",
+    "Schulz",
+    "Krüger",
+    "Lehmann",
+    "Brandt",
+    "Vogel",
+    "Keller",
+    "Roth",
+    "Seidel",
+    "Arnold"
+   ]
+  },
+  "fr": {
+   "first": [
+    "Claire",
+    "Julien",
+    "Sophie",
+    "Nicolas",
+    "Camille",
+    "Antoine",
+    "Élise",
+    "Mathieu",
+    "Hélène",
+    "Olivier",
+    "Léa",
+    "Pierre"
+   ],
+   "last": [
+    "Lefèvre",
+    "Moreau",
+    "Girard",
+    "Roux",
+    "Fournier",
+    "Mercier",
+    "Blanchard",
+    "Faure",
+    "Chevalier",
+    "Garnier",
+    "Rousseau",
+    "Perrin"
+   ]
+  },
+  "en": {
+   "first": [
+    "Emma",
+    "James",
+    "Sarah",
+    "Daniel",
+    "Helen",
+    "Richard",
+    "Laura",
+    "Oliver",
+    "Grace",
+    "Thomas",
+    "Amelia",
+    "Edward"
+   ],
+   "last": [
+    "Clarke",
+    "Turner",
+    "Hughes",
+    "Wright",
+    "Morgan",
+    "Bennett",
+    "Fletcher",
+    "Harris",
+    "Lawson",
+    "Pearce",
+    "Ellis",
+    "Gardner"
+   ]
+  },
+  "it": {
+   "first": [
+    "Giulia",
+    "Marco",
+    "Francesca",
+    "Luca",
+    "Chiara",
+    "Andrea",
+    "Elena",
+    "Matteo",
+    "Sara",
+    "Paolo",
+    "Valentina",
+    "Davide"
+   ],
+   "last": [
+    "Ricci",
+    "Marino",
+    "Greco",
+    "Bruno",
+    "Galli",
+    "Conti",
+    "Mancini",
+    "Lombardi",
+    "Moretti",
+    "Fontana",
+    "Barbieri",
+    "Rinaldi"
+   ]
+  },
+  "es": {
+   "first": [
+    "Lucía",
+    "Javier",
+    "Carmen",
+    "Pablo",
+    "Marta",
+    "Alejandro",
+    "Elena",
+    "Diego",
+    "Laura",
+    "Sergio",
+    "Isabel",
+    "Raúl"
+   ],
+   "last": [
+    "García",
+    "Navarro",
+    "Torres",
+    "Romero",
+    "Ortega",
+    "Delgado",
+    "Castro",
+    "Vargas",
+    "Molina",
+    "Herrera",
+    "Iglesias",
+    "Medina"
+   ]
+  },
+  "pl": {
+   "first": [
+    "Anna",
+    "Piotr",
+    "Katarzyna",
+    "Tomasz",
+    "Magdalena",
+    "Paweł",
+    "Agnieszka",
+    "Marcin",
+    "Joanna",
+    "Krzysztof",
+    "Ewa",
+    "Michał"
+   ],
+   "last": [
+    "Nowak",
+    "Wiśniewski",
+    "Kowalczyk",
+    "Kamiński",
+    "Zieliński",
+    "Szymański",
+    "Woźniak",
+    "Dąbrowski",
+    "Kozłowski",
+    "Jankowski",
+    "Mazur",
+    "Krawczyk"
+   ]
+  },
+  "nl": {
+   "first": [
+    "Sanne",
+    "Pieter",
+    "Femke",
+    "Joost",
+    "Marieke",
+    "Bram",
+    "Lotte",
+    "Ruben",
+    "Eva",
+    "Thijs",
+    "Iris",
+    "Daan"
+   ],
+   "last": [
+    "de Vries",
+    "Jansen",
+    "Bakker",
+    "Visser",
+    "Smit",
+    "Meijer",
+    "Mulder",
+    "de Graaf",
+    "Bos",
+    "Vos",
+    "Peeters",
+    "Maes"
+   ]
+  },
+  "cs": {
+   "first": [
+    "Petra",
+    "Jan",
+    "Lucie",
+    "Tomáš",
+    "Eva",
+    "Martin",
+    "Tereza",
+    "Jakub",
+    "Hana",
+    "Ondřej",
+    "Klára",
+    "Pavel"
+   ],
+   "last": [
+    "Novák",
+    "Svoboda",
+    "Dvořák",
+    "Černý",
+    "Procházka",
+    "Kučera",
+    "Veselý",
+    "Horák",
+    "Němec",
+    "Marek",
+    "Pokorný",
+    "Král"
+   ]
+  },
+  "da": {
+   "first": [
+    "Mette",
+    "Lars",
+    "Sofie",
+    "Anders",
+    "Camilla",
+    "Mads",
+    "Ida",
+    "Rasmus",
+    "Line",
+    "Henrik",
+    "Freja",
+    "Jesper"
+   ],
+   "last": [
+    "Nielsen",
+    "Jensen",
+    "Hansen",
+    "Pedersen",
+    "Andersen",
+    "Christensen",
+    "Larsen",
+    "Sørensen",
+    "Rasmussen",
+    "Jørgensen",
+    "Madsen",
+    "Kristensen"
+   ]
+  }
+ }
+}
