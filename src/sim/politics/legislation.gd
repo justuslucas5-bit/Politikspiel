@@ -24,6 +24,8 @@ var defs: Definitions
 
 ## Reformpaket, das der Spieler gerade zusammenstellt (aus Ministerien-, Haushalts- und Sozialfenster)
 static var draft: Array = []
+## Name des Pakets, wenn es aus einem Vorschlag stammt (sonst aus den Ressorts gebildet)
+static var draft_title: String = ""
 
 
 ## Fügt eine Änderung dem Paket hinzu oder ersetzt eine frühere zur selben Regelung
@@ -32,6 +34,38 @@ static func add_to_draft(item: Dictionary) -> void:
 		if item_key(draft[i]) == item_key(item):
 			draft.remove_at(i)
 	draft.append(item)
+
+
+## Baut die Änderungen eines vorgefertigten Pakets (data/politics/packages.json) aus der heutigen Lage.
+## Was gerade nicht geht (Grenze erreicht, kürzlich geändert), fällt weg und steht in "skipped".
+func template_items(c: CountryState, pkg: Dictionary, state: GameState) -> Dictionary:
+	var items := []
+	var skipped := []
+	for t in pkg["items"]:
+		var it := {}
+		if t.has("tax"):
+			var tid := String(t["tax"])
+			var r := FiscalRules.tax_range(defs, c, tid)
+			var v := clampf(float(c.taxes.get(tid, 0.0)) + float(t["delta"]), r.x, r.y)
+			it = {"type": "tax", "tax": tid, "value": snappedf(v, 0.0001)}
+		elif t.has("social"):
+			var key := String(t["social"])
+			if c.social.is_empty() or not defs.social_lever_index.has(key):
+				continue
+			var r2 := SocialSystem.new(defs).lever_range(c, key)
+			var v2 := clampf(float(c.social["law"][key]) + float(t["delta"]), r2.x, r2.y)
+			it = {"type": "social", "key": key, "value": v2}
+		else:
+			var lid := String(t["law"])
+			if not defs.law_index.has(lid):
+				continue
+			it = {"law": lid, "level": int(c.politics["laws"][lid]) + int(t["dir"])}
+		var err := _validate_item(c, it, state)
+		if err == "":
+			items.append(it)
+		else:
+			skipped.append(err)
+	return {"items": items, "skipped": skipped}
 
 
 func _init(p_defs: Definitions) -> void:

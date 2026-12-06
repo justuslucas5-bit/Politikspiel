@@ -8,6 +8,8 @@ var pause_on_warnings: bool = true
 var ui_scale: float = 1.0
 var music_volume: float = 0.6
 var music_muted: bool = false
+## Empfindlichkeit beim Scrollen (Mausrad, Trackpad) für Karte und Listen. 1 = Godot-Standard.
+var scroll_sensitivity: float = 0.5
 
 
 func _ready() -> void:
@@ -18,6 +20,7 @@ func _ready() -> void:
 		ui_scale = cfg.get_value("ui", "scale", ui_scale)
 		music_volume = cfg.get_value("audio", "music_volume", music_volume)
 		music_muted = cfg.get_value("audio", "music_muted", music_muted)
+		scroll_sensitivity = cfg.get_value("input", "scroll_sensitivity", scroll_sensitivity)
 
 
 func save() -> void:
@@ -27,4 +30,22 @@ func save() -> void:
 	cfg.set_value("ui", "scale", ui_scale)
 	cfg.set_value("audio", "music_volume", music_volume)
 	cfg.set_value("audio", "music_muted", music_muted)
+	cfg.set_value("input", "scroll_sensitivity", scroll_sensitivity)
 	cfg.save(PATH)
+
+
+## Dämpft Scrollen, bevor Karte und Listen das Ereignis bekommen. Gerade Trackpads (Mac) schicken
+## sehr viele, schnelle Scroll-Ereignisse. Karte und Listen lesen den angepassten Wert.
+func _input(event: InputEvent) -> void:
+	if is_equal_approx(scroll_sensitivity, 1.0):
+		return
+	if event is InputEventMouseButton:
+		var mb := event as InputEventMouseButton
+		if mb.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN, MOUSE_BUTTON_WHEEL_LEFT, MOUSE_BUTTON_WHEEL_RIGHT]:
+			mb.factor = (mb.factor if mb.factor > 0.0 else 1.0) * scroll_sensitivity
+	elif event is InputEventPanGesture:
+		var pg := event as InputEventPanGesture
+		pg.delta *= scroll_sensitivity
+	elif event is InputEventMagnifyGesture:
+		var mg := event as InputEventMagnifyGesture
+		mg.factor = pow(mg.factor, scroll_sensitivity)

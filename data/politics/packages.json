@@ -1,0 +1,27 @@
+{
+ "_info": "Vorgefertigte Reformpakete. Sie werden ins Reformpaket geladen und können dort angepasst werden. law+dir: eine Stufe nach oben (+1) oder unten (-1) in der Liste der Stufen. tax+delta: Steuersatz (Anteil, 0.01 = 1 Prozentpunkt). social+delta: Sozialgesetz in seiner Einheit. Was gerade nicht geht (Grenze erreicht, kürzlich geändert), wird übersprungen.",
+ "packages": [
+  {"id": "tax_relief", "name": "Steuerentlastung", "desc": "Weniger Einkommensteuer und Sozialabgaben, Zuschuss für Geringverdiener. Mehr Kaufkraft, aber weniger Einnahmen.",
+   "items": [{"tax": "income", "delta": -0.02}, {"tax": "social", "delta": -0.01}, {"law": "work_credit", "dir": 1}]},
+  {"id": "business_tax", "name": "Unternehmenssteuerreform", "desc": "Niedrigere Körperschaft- und Gewerbesteuer, Sonderabschreibungen und Steuerpause für Gründer. Mehr Investitionen, weniger Einnahmen.",
+   "items": [{"tax": "corporate", "delta": -0.03}, {"tax": "trade", "delta": -0.01}, {"law": "investment_allowance", "dir": 1}, {"law": "startup_tax", "dir": 1}]},
+  {"id": "fair_tax", "name": "Steuergerechtigkeit", "desc": "Höhere Steuern auf Vermögen, Erbschaften und Kapitalerträge, härtere Verfolgung von Steuerhinterziehung. Mehr Einnahmen, Wohlhabende verärgert.",
+   "items": [{"tax": "wealth", "delta": 0.005}, {"tax": "inheritance", "delta": 0.05}, {"tax": "capital_gains", "delta": 0.03}, {"law": "white_collar", "dir": 1}]},
+  {"id": "pension", "name": "Rentenreform", "desc": "Späterer Renteneintritt, Kopplung an die Lebenserwartung, mehr private Vorsorge. Entlastet die Rentenkasse, sehr unbeliebt bei Älteren.",
+   "items": [{"social": "retirement_age", "delta": 1.0}, {"law": "retirement_link", "dir": 1}, {"law": "private_pension", "dir": 1}, {"law": "early_retirement", "dir": -1}]},
+  {"id": "labor_market", "name": "Arbeitsmarktreform", "desc": "Lockerer Kündigungsschutz, kürzeres Arbeitslosengeld, mehr Vermittlung und Weiterbildung. Mehr Beschäftigung auf Dauer, Gewerkschaften protestieren.",
+   "items": [{"law": "dismissal", "dir": -1}, {"social": "ub_months", "delta": -6.0}, {"law": "job_placement", "dir": 1}, {"law": "training_budget", "dir": 1}]},
+  {"id": "family", "name": "Familienpaket", "desc": "Mehr Kindergeld, günstigere Kitas, Kinderbonus und Schulessen für Bedürftige. Teuer, sehr beliebt bei Familien.",
+   "items": [{"social": "child_benefit", "delta": 25.0}, {"law": "daycare_fees", "dir": 1}, {"law": "child_bonus", "dir": 1}, {"law": "school_meals", "dir": 1}]},
+  {"id": "climate", "name": "Klimapaket", "desc": "Höherer CO₂-Preis, Solarpflicht, Klimafonds und Wasserstoff. Weniger Emissionen, höhere Energiepreise und hohe Investitionen.",
+   "items": [{"law": "co2_price", "dir": 1}, {"law": "solar_roofs", "dir": 1}, {"law": "climate_fund", "dir": 1}, {"law": "hydrogen", "dir": 1}]},
+  {"id": "housing", "name": "Wohnungsbauoffensive", "desc": "Schnellere Genehmigungen, mehr Förderung, keine Grunderwerbsteuer beim ersten Kauf, Leerstandsabgabe. Mehr Wohnungen, niedrigere Mieten auf Dauer.",
+   "items": [{"law": "building_permits", "dir": 1}, {"law": "housing_construction_aid", "dir": 1}, {"law": "land_transfer_tax", "dir": -1}, {"law": "vacancy_tax", "dir": 1}]},
+  {"id": "austerity", "name": "Sparpaket", "desc": "Höhere Mehrwertsteuer, niedrigeres Rentenniveau, weniger Subventionen, starker Rechnungshof. Senkt das Defizit, bremst Konsum und Beliebtheit.",
+   "items": [{"tax": "vat", "delta": 0.02}, {"social": "pension_level", "delta": -2.0}, {"law": "subsidies", "dir": -1}, {"law": "audit_court", "dir": 1}]},
+  {"id": "social", "name": "Sozialoffensive", "desc": "Höherer Mindestlohn, höhere Grundsicherung, Mindestrente für alle. Weniger Armut, höhere Kosten für Staat und Betriebe.",
+   "items": [{"law": "min_wage", "dir": 1}, {"social": "basic_rate", "delta": 25.0}, {"law": "min_pension", "dir": 1}]},
+  {"id": "modernize", "name": "Modernisierung und Bürokratieabbau", "desc": "Digitale Verwaltung, weniger Vorschriften, KI-Förderung. Mehr Produktivität, kostet zunächst Geld.",
+   "items": [{"law": "e_government", "dir": 1}, {"law": "bureaucracy", "dir": 1}, {"law": "ai_support", "dir": 1}]}
+ ]
+}

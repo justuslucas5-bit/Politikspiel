@@ -145,6 +145,11 @@ func _issue_scores(c: CountryState) -> Dictionary:
 	for issue in prog_issues:
 		if scores.has(issue):
 			scores[issue] = clampf(float(scores[issue]) + float(prog_issues[issue]), -1.0, 1.0)
+	# Bauprojekte (Kliniken, Schulen, Windparks ...) verschieben einzelne Themen
+	var proj_issues: Dictionary = c.projects.get("mods", {}).get("issues", {})
+	for issue in proj_issues:
+		if scores.has(issue):
+			scores[issue] = clampf(float(scores[issue]) + float(proj_issues[issue]), -1.0, 1.0)
 	# Sozialgesetze (Rentenniveau, Rentenalter, Regelsatz ...) bestimmen die Themen Renten und Soziales
 	var soc_issues: Dictionary = c.soc_mods.get("issues", {})
 	for issue in soc_issues:
@@ -189,6 +194,10 @@ func _target_satisfaction(c: CountryState, gid: String, issues: Dictionary, inco
 	if absf(prog_points) > 0.05:
 		value += prog_points
 		parts.append(["Ausgabenprogramme des Staates", prog_points])
+	var proj_points := float(c.projects.get("mods", {}).get("groups", {}).get(gid, 0.0))
+	if absf(proj_points) > 0.05:
+		value += proj_points
+		parts.append(["Bauprojekte", proj_points])
 	var soc_points := float(c.soc_mods.get("groups", {}).get(gid, 0.0))
 	if absf(soc_points) > 0.05:
 		value += soc_points

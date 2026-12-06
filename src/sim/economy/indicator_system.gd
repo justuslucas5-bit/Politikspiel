@@ -62,7 +62,8 @@ static func update_world(state: GameState) -> void:
 static func energy_rel(state: GameState, c: CountryState) -> float:
 	var t := float(c.taxes.get("energy", 0.0))
 	var t0 := float(c.calib.get("base_taxes", {}).get("energy", t))
-	return float(state.world.get("energy_price", 1.0)) * (1.0 + t) / (1.0 + t0)
+	# eigener Strom aus Bauprojekten (Wind, Sonne, Atom) hängt nicht am Weltmarkt (siehe ProjectSystem)
+	return ProjectSystem.energy_price(float(state.world.get("energy_price", 1.0)), c) * (1.0 + t) / (1.0 + t0)
 
 
 ## Preise des Monats. Gibt den Verbraucherpreisindex zurück (daraus die Inflationsrate).

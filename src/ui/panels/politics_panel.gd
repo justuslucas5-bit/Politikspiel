@@ -35,6 +35,7 @@ var _body: VBoxContainer
 var _law_cat := "Alle"          ## Unterthema innerhalb des Ressorts ("Alle" = alles)
 var _ministry := "labor"        ## ausgewähltes Ressort im Gesetzesfenster
 var _pkg_open := false
+var _pkg_note := ""
 var _sel_law := ""
 var _sel_level := -1
 var _open_ministry := ""
@@ -254,6 +255,7 @@ func _build_parl(c: CountryState) -> void:
 			role += " · isoliert"
 		grid.add_child(GameTheme.label(role, 13, GameTheme.ACCENT if pid in p["government"] else GameTheme.MUTED))
 	_bills_section(c)
+	_templates_section(c)
 
 
 # ---------------------------------------------------------------------------
@@ -592,7 +594,8 @@ func _package_card(c: CountryState) -> Control:
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override("separation", 6)
 	card.add_child(col)
-	col.add_child(GameTheme.heading("Reformpaket (%d Gesetze)" % Legislation.draft.size(), GameTheme.GOLD))
+	var n := Legislation.draft.size()
+	col.add_child(GameTheme.heading("%s (%d %s)" % [_package_title(), n, "Änderung" if n == 1 else "Änderungen"], GameTheme.GOLD))
 	if Legislation.draft.is_empty():
 		return card
 	for it in Legislation.draft.duplicate():
@@ -622,11 +625,15 @@ func _package_card(c: CountryState) -> Control:
 	row2.add_child(info)
 	row2.add_child(GameTheme.button("Verwerfen", func():
 		Legislation.draft.clear()
+		Legislation.draft_title = ""
+		_pkg_note = ""
 		refresh(), "FlatButton"))
 	var err := lg.validate_items(c, Legislation.draft, Game.state)
 	var go := GameTheme.primary("Paket einbringen", func():
 		if Game.issue(IntroduceBillCommand.new(c.id, Legislation.draft.duplicate(true), _package_title())):
 			Legislation.draft.clear()
+			Legislation.draft_title = ""
+			_pkg_note = ""
 			_pkg_open = false
 		refresh())
 	go.disabled = err != "" or float(c.politics["capital"]) < cost
@@ -635,7 +642,46 @@ func _package_card(c: CountryState) -> Control:
 	return card
 
 
+## Fertige Reformpakete: laden die Änderungen ins Reformpaket, dort lässt sich alles anpassen
+func _templates_section(c: CountryState) -> void:
+	_body.add_child(_gap(4))
+	_body.add_child(GameTheme.heading("Reformpakete schnüren"))
+	var intro := GameTheme.label("Mehrere Gesetze, Steuern und Sozialleistungen in einer Abstimmung. Wähle einen Vorschlag als Grundlage, "
+		+ "dann kannst du Teile entfernen oder in den Ministerien, im Haushalt und im Sozialfenster weitere hinzufügen.", 12, GameTheme.MUTED)
+	intro.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_body.add_child(intro)
+	var grid := GridContainer.new()
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", 6)
+	grid.add_theme_constant_override("v_separation", 6)
+	for pkg in Game.defs.packages:
+		var b := GameTheme.button(String(pkg["name"]), func():
+			var res := Legislation.new(Game.defs).template_items(c, pkg, Game.state)
+			Legislation.draft.clear()
+			for it in res["items"]:
+				Legislation.add_to_draft(it)
+			Legislation.draft_title = String(pkg["name"])
+			_pkg_note = ""
+			if not (res["skipped"] as Array).is_empty():
+				_pkg_note = "Nicht möglich und weggelassen: " + "; ".join(res["skipped"])
+			_pkg_open = false
+			refresh(), "FlatButton")
+		b.tooltip_text = String(pkg["desc"])
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		grid.add_child(b)
+	_body.add_child(grid)
+	if _pkg_note != "":
+		var n := GameTheme.label(_pkg_note, 12, GameTheme.WARN)
+		n.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		_body.add_child(n)
+	if not Legislation.draft.is_empty():
+		_body.add_child(_package_card(c))
+
+
 func _package_title() -> String:
+	if Legislation.draft_title != "":
+		return Legislation.draft_title
 	var mins := []
 	for it in Legislation.draft:
 		var mid: String = {"tax": "finance", "social": "labor"}.get(Legislation.item_type(it), "")

@@ -25,6 +25,8 @@ var map: Dictionary = {}             ## Inhalt von provinces.json
 var laws: Array = []                 ## Gesetze (data/politics/laws.json)
 var law_index: Dictionary = {}
 var interest_groups: Array = []      ## Verbände und Interessengruppen (data/politics/interest_groups.json)
+var projects: Dictionary = {}      ## Bauprojekte (data/economy/projects.json)
+var packages: Array = []           ## vorgefertigte Reformpakete (data/politics/packages.json)
 var families: Dictionary = {}        ## Parteifamilien
 var government_types: Dictionary = {}
 var politics: Dictionary = {}        ## Land-ID -> Startwerte Politik (Parteien, Regierung, Gesetze)
@@ -65,6 +67,7 @@ static func load_all() -> Definitions:
 	for group in d.groups:
 		d.group_index[group["id"]] = group
 	d.sector_data = load_json(DATA_DIR + "/economy/sectors.json")
+	d.projects = load_json(DATA_DIR + "/economy/projects.json")
 	d.sectors = d.sector_data["sectors"]
 	d.structure = load_json(DATA_DIR + "/economy/structure.json")
 	var b := load_json(DATA_DIR + "/economy/budget.json")
@@ -85,6 +88,7 @@ static func load_all() -> Definitions:
 	for law in d.laws:
 		d.law_index[law["id"]] = law
 	d.interest_groups = load_json(DATA_DIR + "/politics/interest_groups.json")["groups"]
+	d.packages = load_json(DATA_DIR + "/politics/packages.json")["packages"]
 	d.families = load_json(DATA_DIR + "/politics/families.json")["families"]
 	d.government_types = load_json(DATA_DIR + "/politics/government_types.json")["types"]
 	d.names = load_json(DATA_DIR + "/politics/names.json")["names"]

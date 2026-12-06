@@ -43,6 +43,7 @@ const PURCHASE_ITEMS: PackedStringArray = [
 
 var defs: Definitions
 var programs: ProgramSystem
+var projects: ProjectSystem
 var social: SocialSystem
 var finance: FinanceSystem
 var sector_sys: SectorSystem
@@ -52,6 +53,7 @@ var indicator_sys: IndicatorSystem
 func _init(p_defs: Definitions) -> void:
 	defs = p_defs
 	programs = ProgramSystem.new(defs)
+	projects = ProjectSystem.new(defs)
 	social = SocialSystem.new(defs)
 	finance = FinanceSystem.new()
 	sector_sys = SectorSystem.new(defs)
@@ -173,6 +175,8 @@ func _init_country(c: CountryState) -> void:
 	finance.init_country(c, start_rating)
 	sector_sys.init_country(c, y0, _final_demand(c0, i0, parts), x0)
 	indicator_sys.init_country(c)
+	c.projects = {}
+	ProjectSystem.ensure(c)
 
 	# Verlauf der letzten 12 Monate rückwärts ergänzen, damit Jahresraten sofort stimmen
 	c.recent_real_gdp.clear()
@@ -254,6 +258,8 @@ func _step_country(state: GameState, c: CountryState, partner_idx: float, p_worl
 
 	# Unterposten (Schulen, Krankenhäuser, Kitas ...) wirken mit eigener Verzögerung
 	programs.monthly(c, DT)
+	# Bauprojekte: Baufortschritt, Fertigstellung, Wirkungen
+	projects.monthly(state, c)
 
 	# 2) Angebot: Produktivität, Bevölkerung, Kapital
 	k["catch_up"] = _catch_up(state, c)
@@ -504,6 +510,12 @@ func _spending_parts(c: CountryState, ypot_n: float) -> Dictionary:
 	var law_cost := c.mod("spend") / 100.0 * ypot_n
 	items["laws"] = law_cost
 	purchases += law_cost
+	# Bauprojekte: Baustellen und Betrieb fertiger Anlagen
+	var pr := projects.annual_spending(c)
+	var proj_cost := float(pr["build"]) + float(pr["run"])
+	if proj_cost > 0.0:
+		items["projects"] = proj_cost
+		purchases += proj_cost
 	# Krieg und Außenpolitik (DiplomacySystem): Einsatzkosten, Wiederaufbau, Versorgung von Flüchtlingen
 	for key in ["war", "rebuild", "refugees"]:
 		var v := c.mod(key + "_cost") / 100.0 * ypot_n

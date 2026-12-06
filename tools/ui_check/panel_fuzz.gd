@@ -69,6 +69,20 @@ func _run() -> void:
 		pp._set_tab("parl")
 		await _frames(1)
 		var lg := Legislation.new(Game.defs)
+		if month % 3 == 1:
+			var pkg: Dictionary = Game.defs.packages[month % Game.defs.packages.size()]
+			var res := lg.template_items(Game.state.player(), pkg, Game.state)
+			for it in res["items"]:
+				Legislation.add_to_draft(it)
+			Legislation.draft_title = String(pkg["name"])
+			pp._pkg_note = "; ".join(res["skipped"])
+			pp._pkg_open = true
+			pp.refresh()
+			await _frames(1)
+			if not Legislation.draft.is_empty():
+				Game.issue(IntroduceBillCommand.new("DEU", Legislation.draft.duplicate(true), pp._package_title()))
+			Legislation.draft.clear()
+			Legislation.draft_title = ""
 		for b in lg.open_bills(Game.state.player()):
 			var t := lg.tally(Game.state.player(), b["items"], b["concessions"])
 			for pid in t["by_party"]:
@@ -89,7 +103,7 @@ func _run() -> void:
 			pp.refresh()
 			await _frames(1)
 		if month % 6 == 0:
-			for key in ["economy", "budget", "population", "military", "social", "diplomacy", "politics"]:
+			for key in ["economy", "budget", "population", "military", "social", "diplomacy", "projects", "politics"]:
 				game._toggle_panel(key)
 				var panel: Node = game.panels[key]
 				if "TABS" in panel:
@@ -97,6 +111,21 @@ func _run() -> void:
 						panel._set_tab(t[0])
 						await _frames(1)
 				await _frames(1)
+		# Bauprojekte: Bereiche durchklicken, bauen, gelegentlich abbrechen
+		game._toggle_panel("projects")
+		var prj: ProjectsPanel = game.panels["projects"]
+		for cat in ProjectsPanel.CATS:
+			prj._cat = cat
+			prj.refresh()
+			await _frames(1)
+		var plist: Array = Game.defs.projects["projects"]
+		Game.state.player().politics["capital"] = maxf(10.0, float(Game.state.player().politics["capital"]))
+		Game.issue(BuildProjectCommand.new("DEU", String(plist[month % plist.size()]["id"])))
+		if month % 5 == 4 and not (Game.state.player().projects["active"] as Array).is_empty():
+			Game.issue(CancelProjectCommand.new("DEU", int(Game.state.player().projects["active"][0]["uid"])))
+		prj.refresh()
+		await _frames(1)
+		game._toggle_panel("projects")
 		Parliament.vote(Game.state, Game.state.player(), "Nachtragshaushalt Test", "econ", 0.0, 0.3)
 		Game.sim.advance_days(30)
 		EventBus.month_processed.emit(Game.state.date)

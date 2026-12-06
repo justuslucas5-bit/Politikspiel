@@ -134,3 +134,22 @@ func test_tax_and_social_bill() -> String:
 	if passed and absf(float(c.social["law"]["retirement_age"]) - (age0 + 1.0)) > 0.0001:
 		return "Rentenalter nicht übernommen"
 	return ""
+
+
+## Alle vorgefertigten Pakete ergeben zum Start gültige Vorlagen mit mindestens zwei Änderungen
+func test_package_templates() -> String:
+	var sim := _sim()
+	var c := sim.state.country("DEU")
+	var lg := Legislation.new(sim.defs)
+	for pkg in sim.defs.packages:
+		var res := lg.template_items(c, pkg, sim.state)
+		if (res["items"] as Array).size() < 2:
+			return "%s: zu wenige Änderungen (%s)" % [pkg["name"], "; ".join(res["skipped"])]
+		var err := lg.validate_items(c, res["items"], sim.state)
+		if err != "":
+			return "%s ungültig: %s" % [pkg["name"], err]
+		var t := lg.tally(c, res["items"], {})
+		var d := lg.effect_delta(c, res["items"])
+		print("    %-36s %d Änderungen, %d Ja / %d Nein, %d Kapital" % [pkg["name"], (res["items"] as Array).size(),
+			t["yes"], t["no"], ceili(lg.cost(c, res["items"]))])
+	return ""

@@ -289,4 +289,16 @@ höhere Zinsen und eine Schuldenquote von über 180 % nach drei Jahren. Einkomme
 | Steuersätze und Sozialleistungen als Vorlagen: Knöpfe „Als Vorlage ins Parlament“ und „Zum Reformpaket“ im Steuer- und Sozialfenster | fertig |
 | Weitere Bereiche: Bildung (Vorschuljahr, Schulessen, Lehrerbesoldung, KI, Ausbildungsgarantie), Gesundheit (Bürgerversicherung, Pflegelöhne, Telemedizin, private Heime, Pflegevollversicherung), Wohnen im Ressort Verkehr (Grunderwerbsteuer, Baugenehmigungen, Leerstandsabgabe, Baukindergeld, Wohnungsbauförderung), Energie/Umwelt (Solardächer, Umweltauflagen, Klimafonds, Wasserstoff), Migration (Familiennachzug, Asylverfahren, Sprachkurse, Arbeitserlaubnis), Justiz (Datenschutz, Gerichte, Prävention, Wirtschaftskriminalität), Staat (digitale Verwaltung, Sperrklausel, Wahlperiode, Wahlpflicht, Rechnungshof, Kontrollrechte) | fertig |
 | Wahlrechtsgesetze (`politics_set` in laws.json) gelten ab der nächsten Wahl | fertig |
-| Nächster Schritt: Bausystem für konkrete Projekte (Windparks, Kraftwerke, Wohnungen …) | offen |
+| Reformpakete schnüren: 11 fertige Vorschläge (`data/politics/packages.json`: Steuerentlastung, Unternehmenssteuer, Steuergerechtigkeit, Rente, Arbeitsmarkt, Familie, Klima, Wohnungsbau, Sparpaket, Sozialoffensive, Modernisierung) laden Gesetze, Steuern und Sozialleistungen ins Paket; anpassbar, eine Abstimmung | fertig |
+| Scrollen gedämpft (Mausrad, Trackpad, Karte und Listen), Regler „Scrollen“ im Menü (`Settings.scroll_sensitivity`) | fertig |
+
+## Bauprojekte (Wunsch vom 6.12.2026)
+
+| Bereich | Stand |
+| --- | --- |
+| 18 Projekte in `data/economy/projects.json`: Windpark an Land/auf See, Solarpark, Atomkraftwerk, Gaskraftwerk, Netze und Speicher, Wohnungsbau, Wohnheime, Schnellfahrstrecke, Autobahn, Hafen, Glasfaser, Chip-, Batterie- und Munitionsfabrik, Großklinik, Schulbau, Forschungszentrum | fertig |
+| `ProjectSystem`: Baukosten über die Bauzeit als Staatsausgabe (Haushaltsposten „projects“), danach Betriebskosten; Abbrechen möglich | fertig |
+| Strom: eigener Strom ersetzt Energie zum Weltmarktpreis (`IndicatorSystem.energy_rel`); Wind und Sonne brauchen Netzkapazität, sonst Abregelung | fertig |
+| Wohnungen senken Mieten, Infrastruktur und Forschung heben die Produktivität (über drei Jahre), Fabriken und Häfen stärken Branchen, Kliniken und Schulen wirken auf Themen und Gruppen | fertig |
+| Fenster „Bauen“ (F8): Lage, Baustellen mit Fortschritt, Katalog nach Bereichen mit Kosten, Bauzeit und Wirkung für das eigene Land | fertig |
+| KI-Länder bauen noch nicht selbst | offen |

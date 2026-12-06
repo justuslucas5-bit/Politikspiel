@@ -10,6 +10,7 @@ var _values := {}
 var _interest: Label
 var _law_spend: Label
 var _world_spend: Label
+var _proj_spend: Label
 var _preview: Label
 var _apply_btn: Button
 var _names := {}
@@ -125,6 +126,7 @@ func _init() -> void:
 	_interest = add_kpi(igrid, "Zinsen auf Staatsschulden", "Ergibt sich aus Schuldenstand und Zinsniveau. Nicht direkt einstellbar.")
 	_law_spend = add_kpi(igrid, "Mehrkosten durch Gesetze", "Ausgaben, die durch geänderte Gesetze entstehen (z. B. Grundeinkommen, früheres Rentenalter). Negativ = Einsparung.")
 	_world_spend = add_kpi(igrid, "Krieg, Wiederaufbau, Flüchtlinge", "Kosten, die aus der Außenpolitik entstehen. Einzelheiten im Fenster Außenpolitik (F7).")
+	_proj_spend = add_kpi(igrid, "Bauprojekte", "Baustellen und Betrieb fertiger Anlagen (Windparks, Wohnungen, Bahnstrecken ...). Einzelheiten im Fenster Bauprojekte.")
 	_preview = GameTheme.label("", 13, GameTheme.MUTED)
 	_preview.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	content.add_child(_preview)
@@ -172,6 +174,7 @@ func refresh() -> void:
 		_revenue[id].tooltip_text = "%s der Einnahmen" % Fmt.pct(v / c.total_revenue * 100.0)
 	_taxes.reset()
 	_law_spend.text = Fmt.bn(c.spending.get("laws", 0.0))
+	_proj_spend.text = Fmt.bn(float(c.spending.get("projects", 0.0)))
 	_world_spend.text = Fmt.bn(float(c.spending.get("war", 0.0)) + float(c.spending.get("rebuild", 0.0)) + float(c.spending.get("refugees", 0.0)))
 	_reset()
 

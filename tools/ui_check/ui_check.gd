@@ -142,6 +142,17 @@ func _run() -> void:
 	if not psc.is_empty():
 		(psc[0] as ScrollContainer).scroll_vertical = 900
 	await _shot("07c7_vorlage_im_parlament")
+	var tres := Legislation.new(Game.defs).template_items(Game.state.player(), Game.defs.packages[0], Game.state)
+	for it in tres["items"]:
+		Legislation.add_to_draft(it)
+	Legislation.draft_title = String(Game.defs.packages[0]["name"])
+	pp.refresh()
+	await get_tree().process_frame
+	if not psc.is_empty():
+		(psc[0] as ScrollContainer).scroll_vertical = 100000
+	await _shot("07c8_paketvorschlaege")
+	Legislation.draft.clear()
+	Legislation.draft_title = ""
 	pp._ministry = "environment"
 	pp._set_tab("laws")
 	pp._sel_law = "farm_subsidies"
@@ -175,6 +186,20 @@ func _run() -> void:
 	game.camera.focus_on(Vector2(1300, 1200), 2.5)
 	game.map.set_zoom_level(2.5)
 	await _shot("09_zoom")
+	game.province_panel.hide()
+	var pps := ProjectSystem.new(Game.defs)
+	for pid in ["wind_onshore", "wind_onshore", "solar_park", "homes", "rail", "nuclear"]:
+		pps.start(Game.state, Game.state.player(), pid)
+	Game.state.player().projects["built"]["wind_onshore"] = 12
+	Game.state.player().projects["built"]["grid"] = 1
+	game._toggle_panel("projects")
+	await _shot("15a_bauprojekte")
+	var prj: ProjectsPanel = game.panels["projects"]
+	var prsc := prj.find_children("*", "ScrollContainer", true, false)
+	if not prsc.is_empty():
+		(prsc[0] as ScrollContainer).scroll_vertical = 700
+	await _shot("15b_bauprojekte_katalog")
+	game._toggle_panel("projects")
 	game.pause_menu.open()
 	await _shot("10_menue")
 	# Finanzkrise: alle Steuern auf 0 (direkt gesetzt, ohne Spielregeln)

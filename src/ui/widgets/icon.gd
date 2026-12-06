@@ -98,5 +98,14 @@ func _draw() -> void:
 				pts.append(c0 + Vector2(cos(a) * 0.17, sin(a) * 0.38) * s)
 			draw_polyline(pts, color, w * 0.8, true)
 			draw_line(p.call(0.5, 0.12), p.call(0.5, 0.88), color, w * 0.8)
+		"build":
+			# Baukran mit Last
+			draw_line(p.call(0.3, 0.9), p.call(0.3, 0.12), color, w * 1.2)
+			draw_line(p.call(0.12, 0.2), p.call(0.9, 0.2), color, w)
+			draw_line(p.call(0.3, 0.12), p.call(0.12, 0.2), color, w * 0.8)
+			draw_line(p.call(0.3, 0.12), p.call(0.7, 0.2), color, w * 0.8)
+			draw_line(p.call(0.78, 0.2), p.call(0.78, 0.5), color, w * 0.7)
+			draw_rect(Rect2(p.call(0.66, 0.5), Vector2(0.24, 0.16) * s), color)
+			draw_line(p.call(0.12, 0.9), p.call(0.55, 0.9), color, w * 1.2)
 		_:
 			draw_circle(size / 2.0, s * 0.3, color)

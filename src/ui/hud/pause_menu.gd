@@ -63,6 +63,28 @@ func _init() -> void:
 		Settings.music_muted = false
 		Settings.save())
 	mrow.add_child(vol)
+	var srow := HBoxContainer.new()
+	srow.add_theme_constant_override("separation", 8)
+	col.add_child(srow)
+	var sl := GameTheme.label("Scrollen", 14, GameTheme.MUTED)
+	sl.tooltip_text = "Wie stark Mausrad und Trackpad Karte und Listen bewegen. Weiter links = ruhiger."
+	sl.mouse_filter = Control.MOUSE_FILTER_PASS
+	srow.add_child(sl)
+	var sens := HSlider.new()
+	sens.min_value = 0.1
+	sens.max_value = 1.5
+	sens.step = 0.05
+	sens.value = Settings.scroll_sensitivity
+	sens.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	sens.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var sval := GameTheme.label("%d %%" % roundi(Settings.scroll_sensitivity * 100.0), 13)
+	sval.custom_minimum_size = Vector2(46, 0)
+	sens.value_changed.connect(func(v: float):
+		Settings.scroll_sensitivity = v
+		sval.text = "%d %%" % roundi(v * 100.0)
+		Settings.save())
+	srow.add_child(sens)
+	srow.add_child(sval)
 	col.add_child(HSeparator.new())
 	col.add_child(GameTheme.button("Hauptmenü", func(): get_tree().change_scene_to_file("res://src/main/main_menu.tscn")))
 	col.add_child(GameTheme.button("Spiel beenden", func(): get_tree().quit()))

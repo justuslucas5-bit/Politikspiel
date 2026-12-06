@@ -8,6 +8,7 @@ signal zoom_changed(zoom_level: float)
 const MIN_ZOOM := 0.3
 const MAX_ZOOM := 6.0
 const KEY_SPEED := 900.0
+const ZOOM_STEP := 1.15
 
 var map_size: Vector2 = Vector2(2400, 2142)
 var _dragging := false
@@ -20,10 +21,12 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		var mb := event as InputEventMouseButton
+		# factor: Stärke des Rad-Schritts (Trackpads schicken kleine Schritte), gedämpft über die Einstellungen
+		var f := mb.factor if mb.factor > 0.0 else 1.0
 		if mb.pressed and mb.button_index == MOUSE_BUTTON_WHEEL_UP:
-			_zoom_at(1.15, get_global_mouse_position())
+			_zoom_at(pow(ZOOM_STEP, f), get_global_mouse_position())
 		elif mb.pressed and mb.button_index == MOUSE_BUTTON_WHEEL_DOWN:
-			_zoom_at(1.0 / 1.15, get_global_mouse_position())
+			_zoom_at(1.0 / pow(ZOOM_STEP, f), get_global_mouse_position())
 		elif mb.button_index in [MOUSE_BUTTON_RIGHT, MOUSE_BUTTON_MIDDLE]:
 			_dragging = mb.pressed
 	elif event is InputEventMouseMotion and _dragging:

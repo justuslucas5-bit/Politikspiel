@@ -1,0 +1,307 @@
+{
+ "_info": "Bauprojekte. cost: Mrd. € (Preise 2025) über die Bauzeit months, opex: laufende Kosten in Mrd. € pro Jahr. twh: Strom pro Jahr; kind variable (Wind, Sonne) braucht Netzkapazität (integrate, TWh), firm nicht. lcoe: Stromkosten im Verhältnis zum Großhandelspreis 2025. homes: Wohnungen. tfp_return: Produktivität in % je 1 % des BIP an Baukosten. sector: zusätzliche Branchenleistung in Mrd. € pro Jahr. issues/groups: Wirkung auf Themen und Gruppen, je Projekt in einem Land der Größe Deutschlands (wird nach Bevölkerung skaliert). requires coast: nur Länder mit Küste.",
+ "coastal": [
+  "BEL",
+  "DEU",
+  "DNK",
+  "ESP",
+  "FRA",
+  "GBR",
+  "ITA",
+  "NLD",
+  "POL"
+ ],
+ "projects": [
+  {
+   "id": "wind_onshore",
+   "name": "Windpark an Land",
+   "size": "1 GW, etwa 200 Windräder",
+   "cat": "Energie",
+   "cost": 1.5,
+   "months": 30,
+   "opex": 0.03,
+   "twh": 2.2,
+   "kind": "variable",
+   "lcoe": 0.55,
+   "issues": {
+    "environment": 0.004
+   },
+   "groups": {
+    "farmers": 0.3
+   },
+   "desc": "Günstiger Strom, sobald er läuft, aber nur bei Wind. Viel Wind- und Solarstrom braucht Netze und Speicher."
+  },
+  {
+   "id": "wind_offshore",
+   "name": "Offshore-Windpark",
+   "size": "1 GW auf See",
+   "cat": "Energie",
+   "cost": 4.0,
+   "months": 54,
+   "opex": 0.08,
+   "twh": 4.0,
+   "kind": "variable",
+   "lcoe": 0.7,
+   "requires": "coast",
+   "issues": {
+    "environment": 0.004
+   },
+   "desc": "Weht stetiger als an Land, ist aber teurer und braucht eine Küste."
+  },
+  {
+   "id": "solar_park",
+   "name": "Solarpark",
+   "size": "1 GW auf Freiflächen",
+   "cat": "Energie",
+   "cost": 0.7,
+   "months": 18,
+   "opex": 0.01,
+   "twh": 1.0,
+   "kind": "variable",
+   "lcoe": 0.5,
+   "issues": {
+    "environment": 0.003
+   },
+   "desc": "Schnell gebaut und billig, liefert aber nur tagsüber und im Sommer viel."
+  },
+  {
+   "id": "nuclear",
+   "name": "Atomkraftwerk",
+   "size": "1,6 GW",
+   "cat": "Energie",
+   "cost": 12.0,
+   "months": 120,
+   "opex": 0.25,
+   "twh": 12.5,
+   "kind": "firm",
+   "lcoe": 0.95,
+   "issues": {
+    "environment": 0.004,
+    "security": -0.004
+   },
+   "groups": {
+    "students": -1.0
+   },
+   "desc": "Liefert rund um die Uhr Strom ohne CO₂ und unabhängig vom Weltmarkt. Sehr teuer, etwa zehn Jahre Bauzeit, umstritten."
+  },
+  {
+   "id": "gas_plant",
+   "name": "Gaskraftwerk (wasserstofffähig)",
+   "size": "1 GW Reserve",
+   "cat": "Energie",
+   "cost": 1.0,
+   "months": 36,
+   "opex": 0.03,
+   "integrate": 15.0,
+   "issues": {
+    "environment": -0.002
+   },
+   "desc": "Springt ein, wenn Wind und Sonne fehlen. Erlaubt mehr Wind- und Solarstrom im Netz, verbrennt aber Gas."
+  },
+  {
+   "id": "grid",
+   "name": "Stromnetz und Speicher",
+   "size": "Leitungen und Großbatterien",
+   "cat": "Energie",
+   "cost": 5.0,
+   "months": 48,
+   "opex": 0.05,
+   "integrate": 40.0,
+   "desc": "Transportiert Windstrom vom Norden in den Süden und speichert ihn. Ohne Netze wird viel Wind- und Solarstrom abgeregelt."
+  },
+  {
+   "id": "homes",
+   "name": "Wohnungsbauprogramm",
+   "size": "50.000 Wohnungen",
+   "cat": "Wohnen",
+   "cost": 15.0,
+   "months": 36,
+   "opex": 0.0,
+   "homes": 50000,
+   "groups": {
+    "low_income": 0.6,
+    "students": 0.6,
+    "workers": 0.3
+   },
+   "desc": "Staatlich gebaute, günstig vermietete Wohnungen. Mehr Wohnungen dämpfen die Mieten im ganzen Land."
+  },
+  {
+   "id": "student_housing",
+   "name": "Wohnheime für Studierende",
+   "size": "10.000 Plätze",
+   "cat": "Wohnen",
+   "cost": 1.0,
+   "months": 24,
+   "opex": 0.0,
+   "homes": 6000,
+   "groups": {
+    "students": 0.8
+   },
+   "desc": "Günstige Zimmer für Studierende, entlastet den Wohnungsmarkt in Universitätsstädten."
+  },
+  {
+   "id": "rail",
+   "name": "Schnellfahrstrecke",
+   "size": "300 km",
+   "cat": "Verkehr",
+   "cost": 10.0,
+   "months": 96,
+   "opex": 0.1,
+   "tfp_return": 0.25,
+   "sector": {
+    "logistics": 0.6,
+    "tourism": 0.3
+   },
+   "issues": {
+    "environment": 0.004
+   },
+   "desc": "Schnellere Züge zwischen Großstädten. Langfristig mehr Produktivität, weniger Autoverkehr und CO₂."
+  },
+  {
+   "id": "highway",
+   "name": "Autobahnausbau",
+   "size": "200 km",
+   "cat": "Verkehr",
+   "cost": 4.0,
+   "months": 60,
+   "opex": 0.05,
+   "tfp_return": 0.2,
+   "sector": {
+    "logistics": 0.8
+   },
+   "issues": {
+    "environment": -0.003
+   },
+   "desc": "Weniger Stau für Lkw und Pendler, aber mehr Verkehr und Flächenverbrauch."
+  },
+  {
+   "id": "port",
+   "name": "Hafenausbau",
+   "size": "Containerterminal",
+   "cat": "Verkehr",
+   "cost": 2.0,
+   "months": 60,
+   "opex": 0.02,
+   "tfp_return": 0.2,
+   "requires": "coast",
+   "sector": {
+    "logistics": 1.5,
+    "trade_services": 0.5
+   },
+   "desc": "Mehr Umschlag im Seehandel, stärkt Logistik und Exporte."
+  },
+  {
+   "id": "fiber",
+   "name": "Glasfaserausbau",
+   "size": "2 Mio. Haushalte",
+   "cat": "Digitales",
+   "cost": 3.0,
+   "months": 36,
+   "opex": 0.0,
+   "tfp_return": 0.35,
+   "sector": {
+    "it": 1.0
+   },
+   "groups": {
+    "entrepreneurs": 0.3,
+    "students": 0.3
+   },
+   "desc": "Schnelles Internet auch auf dem Land. Mehr Produktivität, vor allem für IT und Dienstleistungen."
+  },
+  {
+   "id": "chip_fab",
+   "name": "Chipfabrik",
+   "size": "Ansiedlung mit Förderung",
+   "cat": "Industrie",
+   "cost": 10.0,
+   "months": 48,
+   "opex": 0.0,
+   "tfp_return": 0.1,
+   "sector": {
+    "electronics": 4.0
+   },
+   "groups": {
+    "workers": 0.3
+   },
+   "desc": "Staatliche Förderung für eine große Halbleiterfabrik. Teuer je Arbeitsplatz, macht aber unabhängiger und stärkt die Elektronik."
+  },
+  {
+   "id": "battery_fab",
+   "name": "Batteriefabrik",
+   "size": "Ansiedlung mit Förderung",
+   "cat": "Industrie",
+   "cost": 1.5,
+   "months": 30,
+   "opex": 0.0,
+   "sector": {
+    "automotive": 2.0,
+    "electronics": 0.5
+   },
+   "desc": "Batteriezellen für Elektroautos aus dem eigenen Land."
+  },
+  {
+   "id": "ammo_plant",
+   "name": "Munitionsfabrik",
+   "size": "staatlich bestellt",
+   "cat": "Industrie",
+   "cost": 1.5,
+   "months": 24,
+   "opex": 0.1,
+   "sector": {
+    "defense": 1.5
+   },
+   "desc": "Mehr eigene Rüstungsproduktion, unabhängiger von Lieferungen aus dem Ausland."
+  },
+  {
+   "id": "hospital",
+   "name": "Großklinik",
+   "size": "1.000 Betten",
+   "cat": "Gesundheit",
+   "cost": 1.5,
+   "months": 48,
+   "opex": 0.4,
+   "issues": {
+    "health": 0.006
+   },
+   "groups": {
+    "pensioners": 0.4
+   },
+   "desc": "Moderne Klinik mit Notaufnahme. Bessere Versorgung, aber hohe laufende Kosten."
+  },
+  {
+   "id": "schools",
+   "name": "Schulbauprogramm",
+   "size": "200 Schulen",
+   "cat": "Bildung",
+   "cost": 6.0,
+   "months": 48,
+   "opex": 0.05,
+   "tfp_return": 0.05,
+   "issues": {
+    "education": 0.008
+   },
+   "groups": {
+    "workers": 0.3
+   },
+   "desc": "Neue und sanierte Schulen. Bessere Bildung wirkt erst langfristig."
+  },
+  {
+   "id": "research",
+   "name": "Forschungszentrum",
+   "size": "Großforschungseinrichtung",
+   "cat": "Bildung",
+   "cost": 2.0,
+   "months": 48,
+   "opex": 0.3,
+   "tfp_return": 0.5,
+   "sector": {
+    "pharma": 0.8,
+    "it": 0.5
+   },
+   "issues": {
+    "education": 0.004
+   },
+   "desc": "Spitzenforschung zieht Fachkräfte und Firmen an. Teuer im Betrieb, stärkt Produktivität."
+  }
+ ]
+}
