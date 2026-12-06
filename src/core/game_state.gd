@@ -41,6 +41,24 @@ func at_war(a: String, b: String) -> bool:
 	return false
 
 
+## Kämpfen zwei Länder im selben Krieg auf derselben Seite?
+func co_belligerent(a: String, b: String) -> bool:
+	if a == b:
+		return false
+	for w in wars:
+		if (a in w["attackers"] and b in w["attackers"]) or (a in w["defenders"] and b in w["defenders"]):
+			return true
+	return false
+
+
+## Dürfen Truppen von a durch das Gebiet von b ziehen? (Militärkooperation, Bündnis, gemeinsamer Krieg)
+func has_access(a: String, b: String) -> bool:
+	if a == b:
+		return true
+	var acc: Dictionary = world.get("diplomacy", {}).get("access", {})
+	return acc.has(a + "|" + b if a < b else b + "|" + a) or co_belligerent(a, b)
+
+
 func enemies_of(id: String) -> PackedStringArray:
 	var out := PackedStringArray()
 	for w in wars:

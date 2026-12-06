@@ -17,6 +17,7 @@ var population: PopulationSystem
 var ai: SimpleAI
 var politics: PoliticsSystem
 var military: MilitarySystem
+var diplomacy: DiplomacySystem
 
 
 func _init(p_defs: Definitions, p_state: GameState) -> void:
@@ -28,6 +29,7 @@ func _init(p_defs: Definitions, p_state: GameState) -> void:
 	politics = PoliticsSystem.new(defs)
 	politics.government_changed.connect(func(id: String, t: String): government_changed.emit(id, t))
 	military = MilitarySystem.new(defs)
+	diplomacy = DiplomacySystem.new(defs)
 	# Ältere Spielstände ohne Politik nachrüsten
 	if not state.countries.is_empty():
 		var missing := false
@@ -38,6 +40,8 @@ func _init(p_defs: Definitions, p_state: GameState) -> void:
 			politics.initialize(state, int(state.world.get("rng_seed", 20250101)))
 		if not state.world.get("military_ready", false):
 			military.initialize(state)
+		if not state.world.has("diplomacy"):
+			diplomacy.initialize(state)
 
 
 ## Neues Spiel ab 1. Januar 2025 mit den Startwerten aus data/.
@@ -64,6 +68,7 @@ static func new_game(p_defs: Definitions, player_country: String = "", seed_valu
 	sim.population.initialize(s)
 	sim.politics.initialize(s, seed_value)
 	sim.military.initialize(s)
+	sim.diplomacy.initialize(s)
 	return sim
 
 
@@ -71,7 +76,9 @@ static func new_game(p_defs: Definitions, player_country: String = "", seed_valu
 func issue(cmd: Command) -> bool:
 	var err := cmd.validate(state, defs)
 	if err != "":
-		command_rejected.emit(err)
+		# Abgelehnte KI-Befehle (z. B. ein abgelehnter Vertrag) nicht als Meldung zeigen
+		if state.is_player(cmd.country_id) or state.player_country == "":
+			command_rejected.emit(err)
 		return false
 	cmd.execute(state, defs)
 	state.log_command(cmd.describe(defs))
@@ -96,7 +103,7 @@ func advance_days(n: int) -> void:
 		advance_day()
 
 
-## Feste Reihenfolge: Wirtschaft -> Bevölkerung -> Politik -> Militär -> KI
+## Feste Reihenfolge: Wirtschaft -> Bevölkerung -> Politik -> Militär -> Diplomatie -> KI
 ## (Bewegung und Kampf laufen täglich in military.daily)
 func _monthly() -> void:
 	for c in state.countries.values():
@@ -105,9 +112,12 @@ func _monthly() -> void:
 	population.monthly(state)
 	politics.monthly(state)
 	military.monthly(state)
+	diplomacy.monthly(state)
 	for cmd in ai.monthly(state):
 		issue(cmd)
 	for cmd in politics.ai_commands(state):
+		issue(cmd)
+	for cmd in diplomacy.ai_commands(state):
 		issue(cmd)
 
 

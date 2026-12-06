@@ -32,6 +32,7 @@ var ports: Dictionary = {}           ## Provinz-ID -> true
 var graph: Dictionary = {}           ## Provinz-ID -> Array von [Nachbar, km, Art ("land", "strait", "sea")]
 var province_center: Dictionary = {} ## Provinz-ID -> Vector2 (Kartenpixel)
 var province_names: Dictionary = {}  ## Provinz-ID -> Name
+var diplomacy: Dictionary = {}       ## Organisationen, Persönlichkeiten, Startverträge (data/diplomacy)
 
 
 static func load_all() -> Definitions:
@@ -67,6 +68,7 @@ static func load_all() -> Definitions:
 	for id in d.countries:
 		d.politics[id] = load_json(DATA_DIR + "/politics/countries/" + id + ".json")
 	d._load_military()
+	d.diplomacy = load_json(DATA_DIR + "/diplomacy/diplomacy.json")
 	return d
 
 

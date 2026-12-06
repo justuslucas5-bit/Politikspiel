@@ -1,0 +1,30 @@
+{
+  "_info": "Außenpolitik. organizations: Mitglieder zu Spielbeginn (Stand 2025). kind trade = gemeinsamer Markt, alliance = Beistandspflicht. associates = Länder mit Handelsabkommen zum Block. personality: aggression (0 friedlich bis 1 kriegsbereit), trade (Gewicht auf Handel), intervention (Bereitschaft zu Bündnissen, Hilfe und Sanktionen).",
+  "organizations": {
+    "EU": {"name": "Europäische Union", "short": "EU", "kind": "trade",
+      "members": ["AUT", "BEL", "CZE", "DEU", "DNK", "ESP", "FRA", "ITA", "NLD", "POL"],
+      "associates": ["CHE", "GBR"]},
+    "NATO": {"name": "Nordatlantisches Bündnis", "short": "NATO", "kind": "alliance",
+      "members": ["BEL", "CZE", "DEU", "DNK", "ESP", "FRA", "GBR", "ITA", "NLD", "POL"],
+      "associates": []}
+  },
+  "personality": {
+    "AUT": {"aggression": 0.05, "trade": 0.7, "intervention": 0.2},
+    "BEL": {"aggression": 0.05, "trade": 0.8, "intervention": 0.35},
+    "CHE": {"aggression": 0.0, "trade": 0.9, "intervention": 0.05},
+    "CZE": {"aggression": 0.05, "trade": 0.7, "intervention": 0.35},
+    "DEU": {"aggression": 0.05, "trade": 0.9, "intervention": 0.4},
+    "DNK": {"aggression": 0.05, "trade": 0.8, "intervention": 0.5},
+    "ESP": {"aggression": 0.1, "trade": 0.6, "intervention": 0.35},
+    "FRA": {"aggression": 0.15, "trade": 0.6, "intervention": 0.75},
+    "GBR": {"aggression": 0.15, "trade": 0.7, "intervention": 0.75},
+    "ITA": {"aggression": 0.1, "trade": 0.6, "intervention": 0.35},
+    "NLD": {"aggression": 0.05, "trade": 0.9, "intervention": 0.5},
+    "POL": {"aggression": 0.2, "trade": 0.5, "intervention": 0.6}
+  },
+  "treaties": [
+    {"type": "coop", "a": "FRA", "b": "GBR"},
+    {"type": "coop", "a": "BEL", "b": "NLD"},
+    {"type": "coop", "a": "DEU", "b": "NLD"}
+  ]
+}
