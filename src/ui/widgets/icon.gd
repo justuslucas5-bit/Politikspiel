@@ -67,5 +67,17 @@ func _draw() -> void:
 		"map":
 			draw_polyline(PackedVector2Array([p.call(0.1, 0.25), p.call(0.37, 0.15), p.call(0.63, 0.25), p.call(0.9, 0.15),
 				p.call(0.9, 0.75), p.call(0.63, 0.85), p.call(0.37, 0.75), p.call(0.1, 0.85), p.call(0.1, 0.25)]), color, w, true)
+		"military":
+			# Schild mit Stern
+			draw_colored_polygon(PackedVector2Array([p.call(0.15, 0.12), p.call(0.85, 0.12), p.call(0.85, 0.5),
+				p.call(0.5, 0.92), p.call(0.15, 0.5)]), Color(color, 0.35))
+			draw_polyline(PackedVector2Array([p.call(0.15, 0.12), p.call(0.85, 0.12), p.call(0.85, 0.5),
+				p.call(0.5, 0.92), p.call(0.15, 0.5), p.call(0.15, 0.12)]), color, w, true)
+			var star := PackedVector2Array()
+			for i in 10:
+				var r := 0.22 if i % 2 == 0 else 0.09
+				var ang := -PI / 2.0 + i * PI / 5.0
+				star.append(p.call(0.5 + cos(ang) * r, 0.45 + sin(ang) * r))
+			draw_colored_polygon(star, color)
 		_:
 			draw_circle(size / 2.0, s * 0.3, color)

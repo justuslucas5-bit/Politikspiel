@@ -246,6 +246,11 @@ func test_balanced_war_runs() -> String:
 	sim.advance_days(365)
 	var deu := sim.state.country("DEU")
 	var fra := sim.state.country("FRA")
+	var owned := {"DEU": 0, "FRA": 0}
+	for o in sim.state.province_owner:
+		if owned.has(o):
+			owned[o] += 1
+	print("    Krieg läuft: %s, Provinzen DEU %d / FRA %d" % [sim.state.at_war("DEU", "FRA"), owned["DEU"], owned["FRA"]])
 	print("    DEU gegen FRA nach 1 Jahr: besetzt DEU %.0f %% / FRA %.0f %%, Verluste %d / %d, Divisionen %d / %d, Zustimmung %.0f / %.0f" % [
 		mil.occupied_share(sim.state, "DEU") * 100.0, mil.occupied_share(sim.state, "FRA") * 100.0,
 		deu.military["losses"], fra.military["losses"], _divs(sim, "DEU").size(), _divs(sim, "FRA").size(),

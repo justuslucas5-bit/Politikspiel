@@ -5,6 +5,9 @@ shader_type canvas_item;
 
 uniform sampler2D id_tex : filter_nearest, repeat_disable;
 uniform sampler2D color_tex : filter_nearest, repeat_disable;  // 256 x N, Alpha = Besitzer
+uniform sampler2D occ_tex : filter_nearest, repeat_disable;    // 256 x N, Farbe des Besitzers, Alpha 1 = besetzt
+uniform sampler2D side_tex : filter_nearest, repeat_disable;   // 256 x N, R: 0 neutral, 0.5 eigene Seite, 1 Feind
+uniform vec4 front_color : source_color = vec4(0.97, 0.3, 0.25, 1.0);
 uniform vec2 id_size = vec2(2400.0, 2142.0);
 uniform int selected_id = -1;
 uniform int hovered_id = -1;
@@ -22,6 +25,22 @@ vec4 lookup(float id) {
 
 float id_at(vec2 uv) {
 	return decode_id(texture(id_tex, uv));
+}
+
+float side_of(float id) {
+	if (id < 0.5) {
+		return 0.0;
+	}
+	return texelFetch(side_tex, ivec2(int(mod(id, 256.0)), int(id / 256.0)), 0).r;
+}
+
+// Liegt in der Nähe (Abstand r) eine Provinz der Gegenseite? Dann verläuft hier die Front.
+bool front_near(vec2 uv, vec2 r, float side) {
+	float other = side > 0.75 ? 0.5 : 1.0;
+	return abs(side_of(id_at(uv + vec2(r.x, 0.0))) - other) < 0.1
+		|| abs(side_of(id_at(uv - vec2(r.x, 0.0))) - other) < 0.1
+		|| abs(side_of(id_at(uv + vec2(0.0, r.y))) - other) < 0.1
+		|| abs(side_of(id_at(uv - vec2(0.0, r.y))) - other) < 0.1;
 }
 
 void fragment() {
@@ -49,6 +68,12 @@ void fragment() {
 				|| (n3 > 0.5 && abs(lookup(n3).a - owner) > 0.001)
 				|| (n4 > 0.5 && abs(lookup(n4).a - owner) > 0.001);
 		}
+		// Besetzte Provinz: Streifen in der Farbe des eigentlichen Besitzers
+		vec4 occ = texelFetch(occ_tex, ivec2(int(mod(id, 256.0)), int(id / 256.0)), 0);
+		if (occ.a > 0.5) {
+			float s = step(0.5, fract((FRAGCOORD.x - FRAGCOORD.y) / 14.0));
+			col.rgb = mix(col.rgb, occ.rgb, s * 0.55);
+		}
 		int iid = int(id + 0.5);
 		if (iid == hovered_id) {
 			col.rgb = mix(col.rgb, vec3(1.0), 0.18);
@@ -64,6 +89,15 @@ void fragment() {
 			col.rgb = mix(col.rgb, border_color.rgb, 0.85);
 		} else if (province_edge) {
 			col.rgb = mix(col.rgb, border_color.rgb, 0.35);
+		}
+		// Frontlinie zwischen den Kriegsparteien: dunkler Rand, rote Mitte
+		float side = side_of(id);
+		if (side > 0.25) {
+			if (front_near(UV, d * 1.2, side)) {
+				col.rgb = front_color.rgb;
+			} else if (front_near(UV, d * 2.6, side)) {
+				col.rgb = mix(col.rgb, vec3(0.0), 0.55);
+			}
 		}
 	}
 	COLOR = col;

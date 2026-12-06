@@ -66,6 +66,9 @@ func execute(state: GameState, defs: Definitions) -> void:
 				var en := state.enemies_of(country_id)
 				if not en.is_empty():
 					a["enemy"] = en[0]
+			# Ohne eigenes Ziel: Richtung gegnerische Hauptstadt
+			if a["order"] == "attack" and int(a["objective"]) <= 0 and a["enemy"] != "":
+				a["objective"] = int(state.country(a["enemy"]).military["capital"])
 		"delete":
 			for id in armies[army_id]["divisions"]:
 				if state.units.has(id):

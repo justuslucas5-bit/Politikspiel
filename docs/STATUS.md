@@ -1,6 +1,6 @@
 # Entwicklungsstand
 
-Stand: 6. Dezember 2026 · aktuelle Phase: **Phase 3 (Politik) umgesetzt, wartet auf Test durch Lucas**
+Stand: 6. Dezember 2026 · aktuelle Phase: **Phase 4 (Militär) umgesetzt, wartet auf Test durch Lucas**
 
 ## Meilenstein 1 – „Die Welt läuft“
 
@@ -67,22 +67,57 @@ Stand: 6. Dezember 2026 · aktuelle Phase: **Phase 3 (Politik) umgesetzt, wartet
 - [x] 30 Jahre: jede Regierung bleibt handlungsfähig, mindestens 4 Wahlen je Land
 - [x] Umfragen und Wahlen sind mit gleichem Startwert reproduzierbar, Speichern und Laden exakt
 
+## Phase 4 – Militär
+
+| Bereich | Stand |
+| --- | --- |
+| 10 Ausrüstungsarten (Handwaffen, LKW, Schützenpanzer, Kampfpanzer, Artillerie, Flugabwehr, Kampf- und Transportflugzeuge, Kriegsschiffe, Munition/Treibstoff/Ersatzteile) | fertig |
+| 7 Bataillonsarten (Infanterie, motorisiert, mechanisiert, Panzer, Artillerie, Flugabwehr, Spezialkräfte) | fertig |
+| Divisionsvorlagen und Vorlagen-Editor (bis 12 Bataillone, Werte live berechnet) | fertig |
+| Divisionswerte: Soldaten, Feuerkraft weich/hart, Abwehr, Durchbruch, Panzerung, Organisation, Moral/Erfahrung, Versorgung, Tempo | fertig |
+| Startstreitkräfte aller 12 Länder (vereinfacht nach öffentlichen Daten 2024/25) | fertig |
+| Rüstungsproduktion aus dem Verteidigungshaushalt, eigene Industrie, teurer Zukauf, Verdrängung anderer Ausgaben | fertig |
+| Personal aus Wehrpflicht-Gesetz und Mobilmachung (3 Stufen mit Wirtschaftskosten) | fertig |
+| Bewegung über Land, Meerengen und See (Schiffe nötig), Vormarsch in Feindesland langsamer | fertig |
+| Kampf: Feuerkraft gegen Abwehr/Durchbruch, Gelände, Eingraben, Luftüberlegenheit, Generäle, Erfahrung | fertig |
+| Rückzug, Durchbruch, Einkesselung (eingekesselte Divisionen ohne Ausweg werden vernichtet) | fertig |
+| Versorgung über Straßen und Häfen von der Hauptstadt aus, Munitionsverbrauch, Auffrischung aus dem Lager | fertig |
+| Armeen mit Generälen: Front halten, Angreifen (eine Division hält die Stellung), Angriffsziel auf der Karte | fertig |
+| Kriegserklärung (kostet Kapital und Zustimmung), Kriegsmüdigkeit, weißer Frieden, Kapitulation mit Gebietsabtretung | fertig |
+| KI im Krieg: mobilisiert, bildet Armeen, hält oder greift an, schließt Frieden | fertig |
+| Karte: Truppensymbole (NATO-ähnlich), Frontlinie entlang der Grenze, Angriffspfeile, Marschwege, besetzte Gebiete gestreift | fertig |
+| Kartenmodus Militär: wir blau, Gegner rot, Rest gedämpft | fertig |
+| Militär-Panel (F5): Übersicht, Divisionen, Produktion, Armeen, Krieg; Auswahl-Karte unten links | fertig |
+| Tests: 11 Militär-Tests (zusammen 30), 50-Jahre-Lauf weiterhin unter 10 Sekunden | fertig |
+
+### Abnahmekriterien Phase 4
+
+- [x] Produktion hängt am Verteidigungshaushalt; mehr Geld heißt mehr Ausrüstung
+- [x] Neue Divisionen brauchen Ausrüstung und Personal und 90 Tage Ausbildung
+- [x] Krieg Polen gegen Tschechien endet mit Kapitulation und Gebietsabtretung
+- [x] Eingekesselte Divisionen ohne Versorgung werden vernichtet
+- [x] Frieden stellt die Kontrolle wieder her; Speichern und Laden mitten im Krieg ist exakt
+- [x] Krieg kostet Zustimmung und Wirtschaftsleistung
+
 ## Bekannte Grenzen (bewusst, kommen später)
 
 - Wirtschaft wird pro Land gerechnet; Provinzen haben noch keine eigenen Wirtschaftsdaten.
 - Keine Wechselkurse; alle Werte in Euro.
 - Kartengrenzen sind beim starken Hineinzoomen pixelig (Kartenauflösung etwa 1,4 km pro Pixel).
 - Kanaren, Ceuta, Melilla und Überseegebiete fehlen auf der Karte.
+- Militär: Luftwaffe und Marine wirken als Gesamtstärke (Luftüberlegenheit, Seetransport), ohne einzelne Geschwader oder Flotten.
+- Noch keine Bündnisse: Kriege sind immer zwischen zwei Ländern (kommt mit Phase 5).
 - KI ist eine einfache Regel-KI (Phase 5: Nutzen-KI mit Persönlichkeiten).
 - Parteien tragen beschreibende Namen statt echter Parteinamen; Positionen sind vereinfacht (zwei Achsen).
 - Frankreich: Präsident und Parlament werden noch gemeinsam behandelt (keine eigene Präsidentschaftswahl).
 
 ## Nächste Schritte
 
-1. Rückmeldung von Lucas zu Phase 3 und zum neuen Design einarbeiten.
-2. Phase 4 – Militär: Einheiten, Divisionen, Ausrüstung, Produktion, Fronten, Kampf, Versorgung.
+1. Rückmeldung von Lucas zu Phase 4 einarbeiten (Balance der Kriege, Bedienung der Truppen).
+2. Phase 5 – Diplomatie und KI: Bündnisse, Verträge, Sanktionen, Nutzen-KI mit Persönlichkeiten.
 
 ## Änderungsprotokoll
 
+- 2026-12-06: Phase 4 Militär (Simulation, Karte, Panel).
 - 2026-12-06: Phase 3 Politik und neues Design.
 - 2026-12-06: Meilenstein 1: Kern, Karte, Wirtschaft, Bevölkerung, Oberfläche, Speichern, Tests.

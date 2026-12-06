@@ -3,14 +3,16 @@
 Grand-Strategy- und Politiksimulation in Godot 4 (GDScript). Du führst ein Land ab dem 1. Januar 2025:
 Steuern, Haushalt, Wirtschaft und Gesellschaft, später Politik, Militär und Diplomatie.
 
-**Stand:** Meilenstein 1 – spielbare Europakarte mit 12 Ländern, laufender Zeit, Wirtschaft, Bevölkerung,
-Speichern und Laden. Details und Aufgabenliste: [docs/STATUS.md](docs/STATUS.md).
+**Stand:** Phase 4 – spielbare Europakarte mit 12 Ländern, Wirtschaft, Bevölkerung, Politik (Parteien,
+Wahlen, Gesetze) und Militär (Divisionen, Produktion, Fronten, Krieg und Frieden). Details und Aufgabenliste: [docs/STATUS.md](docs/STATUS.md).
 
 ![Landauswahl](docs/bilder/landauswahl.png)
 ![Wirtschaftspanel](docs/bilder/wirtschaft.png)
 ![Politik: Regierung und Kabinett](docs/bilder/politik_regierung.png)
 ![Politik: Parlament](docs/bilder/politik_parlament.png)
 ![Politik: Gesetze mit Wirkung und Abstimmungsprognose](docs/bilder/politik_gesetze.png)
+![Militär: Front, Truppen und Angriffe](docs/bilder/militaer_karte.png)
+![Militär: Divisionen und Vorlagen-Editor](docs/bilder/militaer_divisionen.png)
 
 ## Spiel starten
 
@@ -30,7 +32,9 @@ Speichern und Laden. Details und Aufgabenliste: [docs/STATUS.md](docs/STATUS.md)
 | Provinz ansehen | Linksklick |
 | Zeit starten / anhalten | Leertaste oder ▶ oben |
 | Geschwindigkeit | Tasten 1 bis 5, oder + und − |
-| Wirtschaft / Haushalt / Bevölkerung / Politik | Leiste links, oder F1 / F2 / F3 / F4 |
+| Wirtschaft / Haushalt / Bevölkerung / Politik / Militär | Leiste links, oder F1 bis F5 |
+| Truppen auswählen | Linksklick auf ein Truppensymbol (mit Umschalt mehrere) |
+| Truppen bewegen / angreifen | Rechtsklick auf eine Provinz |
 | Spielmenü (Speichern, Laden) | Esc oder „Menü“ oben rechts |
 
 Fahre mit der Maus über Kennzahlen: Die Tooltips zeigen, **woraus** ein Wert entsteht.

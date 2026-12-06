@@ -4,6 +4,7 @@ extends RefCounted
 
 const MODES: Array[Dictionary] = [
 	{"id": "political", "name": "Politisch", "key": "Länder"},
+	{"id": "military", "name": "Militär", "key": "Truppen und Fronten"},
 	{"id": "gdp_pc", "name": "Wohlstand", "key": "BIP pro Kopf", "min": 15000.0, "max": 90000.0, "fmt": "€"},
 	{"id": "growth", "name": "Wachstum", "key": "Wachstum", "min": -3.0, "max": 4.0, "fmt": "%"},
 	{"id": "unemployment", "name": "Arbeitslosigkeit", "key": "Arbeitslosigkeit", "min": 2.0, "max": 14.0, "fmt": "%", "invert": true},
@@ -47,9 +48,23 @@ static func gradient(t: float) -> Color:
 	return MID.lerp(HIGH, (t - 0.5) * 2.0)
 
 
+## Modi, in denen die Kontrolle (Besetzung) statt des Besitzes gezeigt wird
+static func shows_control(mode: String) -> bool:
+	return mode == "political" or mode == "military"
+
+
 static func country_color(mode: String, c: CountryState) -> Color:
 	if mode == "political":
 		return c.color
+	if mode == "military":
+		# Klare Lager: wir (blau), unsere Kriegsgegner (rot), alle anderen gedämpft
+		var st := Game.state
+		if st != null and st.player_country != "":
+			if c.id == st.player_country:
+				return Color(0.2, 0.45, 0.72)
+			if st.at_war(st.player_country, c.id):
+				return Color(0.66, 0.24, 0.22)
+		return c.color.lerp(Color(0.24, 0.26, 0.3), 0.7)
 	var m := mode_info(mode)
 	var t := (value(mode, c) - float(m["min"])) / (float(m["max"]) - float(m["min"]))
 	if m.get("invert", false):

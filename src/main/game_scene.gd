@@ -13,6 +13,9 @@ var country_select: CountrySelect
 var pause_menu: PauseMenu
 var side_nav: SideNav
 var gov_dialog: GovernmentDialog
+var military_layer: MilitaryLayer
+var unit_info: UnitInfo
+var _picking_army := ""
 var _hud: Array[Control] = []
 
 
@@ -20,12 +23,17 @@ func _ready() -> void:
 	if not Game.has_game():
 		Game.new_game()
 	map = MapView.new()
+	map.name = "MapView"
 	add_child(map)
+	# Nach der Karte eingefügt: bekommt Mausklicks zuerst (Truppen vor Provinzen).
+	military_layer = MilitaryLayer.new()
+	add_child(military_layer)
 	camera = MapCamera.new()
 	camera.map_size = map.map_size()
 	add_child(camera)
 	camera.make_current()
 	camera.zoom_changed.connect(map.set_zoom_level)
+	camera.zoom_changed.connect(military_layer.set_zoom_level)
 	map.province_clicked.connect(_on_province_clicked)
 
 	var layer := CanvasLayer.new()
@@ -42,13 +50,14 @@ func _ready() -> void:
 	ui.add_child(top_bar)
 
 	side_nav = SideNav.new([["economy", "Wirtschaft", "economy", "F1"], ["budget", "Haushalt", "budget", "F2"],
-			["population", "Volk", "population", "F3"], ["politics", "Politik", "politics", "F4"]])
+			["population", "Volk", "population", "F3"], ["politics", "Politik", "politics", "F4"],
+			["military", "Militär", "military", "F5"]])
 	side_nav.position = Vector2(12, 76)
 	side_nav.selected.connect(_toggle_panel)
 	ui.add_child(side_nav)
 	_hud.append(side_nav)
 	for entry in [["economy", EconomyPanel], ["budget", BudgetPanel], ["population", PopulationPanel],
-			["politics", PoliticsPanel]]:
+			["politics", PoliticsPanel], ["military", MilitaryPanel]]:
 		var panel: SidePanel = entry[1].new()
 		panel.position = Vector2(112, 76)
 		panel.size = Vector2(panel.custom_minimum_size.x, 0)
@@ -58,6 +67,20 @@ func _ready() -> void:
 		panel.closed.connect(func(): side_nav.set_active(""))
 		ui.add_child(panel)
 		panels[entry[0]] = panel
+	var mp: MilitaryPanel = panels["military"]
+	mp.layer = military_layer
+	mp.pick_objective.connect(_start_pick_objective)
+	military_layer.selection_changed.connect(func(_ids):
+		if mp.visible:
+			mp.refresh())
+
+	unit_info = UnitInfo.new()
+	unit_info.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
+	unit_info.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	unit_info.position += Vector2(112, -96)
+	unit_info.layer = military_layer
+	ui.add_child(unit_info)
+	military_layer.selection_changed.connect(unit_info.show_units)
 
 	province_panel = ProvincePanel.new()
 	province_panel.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
@@ -95,6 +118,7 @@ func _ready() -> void:
 
 	camera.fit_map()
 	map.set_zoom_level(camera.zoom.x)
+	military_layer.set_zoom_level(camera.zoom.x)
 	_set_selecting(Game.state.player_country == "")
 	if Game.state.player_country != "":
 		_focus_country(Game.state.player_country)
@@ -115,7 +139,24 @@ func _on_province_clicked(id: int) -> void:
 		if id > 0:
 			country_select.choose(Game.state.province_owner[id])
 		return
+	if _picking_army != "":
+		var army := _picking_army
+		_picking_army = ""
+		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
+		if id > 0:
+			var a: Dictionary = Game.state.country(Game.state.player_country).military["armies"].get(army, {})
+			if not a.is_empty():
+				Game.issue(ArmyCommand.new(Game.state.player_country, "order", army,
+					{"order": a["order"], "enemy": a["enemy"], "objective": id}))
+				EventBus.notification.emit(Game.state.player_country, "%s: neues Angriffsziel %s." % [a["name"], Game.defs.province_names[id]], 0)
+		return
 	province_panel.show_province(id)
+
+
+func _start_pick_objective(army_id: String) -> void:
+	_picking_army = army_id
+	Input.set_default_cursor_shape(Input.CURSOR_CROSS)
+	EventBus.notification.emit(Game.state.player_country, "Klicke auf die Provinz, die die Armee erobern soll.", 0)
 
 
 func _on_country_confirmed(country_id: String) -> void:
@@ -131,6 +172,7 @@ func _focus_country(country_id: String) -> void:
 	var info: Dictionary = Game.defs.map["countries"][country_id]
 	camera.focus_on(Vector2(info["label"][0], info["label"][1]), 0.9)
 	map.set_zoom_level(camera.zoom.x)
+	military_layer.set_zoom_level(camera.zoom.x)
 
 
 func _toggle_panel(key: String) -> void:
@@ -150,7 +192,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	var k := (event as InputEventKey).keycode
 	if k == KEY_ESCAPE:
-		if pause_menu.visible:
+		if _picking_army != "":
+			_picking_army = ""
+			Input.set_default_cursor_shape(Input.CURSOR_ARROW)
+		elif not military_layer.selected.is_empty():
+			military_layer.select_units([])
+		elif pause_menu.visible:
 			pause_menu.close()
 		elif _any_panel_open():
 			_toggle_panel("")
@@ -174,6 +221,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		_toggle_panel("population")
 	elif k == KEY_F4:
 		_toggle_panel("politics")
+	elif k == KEY_F5:
+		_toggle_panel("military")
 	else:
 		return
 	get_viewport().set_input_as_handled()

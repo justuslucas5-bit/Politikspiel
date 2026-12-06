@@ -17,6 +17,10 @@ var _material: ShaderMaterial
 var _id_image: Image
 var _color_image: Image
 var _color_tex: ImageTexture
+var _occ_image: Image
+var _occ_tex: ImageTexture
+var _side_image: Image
+var _side_tex: ImageTexture
 var _labels: MapLabels
 var _owner_index: Dictionary = {}   ## Land-ID -> Nummer im Alpha-Kanal
 var _hovered: int = -1
@@ -46,6 +50,12 @@ func _ready() -> void:
 	_color_image = Image.create(256, rows, false, Image.FORMAT_RGBA8)
 	_color_tex = ImageTexture.create_from_image(_color_image)
 	_material.set_shader_parameter("color_tex", _color_tex)
+	_occ_image = Image.create(256, rows, false, Image.FORMAT_RGBA8)
+	_occ_tex = ImageTexture.create_from_image(_occ_image)
+	_material.set_shader_parameter("occ_tex", _occ_tex)
+	_side_image = Image.create(256, rows, false, Image.FORMAT_RGBA8)
+	_side_tex = ImageTexture.create_from_image(_side_image)
+	_material.set_shader_parameter("side_tex", _side_tex)
 	var i := 1
 	for id in defs.country_ids():
 		_owner_index[id] = i
@@ -53,6 +63,7 @@ func _ready() -> void:
 	refresh()
 
 	EventBus.month_processed.connect(func(_d): refresh())
+	EventBus.day_passed.connect(func(_d): _refresh_control())
 	EventBus.state_changed.connect(refresh)
 	EventBus.map_mode_changed.connect(set_mode)
 
@@ -78,11 +89,31 @@ func refresh() -> void:
 	for p in defs.map["provinces"]:
 		var pid := int(p["id"])
 		var owner: String = state.province_owner[pid]
-		var col: Color = country_colors[owner]
-		if mode == "political":
+		var ctrl: String = state.province_controller[pid] if state.province_controller.size() > pid else owner
+		# In politischen Ansichten zählt, wer die Provinz kontrolliert; besetzte Provinzen bekommen Streifen
+		var shown := ctrl if MapModes.shows_control(mode) else owner
+		var col: Color = country_colors[shown]
+		if MapModes.shows_control(mode):
 			col = col * MapModes.province_shade(pid)
-		col.a = _owner_index[owner] / 255.0
+		col.a = _owner_index[shown] / 255.0
 		_set_color(pid, col)
+		var occ := Color(0, 0, 0, 0)
+		if ctrl != owner and MapModes.shows_control(mode):
+			occ = country_colors[owner]
+			occ.a = 1.0
+		_occ_image.set_pixel(pid % 256, pid / 256, occ)
+		# Front aus Sicht des Spielers: eigene Seite gegen Kriegsgegner
+		var side := 0.0
+		var me := state.player_country
+		if me != "":
+			if ctrl == me:
+				side = 0.5
+			elif state.at_war(me, ctrl):
+				side = 1.0
+		_side_image.set_pixel(pid % 256, pid / 256, Color(side, 0, 0, 1))
+	_occ_tex.update(_occ_image)
+	_side_tex.update(_side_image)
+	_control_hash = hash(state.province_controller)
 	var k := 0
 	for f in defs.map["foreign"]:
 		var col := MapModes.FOREIGN
@@ -93,6 +124,15 @@ func refresh() -> void:
 	var p := state.player()
 	_material.set_shader_parameter("selected_owner", _owner_index.get(state.player_country, -1) if p else -1)
 	_labels.queue_redraw()
+
+
+var _control_hash := 0
+
+
+## Täglich: nur neu färben, wenn sich die Front verschoben hat.
+func _refresh_control() -> void:
+	if Game.state and hash(Game.state.province_controller) != _control_hash:
+		refresh()
 
 
 func _set_color(id: int, col: Color) -> void:

@@ -15,6 +15,7 @@ const ENTRENCH_MAX := 0.25
 const TERRAIN_DEFENSE := {"mountain": 1.5, "urban": 1.35}
 const TERRAIN_SPEED := {"mountain": 0.6, "urban": 0.8}
 const SEA_SPEED_KM := 300.0
+const HOSTILE_SPEED := 0.4         ## Vormarsch in Feindesland: Gebiet sichern, Brücken gesprengt, Widerstand
 
 var defs: Definitions
 var mil: MilitarySystem
@@ -245,6 +246,8 @@ func _movement(state: GameState) -> void:
 			continue
 		var speed := float(mil.division_stats(u)["speed"]) * (0.5 + 0.5 * float(u["supply"]))
 		var km_per_day: float = SEA_SPEED_KM if e[2] == "sea" else speed * TERRAIN_SPEED.get(defs.terrain.get(next, ""), 1.0)
+		if state.province_controller[next] != u["country"]:
+			km_per_day *= HOSTILE_SPEED
 		u["progress"] = float(u["progress"]) + km_per_day
 		u["entrench"] = 0.0
 		if float(u["progress"]) >= float(e[1]):
@@ -626,8 +629,19 @@ func _run_army(state: GameState, c: CountryState, a: Dictionary) -> void:
 		for u in by_prov[p]:
 			var s := mil.division_stats(u)
 			power += (s["soft"] + s["breakthrough"]) * float(u["strength"]) * float(u["org"])
-		if power >= 0.8 * _defense_in(state, c.id, best):
-			for u in by_prov[p]:
+		# Eine Division (die beste Verteidigerin) bleibt zurück und hält die Provinz,
+		# es sei denn, das Ziel ist unverteidigt oder sie steht allein.
+		var attackers: Array = by_prov[p].duplicate()
+		var target_def := _defense_in(state, c.id, best)
+		if attackers.size() > 1 and target_def > 0.0:
+			attackers.sort_custom(func(x, y): return float(mil.division_stats(x)["defense"]) > float(mil.division_stats(y)["defense"]))
+			attackers.pop_front()
+			power = 0.0
+			for u in attackers:
+				var s := mil.division_stats(u)
+				power += (s["soft"] + s["breakthrough"]) * float(u["strength"]) * float(u["org"])
+		if power >= 0.8 * target_def:
+			for u in attackers:
 				u["target"] = best
 
 

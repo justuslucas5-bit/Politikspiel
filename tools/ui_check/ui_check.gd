@@ -62,6 +62,7 @@ func _run() -> void:
 	game.gov_dialog.open("Regierungswechsel: Die neue Regierung wird von Christliche Union geführt (Christliche Union, Sozialdemokraten).")
 	await _shot("07e_regierungswechsel")
 	game.gov_dialog.hide()
+	await _military(game)
 	EventBus.map_mode_changed.emit("unemployment")
 	game.mode_bar._select("unemployment")
 	game.province_panel.show_province(10)
@@ -71,3 +72,65 @@ func _run() -> void:
 	await _shot("09_zoom")
 	game.pause_menu.open()
 	await _shot("10_menue")
+
+
+func _military(game: Node) -> void:
+	game._toggle_panel("military")
+	var mp: MilitaryPanel = game.panels["military"]
+	mp._set_tab("over")
+	await _shot("11a_militaer_uebersicht")
+	mp._design = {"infantry": 6, "artillery": 2, "armor": 1}
+	mp._design_name = "Sturmdivision"
+	mp._set_tab("divs")
+	await _shot("11b_militaer_divisionen")
+	mp._set_tab("prod")
+	await _shot("11c_militaer_produktion")
+	# Krieg gegen Frankreich: alle Divisionen in eine Armee, Angriff
+	var me := "DEU"
+	Game.issue(DeclareWarCommand.new(me, "FRA"))
+	var c := Game.state.country(me)
+	var ids := []
+	for u in Game.state.units.values():
+		if u["country"] == me:
+			ids.append(u["id"])
+	var aid: String = c.military["armies"].keys()[0] if not c.military["armies"].is_empty() else ""
+	if aid == "":
+		Game.issue(ArmyCommand.new(me, "create"))
+		aid = c.military["armies"].keys()[0]
+	Game.issue(ArmyCommand.new(me, "assign", aid, {"units": ids}))
+	Game.issue(ArmyCommand.new(me, "order", aid, {"order": "attack", "enemy": "FRA"}))
+	Game.sim.advance_days(20)
+	EventBus.month_processed.emit(Game.state.date)
+	EventBus.state_changed.emit()
+	game.gov_dialog.hide()
+	mp._set_tab("armies")
+	await _shot("11d_militaer_armeen")
+	mp._set_tab("war")
+	await _shot("11e_militaer_krieg")
+	game._toggle_panel("military")
+	EventBus.map_mode_changed.emit("military")
+	game.mode_bar._select("military")
+	var info: Dictionary = Game.defs.map["countries"]["FRA"]
+	var fr := Vector2(info["label"][0], info["label"][1])
+	info = Game.defs.map["countries"]["DEU"]
+	var de := Vector2(info["label"][0], info["label"][1])
+	game.camera.focus_on(fr.lerp(de, 0.55), 1.6)
+	game.map.set_zoom_level(1.6)
+	game.military_layer.set_zoom_level(1.6)
+	var sel := []
+	for u in Game.state.units.values():
+		if u["country"] == me and int(u["training"]) == 0 and sel.size() < 3:
+			sel.append(u["id"])
+	game.military_layer.select_units(sel)
+	await _shot("12_militaer_karte")
+	Game.sim.advance_days(90)
+	EventBus.month_processed.emit(Game.state.date)
+	EventBus.day_passed.emit(Game.state.date)
+	game.gov_dialog.hide()
+	game.military_layer.select_units([])
+	await _shot("13_militaer_front_nach_3_monaten")
+	EventBus.map_mode_changed.emit("political")
+	game.mode_bar._select("political")
+	game.camera.fit_map()
+	game.map.set_zoom_level(game.camera.zoom.x)
+	game.military_layer.set_zoom_level(game.camera.zoom.x)

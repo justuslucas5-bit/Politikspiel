@@ -52,7 +52,7 @@ func _select(id: String) -> void:
 	for k in _buttons:
 		_buttons[k].set_pressed_no_signal(k == id)
 	var m := MapModes.mode_info(id)
-	_legend.visible = id != "political"
+	_legend.visible = m.has("min")
 	if m.has("min"):
 		# links der niedrige, rechts der hohe Wert; bei "hoch = schlecht" ist der Farbverlauf gespiegelt
 		_legend_lo.text = MapModes.format_value(id, m["min"])
