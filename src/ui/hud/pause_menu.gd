@@ -28,7 +28,7 @@ func _init() -> void:
 	var t := GameTheme.label("Spielmenü", 22, GameTheme.ACCENT)
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	col.add_child(t)
-	col.add_child(GameTheme.button("Weiterspielen", close))
+	col.add_child(GameTheme.primary("Weiterspielen", close))
 	col.add_child(GameTheme.button("Speichern", func(): _box.hide(); _dialog.open(true)))
 	col.add_child(GameTheme.button("Laden", func(): _box.hide(); _dialog.open(false)))
 	col.add_child(HSeparator.new())

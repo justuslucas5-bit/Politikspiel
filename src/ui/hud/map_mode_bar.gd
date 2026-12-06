@@ -16,7 +16,7 @@ func _init() -> void:
 	var row := HBoxContainer.new()
 	col.add_child(row)
 	for m in MapModes.MODES:
-		var b := GameTheme.button(m["name"], _select.bind(m["id"]))
+		var b := GameTheme.button(m["name"], _select.bind(m["id"]), "FlatButton")
 		b.toggle_mode = true
 		b.add_theme_font_size_override("font_size", 13)
 		row.add_child(b)

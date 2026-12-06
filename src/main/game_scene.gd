@@ -11,6 +11,7 @@ var mode_bar: MapModeBar
 var notifications: Notifications
 var country_select: CountrySelect
 var pause_menu: PauseMenu
+var side_nav: SideNav
 var _hud: Array[Control] = []
 
 
@@ -39,24 +40,22 @@ func _ready() -> void:
 	top_bar.menu_pressed.connect(func(): pause_menu.open())
 	ui.add_child(top_bar)
 
-	var side := VBoxContainer.new()
-	side.position = Vector2(12, 72)
-	ui.add_child(side)
-	for entry in [["economy", "Wirtschaft", EconomyPanel], ["budget", "Haushalt", BudgetPanel],
-			["population", "Bevölkerung", PopulationPanel]]:
-		var panel: SidePanel = entry[2].new()
-		panel.position = Vector2(140, 72)
+	side_nav = SideNav.new([["economy", "Wirtschaft", "economy", "F1"], ["budget", "Haushalt", "budget", "F2"],
+			["population", "Volk", "population", "F3"]])
+	side_nav.position = Vector2(12, 76)
+	side_nav.selected.connect(_toggle_panel)
+	ui.add_child(side_nav)
+	_hud.append(side_nav)
+	for entry in [["economy", EconomyPanel], ["budget", BudgetPanel], ["population", PopulationPanel]]:
+		var panel: SidePanel = entry[1].new()
+		panel.position = Vector2(112, 76)
 		panel.size = Vector2(470, 0)
 		panel.anchor_bottom = 1.0
-		panel.offset_bottom = -110
+		panel.offset_bottom = -96
 		panel.hide()
+		panel.closed.connect(func(): side_nav.set_active(""))
 		ui.add_child(panel)
 		panels[entry[0]] = panel
-		var b := GameTheme.button(entry[1], _toggle_panel.bind(entry[0]))
-		b.custom_minimum_size = Vector2(118, 40)
-		side.add_child(b)
-		_hud.append(b)
-	_hud.append(side)
 
 	province_panel = ProvincePanel.new()
 	province_panel.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
@@ -127,11 +126,15 @@ func _focus_country(country_id: String) -> void:
 
 
 func _toggle_panel(key: String) -> void:
+	var active := ""
 	for k in panels:
-		if k == key:
-			panels[k].visible = not panels[k].visible
+		if k == key and not panels[k].visible:
+			panels[k].show()
+			GameTheme.slide_in(panels[k], Vector2(-24, 0))
+			active = k
 		else:
 			panels[k].hide()
+	side_nav.set_active(active)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -142,8 +145,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		if pause_menu.visible:
 			pause_menu.close()
 		elif _any_panel_open():
-			for p in panels.values():
-				p.hide()
+			_toggle_panel("")
 		else:
 			pause_menu.open()
 	elif country_select.visible or pause_menu.visible:

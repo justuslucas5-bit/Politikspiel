@@ -64,7 +64,7 @@ func _init() -> void:
 	content.add_child(_preview)
 	var btns := HBoxContainer.new()
 	content.add_child(btns)
-	_apply_btn = GameTheme.button("Haushalt beschließen", _apply)
+	_apply_btn = GameTheme.primary("Haushalt beschließen", _apply)
 	btns.add_child(_apply_btn)
 	btns.add_child(GameTheme.button("Zurücksetzen", _reset))
 
@@ -136,3 +136,7 @@ func _apply() -> void:
 		Game.issue(SetBudgetCommand.new(c.id, id, _sliders[id].value))
 	EventBus.notification.emit(c.id, "Haushaltsänderung beschlossen.", 0)
 	refresh()
+
+
+func category() -> String:
+	return "Finanzen"

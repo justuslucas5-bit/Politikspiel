@@ -48,7 +48,7 @@ func _init() -> void:
 	head.add_child(_title)
 	_info = GameTheme.label("", 15)
 	col.add_child(_info)
-	_play = GameTheme.button("Spielen", func(): confirmed.emit(_chosen))
+	_play = GameTheme.primary("Spielen", func(): confirmed.emit(_chosen))
 	_play.add_theme_font_size_override("font_size", 18)
 	col.add_child(_play)
 	_card.hide()

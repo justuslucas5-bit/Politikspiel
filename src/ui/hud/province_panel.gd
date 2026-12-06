@@ -20,7 +20,7 @@ func _init() -> void:
 	_name = GameTheme.label("", 19)
 	_name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(_name)
-	head.add_child(GameTheme.button("✕", hide))
+	head.add_child(GameTheme.button("✕", hide, "FlatButton"))
 	var crow := HBoxContainer.new()
 	col.add_child(crow)
 	_flag = ColorRect.new()

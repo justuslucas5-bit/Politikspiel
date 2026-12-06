@@ -12,17 +12,28 @@ var _title: Label
 func _init(title: String) -> void:
 	custom_minimum_size = Vector2(470, 0)
 	mouse_filter = Control.MOUSE_FILTER_STOP
+	add_theme_stylebox_override("panel", GameTheme.panel_box(GameTheme.PANEL, GameTheme.BORDER, 14, 18))
 	var root := VBoxContainer.new()
+	root.add_theme_constant_override("separation", 10)
 	add_child(root)
 	var head := HBoxContainer.new()
 	root.add_child(head)
-	_title = GameTheme.label(title, 20)
-	_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	head.add_child(_title)
-	var close := GameTheme.button("✕", func(): hide(); closed.emit())
-	close.tooltip_text = "Schließen"
+	var tbox := VBoxContainer.new()
+	tbox.add_theme_constant_override("separation", -2)
+	tbox.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(tbox)
+	tbox.add_child(GameTheme.heading(category()))
+	_title = GameTheme.title(title, 24)
+	tbox.add_child(_title)
+	var close := GameTheme.button("✕", func(): hide(); closed.emit(), "FlatButton")
+	close.tooltip_text = "Schließen (Esc)"
+	close.custom_minimum_size = Vector2(36, 36)
+	close.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	head.add_child(close)
-	root.add_child(HSeparator.new())
+	var line := ColorRect.new()
+	line.color = GameTheme.BORDER
+	line.custom_minimum_size = Vector2(0, 1)
+	root.add_child(line)
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -41,6 +52,11 @@ func _ready() -> void:
 	EventBus.month_processed.connect(func(_d): if visible: refresh())
 	EventBus.state_changed.connect(func(): if visible: refresh())
 	visibility_changed.connect(func(): if visible: refresh())
+
+
+## Kleine Überschrift über dem Titel (von den Panels überschreibbar)
+func category() -> String:
+	return "Regierung"
 
 
 func set_title(t: String) -> void:

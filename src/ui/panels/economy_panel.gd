@@ -83,7 +83,7 @@ func _init() -> void:
 	content.add_child(_tax_effect)
 	var btns := HBoxContainer.new()
 	content.add_child(btns)
-	_apply_btn = GameTheme.button("Steuern beschließen", _apply_taxes)
+	_apply_btn = GameTheme.primary("Steuern beschließen", _apply_taxes)
 	btns.add_child(_apply_btn)
 	btns.add_child(GameTheme.button("Zurücksetzen", _reset_taxes))
 
@@ -215,3 +215,7 @@ func _apply_taxes() -> void:
 		Game.issue(SetTaxCommand.new(c.id, id, _tax_sliders[id].value / 100.0))
 	EventBus.notification.emit(c.id, "Steueränderung beschlossen.", 0)
 	refresh()
+
+
+func category() -> String:
+	return "Wirtschaft"

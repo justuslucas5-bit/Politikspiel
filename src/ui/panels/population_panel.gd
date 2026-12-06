@@ -81,3 +81,7 @@ func refresh() -> void:
 		row[3].add_theme_color_override("font_color", GameTheme.good_bad(inc))
 		row[3].tooltip_text = "Reales Einkommen der Gruppe im Vergleich zu 2025"
 		row[3].mouse_filter = Control.MOUSE_FILTER_PASS
+
+
+func category() -> String:
+	return "Gesellschaft"
