@@ -41,6 +41,21 @@ func _ready() -> void:
 	_player = AudioStreamPlayer.new()
 	_player.volume_db = 2.0
 	add_child(_player)
+	_prepare()
+
+
+## Einmal je Spielstart, ohne Klick (Lucas' Wunsch): macOS markiert Dateien aus einem heruntergeladenen
+## ZIP als „Quarantäne“ und würde das mitgelieferte Sprachprogramm sonst blockieren. Hier wird diese
+## Markierung nur für den Ordner assets/voice entfernt und das Programm ausführbar gemacht.
+static var _prepared := false
+
+func _prepare() -> void:
+	if _prepared or not kerstin_installed():
+		return
+	_prepared = true
+	var out := []
+	OS.execute("/usr/bin/xattr", PackedStringArray(["-dr", "com.apple.quarantine", ProjectSettings.globalize_path(VOICE_DIR)]), out, true)
+	OS.execute("/bin/chmod", PackedStringArray(["+x", ProjectSettings.globalize_path(BIN)]), out, true)
 
 
 func _exit_tree() -> void:

@@ -70,7 +70,7 @@ func _init() -> void:
 	var vrow := HBoxContainer.new()
 	vrow.add_theme_constant_override("separation", 8)
 	col.add_child(vrow)
-	vrow.add_child(GameTheme.button("Stimme testen / freigeben", func():
+	vrow.add_child(GameTheme.button("Stimme testen", func():
 		if NewsVoice.instance:
 			if not NewsVoice.instance.status_changed.is_connected(_on_voice_status):
 				NewsVoice.instance.status_changed.connect(_on_voice_status)

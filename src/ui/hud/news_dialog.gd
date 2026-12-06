@@ -13,7 +13,6 @@ var _reveal := 0.0
 var _current: Dictionary = {}
 var _shown_at := 0
 var _voice: NewsVoice
-var _unlock: Button
 
 const CHARS_PER_SEC := 55.0
 
@@ -60,15 +59,6 @@ func _init() -> void:
 	row.alignment = BoxContainer.ALIGNMENT_END
 	row.add_theme_constant_override("separation", 8)
 	ccol.add_child(row)
-	# Wenn macOS das mitgelieferte Sprachprogramm sperrt: Freigabe direkt hier
-	_unlock = GameTheme.button("Stimme Kerstin freigeben", func():
-		_unlock.hide()
-		_voice.unlock_and_test(), "FlatButton")
-	_unlock.tooltip_text = "macOS sperrt Programme aus dem Internet beim ersten Start. Ein Klick hebt die Sperre für die mitgelieferte Stimme auf."
-	_unlock.hide()
-	row.add_child(_unlock)
-	_voice.status_changed.connect(func(t: String):
-		_unlock.visible = _voice.kerstin_failed and OS.get_name() == "macOS")
 	var off := GameTheme.button("Nachrichten ausschalten", func():
 		Settings.news_enabled = false
 		Settings.save()
