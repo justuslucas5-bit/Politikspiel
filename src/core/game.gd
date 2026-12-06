@@ -2,8 +2,10 @@ extends Node
 ## Verbindet den Simulationskern mit der Oberfläche. (Autoload "Game")
 ## Hier läuft die Zeitsteuerung: Pause und fünf Geschwindigkeiten, unabhängig von der Bildrate.
 
-## Spieltage pro echter Sekunde je Geschwindigkeitsstufe (Index 0 wird nicht benutzt)
-const DAYS_PER_SECOND: PackedFloat32Array = [0.0, 2.0, 5.0, 12.0, 30.0, 90.0]
+## Spieltage pro echter Sekunde je Geschwindigkeitsstufe (Index 0 wird nicht benutzt).
+## Stufe 1: ein Monat in 30 Sekunden (Krieg, Krisen), Stufe 2: ein Monat in 12 Sekunden (normal),
+## Stufe 5: ein Jahr in etwa 18 Sekunden. Vier Jahre dauern auf der schnellsten Stufe gut eine Minute.
+const DAYS_PER_SECOND: PackedFloat32Array = [0.0, 1.0, 2.5, 5.0, 10.0, 20.0]
 const MAX_DAYS_PER_FRAME := 6
 
 var defs: Definitions

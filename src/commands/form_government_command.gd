@@ -39,6 +39,9 @@ func execute(state: GameState, defs: Definitions) -> void:
 	if changed:
 		p["cabinet"] = PoliticsSystem.new(defs).new_cabinet(state, c)
 	p["mood"] = Coalition.start_mood(c, ranked)
+	# Ein Regierungsprogramm, das nicht zu einem Partner passt, verdirbt ihm die Laune
+	for pid in p["mood"]:
+		p["mood"][pid] = maxf(5.0, float(p["mood"][pid]) - StartProgramCommand.mood_penalty(defs, c, pid))
 	p["exit_months"] = {}
 	state.add_event(country_id, "Neue Regierung: %s. %s." % [PoliticsSystem.coalition_text(c), Coalition.profile_text(Coalition.profile(c))], 1)
 

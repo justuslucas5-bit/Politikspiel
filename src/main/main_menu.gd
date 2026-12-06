@@ -17,7 +17,8 @@ func _ready() -> void:
 	add_child(bg)
 	# Karte im Hintergrund, die langsam schwenkt
 	_map = TextureRect.new()
-	_map.texture = _map_preview()
+	# Europa bei Nacht: aus den gemeinfreien Natural-Earth-Karten des Spiels gezeichnet (tools/art/keyart.py)
+	_map.texture = load("res://assets/images/titel_europa_nacht.png") as Texture2D
 	_map.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_map.offset_left = -120
 	_map.offset_right = 120
@@ -25,7 +26,7 @@ func _ready() -> void:
 	_map.offset_bottom = 80
 	_map.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_map.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	_map.modulate = Color(1, 1, 1, 0.55)
+	_map.modulate = Color(1, 1, 1, 0.95)
 	add_child(_map)
 	# Abdunklung links (dort steht das Menü) und Vignette
 	var shade := TextureRect.new()
@@ -71,7 +72,7 @@ func _ready() -> void:
 		btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		_menu.add_child(btn)
 		first = false
-	var version := GameTheme.label("Version 0.2 · Meilenstein 1", 12, GameTheme.MUTED)
+	var version := GameTheme.label("Version 0.3 · Musik: FreePD (gemeinfrei) · Taste M: Musik aus", 12, GameTheme.MUTED)
 	version.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
 	version.position += Vector2(110, -44)
 	add_child(version)
@@ -80,6 +81,7 @@ func _ready() -> void:
 	_dialog = SaveLoadDialog.new()
 	_dialog.finished.connect(_on_dialog_finished)
 	add_child(_dialog)
+	Music.set_mood("menu")
 
 
 func _process(delta: float) -> void:

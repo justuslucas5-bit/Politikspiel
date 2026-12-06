@@ -44,6 +44,25 @@ func _init() -> void:
 	pause.button_pressed = true
 	pause.toggled.connect(func(on): Settings.pause_on_warnings = on; Settings.save())
 	col.add_child(pause)
+	var mrow := HBoxContainer.new()
+	mrow.add_theme_constant_override("separation", 8)
+	col.add_child(mrow)
+	var ml := GameTheme.label("Musik", 14, GameTheme.MUTED)
+	ml.tooltip_text = "Taste M schaltet die Musik stumm."
+	ml.mouse_filter = Control.MOUSE_FILTER_PASS
+	mrow.add_child(ml)
+	var vol := HSlider.new()
+	vol.min_value = 0.0
+	vol.max_value = 1.0
+	vol.step = 0.05
+	vol.value = Settings.music_volume
+	vol.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	vol.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	vol.value_changed.connect(func(v: float):
+		Settings.music_volume = v
+		Settings.music_muted = false
+		Settings.save())
+	mrow.add_child(vol)
 	col.add_child(HSeparator.new())
 	col.add_child(GameTheme.button("Hauptmenü", func(): get_tree().change_scene_to_file("res://src/main/main_menu.tscn")))
 	col.add_child(GameTheme.button("Spiel beenden", func(): get_tree().quit()))

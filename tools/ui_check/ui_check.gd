@@ -46,6 +46,7 @@ func _run() -> void:
 	cdlg._apply_start()
 	game.coalition_dialog._selected = ["GR", "CD"]
 	game.coalition_dialog._rebuild()
+	game.coalition_dialog._pick_program("center_right")
 	await _shot("03b_regierungsbildung")
 	game.coalition_dialog._confirm()
 	game.coalition_dialog.hide()

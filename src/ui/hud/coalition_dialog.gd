@@ -16,6 +16,10 @@ var _form: Button
 var _title: Label
 var _sub: Label
 var _start_btn: Button
+var _prog_box: VBoxContainer
+var _prog_buttons := {}
+var _prog_text: Label
+var _program := "keep"
 var _start_box: VBoxContainer
 var _vote_sliders := {}
 var _vote_labels := {}
@@ -56,6 +60,23 @@ func _init() -> void:
 	_start_box.add_theme_constant_override("separation", 6)
 	_start_box.visible = false
 	col.add_child(_start_box)
+
+	# Regierungsprogramm (nur zu Spielbeginn): Ausrichtung der Regierung mit konkreten Maßnahmen
+	_prog_box = VBoxContainer.new()
+	_prog_box.add_theme_constant_override("separation", 6)
+	col.add_child(_prog_box)
+	_prog_box.add_child(GameTheme.heading("Ausrichtung der Regierung"))
+	var seg := HBoxContainer.new()
+	seg.add_theme_constant_override("separation", 4)
+	_prog_box.add_child(seg)
+	for pr in Game.defs.start_programs:
+		var b := GameTheme.button(pr["name"], _pick_program.bind(String(pr["id"])), "FlatButton")
+		b.toggle_mode = true
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		seg.add_child(b)
+		_prog_buttons[pr["id"]] = b
+	_prog_text = _wrap("", 13, GameTheme.MUTED)
+	_prog_box.add_child(_prog_text)
 
 	var body := HBoxContainer.new()
 	body.add_theme_constant_override("separation", 24)
@@ -106,6 +127,8 @@ func open(country_id: String) -> void:
 		+ "die Zustimmung und die Stabilität. Erst monatelanger Streit kann eine Koalition sprengen."
 	var can_start := SetStartElectionCommand.new(country_id, {}, 70.0).validate(Game.state, Game.defs) != "Das Wahlergebnis kann nur zu Spielbeginn festgelegt werden."
 	_start_btn.visible = can_start
+	_prog_box.visible = can_start and not c.politics.has("start_program")
+	_pick_program("keep")
 	_start_btn.set_pressed_no_signal(false)
 	_start_box.visible = false
 	_rebuild()
@@ -311,8 +334,51 @@ func _suggest() -> void:
 
 
 func _confirm() -> void:
+	if Coalition.check_members(Game.state.country(_country), _selected) != "":
+		return
+	if _prog_box.visible:
+		Game.issue(StartProgramCommand.new(_country, _program))
 	if Game.issue(FormGovernmentCommand.new(_country, _selected)):
 		hide()
+
+
+# --- Regierungsprogramm -----------------------------------------------------
+
+func _pick_program(id: String) -> void:
+	_program = id
+	for k in _prog_buttons:
+		_prog_buttons[k].set_pressed_no_signal(k == id)
+	var c := Game.state.country(_country)
+	if c == null:
+		return
+	var pr := StartProgramCommand.find(Game.defs, id)
+	var lines := PackedStringArray()
+	for law_id in pr.get("laws", {}):
+		var law: Dictionary = Game.defs.law_index[law_id]
+		var cur := int(c.politics["laws"][law_id])
+		var lv := clampi(cur + int(pr["laws"][law_id]), 0, (law["levels"] as Array).size() - 1)
+		if lv != cur:
+			lines.append("%s: %s → %s" % [law["name"], law["levels"][cur]["name"], law["levels"][lv]["name"]])
+	for t in pr.get("taxes", {}):
+		var old := float(c.taxes.get(t, 0.0))
+		var nv := clampf(old + float(pr["taxes"][t]), 0.0, 0.9)
+		if nv != old:
+			lines.append("%s: %s → %s" % [Game.defs.tax_index[t]["name"], Fmt.pct(old * 100.0), Fmt.pct(nv * 100.0)])
+	for t in pr.get("taxes_min", {}):
+		if float(c.taxes.get(t, 0.0)) < float(pr["taxes_min"][t]):
+			lines.append("%s: neu %s" % [Game.defs.tax_index[t]["name"], Fmt.pct(float(pr["taxes_min"][t]) * 100.0)])
+	var social := SocialSystem.new(Game.defs)
+	for key in pr.get("social", {}):
+		var old := float(c.social["law"][key])
+		lines.append("%s: %s → %s" % [Game.defs.social_lever_index[key]["name"], social.format_value(key, old),
+			social.format_value(key, old + float(pr["social"][key]))])
+	for item in pr.get("budget", {}):
+		lines.append("%s: %s %% des BIP" % [Game.defs.budget_index[item]["name"], Fmt.signed(float(pr["budget"][item]), 1)])
+	var txt: String = pr.get("summary", "")
+	if not lines.is_empty():
+		txt += "\n• " + "\n• ".join(lines)
+		txt += "\nWird mit der Regierung beschlossen (Koalitionsvertrag). Parteien, die weit von dieser Ausrichtung entfernt stehen, starten unzufriedener."
+	_prog_text.text = txt
 
 
 func _wrap(text: String, size: int, color: Color = GameTheme.TEXT) -> Label:

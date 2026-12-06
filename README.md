@@ -37,6 +37,7 @@ Wahlen, Gesetze) und Militär (Divisionen, Produktion, Fronten, Krieg und Friede
 | Zeit starten / anhalten | Leertaste oder ▶ oben |
 | Geschwindigkeit | Tasten 1 bis 5, oder + und − |
 | Wirtschaft / Haushalt / Bevölkerung / Politik / Militär / Sozialstaat / Außenpolitik | Leiste links, oder F1 bis F7 |
+| Musik an/aus | M |
 | Truppen auswählen | Linksklick auf ein Truppensymbol (mit Umschalt mehrere) |
 | Truppen bewegen / angreifen | Rechtsklick auf eine Provinz |
 | Spielmenü (Speichern, Laden) | Esc oder „Menü“ oben rechts |

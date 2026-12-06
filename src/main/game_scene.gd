@@ -175,6 +175,7 @@ func _on_country_confirmed(country_id: String) -> void:
 	map.select_province(-1)
 	EventBus.notification.emit(country_id, "Willkommen im Amt. Drücke die Leertaste, um die Zeit laufen zu lassen.", 0)
 	top_bar.refresh()
+	Music.update_mood()
 	coalition_dialog.open(country_id)
 
 

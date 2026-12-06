@@ -8,14 +8,15 @@
    "axis": "econ",
    "cost": 10,
    "default": 2,
-   "desc": "Gesetzliche Lohnuntergrenze. Höher heißt mehr Kaufkraft für Geringverdiener, aber weniger Einstiegsjobs.",
+   "desc": "Gesetzliche Lohnuntergrenze. Ein höherer Mindestlohn gibt Geringverdienern mehr Kaufkraft (sie geben fast alles aus), erhöht aber die Lohnkosten. Betriebe geben einen Teil über die Preise weiter, verdienen weniger, investieren weniger, und bei sehr hohem Mindestlohn fallen Einstiegsjobs weg. Besonders betroffen: Handel, Gastgewerbe, Landwirtschaft.",
    "levels": [
     {
      "name": "Kein Mindestlohn",
      "pos": 0.8,
      "effects": {
+      "low_wage": -1.0,
       "nat_unemp": -0.3,
-      "consume": -0.8,
+      "price_level": -0.3,
       "groups": {
        "low_income": -12,
        "workers": -5,
@@ -28,7 +29,9 @@
      "name": "Niedrig",
      "pos": 0.3,
      "effects": {
-      "consume": -0.3,
+      "low_wage": -0.5,
+      "nat_unemp": 0.1,
+      "price_level": -0.15,
       "groups": {
        "low_income": -5,
        "workers": -2,
@@ -48,8 +51,9 @@
      "name": "Hoch",
      "pos": -0.7,
      "effects": {
+      "low_wage": 0.9,
       "nat_unemp": 1.0,
-      "consume": 0.8,
+      "price_level": 0.3,
       "groups": {
        "low_income": 7,
        "workers": 3,
@@ -67,13 +71,14 @@
    "axis": "econ",
    "cost": 10,
    "default": 1,
-   "desc": "Gesetzliche Wochenarbeitszeit. Weniger Stunden machen Beschäftigte zufriedener, senken aber das Arbeitsangebot.",
+   "desc": "Gesetzliche Wochenarbeitszeit. Weniger Stunden bei teilweisem Lohnausgleich machen Beschäftigte zufriedener und je Stunde produktiver, senken aber das Arbeitsangebot und erhöhen die Lohnkosten je Stunde.",
    "levels": [
     {
      "name": "48 Stunden",
      "pos": 0.6,
      "effects": {
       "labor": 2.5,
+      "labor_cost": -0.8,
       "tfp": -0.03,
       "groups": {
        "workers": -8,
@@ -92,6 +97,8 @@
      "pos": -0.5,
      "effects": {
       "labor": -3.5,
+      "labor_cost": 1.5,
+      "price_level": 0.3,
       "tfp": 0.03,
       "groups": {
        "workers": 5,
@@ -105,6 +112,8 @@
      "pos": -0.8,
      "effects": {
       "labor": -6,
+      "labor_cost": 3.0,
+      "price_level": 0.6,
       "tfp": 0.05,
       "groups": {
        "workers": 8,
@@ -166,15 +175,15 @@
    "axis": "econ",
    "cost": 10,
    "default": 1,
-   "desc": "Streikrecht und Tarifbindung. Starke Gewerkschaften setzen höhere Löhne durch, Streiks werden häufiger.",
+   "desc": "Streikrecht und Tarifbindung. Starke Gewerkschaften setzen höhere Löhne durch: mehr Kaufkraft und Lohnquote, aber höhere Kosten, etwas mehr Inflation und häufigere Streiks.",
    "levels": [
     {
      "name": "Eingeschränkt",
      "pos": 0.6,
      "effects": {
+      "labor_cost": -1.2,
       "inflation": -0.15,
       "strike": -0.5,
-      "invest": 1,
       "groups": {
        "workers": -8,
        "civil_servants": -5,
@@ -191,9 +200,10 @@
      "name": "Stark",
      "pos": -0.6,
      "effects": {
+      "labor_cost": 1.5,
       "inflation": 0.2,
       "strike": 0.6,
-      "invest": -1,
+      "nat_unemp": 0.2,
       "groups": {
        "workers": 6,
        "civil_servants": 4,
@@ -287,7 +297,7 @@
    "axis": "econ",
    "cost": 10,
    "default": 1,
-   "desc": "Wie der Staat in den Wohnungsmarkt eingreift. Ein Mietendeckel hilft Mietern sofort, schreckt aber Investoren ab.",
+   "desc": "Wie der Staat in den Wohnungsmarkt eingreift. Ein Mietendeckel senkt die Mieten sofort, schreckt aber Investoren ab: Es wird weniger gebaut, und auf lange Sicht wird Wohnraum knapper.",
    "levels": [
     {
      "name": "Freier Markt",
@@ -295,7 +305,7 @@
      "effects": {
       "spend": -0.1,
       "invest": 1.5,
-      "inflation": 0.05,
+      "rent": 4,
       "groups": {
        "low_income": -6,
        "students": -5,
@@ -315,7 +325,7 @@
      "effects": {
       "spend": 0.1,
       "invest": -2.5,
-      "inflation": -0.1,
+      "rent": -8,
       "groups": {
        "low_income": 5,
        "students": 7,

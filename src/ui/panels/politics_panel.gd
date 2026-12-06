@@ -23,6 +23,9 @@ const EFFECT_TEXT := {
 	"scandal": ["Skandalrisiko", " (Anteil)", false],
 	"unrest": ["Unruhe", " Punkte", false],
 	"strike": ["Streikneigung", " (Anteil)", false],
+	"low_wage": ["Löhne der Geringverdiener (Kaufkraft, Kosten für Betriebe)", " % der Lohnsumme", true],
+	"labor_cost": ["Lohnkosten der Unternehmen", " % der Lohnsumme", false],
+	"rent": ["Mieten", " %", false],
 }
 
 var _tab := "gov"

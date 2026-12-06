@@ -26,6 +26,7 @@ const MOD_PHASE_IN := 0.15          ## Anteil pro Monat, mit dem Gesetze ihre vo
 const SCALAR_MODS: PackedStringArray = [
 	"nat_unemp", "tfp", "invest", "consume", "labor", "trade", "inflation", "spend", "revenue", "risk",
 	"confidence", "okun", "pop_growth", "approval", "capital", "scandal", "unrest", "strike", "mil_readiness",
+	"low_wage", "labor_cost", "rent",
 ]
 
 var defs: Definitions

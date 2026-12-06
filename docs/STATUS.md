@@ -243,3 +243,18 @@ höhere Zinsen und eine Schuldenquote von über 180 % nach drei Jahren. Einkomme
 | Mobilmachung ruft Reservisten ein; Bau, Logistik, Bergbau und Industrie verlieren überdurchschnittlich viele Arbeitskräfte | fertig |
 | Fenster Außenpolitik (F7): Lage, Kriege, Bündnisse, Länderliste, Verträge, Sanktionen mit Folgenabschätzung | fertig |
 | Tests: Embargo, Kriegswirtschaft, Flüchtlinge, Mobilmachung, Wiederaufbau, Verträge, Beistandspakt, Speichern (69 Tests) | fertig |
+
+## Nachträge vom 6.12.2026: Volkswirtschaft, Regierungsausrichtung, Tempo, Musik
+
+| Bereich | Stand |
+| --- | --- |
+| Recherche: Staatsausgaben-Multiplikator im Euroraum etwa 1 (IWF), flache Phillips-Kurve (EZB); Prüfung mit `tools/econ/multiplier_probe.gd` | fertig |
+| Konjunktur dämpfen: Reaktionen verlaufen buckelförmig statt wellenförmig (Dämpfung über die Änderung der Auslastung) | fertig |
+| Geldpolitik wirkt auch direkt über Wechselkurs und Erwartungen auf die Inflation | fertig |
+| Lohngesetze mit Wechselspiel: Mindestlohn (Kaufkraft unten, Lohnkosten, Preise, Gewinne, Investitionen, Einstiegsjobs), Gewerkschaften, Arbeitszeit; Mietendeckel senkt Mieten und Wohnungsbau | fertig |
+| Investitionen hängen jetzt auch von der Ertragslage der Unternehmen ab | fertig |
+| Regierungsprogramm zum Start: Sozial, Mitte-links, Wie bisher, Mitte-rechts, Wirtschaftsliberal, mit konkreten Gesetzen, Steuern, Sozialleistungen und Haushalt | fertig |
+| Spieltempo: 1 / 2,5 / 5 / 10 / 20 Tage pro Sekunde (vorher bis 90) | fertig |
+| Musik mit Stimmungen (Menü, Frieden, Krise, Krieg), gemeinfrei (FreePD), Lautstärke im Spielmenü, Taste M | fertig |
+| Titelbild „Europa bei Nacht“, aus den gemeinfreien Kartendaten gezeichnet | fertig |
+| Tests: Mindestlohn, Mietendeckel, Regierungsprogramme (72 Tests) | fertig |

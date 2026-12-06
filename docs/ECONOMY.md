@@ -111,3 +111,25 @@ Elastizitäten in den Formeln sind die Balancing-Hebel. Nach jeder Änderung `te
   - Kosten 14.000 € pro Kopf und Jahr. Die Mieten steigen um 1,5 % je 1 % der Bevölkerung.
   - 3 % pro Monat finden Arbeit; nach dem Krieg kehren 2,5 % pro Monat zurück.
 - **Mobilmachung:** Reservisten = Wehrpflicht-Anteil × (Stufenfaktor − 1) × 35 %. Sie fehlen am Arbeitsmarkt, Bau, Logistik, Bergbau und Industrie überdurchschnittlich (`DRAFT_WEIGHT`).
+
+## Abgleich mit der Literatur (Dezember 2026)
+
+Geprüft mit `tools/econ/multiplier_probe.gd`. Gezeigt wird die Abweichung zur Basis im 1. / 3. / 5. Jahr; das Land steuert der Spieler, die KI greift nicht ein.
+
+| Maßnahme | Modell (Deutschland) | Literatur |
+| --- | --- | --- |
+| Investitionen +1 % des BIP | BIP +0,5 / +0,4 / +0,6 % | Multiplikator im Euroraum etwa 1 über 3 Jahre (IWF WP 19/141), offene Volkswirtschaften eher 0,5 bis 0,8 im 1. Jahr |
+| Mehrwertsteuer +2 Punkte | Inflation +1,3 Pp. einmalig, BIP −0,4 % im 1. Jahr | Weitergabe an die Preise 70 bis 90 %, Multiplikator 0,3 bis 0,7 |
+| Leitzins +1 Punkt | BIP −0,5 % nach 1 Jahr, Inflation −0,1 bis −0,2 Pp. | EZB-Modelle: BIP −0,3 bis −0,7 %, Inflation −0,2 bis −0,4 Pp. nach 2 Jahren |
+| Phillips-Kurve | 0,3 Pp. Inflation je 1 % Produktionslücke | flach (EZB-Forschungsbulletin 2026) |
+
+Was übernommen und was angepasst wurde:
+
+- **Dämpfung:** Die Rückkehr zum Potenzial hat jetzt ein Dämpfungsglied, nämlich die Änderung der Produktionslücke. Vorher schoss die Wirtschaft nach Schocks über das Ziel hinaus.
+- **Geldpolitik:** Sie wirkt zusätzlich direkt auf die Inflation, mit −0,25 Pp. je Punkt realem Leitzins über dem Ausgangswert. Das bildet den Wechselkurs- und den Erwartungskanal ab.
+- **Lohngesetze:** Neue Wirkungen `low_wage` und `labor_cost`.
+  - Der Lohnzuschlag geht beim Mindestlohn an die unteren Einkommensgruppen, bei Tarif- und Arbeitszeitgesetzen an alle.
+  - 70 % davon tragen die Gewinne, etwa 30 % werden über die Preise weitergegeben.
+  - Weniger Gewinn bedeutet weniger Investitionen (Faktor 0,8 auf die Gewinnquote).
+  - Beschäftigungsverluste wirken über die strukturelle Arbeitslosigkeit, und arbeitsintensive Branchen (Handel, Gastgewerbe) bekommen mehr Insolvenzen.
+- **Mietendeckel:** Die Mieten folgen langsam dem gesetzlichen Ziel. Weil die Investitionen fallen, wird weniger gebaut.

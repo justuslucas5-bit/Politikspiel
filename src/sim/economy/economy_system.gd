@@ -343,7 +343,11 @@ func _step_country(state: GameState, c: CountryState, partner_idx: float, p_worl
 	c.gdp_real = c.gdp / c.price_level
 	var gap := c.output_gap()
 	# Langfristig passen sich Löhne und Preise an, die Wirtschaft kehrt zum Potenzial zurück
-	c.demand_adjustment = clampf(c.demand_adjustment - 0.025 * gap, -0.08, 0.15)
+	# Ein Dämpfungsglied (Änderung der Auslastung) verhindert, dass die Wirtschaft nach einem Schock
+	# über das Ziel hinausschießt: Konjunkturreaktionen verlaufen wie in Studien buckelförmig statt wellenförmig.
+	var gap_prev := float(k.get("gap_prev", gap))
+	k["gap_prev"] = gap
+	c.demand_adjustment = clampf(c.demand_adjustment - 0.025 * gap - 0.3 * (gap - gap_prev), -0.08, 0.15)
 
 	# 6) Investitionen passen sich langsam an Steuern, Zinsen und Vertrauen an
 	var t_corp: float = c.taxes["corporate"]
@@ -355,6 +359,9 @@ func _step_country(state: GameState, c: CountryState, partner_idx: float, p_worl
 	var f_rate := exp(-0.04 * (real_rate - k["r_real0"]))
 	var f_conf := clampf(1.0 + 1.0 * (c.confidence - 1.0), 0.6, 1.3)
 	var f_law := 1.0 + c.mod("invest") / 100.0
+	# Ertragslage: Sinken die Gewinne (z. B. durch höhere Lohnkosten), investieren Unternehmen weniger
+	var f_profit := clampf(1.0 + 0.8 * (flows["profits"] / maxf(1.0, PROFIT_SHARE * y) - 1.0), 0.7, 1.3)
+	f_law *= f_profit
 	f_tax *= TaxBases.investment_factor(c)
 	var inv_target: float = INVESTMENT_SHARE * f_tax * f_rate * f_conf * f_law
 	c.investment_share += (inv_target - c.investment_share) * 0.08
@@ -362,7 +369,7 @@ func _step_country(state: GameState, c: CountryState, partner_idx: float, p_worl
 		["Unternehmens-, Gewerbe-, Vermögen-, Kapital- und Energiesteuern", (f_tax - 1.0) * 100.0],
 		["Zinsniveau", (f_rate - 1.0) * 100.0],
 		["Wirtschaftsvertrauen", (f_conf - 1.0) * 100.0],
-		["Gesetze", (f_law - 1.0) * 100.0],
+		["Gesetze und Ertragslage der Unternehmen", (f_law - 1.0) * 100.0],
 	]
 
 	# 7) Arbeitsmarkt (Okun-Gesetz): Unterauslastung kostet Arbeitsplätze
@@ -378,7 +385,14 @@ func _step_country(state: GameState, c: CountryState, partner_idx: float, p_worl
 	var pressure := float(k.get("demand_pressure", 0.0))
 	# Gelddrucken: Finanziert die Zentralbank den Staat, verliert die Währung an Wert
 	var printing := 2.0 * float(c.finance.get("monetized", 0.0))
-	var pi_star := c.expected_inflation + 0.3 * gap * 100.0 + 0.25 * pressure * 100.0 + c.mod("inflation") + printing
+	# Geldpolitik wirkt nicht nur über die Nachfrage, sondern auch direkt über Wechselkurs und Erwartungen:
+	# Ein um 1 Punkt höherer realer Leitzins drückt die Preise um etwa 0,25 Punkte (Studien der EZB: 0,2 bis 0,4
+	# nach zwei Jahren, zusammen mit dem Nachfragekanal).
+	var stance := c.policy_rate - c.expected_inflation
+	if not k.has("stance0"):
+		k["stance0"] = stance
+	var monetary := -0.25 * (stance - float(k["stance0"]))
+	var pi_star := c.expected_inflation + 0.3 * gap * 100.0 + 0.25 * pressure * 100.0 + c.mod("inflation") + printing + monetary
 	# Löhne und Preise sinken nur widerwillig: Deflation bleibt schwach
 	if pi_star < 0.0:
 		pi_star *= 0.35
@@ -401,6 +415,7 @@ func _step_country(state: GameState, c: CountryState, partner_idx: float, p_worl
 		["Auslastung der Wirtschaft", 0.3 * gap * 100.0],
 		["Übernachfrage (mehr Nachfrage als Produktion)", 0.25 * pressure * 100.0],
 		["Gelddrucken der Zentralbank für den Staat", printing],
+		["Geldpolitik (Wechselkurs, Erwartungen)", monetary],
 		["Mehrwertsteuer und Sondereffekte", c.inflation - c.underlying_inflation],
 	]
 	ex["growth"] = [
@@ -511,6 +526,13 @@ func _income_flows(c: CountryState, y: float, parts: Dictionary) -> Dictionary:
 	var bt: Dictionary = k["base_taxes"]
 	var wages := WAGE_SHARE * y
 	var profits := PROFIT_SHARE * y
+	# Lohngesetze (Mindestlohn, Tarifbindung, Arbeitszeit): höhere Löhne sind Kaufkraft für die Beschäftigten
+	# und Kosten für die Unternehmen. Etwa 30 % geben Unternehmen über höhere Preise weiter (Gesetzeswirkung
+	# "price_level"), den Rest tragen die Gewinne. Beschäftigungsverluste wirken über die strukturelle Arbeitslosigkeit.
+	var low_extra := c.mod("low_wage") / 100.0 * wages
+	var cost_extra := c.mod("labor_cost") / 100.0 * wages
+	wages += low_extra + cost_extra
+	profits -= 0.7 * (low_extra + cost_extra)
 	var t_inc: float = c.taxes["income"]
 	var t_soc: float = c.taxes["social"]
 	var t_corp: float = c.taxes["corporate"]
@@ -529,7 +551,7 @@ func _income_flows(c: CountryState, y: float, parts: Dictionary) -> Dictionary:
 	return {
 		"wages": wages, "profits": profits, "income_tax": income_tax,
 		"social_contrib": social_contrib, "corporate_tax": corporate_tax, "disposable": disposable,
-		"trade_tax": own["trade"], "asset_taxes": own, "income_relief": relief,
+		"trade_tax": own["trade"], "asset_taxes": own, "income_relief": relief, "low_wage": low_extra,
 	}
 
 

@@ -9,6 +9,7 @@ extends RefCounted
 
 const NAMES: PackedStringArray = ["Geringverdiener", "Untere Mitte", "Mitte", "Obere Mitte", "Vermögende"]
 const WAGE_SHARE: Array = [0.03, 0.10, 0.18, 0.26, 0.43]       ## Anteil an den Bruttolöhnen
+const LOW_WAGE_SHARE: Array = [0.6, 0.35, 0.05, 0.0, 0.0]     ## wer von einem höheren Mindestlohn profitiert
 const CAPITAL_SHARE: Array = [0.01, 0.03, 0.07, 0.14, 0.75]    ## Anteil an Kapitaleinkommen
 const TRANSFER_SHARE: Array = [0.20, 0.24, 0.22, 0.19, 0.15]   ## Anteil an Renten und Sozialleistungen
 const TAX_WEIGHT: Array = [0.2, 0.55, 0.85, 1.1, 1.6]          ## Progression der Einkommensteuer
@@ -40,9 +41,11 @@ static func disposable(flows: Dictionary, transfers: float) -> Array:
 	# Grundfreibetrag: die Entlastung verteilt sich gleichmäßiger als die Einkommensteuer selbst
 	var relief := float(flows.get("income_relief", 0.0))
 	var burden := TaxBases.household_burden(flows.get("asset_taxes", {}))
+	# Mindestlohn: der Zuschlag geht an die beiden unteren Gruppen
+	var low := float(flows.get("low_wage", 0.0))
 	var out := []
 	for q in 5:
-		out.append(float(WAGE_SHARE[q]) * float(flows["wages"]) - float(tax[q]) * (float(flows["income_tax"]) + relief)
+		out.append(float(WAGE_SHARE[q]) * (float(flows["wages"]) - low) + float(LOW_WAGE_SHARE[q]) * low - float(tax[q]) * (float(flows["income_tax"]) + relief)
 			+ float(TaxBases.RELIEF_SHARE[q]) * relief - float(burden[q])
 			- float(soc[q]) * float(flows["social_contrib"]) + float(CAPITAL_SHARE[q]) * cap_net
 			+ float(TRANSFER_SHARE[q]) * transfers)
