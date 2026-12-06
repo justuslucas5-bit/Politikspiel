@@ -12,6 +12,8 @@ var _was_paused := true
 var _reveal := 0.0
 var _current: Dictionary = {}
 var _shown_at := 0
+var _voice: NewsVoice
+var _unlock: Button
 
 const CHARS_PER_SEC := 55.0
 
@@ -34,6 +36,8 @@ func _init() -> void:
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override("separation", 10)
 	tv.add_child(col)
+	_voice = NewsVoice.new()
+	add_child(_voice)
 	_studio = NewsStudio.new()
 	col.add_child(_studio)
 	var cap := PanelContainer.new()
@@ -56,6 +60,15 @@ func _init() -> void:
 	row.alignment = BoxContainer.ALIGNMENT_END
 	row.add_theme_constant_override("separation", 8)
 	ccol.add_child(row)
+	# Wenn macOS das mitgelieferte Sprachprogramm sperrt: Freigabe direkt hier
+	_unlock = GameTheme.button("Stimme Kerstin freigeben", func():
+		_unlock.hide()
+		_voice.unlock_and_test(), "FlatButton")
+	_unlock.tooltip_text = "macOS sperrt Programme aus dem Internet beim ersten Start. Ein Klick hebt die Sperre für die mitgelieferte Stimme auf."
+	_unlock.hide()
+	row.add_child(_unlock)
+	_voice.status_changed.connect(func(t: String):
+		_unlock.visible = _voice.kerstin_failed and OS.get_name() == "macOS")
 	var off := GameTheme.button("Nachrichten ausschalten", func():
 		Settings.news_enabled = false
 		Settings.save()
@@ -114,7 +127,7 @@ func _show_next() -> void:
 	_text.visible_characters = 0
 	_reveal = 0.0
 	_studio.talking = true
-	NewsVoice.speak(String(_current["text"]))
+	_voice.speak(String(_current["text"]))
 	_update_buttons()
 
 
@@ -137,11 +150,11 @@ func _process(delta: float) -> void:
 		if _text.visible_characters >= total:
 			_text.visible_characters = -1
 	# Mund bewegt sich, solange getippt wird oder die Stimme noch spricht
-	_studio.talking = (_text.visible_characters >= 0 and _text.visible_characters < total) or NewsVoice.speaking()
+	_studio.talking = (_text.visible_characters >= 0 and _text.visible_characters < total) or _voice.speaking()
 
 
 func _finish() -> void:
-	NewsVoice.stop()
+	_voice.stop()
 	hide()
 	_studio.talking = false
 	Game.set_paused(_was_paused)

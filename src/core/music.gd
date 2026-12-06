@@ -16,6 +16,7 @@ const PLAYLISTS := {
 const FADE := 2.5
 
 var mood := ""
+var duck := false   ## leiser, solange die Nachrichtensprecherin spricht
 var _players: Array[AudioStreamPlayer] = []
 var _active := 0
 var _index := {}
@@ -38,7 +39,7 @@ func _ready() -> void:
 
 ## Lautstärke 0 bis 1 aus den Einstellungen
 func volume() -> float:
-	return 0.0 if Settings.music_muted else Settings.music_volume
+	return 0.0 if Settings.music_muted else Settings.music_volume * (0.3 if duck else 1.0)
 
 
 func set_mood(m: String) -> void:

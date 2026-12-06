@@ -311,7 +311,8 @@ höhere Zinsen und eine Schuldenquote von über 180 % nach drei Jahren. Einkomme
 | `News` (src/sim/news.gd): Meldungen bei Amtsantritt (Koalition, Erwartungen, Ausgangslage), Beschluss oder Scheitern von Vorlagen (mit Verbänden), direkten Steuer- und Sozialänderungen, Wahl, Krieg und Frieden, Ramschstatus, Staatspleite, Eröffnung großer Bauprojekte | fertig |
 | Nicht zu häufig: wichtige Meldungen immer, kleinere frühestens 45 Tage nach der letzten Sendung, höchstens 3 in der Warteschlange | fertig |
 | Sprecherin als gemaltes Porträt (`tools/art/news_anchor.py`, eigene Grafik): glatte Kanten, Schattierung, Mund in drei Stellungen, Blinzeln | fertig |
-| Sprachausgabe (`NewsVoice`): liest jede Meldung mit der deutschen Systemstimme vor (bevorzugt weiblich, z. B. Anna/Petra auf dem Mac, Hedda/Katja unter Windows); Ein/Aus im Spielmenü. Ohne deutsche Stimme bleibt es still | fertig |
+| Sprachausgabe (`NewsVoice`): neuronale Frauenstimme „Kerstin“ (Piper-Stimme, Datensatz CC0) über sherpa-onnx (Apache-2.0) als eigener Prozess im Hintergrund, Wiedergabe als WAV, Musik wird dabei leiser. Dateien und Lizenzen in `assets/voice/` (`LIZENZEN.md`). macOS sperrt beim ersten Start Programme aus dem Internet: Knopf „Stimme Kerstin freigeben“ im TV-Fenster bzw. „Stimme testen / freigeben“ im Spielmenü. Ersatz: deutsche Systemstimme. Ein/Aus im Spielmenü | fertig, auf dem Mac noch ungetestet |
+| TV-Fenster: Leertaste schließt die Sendung nicht mehr sofort; „Letzte Nachrichten ansehen“ im Spielmenü (Archiv der letzten 5 Meldungen) | fertig |
 | `NewsDialog`: TV-Fenster mit Sprecherin (`NewsStudio`), Bauchbinde, Laufband mit Kennzahlen, Text läuft mit, Spiel pausiert; Weiter, Alle schließen, Nachrichten ausschalten (auch im Spielmenü) | fertig |
 
 ## Ganze Welt (Wunsch vom 6.12.2026)

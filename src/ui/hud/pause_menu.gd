@@ -10,6 +10,11 @@ var _pause_box: CheckBox
 signal news_replay
 var _news_box: CheckBox
 var _voice_box: CheckBox
+var _voice_status: Label
+
+
+func _on_voice_status(text: String) -> void:
+	_voice_status.text = text
 
 
 func _init() -> void:
@@ -58,9 +63,23 @@ func _init() -> void:
 	_voice_box.toggled.connect(func(on):
 		Settings.news_voice = on
 		Settings.save()
-		if not on:
-			NewsVoice.stop())
+		if not on and NewsVoice.instance:
+			NewsVoice.instance.stop())
 	col.add_child(_voice_box)
+	# Mac: mitgeliefertes Sprachprogramm freigeben (macOS sperrt Programme aus dem Internet)
+	var vrow := HBoxContainer.new()
+	vrow.add_theme_constant_override("separation", 8)
+	col.add_child(vrow)
+	vrow.add_child(GameTheme.button("Stimme testen / freigeben", func():
+		if NewsVoice.instance:
+			if not NewsVoice.instance.status_changed.is_connected(_on_voice_status):
+				NewsVoice.instance.status_changed.connect(_on_voice_status)
+			NewsVoice.instance.unlock_and_test(), "FlatButton"))
+	_voice_status = GameTheme.label("", 12, GameTheme.MUTED)
+	_voice_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_voice_status.custom_minimum_size = Vector2(220, 0)
+	_voice_status.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	vrow.add_child(_voice_status)
 	col.add_child(GameTheme.button("Letzte Nachrichten ansehen", func():
 		close()
 		news_replay.emit(), "FlatButton"))

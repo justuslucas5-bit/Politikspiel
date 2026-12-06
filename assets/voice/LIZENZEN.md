@@ -1,0 +1,16 @@
+# Stimme der Nachrichtensprecherin
+
+Die Sprecherin liest die Meldungen mit einer frei lizenzierten, neuronalen deutschen Frauenstimme vor.
+Die Sprache wird während des Spiels auf dem eigenen Computer erzeugt (kein Internet nötig).
+
+| Teil | Datei(en) | Herkunft | Lizenz |
+| --- | --- | --- | --- |
+| Stimme „Kerstin“ (Piper-Stimmmodell, niedrige Qualitätsstufe, 16 kHz) | `kerstin/de_DE-kerstin-low.onnx`, `tokens.txt`, `*.onnx.json`, `MODEL_CARD` | Piper-Stimme von rhasspy (Michael Hansen), trainiert auf dem Datensatz https://github.com/rhasspy/dataset-voice-kerstin; als sherpa-onnx-Paket `vits-piper-de_DE-kerstin-low` von https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models | Datensatz CC0; Piper-Stimmen MIT |
+| Ausspracheregeln (nur Deutsch und Grunddaten) | `kerstin/espeak-ng-data/` | eSpeak NG, https://github.com/espeak-ng/espeak-ng | GPL-3.0 (`LICENSE-espeak-ng.txt`); unverändert, Quelltext unter der genannten Adresse |
+| Sprachprogramm (macOS, Intel und Apple Silicon) | `bin_macos/sherpa-onnx-offline-tts` | sherpa-onnx v1.12.20, https://github.com/k2-fsa/sherpa-onnx (Datei `sherpa-onnx-v1.12.20-osx-universal2-static.tar.bz2`), unverändert | Apache-2.0 (`LICENSE-sherpa-onnx.txt`) |
+
+Das Spiel startet das Sprachprogramm als eigenen Prozess (`src/ui/hud/news_voice.gd`).
+Die Datei `.gdignore` sorgt dafür, dass Godot diesen Ordner nicht importiert.
+
+Auf anderen Systemen als macOS oder wenn das Programm nicht startet, nimmt das Spiel die
+deutsche Systemstimme.
