@@ -1,6 +1,6 @@
 # Entwicklungsstand
 
-Stand: 6. Dezember 2026 · aktuelle Phase: **Überarbeitung 4 fertig (Finanzmärkte, Sozialstaat); als Nächstes Phase 5**
+Stand: 6. Dezember 2026 · aktuelle Phase: **Spezifikation Schritt 1 fertig (wirtschaftliches Fundament); als Nächstes Schritt 2 (Haushalt)**
 
 ## Meilenstein 1 – „Die Welt läuft“
 
@@ -176,3 +176,17 @@ höhere Zinsen und eine Schuldenquote von über 180 % nach drei Jahren. Einkomme
 - 2026-12-06: Phase 4 Militär (Simulation, Karte, Panel).
 - 2026-12-06: Phase 3 Politik und neues Design.
 - 2026-12-06: Meilenstein 1: Kern, Karte, Wirtschaft, Bevölkerung, Oberfläche, Speichern, Tests.
+
+
+## Spezifikation vom 6.12.2026 – Schritt 1: Wirtschaftliches Fundament
+
+| Bereich | Stand |
+| --- | --- |
+| 16 Branchen mit Lieferverflechtung (Leontief-Inverse), Startdaten Eurostat 2023 | fertig |
+| Branchen: Wertschöpfung, Beschäftigte, Exporte, Importe, Gewinnmargen, Investitionen, Insolvenzen | fertig |
+| Haushalte in 5 Einkommensgruppen mit Konsumneigung, Sparquote, eigenem Warenkorb | fertig |
+| Preise: Kern, Energie (Weltmarktpreis), Lebensmittel, Mieten; Verbraucherpreisindex | fertig |
+| Arbeitsmarkt: Erwerbstätigenquote, Löhne, Reallöhne, Jugendarbeitslosigkeit, Fachkräftemangel | fertig |
+| Unternehmen: Anzahl, Insolvenzen, Gründungen; Konsum- und Investitionsklima, Wettbewerbsfähigkeit | fertig |
+| Dashboard mit Reitern: Überblick, Branchen, Arbeit, Preise, Vergleich | fertig |
+| Tests: Autokrise trifft Zulieferer, Energieschock, Rezession mit automatischen Stabilisatoren (47 Tests) | fertig |

@@ -45,6 +45,8 @@ var defs: Definitions
 var programs: ProgramSystem
 var social: SocialSystem
 var finance: FinanceSystem
+var sector_sys: SectorSystem
+var indicator_sys: IndicatorSystem
 
 
 func _init(p_defs: Definitions) -> void:
@@ -52,6 +54,8 @@ func _init(p_defs: Definitions) -> void:
 	programs = ProgramSystem.new(defs)
 	social = SocialSystem.new(defs)
 	finance = FinanceSystem.new()
+	sector_sys = SectorSystem.new(defs)
+	indicator_sys = IndicatorSystem.new(defs)
 
 
 # ---------------------------------------------------------------------------
@@ -142,6 +146,9 @@ func _init_country(c: CountryState) -> void:
 	flows = _income_flows(c, y0, parts)
 	vat0 = _vat_revenue(c, c0)
 	k["c_rate"] = c0 / flows["disposable"]
+	# Konsum aus fünf Einkommensgruppen mit unterschiedlicher Sparneigung (HouseholdModel)
+	var disp_q := HouseholdModel.disposable(flows, parts["social"] + parts["pensions"])
+	k["c_scale"] = c0 / HouseholdModel.consumption(disp_q)
 
 	k["ypot_prev"] = y0
 	k["labor_tax_factor"] = 1.0
@@ -158,6 +165,8 @@ func _init_country(c: CountryState) -> void:
 	social.init_country(c)
 	_update_budget(c, parts, flows, vat0, interest, extra0)
 	finance.init_country(c, start_rating)
+	sector_sys.init_country(c, y0, _final_demand(c0, i0, parts), x0)
+	indicator_sys.init_country(c)
 
 	# Verlauf der letzten 12 Monate rückwärts ergänzen, damit Jahresraten sofort stimmen
 	c.recent_real_gdp.clear()
@@ -185,6 +194,7 @@ func _init_central_banks(state: GameState) -> void:
 # ---------------------------------------------------------------------------
 
 func monthly(state: GameState) -> void:
+	IndicatorSystem.update_world(state)
 	_update_central_banks(state)
 	# Produktivität des führenden Landes (Maßstab für Aufholwachstum)
 	var frontier := 0.0
@@ -272,7 +282,9 @@ func _step_country(state: GameState, c: CountryState, partner_idx: float, p_worl
 	var ypot_n := c.potential_real * c.price_level
 	var parts := _spending_parts(c, ypot_n)
 	var export_market := partner_idx * ypot_n / float(k["y0"])
-	var x := float(k["x0"]) * export_market * pow(p_world / c.price_level, 0.5) * (1.0 + c.mod("trade") / 100.0)
+	# Exporte je Branche (Nachfrage der Partner, Kosten, Energiepreise), zusammen die Exporte des Landes
+	var e_rel := IndicatorSystem.energy_rel(state, c)
+	var x := sector_sys.exports(c, export_market, p_world, e_rel)
 	var rate_effect := exp(-0.01 * (real_rate - k["r_real0"]))
 	var conf_c := 1.0 + 0.5 * (c.confidence - 1.0)
 	var cons_prev := c.consumption * ypot_n / float(k.get("ypot_prev", ypot_n))
@@ -284,7 +296,8 @@ func _step_country(state: GameState, c: CountryState, partner_idx: float, p_worl
 	var imp := 0.0
 	for i in 12:
 		flows = _income_flows(c, y, parts)
-		var cons_target: float = float(k["c_rate"]) * flows["disposable"] * conf_c * rate_effect * (1.0 + c.mod("consume") / 100.0)
+		var disp_q := HouseholdModel.disposable(flows, parts["social"] + parts["pensions"])
+		var cons_target: float = float(k["c_scale"]) * HouseholdModel.consumption(disp_q) * conf_c * rate_effect * (1.0 + c.mod("consume") / 100.0)
 		cons = cons_prev + (cons_target - cons_prev) * CONSUMPTION_SMOOTHING
 		inv = c.investment_share * y
 		imp = float(k["m_share"]) * (cons + inv + parts["purchases"]) * pow(c.price_level / p_world, 0.3)
@@ -316,6 +329,8 @@ func _step_country(state: GameState, c: CountryState, partner_idx: float, p_worl
 	c.wages = flows["wages"]
 	c.profits = flows["profits"]
 	c.disposable_income = flows["disposable"]
+	# Branchen: Nachfrage verteilen, Lieferketten durchrechnen, mit dem BIP abgleichen
+	sector_sys.distribute(c, _final_demand(cons, inv, parts), y, imp, flows["wages"], e_rel, real_rate - float(k["r_real0"]))
 
 	c.gdp_real = c.gdp / c.price_level
 	var gap := c.output_gap()
@@ -367,7 +382,8 @@ func _step_country(state: GameState, c: CountryState, partner_idx: float, p_worl
 	anchor = clampf(anchor - 0.04 * float(c.finance.get("monetized", 0.0)), 0.05, 0.75)
 	var exp_speed := 0.05 if anchor >= 0.75 else 0.12
 	c.expected_inflation += (anchor * INFLATION_TARGET + (1.0 - anchor) * c.inflation - c.expected_inflation) * exp_speed
-	_push_recent(c.recent_prices, c.price_level)
+	# Verbraucherpreise: Kernpreise plus Energie, Lebensmittel und Mieten (IndicatorSystem)
+	_push_recent(c.recent_prices, indicator_sys.update_prices(state, c))
 	_push_recent(c.recent_real_gdp, c.gdp_real)
 	c.inflation = (c.recent_prices[-1] / c.recent_prices[0] - 1.0) * 100.0
 	c.growth = (c.recent_real_gdp[-1] / c.recent_real_gdp[0] - 1.0) * 100.0
@@ -400,7 +416,9 @@ func _step_country(state: GameState, c: CountryState, partner_idx: float, p_worl
 		+ c.mod("confidence")
 	c.confidence = clampf(c.confidence + (conf_target - c.confidence) * 0.1, 0.7, 1.2)
 
-	_update_sectors(c)
+	var disp_q := HouseholdModel.disposable(flows, parts["social"] + parts["pensions"])
+	c.indicators["households"] = HouseholdModel.summary(c, disp_q, float(k["c_scale"]), c.prices["inflation"])
+	indicator_sys.update_indicators(c, real_rate - float(k["r_real0"]), pressure, quality(c), p_world, e_rel)
 	c.explain.merge(ex, true)
 	_record_history(c)
 	_check_warnings(state, c)
@@ -552,6 +570,17 @@ func _add_missing_taxes(c: CountryState) -> void:
 
 ## Ältere Spielstände nachrüsten (neue Steuern, Haushaltsumsetzung)
 func _migrate(c: CountryState) -> void:
+	# Spielstände vor den 16 Branchen, Einkommensgruppen und Preisindizes
+	if not c.calib.has("c_scale"):
+		var fl := {"wages": c.wages, "income_tax": float(c.revenue.get("income", 0.0)), "social_contrib": float(c.revenue.get("social", 0.0)),
+			"profits": c.profits, "corporate_tax": float(c.revenue.get("corporate", 0.0))}
+		c.calib["c_scale"] = c.consumption / maxf(1.0, HouseholdModel.consumption(HouseholdModel.disposable(fl, c.transfers)))
+	if c.sectors.is_empty() or not (c.sectors.values()[0] is Dictionary):
+		var d := float(c.spending.get("defense", 0.0))
+		sector_sys.init_country(c, c.gdp, {"consumption": c.consumption, "investment": c.investment,
+			"government": c.government - d, "defense": d}, c.exports)
+	if c.prices.is_empty():
+		indicator_sys.init_country(c)
 	if c.taxes.size() < defs.taxes.size():
 		_add_missing_taxes(c)
 	var bt: Dictionary = c.calib["base_taxes"]
@@ -586,36 +615,10 @@ func _potential_growth(c: CountryState) -> float:
 	return (g_tfp + ALPHA * g_k + (1.0 - ALPHA) * c.population_growth / 100.0) * 100.0
 
 
-func _update_sectors(c: CountryState) -> void:
-	var y := c.gdp
-	var src: Dictionary = defs.countries[c.id]
-	var start: Dictionary = src["sectors_pct_gdp"]
-	# Wie stark ist jede Nachfragequelle heute im Vergleich zum Start (relativ zum BIP)?
-	var rel := {
-		"consumption": (c.consumption / y) / CONSUMPTION_SHARE,
-		"investment": c.investment_share / INVESTMENT_SHARE,
-		"government": (c.government / y) / maxf(0.01, _start_purchases_share(c)),
-		"exports": (c.exports / y) / (float(src["exports_pct_gdp"]) / 100.0),
-		"defense": c.budget["defense"] / maxf(0.01, float(c.calib["base_budget"]["defense"])),
-	}
-	var raw := {}
-	var total := 0.0
-	for s in defs.sectors:
-		var weight := 0.0
-		for key in (s["demand"] as Dictionary):
-			weight += float(s["demand"][key]) * float(rel[key])
-		var v: float = float(start.get(s["id"], 0.0)) * weight
-		raw[s["id"]] = v
-		total += v
-	for sid in raw:
-		c.sectors[sid] = raw[sid] / total * 100.0
-
-
-func _start_purchases_share(c: CountryState) -> float:
-	var s := 0.0
-	for item in PURCHASE_ITEMS:
-		s += float(c.calib["base_budget"][item]) / 100.0
-	return s
+## Endnachfrage für die Branchen: Konsum, Investitionen, Staat (ohne Verteidigung), Verteidigung
+func _final_demand(cons: float, inv: float, parts: Dictionary) -> Dictionary:
+	var defense := float(parts["items"].get("defense", 0.0))
+	return {"consumption": cons, "investment": inv, "government": float(parts["purchases"]) - defense, "defense": defense}
 
 
 func _push_recent(arr: Array, v: float) -> void:
@@ -632,6 +635,17 @@ func _record_history(c: CountryState) -> void:
 	c.push_history("deficit", c.deficit_pct())
 	c.push_history("gdp", c.gdp)
 	c.push_history("bond_yield", c.bond_yield)
+	var ind := c.indicators
+	if ind.has("employment_rate"):
+		c.push_history("core_inflation", float(ind["core_inflation"]))
+		c.push_history("energy_inflation", float(c.prices["inflation"]["energy"]))
+		c.push_history("rent_inflation", float(c.prices["inflation"]["rent"]))
+		c.push_history("employment_rate", float(ind["employment_rate"]))
+		c.push_history("youth_unemployment", float(ind["youth_unemployment"]))
+		c.push_history("real_wage_growth", float(ind["real_wage_growth"]))
+		c.push_history("consumer_climate", float(ind["consumer_climate"]))
+		c.push_history("investment_climate", float(ind["investment_climate"]))
+		c.push_history("insolvencies", float(ind["insolvencies"]))
 
 
 # ---------------------------------------------------------------------------

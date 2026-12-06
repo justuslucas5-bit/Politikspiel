@@ -10,6 +10,8 @@ var groups: Array = []               ## Bevölkerungsgruppen
 var group_index: Dictionary = {}     ## Gruppen-ID -> Dictionary
 var issues: Dictionary = {}          ## Themen-ID -> Name
 var sectors: Array = []
+var sector_data: Dictionary = {}     ## Branchen, Nachfrage-Mischung (data/economy/sectors.json)
+var structure: Dictionary = {}       ## Wirtschaftsstruktur je Land (data/economy/structure.json)
 var budget_items: Array = []
 var budget_index: Dictionary = {}
 var taxes: Array = []
@@ -55,7 +57,9 @@ static func load_all() -> Definitions:
 	d.issues = g["issues"]
 	for group in d.groups:
 		d.group_index[group["id"]] = group
-	d.sectors = load_json(DATA_DIR + "/economy/sectors.json")["sectors"]
+	d.sector_data = load_json(DATA_DIR + "/economy/sectors.json")
+	d.sectors = d.sector_data["sectors"]
+	d.structure = load_json(DATA_DIR + "/economy/structure.json")
 	var b := load_json(DATA_DIR + "/economy/budget.json")
 	d.budget_items = b["items"]
 	d.taxes = b["taxes"]

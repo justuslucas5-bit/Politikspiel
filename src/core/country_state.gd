@@ -67,7 +67,10 @@ var soc_mods: Dictionary = {}      ## Wirkungen der Sozialgesetze
 var finance: Dictionary = {}       ## Bonität, Marktzugang, Zwangskürzungen, Staatspleite (siehe FinanceSystem)
 
 # --- Sektoren und Gesellschaft ---
-var sectors: Dictionary = {}       ## Sektor-ID -> Anteil am BIP in %
+var sectors: Dictionary = {}       ## Branche -> {va, share, employment, exports, profits, ...} (siehe SectorSystem)
+var prices: Dictionary = {}        ## Preisindizes Energie, Lebensmittel, Mieten, Verbraucherpreise (siehe IndicatorSystem)
+var shocks: Dictionary = {}        ## Branchen-Schocks durch Ereignisse, Krieg, Sanktionen: Schlüssel -> Stärke (z. B. "automotive" -0.2)
+var indicators: Dictionary = {}    ## Kennzahlen für das Dashboard (Arbeitsmarkt, Klima, Wettbewerbsfähigkeit ...)
 var groups: Dictionary = {}        ## Gruppen-ID -> {share, satisfaction, income_index}
 var approval: float = 50.0
 var gini: float = 0.3
@@ -98,7 +101,7 @@ const SAVE_FIELDS: PackedStringArray = [
 	"consumption", "investment", "government", "transfers", "exports", "imports", "wages",
 	"profits", "disposable_income",
 	"taxes", "budget", "budget_eff", "programs", "prog_mods", "revenue", "spending", "total_revenue", "total_spending", "deficit", "stocks", "social", "soc_mods", "finance",
-	"sectors", "groups", "approval", "gini", "calib", "history", "recent_real_gdp", "recent_prices",
+	"sectors", "prices", "shocks", "indicators", "groups", "approval", "gini", "calib", "history", "recent_real_gdp", "recent_prices",
 	"flags", "politics", "mods", "military",
 ]
 

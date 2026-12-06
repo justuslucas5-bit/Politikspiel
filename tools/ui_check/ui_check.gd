@@ -48,6 +48,11 @@ func _run() -> void:
 	await _shot("04_spiel")
 	game._toggle_panel("economy")
 	await _shot("05_wirtschaft")
+	var ep: EconomyPanel = game.panels["economy"]
+	for t in [["sectors", "05b_branchen"], ["labor", "05c_arbeit"], ["prices", "05d_preise"], ["compare", "05e_vergleich"]]:
+		ep._set_tab(t[0])
+		await _shot(t[1])
+	ep._set_tab("overview")
 	game._toggle_panel("budget")
 	await _shot("06_haushalt")
 	var bp: BudgetPanel = game.panels["budget"]

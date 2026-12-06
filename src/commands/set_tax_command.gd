@@ -44,11 +44,10 @@ func execute(state: GameState, defs: Definitions) -> void:
 	FiscalRules.mark_changed(state, c, "tax_" + tax_id)
 	c.taxes[tax_id] = rate
 	# Verbrauchsteuern kommen über einige Monate in den Preisen an (Anteil am Warenkorb).
+	# Die Energiesteuer wirkt direkt über den Energiepreis im Warenkorb (IndicatorSystem).
 	match tax_id:
 		"vat":
 			c.vat_shock_pending += 0.8 * ((1.0 + rate) / (1.0 + old) - 1.0)
-		"energy":
-			c.vat_shock_pending += EconomySystem.ENERGY_SHARE * ((1.0 + rate) / (1.0 + old) - 1.0)
 		"excise":
 			c.vat_shock_pending += EconomySystem.EXCISE_SHARE * ((1.0 + rate) / (1.0 + old) - 1.0)
 

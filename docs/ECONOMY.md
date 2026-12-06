@@ -73,3 +73,12 @@ Produktivität. Länder hinter dem Produktivitätsführer holen schneller auf, w
 
 Die Konstanten oben in `economy_system.gd` (z. B. `ALPHA`, `DEPRECIATION`, `TERM_PREMIUM`) und die
 Elastizitäten in den Formeln sind die Balancing-Hebel. Nach jeder Änderung `tests/run_tests.gd` laufen lassen.
+
+
+## Branchen, Haushalte, Preise (Schritt 1)
+
+- **Branchen** (`sector_system.gd`, `data/economy/sectors.json`): 16 Branchen. Endnachfrage (Konsum, Investitionen, Staat, Verteidigung, Exporte) wird über die Leontief-Inverse der Vorleistungsmatrix auf Produktionswerte umgelegt. Fällt eine Branche aus, sinkt die Nachfrage bei ihren Zulieferern. Startanteile aus Eurostat nama_10_a64 (2023), `data/economy/structure.json`; Schätzungen sind dort markiert.
+- **Exporte** je Branche hängen von Auslandsnachfrage, relativen Preisen und Energiekosten ab; ihre Summe ersetzt die alte Exportformel.
+- **Haushalte** (`household_model.gd`): 5 Einkommensgruppen mit Anteilen an Löhnen, Kapitaleinkommen, Transfers und Steuern, eigener Konsumneigung und eigenem Warenkorb. Der private Konsum folgt den verfügbaren Einkommen.
+- **Preise** (`indicator_system.gd`): VPI = Kern × (0,56 + 0,10·Energie + 0,12·Lebensmittel + 0,22·Mieten). Energie folgt dem Weltmarktpreis (`state.world.energy_price`) und der Energiesteuer.
+- **Kennzahlen**: Erwerbstätigenquote, Löhne, Reallöhne, Jugendarbeitslosigkeit, Fachkräftemangel, Insolvenzen, Gründungen, Konsum- und Investitionsklima, Wettbewerbsfähigkeit, S80/S20.
