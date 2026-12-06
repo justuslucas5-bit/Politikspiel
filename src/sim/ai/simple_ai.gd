@@ -27,20 +27,26 @@ func monthly(state: GameState) -> Array[Command]:
 func _decide(c: CountryState, cmds: Array[Command]) -> void:
 	var deficit := c.deficit_pct()
 	var recession := c.growth < -0.5
-	if recession:
+	var fiscal_room := deficit < 5.0 and c.debt_ratio() < 1.2
+	if recession and fiscal_room:
 		# Konjunkturprogramm: Infrastruktur rauf
 		var infra: float = c.budget["infrastructure"]
 		var max_infra := float(defs.budget_index["infrastructure"]["max_pct"])
 		if infra < float(c.calib["base_budget"]["infrastructure"]) * 1.4:
 			cmds.append(SetBudgetCommand.new(c.id, "infrastructure", minf(max_infra, infra + 0.2)))
-	elif deficit > 4.0 or c.debt_ratio() > 1.4:
+	elif (deficit > 4.0 or (deficit > 2.5 and c.debt_ratio() > 1.0)) and c.growth > -1.5:
 		# Sparen: abwechselnd Verwaltung kürzen und Einkommensteuer erhöhen
 		if int(c.flags.get("ai_austerity", 0)) % 2 == 0:
 			var adm: float = c.budget["administration"]
 			cmds.append(SetBudgetCommand.new(c.id, "administration", maxf(adm * 0.97, adm - 0.15)))
 		else:
 			var t: float = c.taxes["income"]
-			cmds.append(SetTaxCommand.new(c.id, "income", minf(0.45, t + 0.005)))
+			var limit: float = float(c.calib["base_taxes"]["income"]) + 0.05
+			if t < limit:
+				cmds.append(SetTaxCommand.new(c.id, "income", minf(limit, t + 0.005)))
+			else:
+				var pen: float = c.budget["pensions"]
+				cmds.append(SetBudgetCommand.new(c.id, "pensions", pen - 0.1))
 		c.flags["ai_austerity"] = int(c.flags.get("ai_austerity", 0)) + 1
 	elif deficit < -0.5 or (deficit < 1.5 and c.debt_ratio() < 0.6):
 		# Überschuss: Steuern senken oder Verwaltung wieder aufstocken

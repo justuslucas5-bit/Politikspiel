@@ -1,0 +1,76 @@
+class_name PauseMenu
+extends Control
+## Spielmenü (Esc): Weiter, Speichern, Laden, Einstellungen, Hauptmenü, Beenden.
+
+var _box: PanelContainer
+var _dialog: SaveLoadDialog
+var _was_paused := true
+var _auto: CheckBox
+var _pause_box: CheckBox
+
+
+func _init() -> void:
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	mouse_filter = Control.MOUSE_FILTER_STOP
+	var dim := ColorRect.new()
+	dim.color = Color(0, 0, 0, 0.55)
+	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(dim)
+	_box = PanelContainer.new()
+	_box.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	_box.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_box.grow_vertical = Control.GROW_DIRECTION_BOTH
+	_box.custom_minimum_size = Vector2(320, 0)
+	add_child(_box)
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 10)
+	_box.add_child(col)
+	var t := GameTheme.label("Spielmenü", 22, GameTheme.ACCENT)
+	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	col.add_child(t)
+	col.add_child(GameTheme.button("Weiterspielen", close))
+	col.add_child(GameTheme.button("Speichern", func(): _box.hide(); _dialog.open(true)))
+	col.add_child(GameTheme.button("Laden", func(): _box.hide(); _dialog.open(false)))
+	col.add_child(HSeparator.new())
+	var auto := CheckBox.new()
+	_auto = auto
+	auto.text = "Automatisch speichern (monatlich)"
+	auto.button_pressed = true
+	auto.toggled.connect(func(on): Settings.autosave_enabled = on; Settings.save())
+	col.add_child(auto)
+	var pause := CheckBox.new()
+	_pause_box = pause
+	pause.text = "Bei Warnungen anhalten"
+	pause.button_pressed = true
+	pause.toggled.connect(func(on): Settings.pause_on_warnings = on; Settings.save())
+	col.add_child(pause)
+	col.add_child(HSeparator.new())
+	col.add_child(GameTheme.button("Hauptmenü", func(): get_tree().change_scene_to_file("res://src/main/main_menu.tscn")))
+	col.add_child(GameTheme.button("Spiel beenden", func(): get_tree().quit()))
+	_dialog = SaveLoadDialog.new()
+	_dialog.finished.connect(_on_dialog_finished)
+	add_child(_dialog)
+	hide()
+
+
+func open() -> void:
+	_was_paused = Game.paused
+	Game.set_paused(true)
+	_auto.set_pressed_no_signal(Settings.autosave_enabled)
+	_pause_box.set_pressed_no_signal(Settings.pause_on_warnings)
+	_box.show()
+	_dialog.hide()
+	show()
+
+
+func close() -> void:
+	hide()
+	Game.set_paused(_was_paused)
+
+
+func _on_dialog_finished(loaded: bool) -> void:
+	if loaded:
+		hide()
+		get_tree().reload_current_scene()
+	else:
+		_box.show()

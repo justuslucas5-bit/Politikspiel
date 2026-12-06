@@ -31,6 +31,7 @@ var natural_unemployment: float = 0.0
 var confidence: float = 1.0        ## Wirtschaftsvertrauen, 1 = normal
 var investment_share: float = 0.21 ## Investitionen als Anteil am BIP
 var vat_shock_pending: float = 0.0 ## noch nicht in Preisen angekommene Mehrwertsteueränderung
+var demand_adjustment: float = 0.0 ## langsame Selbstkorrektur von Löhnen und Preisen (Anteil am Potenzial)
 
 # --- Zinsen und Schulden ---
 var policy_rate: float = 0.0
@@ -79,7 +80,7 @@ const SAVE_FIELDS: PackedStringArray = [
 	"id", "name", "currency", "population", "population_growth",
 	"gdp", "gdp_real", "potential_real", "capital", "tfp", "price_level", "growth", "inflation",
 	"underlying_inflation", "expected_inflation", "unemployment", "natural_unemployment",
-	"confidence", "investment_share", "vat_shock_pending",
+	"confidence", "investment_share", "vat_shock_pending", "demand_adjustment",
 	"policy_rate", "bond_yield", "avg_debt_rate", "debt",
 	"consumption", "investment", "government", "transfers", "exports", "imports", "wages",
 	"profits", "disposable_income",

@@ -1,0 +1,174 @@
+extends Node
+## Die Spielszene: Karte, Kamera und alle Oberflächenteile. Baut sich beim Start selbst auf.
+
+var map: MapView
+var camera: MapCamera
+var ui: Control
+var top_bar: TopBar
+var panels := {}
+var province_panel: ProvincePanel
+var mode_bar: MapModeBar
+var notifications: Notifications
+var country_select: CountrySelect
+var pause_menu: PauseMenu
+var _hud: Array[Control] = []
+
+
+func _ready() -> void:
+	if not Game.has_game():
+		Game.new_game()
+	map = MapView.new()
+	add_child(map)
+	camera = MapCamera.new()
+	camera.map_size = map.map_size()
+	add_child(camera)
+	camera.make_current()
+	camera.zoom_changed.connect(map.set_zoom_level)
+	map.province_clicked.connect(_on_province_clicked)
+
+	var layer := CanvasLayer.new()
+	add_child(layer)
+	ui = Control.new()
+	ui.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	ui.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ui.theme = GameTheme.get_theme()
+	layer.add_child(ui)
+
+	top_bar = TopBar.new()
+	top_bar.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+	top_bar.menu_pressed.connect(func(): pause_menu.open())
+	ui.add_child(top_bar)
+
+	var side := VBoxContainer.new()
+	side.position = Vector2(12, 72)
+	ui.add_child(side)
+	for entry in [["economy", "Wirtschaft", EconomyPanel], ["budget", "Haushalt", BudgetPanel],
+			["population", "Bevölkerung", PopulationPanel]]:
+		var panel: SidePanel = entry[2].new()
+		panel.position = Vector2(140, 72)
+		panel.size = Vector2(470, 0)
+		panel.anchor_bottom = 1.0
+		panel.offset_bottom = -110
+		panel.hide()
+		ui.add_child(panel)
+		panels[entry[0]] = panel
+		var b := GameTheme.button(entry[1], _toggle_panel.bind(entry[0]))
+		b.custom_minimum_size = Vector2(118, 40)
+		side.add_child(b)
+		_hud.append(b)
+	_hud.append(side)
+
+	province_panel = ProvincePanel.new()
+	province_panel.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
+	province_panel.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	province_panel.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	province_panel.position -= Vector2(12, 96)
+	ui.add_child(province_panel)
+
+	mode_bar = MapModeBar.new()
+	mode_bar.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
+	mode_bar.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	mode_bar.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	mode_bar.position.y -= 12
+	ui.add_child(mode_bar)
+	_hud.append(mode_bar)
+
+	notifications = Notifications.new()
+	notifications.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	notifications.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	notifications.position += Vector2(-12, 76)
+	ui.add_child(notifications)
+
+	country_select = CountrySelect.new()
+	country_select.confirmed.connect(_on_country_confirmed)
+	ui.add_child(country_select)
+
+	pause_menu = PauseMenu.new()
+	ui.add_child(pause_menu)
+
+	camera.fit_map()
+	map.set_zoom_level(camera.zoom.x)
+	_set_selecting(Game.state.player_country == "")
+	if Game.state.player_country != "":
+		_focus_country(Game.state.player_country)
+
+
+func _set_selecting(on: bool) -> void:
+	country_select.visible = on
+	top_bar.visible = not on
+	for c in _hud:
+		c.visible = not on
+	if on:
+		for p in panels.values():
+			p.hide()
+
+
+func _on_province_clicked(id: int) -> void:
+	if country_select.visible:
+		if id > 0:
+			country_select.choose(Game.state.province_owner[id])
+		return
+	province_panel.show_province(id)
+
+
+func _on_country_confirmed(country_id: String) -> void:
+	Game.set_player_country(country_id)
+	_set_selecting(false)
+	_focus_country(country_id)
+	map.select_province(-1)
+	EventBus.notification.emit(country_id, "Willkommen im Amt. Drücke die Leertaste, um die Zeit laufen zu lassen.", 0)
+	top_bar.refresh()
+
+
+func _focus_country(country_id: String) -> void:
+	var info: Dictionary = Game.defs.map["countries"][country_id]
+	camera.focus_on(Vector2(info["label"][0], info["label"][1]), 0.9)
+	map.set_zoom_level(camera.zoom.x)
+
+
+func _toggle_panel(key: String) -> void:
+	for k in panels:
+		if k == key:
+			panels[k].visible = not panels[k].visible
+		else:
+			panels[k].hide()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not (event is InputEventKey) or not event.pressed or event.echo:
+		return
+	var k := (event as InputEventKey).keycode
+	if k == KEY_ESCAPE:
+		if pause_menu.visible:
+			pause_menu.close()
+		elif _any_panel_open():
+			for p in panels.values():
+				p.hide()
+		else:
+			pause_menu.open()
+	elif country_select.visible or pause_menu.visible:
+		return
+	elif k == KEY_SPACE:
+		Game.toggle_pause()
+	elif k >= KEY_1 and k <= KEY_5:
+		Game.set_speed(k - KEY_0)
+	elif k == KEY_PLUS or k == KEY_KP_ADD or k == KEY_EQUAL:
+		Game.set_speed(Game.speed + 1)
+	elif k == KEY_MINUS or k == KEY_KP_SUBTRACT:
+		Game.set_speed(Game.speed - 1)
+	elif k == KEY_F1:
+		_toggle_panel("economy")
+	elif k == KEY_F2:
+		_toggle_panel("budget")
+	elif k == KEY_F3:
+		_toggle_panel("population")
+	else:
+		return
+	get_viewport().set_input_as_handled()
+
+
+func _any_panel_open() -> bool:
+	for p in panels.values():
+		if p.visible:
+			return true
+	return false

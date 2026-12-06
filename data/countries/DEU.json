@@ -19,7 +19,7 @@
   "start_approval": 38,
   "taxes": {
     "income": 0.16,
-    "social": 0.2,
+    "social": 0.3,
     "corporate": 0.3,
     "vat": 0.19
   },

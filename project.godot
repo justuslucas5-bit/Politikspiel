@@ -30,4 +30,4 @@ export/convert_text_resources_to_binary=false
 
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
-environment/defaults/default_clear_color=Color(0.07, 0.09, 0.12, 1)
+environment/defaults/default_clear_color=Color(0.09, 0.125, 0.19, 1)
