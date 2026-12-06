@@ -15,6 +15,10 @@ const ENTRENCH_MAX := 0.25
 const TERRAIN_DEFENSE := {"mountain": 1.5, "urban": 1.35}
 const TERRAIN_SPEED := {"mountain": 0.6, "urban": 0.8}
 const SEA_SPEED_KM := 300.0
+const PLAN_DAYS := 30.0           ## so lange dauert die volle Vorbereitung einer Offensive
+const PLAN_DECAY := 0.015          ## Planungsvorteil verbraucht sich im Angriff pro Tag
+const PLAN_BONUS := 0.25           ## volle Planung = +25 % Kampfkraft im Angriff
+const FORTIFY_EXTRA := 0.2         ## Befestigen: zusätzliche Eingrabung
 const HOSTILE_SPEED := 0.4         ## Vormarsch in Feindesland: Gebiet sichern, Brücken gesprengt, Widerstand
 
 var defs: Definitions
@@ -310,7 +314,10 @@ func _battle(state: GameState, p: int, attackers: Array) -> void:
 		if int(u["province"]) == p and u["country"] != acid and state.at_war(acid, u["country"]):
 			defenders.append(u)
 	if defenders.is_empty():
-		_advance(state, p, attackers)
+		# Niemand verteidigt: die Truppen rücken ein, brauchen dafür aber die normale Marschzeit
+		for u in attackers:
+			u["target"] = -1
+			u["path"] = [p]
 		return
 	var dcid: String = defenders[0]["country"]
 	var air := mil.air_superiority(state, acid, dcid)
@@ -333,8 +340,8 @@ func _battle(state: GameState, p: int, attackers: Array) -> void:
 		fire_d += (s["soft"] * (1.0 - h_att) + s["hard"] * h_att) * f
 		def_d += s["defense"] * f * (1.0 + float(u["entrench"])) * terrain_def
 		u["combat"] = true
-	var org_loss_d := clampf(0.06 * pow(fire_a / maxf(1.0, def_d), 0.75), 0.0, 0.35)
-	var org_loss_a := clampf(0.05 * pow(fire_d / maxf(1.0, break_a), 0.75) * (1.25 if terrain_def > 1.2 else 1.0), 0.0, 0.35)
+	var org_loss_d := clampf(0.052 * pow(fire_a / maxf(1.0, def_d), 0.75), 0.0, 0.35)
+	var org_loss_a := clampf(0.044 * pow(fire_d / maxf(1.0, break_a), 0.75) * (1.25 if terrain_def > 1.2 else 1.0), 0.0, 0.35)
 	_damage(state, defenders, org_loss_d)
 	_damage(state, attackers, org_loss_a)
 	for u in attackers + defenders:
@@ -365,10 +372,17 @@ func _battle(state: GameState, p: int, attackers: Array) -> void:
 
 func _factor(state: GameState, u: Dictionary, attacking: bool) -> float:
 	var gen := _general(state, u)
+	var army := _army_of(state, u)
+	var op := 1.0
+	if not army.is_empty():
+		if attacking:
+			op += PLAN_BONUS * float(army.get("plan", 0.0))
+		if String(army.get("air", "none")) == "support":
+			op += 0.1 if attacking else 0.06
 	var skill := float(gen.get("attack" if attacking else "defense", 3))
 	return float(u["strength"]) * (0.4 + 0.6 * float(u["org"])) * (0.35 + 0.65 * float(u["supply"])) \
 		* (1.0 + 0.05 * (skill - 3.0)) * (1.0 + 0.2 * float(u["xp"])) \
-		* maxf(0.6, 1.0 + state.country(u["country"]).mod("mil_quality"))
+		* maxf(0.6, 1.0 + state.country(u["country"]).mod("mil_quality")) * op
 
 
 func _general(state: GameState, u: Dictionary) -> Dictionary:
@@ -468,6 +482,8 @@ func _recover(state: GameState) -> void:
 			u["xp"] = minf(0.25, float(u["xp"]) + 0.0002 * maxf(0.0, 1.0 + c.mod("mil_xp"))) if float(u["xp"]) < 0.25 else u["xp"]
 			if (u["path"] as Array).is_empty() and int(u["target"]) == -1:
 				var cap := ENTRENCH_MAX + 0.03 * (float(_general(state, u).get("defense", 3)) - 3.0)
+				if String(_army_of(state, u).get("order", "")) == "fortify":
+					cap += FORTIFY_EXTRA
 				u["entrench"] = minf(cap, float(u["entrench"]) + 0.02)
 		if sup < 0.25:
 			u["strength"] = maxf(0.05, float(u["strength"]) - 0.002)
@@ -524,8 +540,19 @@ func _army_orders(state: GameState) -> void:
 			_ai_army_setup(state, c, enemies)
 		for aid in c.military["armies"]:
 			var a: Dictionary = c.military["armies"][aid]
-			if a["order"] == "hold" or a["order"] == "attack":
+			var order: String = a["order"]
+			# Offensive vorbereiten: Planung wächst mit der Zeit (Aufklärung, Bereitstellung, Munition)
+			if order == "prepare":
+				var log_skill := float(a["general"].get("logistics", 3))
+				a["plan"] = minf(1.0, float(a.get("plan", 0.0)) + (1.0 + 0.1 * (log_skill - 3.0)) / PLAN_DAYS)
+			elif order == "attack":
+				a["plan"] = maxf(0.0, float(a.get("plan", 0.0)) - PLAN_DECAY)
+			else:
+				a["plan"] = maxf(0.0, float(a.get("plan", 0.0)) - PLAN_DECAY * 2.0)
+			if order in ["hold", "fortify", "prepare", "attack"]:
 				_run_army(state, c, a)
+			elif order == "reserve":
+				_run_reserve(state, c, a)
 
 
 func _ai_army_setup(state: GameState, c: CountryState, enemies: PackedStringArray) -> void:
@@ -542,7 +569,14 @@ func _ai_army_setup(state: GameState, c: CountryState, enemies: PackedStringArra
 		a["enemy"] = enemies[0]
 	var own := _side_power(state, c.id, true)
 	var their := _side_power(state, a["enemy"], false)
-	a["order"] = "attack" if own > their * 1.3 else "hold"
+	var plan := float(a.get("plan", 0.0))
+	if a["order"] == "attack" and own > their * 1.1 and plan > 0.05:
+		pass
+	elif own > their * 1.5:
+		a["order"] = "attack" if plan >= 0.7 else "prepare"
+	else:
+		a["order"] = "hold"
+	a["air"] = "support" if mil.air_superiority(state, c.id, a["enemy"]) > 0.0 else "none"
 	if a["objective"] == -1 or state.province_controller[int(a["objective"])] == c.id:
 		a["objective"] = int(state.country(a["enemy"]).military["capital"])
 
@@ -637,6 +671,14 @@ func _run_army(state: GameState, c: CountryState, a: Dictionary) -> void:
 		# es sei denn, das Ziel ist unverteidigt oder sie steht allein.
 		var attackers: Array = by_prov[p].duplicate()
 		var target_def := _defense_in(state, c.id, best)
+		# Eine einzelne Division verlässt ihren Abschnitt nur, wenn dahinter keine Gefahr droht
+		if attackers.size() == 1:
+			var threat := false
+			for e in defs.graph[p]:
+				if int(e[0]) != best and e[2] != "sea" and _enemy_units_in(state, c.id, int(e[0])) > 0:
+					threat = true
+			if threat or target_def > 0.0:
+				continue
 		if attackers.size() > 1 and target_def > 0.0:
 			attackers.sort_custom(func(x, y): return float(mil.division_stats(x)["defense"]) > float(mil.division_stats(y)["defense"]))
 			attackers.pop_front()
@@ -683,3 +725,54 @@ func _distances_from(src: int) -> Dictionary:
 				if not open.has(e[0]):
 					open.append(e[0])
 	return dist
+
+
+func _army_of(state: GameState, u: Dictionary) -> Dictionary:
+	var aid := String(u["army"])
+	if aid == "":
+		return {}
+	return state.country(u["country"]).military["armies"].get(aid, {})
+
+
+## Reserve: steht in zweiter Linie hinter der Front und greift verlorene eigene Provinzen sofort wieder an.
+func _run_reserve(state: GameState, c: CountryState, a: Dictionary) -> void:
+	var divs := []
+	for id in a["divisions"]:
+		if state.units.has(id) and int(state.units[id]["training"]) == 0:
+			divs.append(state.units[id])
+	if divs.is_empty():
+		return
+	var front := front_provinces(state, c.id, "")
+	var second := []
+	for p in front:
+		for e in defs.graph[p]:
+			var n: int = e[0]
+			if e[2] != "sea" and state.province_controller[n] == c.id and not (n in front) and not (n in second):
+				second.append(n)
+	if second.is_empty():
+		second = front
+	for u in divs:
+		if int(u["target"]) != -1 or u["combat"]:
+			continue
+		var here := int(u["province"])
+		# Gegenangriff: eine benachbarte eigene Provinz ist in Feindeshand
+		var counter := -1
+		for e in defs.graph[here]:
+			var n: int = e[0]
+			if e[2] != "sea" and state.province_owner[n] == c.id and state.at_war(c.id, state.province_controller[n]):
+				counter = n
+				break
+		if counter != -1 and float(u["org"]) >= ORG_ATTACK_MIN:
+			u["target"] = counter
+			u["path"] = []
+			continue
+		if not (here in second) and (u["path"] as Array).is_empty():
+			var best := -1
+			var bd := INF
+			for p in second:
+				var d: float = defs.province_center[here].distance_to(defs.province_center[p])
+				if d < bd:
+					bd = d
+					best = p
+			if best != -1:
+				u["path"] = find_path(state, u, best)

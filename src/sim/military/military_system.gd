@@ -142,7 +142,7 @@ func create_army(c: CountryState, name: String, divisions: Array) -> String:
 	var nm: Dictionary = defs.names.get(lang, defs.names["de"])
 	var h := absi(hash([c.id, aid]))
 	armies[aid] = {
-		"name": name, "divisions": divisions.duplicate(), "order": "none", "enemy": "", "objective": -1,
+		"name": name, "divisions": divisions.duplicate(), "order": "none", "enemy": "", "objective": -1, "plan": 0.0, "air": "none",
 		"general": {"name": "%s %s" % [nm["first"][h % nm["first"].size()], nm["last"][(h / 7) % nm["last"].size()]],
 			"attack": 1 + h % 5, "defense": 1 + (h / 5) % 5, "logistics": 1 + (h / 25) % 5},
 	}
@@ -472,9 +472,18 @@ func _count_divisions(state: GameState, cid: String) -> int:
 
 ## Luftüberlegenheit von a gegenüber b: -1 (Gegner beherrscht den Luftraum) bis +1.
 func air_superiority(state: GameState, a: String, b: String) -> float:
-	var fa := float(state.country(a).military["stock"].get("fighters", 0.0))
-	var fb := float(state.country(b).military["stock"].get("fighters", 0.0))
+	# Flugzeuge in Bodenunterstützung fehlen im Kampf um die Lufthoheit
+	var fa := float(state.country(a).military["stock"].get("fighters", 0.0)) * _air_available(state.country(a))
+	var fb := float(state.country(b).military["stock"].get("fighters", 0.0)) * _air_available(state.country(b))
 	# Flugabwehr in den Divisionen schwächt gegnerische Flugzeuge
 	if fa + fb <= 0.0:
 		return 0.0
 	return clampf((fa - fb) / (fa + fb), -1.0, 1.0)
+
+
+func _air_available(c: CountryState) -> float:
+	var n := 0
+	for a in c.military.get("armies", {}).values():
+		if String(a.get("air", "none")) == "support":
+			n += 1
+	return maxf(0.4, 1.0 - 0.15 * n)

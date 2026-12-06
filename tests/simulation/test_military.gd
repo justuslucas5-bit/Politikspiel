@@ -259,6 +259,37 @@ func test_balanced_war_runs() -> String:
 		return "Kein einziges Gefecht in einem Jahr Krieg"
 	if deu.growth > fra.growth + 10.0 or fra.growth > deu.growth + 10.0:
 		pass
-	if deu.military["mobilization"] == 0 or fra.military["mobilization"] == 0:
+	if sim.state.at_war("DEU", "FRA") and (deu.military["mobilization"] == 0 or fra.military["mobilization"] == 0):
 		return "KI mobilisiert im Krieg nicht"
+	return ""
+
+
+func test_planned_offensive_and_fortify() -> String:
+	var sim := _sim("NLD")
+	var mil := sim.military
+	var c := sim.state.country("DEU")
+	mil.declare_war(sim.state, "DEU", "FRA")
+	var ids := []
+	for u in sim.state.units.values():
+		if u["country"] == "DEU":
+			ids.append(u["id"])
+	var aid := mil.create_army(c, "Testarmee", [])
+	sim.issue(ArmyCommand.new("DEU", "assign", aid, {"units": ids}))
+	if not sim.issue(ArmyCommand.new("DEU", "order", aid, {"order": "prepare", "enemy": "FRA"})):
+		return "Befehl Offensive vorbereiten abgelehnt"
+	sim.advance_days(20)
+	var plan := float(c.military["armies"][aid]["plan"])
+	if plan < 0.4:
+		return "Planung wächst nicht (%.2f nach 20 Tagen)" % plan
+	var u: Dictionary = sim.state.units[ids[0]]
+	var f0 := sim.military.ops._factor(sim.state, u, true)
+	c.military["armies"][aid]["plan"] = 0.0
+	var f1 := sim.military.ops._factor(sim.state, u, true)
+	if f0 <= f1:
+		return "Planung erhöht die Angriffskraft nicht"
+	if not sim.issue(ArmyCommand.new("DEU", "order", aid, {"order": "fortify", "enemy": "FRA", "air": "support"})):
+		return "Befehl Befestigen abgelehnt"
+	if not sim.issue(ArmyCommand.new("DEU", "order", aid, {"order": "reserve", "enemy": "FRA"})):
+		return "Befehl Reserve abgelehnt"
+	sim.advance_days(30)
 	return ""

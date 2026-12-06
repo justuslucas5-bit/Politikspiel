@@ -30,7 +30,7 @@ func validate(state: GameState, _defs: Definitions) -> String:
 				if not state.units.has(id) or state.units[id]["country"] != country_id:
 					return "Fremde oder unbekannte Division"
 		"order":
-			if not (String(data.get("order", "")) in ["none", "hold", "attack"]):
+			if not (String(data.get("order", "")) in ["none", "hold", "fortify", "reserve", "prepare", "attack"]):
 				return "Unbekannter Befehl"
 			var enemy := String(data.get("enemy", ""))
 			if data.get("order", "") != "none" and enemy != "" and not state.at_war(country_id, enemy):
@@ -59,6 +59,8 @@ func execute(state: GameState, defs: Definitions) -> void:
 		"order":
 			var a: Dictionary = armies[army_id]
 			a["order"] = data["order"]
+			if data.has("air"):
+				a["air"] = String(data["air"])
 			a["enemy"] = String(data.get("enemy", a["enemy"]))
 			if data.has("objective"):
 				a["objective"] = int(data["objective"])

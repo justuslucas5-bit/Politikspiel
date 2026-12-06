@@ -335,20 +335,46 @@ func _build_armies(c: CountryState) -> void:
 		var gen: Dictionary = a["general"]
 		col.add_child(GameTheme.label("General %s · Angriff %d · Verteidigung %d · Logistik %d" % [
 			gen["name"], gen["attack"], gen["defense"], gen["logistics"]], 12, GameTheme.MUTED))
-		var orders := HBoxContainer.new()
-		orders.add_theme_constant_override("separation", 4)
-		for o in [["none", "Kein Befehl"], ["hold", "Front halten"], ["attack", "Angreifen"]]:
-			var b := GameTheme.button(o[1], func():
-				Game.issue(ArmyCommand.new(c.id, "order", aid, {"order": o[0], "enemy": a["enemy"]}))
-				refresh())
-			b.toggle_mode = true
-			b.set_pressed_no_signal(a["order"] == o[0])
-			b.disabled = o[0] != "none" and enemies.is_empty()
-			if b.disabled:
-				b.tooltip_text = "Nur im Krieg möglich"
-			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			orders.add_child(b)
-		col.add_child(orders)
+		var order_rows := [
+			[["none", "Kein Befehl", "Die Divisionen tun nur, was du ihnen einzeln befiehlst."],
+			 ["hold", "Front halten", "Verteilt die Divisionen auf die Grenze zum Gegner und gräbt sich ein."],
+			 ["fortify", "Befestigen", "Wie Front halten, baut aber mit der Zeit starke Stellungen (+20 % Eingraben). Gut gegen erwartete Angriffe."],
+			 ["reserve", "Reserve", "Steht in zweiter Linie und greift verlorene eigene Provinzen sofort wieder an."]],
+			[["prepare", "Offensive vorbereiten", "Hält die Front und plant: Aufklärung, Bereitstellung, Munition. Nach etwa 30 Tagen voller Planungsvorteil (+25 % Angriff)."],
+			 ["attack", "Angreifen", "Greift dort an, wo es sich lohnt, in Richtung des Ziels. Eine Division bleibt jeweils zur Verteidigung zurück. Der Planungsvorteil verbraucht sich im Kampf."]],
+		]
+		for orow in order_rows:
+			var orders := HBoxContainer.new()
+			orders.add_theme_constant_override("separation", 4)
+			for o in orow:
+				var b := GameTheme.button(o[1], func():
+					Game.issue(ArmyCommand.new(c.id, "order", aid, {"order": o[0], "enemy": a["enemy"]}))
+					refresh())
+				b.toggle_mode = true
+				b.set_pressed_no_signal(a["order"] == o[0])
+				b.disabled = o[0] != "none" and enemies.is_empty()
+				b.tooltip_text = o[2] + ("\nNur im Krieg möglich." if b.disabled else "")
+				b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+				orders.add_child(b)
+			col.add_child(orders)
+		var prow := HBoxContainer.new()
+		prow.add_child(GameTheme.label("Planung", 12, GameTheme.MUTED))
+		var pb := ProgressBar.new()
+		pb.max_value = 1.0
+		pb.value = float(a.get("plan", 0.0))
+		pb.show_percentage = false
+		pb.custom_minimum_size = Vector2(160, 8)
+		pb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		pb.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		pb.tooltip_text = "Planungsvorteil im Angriff: +%d %%" % roundi(float(a.get("plan", 0.0)) * Operations.PLAN_BONUS * 100.0)
+		prow.add_child(pb)
+		var air_on := String(a.get("air", "none")) == "support"
+		var air := GameTheme.button("Luftunterstützung: " + ("an" if air_on else "aus"), func():
+			Game.issue(ArmyCommand.new(c.id, "order", aid, {"order": a["order"], "enemy": a["enemy"], "air": "none" if air_on else "support"}))
+			refresh(), "FlatButton")
+		air.tooltip_text = "Kampfflugzeuge unterstützen diese Armee: +10 % Angriff, +6 % Verteidigung. Dafür fehlen sie im Kampf um die Lufthoheit (−15 % Flugzeuge je Armee)."
+		prow.add_child(air)
+		col.add_child(prow)
 		if not enemies.is_empty():
 			var er := HBoxContainer.new()
 			er.add_child(GameTheme.label("Gegner:", 13, GameTheme.MUTED))

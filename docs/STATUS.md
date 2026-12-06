@@ -127,6 +127,15 @@ höhere Zinsen und eine Schuldenquote von über 180 % nach drei Jahren. Einkomme
 | Verteidigung aufgeteilt: Personal (mehr Soldaten), Beschaffung (Rüstungsproduktion), Ausbildung (Erholung, Erfahrung), Wehrforschung (Kampfkraft), Logistik (Nachschubreichweite) | fertig |
 | Tests: 2 neue Tests (Programmwirkung, Verteidigung wirkt aufs Militär), zusammen 37 | fertig |
 
+## Überarbeitung 3 – Militärische Operationen
+
+| Bereich | Stand |
+| --- | --- |
+| Neue Armeebefehle: Befestigen (+20 % Eingraben), Reserve (zweite Linie, Gegenangriff), Offensive vorbereiten (bis +25 % Angriff nach 30 Tagen) | fertig |
+| Luftunterstützung je Armee (+10 % Angriff, +6 % Verteidigung, kostet Lufthoheit) | fertig |
+| Einrücken in unverteidigte Provinzen braucht Marschzeit; einzelne Divisionen verlassen ihren Abschnitt nicht, wenn Gefahr droht | fertig |
+| KI bereitet Offensiven vor und greift erst bei deutlicher Überlegenheit an; Kriege dauern länger | fertig |
+
 ## Bekannte Grenzen (bewusst, kommen später)
 
 - Wirtschaft wird pro Land gerechnet; Provinzen haben noch keine eigenen Wirtschaftsdaten.
@@ -141,11 +150,12 @@ höhere Zinsen und eine Schuldenquote von über 180 % nach drei Jahren. Einkomme
 
 ## Nächste Schritte
 
-1. Überarbeitung 3: militärische Operationen detaillierter (geplante Offensiven, Reserven, Luftunterstützung).
+1. Überarbeitung 4: Volkswirtschaft mit konkreten Stellschrauben (Rentenniveau, Regelsätze, Anspruchsregeln) und Finanzierungskrisen.
 3. Phase 5 – Diplomatie und KI: Bündnisse, Verträge, Sanktionen, Nutzen-KI mit Persönlichkeiten.
 
 ## Änderungsprotokoll
 
+- 2026-12-06: Überarbeitung 3: Offensiven planen, Befestigen, Reserve, Luftunterstützung, langsamere Fronten.
 - 2026-12-06: Überarbeitung 2: Ressorts mit 40 Unterposten, Verteidigung an das Militär gekoppelt.
 - 2026-12-06: Überarbeitung 1: realistischere Wirtschaft, Änderungsregeln, Regierungsbildung mit Koalitionsregeln.
 - 2026-12-06: Phase 4 Militär (Simulation, Karte, Panel).
