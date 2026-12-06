@@ -52,6 +52,7 @@ var disposable_income: float = 0.0
 
 # --- Staatshaushalt ---
 var taxes: Dictionary = {}         ## Steuer-ID -> Satz
+var allowances: Dictionary = {}    ## Freibetrag-ID -> Betrag in €
 var budget: Dictionary = {}        ## Haushaltsposten-ID -> % des Potenzial-BIP (beschlossen)
 var programs: Dictionary = {}      ## Ressort -> {Programm -> Anteil am Ressort}
 var prog_mods: Dictionary = {}     ## Wirkungen der Programme (siehe ProgramSystem)
@@ -100,7 +101,7 @@ const SAVE_FIELDS: PackedStringArray = [
 	"policy_rate", "bond_yield", "avg_debt_rate", "debt",
 	"consumption", "investment", "government", "transfers", "exports", "imports", "wages",
 	"profits", "disposable_income",
-	"taxes", "budget", "budget_eff", "programs", "prog_mods", "revenue", "spending", "total_revenue", "total_spending", "deficit", "stocks", "social", "soc_mods", "finance",
+	"taxes", "allowances", "budget", "budget_eff", "programs", "prog_mods", "revenue", "spending", "total_revenue", "total_spending", "deficit", "stocks", "social", "soc_mods", "finance",
 	"sectors", "prices", "shocks", "indicators", "groups", "approval", "gini", "calib", "history", "recent_real_gdp", "recent_prices",
 	"flags", "politics", "mods", "military",
 ]

@@ -29,16 +29,16 @@ const CONSUMPTION_SMOOTHING := 0.2  ## Haushalte passen ihren Konsum pro Monat z
 const CAPACITY_BASE := 0.015   ## Überstunden und Sonderschichten: so weit geht es immer über das Potenzial
 const CAPACITY_PER_SLACK := 0.6 ## zusätzlich je Prozentpunkt freier Arbeitskräfte (Arbeitslose über dem Minimum)
 const CONVERGENCE := 0.025      ## Aufholwachstum: Pp. Produktivitätswachstum je Einheit Rückstand × Qualität
-const QUALITY_ITEMS: PackedStringArray = ["education", "research", "infrastructure", "administration", "police"]
+const QUALITY_ITEMS: PackedStringArray = ["education", "research", "infrastructure", "transport", "administration", "police"]
 const BUDGET_EXECUTION := 0.18  ## Anteil pro Monat, mit dem Ministerien neue Haushaltsbeschlüsse umsetzen
 const INFLATION_TARGET := 2.0
 const STOCK_ITEMS: PackedStringArray = [
 	"education", "health", "social", "pensions", "defense", "police", "infrastructure",
-	"research", "administration", "development_aid", "environment", "economy_support",
+	"research", "administration", "development_aid", "environment", "economy_support", "transport", "care",
 ]
 const PURCHASE_ITEMS: PackedStringArray = [
 	"education", "health", "defense", "police", "infrastructure", "research", "administration",
-	"environment", "economy_support",
+	"environment", "economy_support", "transport", "care",
 ]
 
 var defs: Definitions
@@ -86,7 +86,9 @@ func _init_country(c: CountryState) -> void:
 	c.debt = float(src["debt_pct_gdp"]) / 100.0 * y0
 	c.taxes = (src["taxes"] as Dictionary).duplicate()
 	_add_missing_taxes(c)
+	_add_missing_allowances(c)
 	c.budget = (src["budget_pct_gdp"] as Dictionary).duplicate()
+	_carve_budget(c.budget, c.id)
 	_add_missing_budget(c)
 	c.budget_eff = c.budget.duplicate()
 	c.sectors = (src["sectors_pct_gdp"] as Dictionary).duplicate()
@@ -102,6 +104,7 @@ func _init_country(c: CountryState) -> void:
 	k["y0"] = y0
 	k["pop0"] = c.population
 	k["trend_growth"] = float(src["trend_growth"])
+	k["maturity"] = float(defs.debt_maturity.get(c.id, 7.0))
 
 	# Zinsen: Durchschnittszins der Schulden so, dass die echte Zinslast herauskommt
 	var interest := float(src["interest_pct_gdp"]) / 100.0 * y0
@@ -121,6 +124,8 @@ func _init_country(c: CountryState) -> void:
 
 	# Nachfrageseite
 	c.calib = k
+	# Gewerbe-, Vermögen-, Erbschaft- und Grundsteuer: Erhebungsfaktoren auf echte Einnahmen 2023
+	var own0 := TaxBases.calibrate(defs, c, y0)
 	var parts := _spending_parts(c, y0)
 	var flows := _income_flows(c, y0, parts)
 	var c0 := CONSUMPTION_SHARE * y0
@@ -141,8 +146,9 @@ func _init_country(c: CountryState) -> void:
 	var modeled: float = flows["income_tax"] + flows["social_contrib"] + flows["corporate_tax"] + vat0
 	# Unterschiede zwischen vereinfachtem Steuermodell und echten Einnahmen werden zu gleichen
 	# Teilen auf die Steuern verteilt (Erhebungsfaktor). Sonstige Einnahmen: 5 % des BIP.
-	k["other_revenue_share"] = OTHER_REVENUE_SHARE
-	k["tax_scale"] = (spend0 - deficit0 - OTHER_REVENUE_SHARE * y0 - extra_sum) / modeled
+	# Die vier neuen Steuern steckten bisher in den sonstigen Einnahmen; diese schrumpfen entsprechend.
+	k["other_revenue_share"] = maxf(0.005, OTHER_REVENUE_SHARE - own0 / y0)
+	k["tax_scale"] = (spend0 - deficit0 - float(k["other_revenue_share"]) * y0 - extra_sum - own0) / modeled
 	flows = _income_flows(c, y0, parts)
 	vat0 = _vat_revenue(c, c0)
 	k["c_rate"] = c0 / flows["disposable"]
@@ -264,10 +270,12 @@ func _step_country(state: GameState, c: CountryState, partner_idx: float, p_worl
 	# 3) Zinsen
 	c.policy_rate = state.world["central_banks"][_area_of(c)]["rate"]
 	c.bond_yield = finance.bond_yield(c, TERM_PREMIUM)
-	# Alte Anleihen laufen aus und werden zum aktuellen Zins ersetzt (Ø Laufzeit 7 Jahre).
-	# Ohne Marktzugang gibt es keine neuen Anleihen: der Durchschnittszins bleibt.
-	if FinanceSystem.access_open(c):
-		c.avg_debt_rate += (c.bond_yield - c.avg_debt_rate) * DT / 7.0
+	# Alte Anleihen laufen aus und werden zum aktuellen Zins ersetzt (Laufzeit je Land), neue Schulden
+	# kommen zum aktuellen Zins hinzu. Ohne Marktzugang gibt es keine neuen Anleihen: der Durchschnittszins bleibt.
+	if FinanceSystem.access_open(c) and c.debt > 0.0:
+		var mat := float(k.get("maturity", 7.0))
+		var renewed := clampf((c.debt / mat + maxf(0.0, c.deficit)) * DT / c.debt, 0.0, 0.2)
+		c.avg_debt_rate += (c.bond_yield - c.avg_debt_rate) * renewed
 	# Unternehmen und Haushalte zahlen nur einen Teil des staatlichen Risikoaufschlags mit
 	var real_rate := c.bond_yield - 0.5 * FinanceSystem.spread(float(c.finance.get("score", 60.0))) - c.expected_inflation
 	var interest := c.avg_debt_rate / 100.0 * c.debt
@@ -347,10 +355,11 @@ func _step_country(state: GameState, c: CountryState, partner_idx: float, p_worl
 	var f_rate := exp(-0.04 * (real_rate - k["r_real0"]))
 	var f_conf := clampf(1.0 + 1.0 * (c.confidence - 1.0), 0.6, 1.3)
 	var f_law := 1.0 + c.mod("invest") / 100.0
+	f_tax *= TaxBases.investment_factor(c)
 	var inv_target: float = INVESTMENT_SHARE * f_tax * f_rate * f_conf * f_law
 	c.investment_share += (inv_target - c.investment_share) * 0.08
 	ex["investment"] = [
-		["Unternehmens-, Kapital- und Energiesteuern", (f_tax - 1.0) * 100.0],
+		["Unternehmens-, Gewerbe-, Vermögen-, Kapital- und Energiesteuern", (f_tax - 1.0) * 100.0],
 		["Zinsniveau", (f_rate - 1.0) * 100.0],
 		["Wirtschaftsvertrauen", (f_conf - 1.0) * 100.0],
 		["Gesetze", (f_law - 1.0) * 100.0],
@@ -504,11 +513,17 @@ func _income_flows(c: CountryState, y: float, parts: Dictionary) -> Dictionary:
 	var income_tax := scale * t_inc * wages * exp(-0.8 * (t_inc - bt["income"]))
 	var social_contrib := scale * t_soc * wages
 	var corporate_tax := scale * t_corp * PROFIT_TAX_BASE * y * exp(-2.0 * (t_corp - bt["corporate"]))
+	# Steuern mit eigener Bemessungsgrundlage (Gewerbe, Vermögen, Erbschaft, Grund) und Grundfreibetrag
+	var own := TaxBases.revenues(c, y)
+	var relief := TaxBases.income_relief(c)
+	income_tax = maxf(0.0, income_tax - relief)
+	var asset: float = own["wealth"] + own["inheritance"] + own["property"]
 	var disposable: float = wages - income_tax - social_contrib + parts["social"] + parts["pensions"] \
-		+ 0.5 * (profits - corporate_tax)
+		+ 0.5 * (profits - corporate_tax - own["trade"]) - asset
 	return {
 		"wages": wages, "profits": profits, "income_tax": income_tax,
 		"social_contrib": social_contrib, "corporate_tax": corporate_tax, "disposable": disposable,
+		"trade_tax": own["trade"], "asset_taxes": own, "income_relief": relief,
 	}
 
 
@@ -524,10 +539,14 @@ func _update_budget(c: CountryState, parts: Dictionary, flows: Dictionary, vat: 
 		"income": flows["income_tax"],
 		"social": flows["social_contrib"],
 		"corporate": flows["corporate_tax"],
+		"trade": flows["trade_tax"],
 		"vat": vat,
 		"capital_gains": extra["capital_gains"],
 		"energy": extra["energy"],
 		"excise": extra["excise"],
+		"wealth": flows["asset_taxes"]["wealth"],
+		"inheritance": flows["asset_taxes"]["inheritance"],
+		"property": flows["asset_taxes"]["property"],
 		"other": float(c.calib["other_revenue_share"]) * c.gdp * admin,
 		"laws": c.mod("revenue") / 100.0 * c.gdp,
 	}
@@ -562,6 +581,24 @@ func _add_missing_budget(c: CountryState) -> void:
 			c.budget[item["id"]] = float(item.get("default_pct", 0.0))
 
 
+## Verkehr und Pflege aus Infrastruktur bzw. Gesundheit herauslösen (Summe bleibt gleich)
+func _carve_budget(budget: Dictionary, id: String) -> void:
+	var carve: Dictionary = defs.budget_carve
+	for item in carve:
+		if item.begins_with("_") or budget.has(item):
+			continue
+		var src: String = carve[item]["from"]
+		var pct := minf(float(carve[item]["pct"].get(id, carve[item]["default"])), 0.7 * float(budget.get(src, 0.0)))
+		budget[item] = pct
+		budget[src] = float(budget.get(src, 0.0)) - pct
+
+
+func _add_missing_allowances(c: CountryState) -> void:
+	for a in defs.allowances:
+		if not c.allowances.has(a["id"]):
+			c.allowances[a["id"]] = float(a.get("defaults", {}).get(c.id, a.get("default", 0.0)))
+
+
 func _add_missing_taxes(c: CountryState) -> void:
 	for t in defs.taxes:
 		if not c.taxes.has(t["id"]):
@@ -581,12 +618,27 @@ func _migrate(c: CountryState) -> void:
 			"government": c.government - d, "defense": d}, c.exports)
 	if c.prices.is_empty():
 		indicator_sys.init_country(c)
-	if c.taxes.size() < defs.taxes.size():
+	if not c.calib.has("maturity"):
+		c.calib["maturity"] = float(defs.debt_maturity.get(c.id, 7.0))
+	if not c.budget.has("transport"):
+		# Spielstände vor den Ressorts Verkehr und Pflege
+		for d in [c.budget, c.budget_eff, c.calib["base_budget"]]:
+			_carve_budget(d, c.id)
+		for item in ["transport", "care"]:
+			c.stocks[item] = 1.0
+		programs.init_country(c)
+	var new_taxes := c.taxes.size() < defs.taxes.size()
+	if new_taxes:
 		_add_missing_taxes(c)
+	_add_missing_allowances(c)
 	var bt: Dictionary = c.calib["base_taxes"]
 	for t in c.taxes:
 		if not bt.has(t):
 			bt[t] = c.taxes[t]
+	if not c.calib.has("tax_factor"):
+		# Spielstände vor den Steuern mit eigener Bemessungsgrundlage: Einnahmen aus "sonstige" umbuchen
+		var own := TaxBases.calibrate(defs, c, c.gdp)
+		c.calib["other_revenue_share"] = maxf(0.005, float(c.calib["other_revenue_share"]) - own / c.gdp)
 	if c.budget.size() < defs.budget_items.size():
 		_add_missing_budget(c)
 		for item in c.budget:

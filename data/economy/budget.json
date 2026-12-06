@@ -18,6 +18,14 @@
       "effect": "Arbeitskraft und Zufriedenheit, besonders Rentner"
     },
     {
+      "id": "care",
+      "name": "Pflege",
+      "kind": "purchase",
+      "lag_years": 1.0,
+      "max_pct": 5.0,
+      "effect": "Pflegekräfte, Pflegeheime und Pflegegeld: Zufriedenheit der Rentner, entlastet arbeitende Angehörige"
+    },
+    {
       "id": "social",
       "name": "Soziales",
       "kind": "transfer",
@@ -56,6 +64,14 @@
       "lag_years": 6.0,
       "max_pct": 10.0,
       "effect": "Bauwirtschaft sofort, Produktivität nach Jahren"
+    },
+    {
+      "id": "transport",
+      "name": "Verkehr",
+      "kind": "purchase",
+      "lag_years": 6.0,
+      "max_pct": 6.0,
+      "effect": "Straßen, Schiene und Nahverkehr: Bauwirtschaft sofort, Produktivität, Pendler und militärischer Nachschub nach Jahren"
     },
     {
       "id": "research",
@@ -107,7 +123,8 @@
       "hint": "Durchschnittlicher Steuersatz auf Arbeitseinkommen",
       "min": 0.0,
       "max": 0.6,
-      "step": 0.03
+      "step": 0.03,
+      "decimals": 0
     },
     {
       "id": "social",
@@ -115,7 +132,8 @@
       "hint": "Beiträge zu Renten-, Kranken- und Arbeitslosenversicherung",
       "min": 0.0,
       "max": 0.45,
-      "step": 0.02
+      "step": 0.02,
+      "decimals": 0
     },
     {
       "id": "corporate",
@@ -123,7 +141,8 @@
       "hint": "Steuer auf Unternehmensgewinne",
       "min": 0.0,
       "max": 0.6,
-      "step": 0.05
+      "step": 0.05,
+      "decimals": 0
     },
     {
       "id": "vat",
@@ -131,7 +150,8 @@
       "hint": "Steuer auf Konsum",
       "min": 0.0,
       "max": 0.4,
-      "step": 0.03
+      "step": 0.03,
+      "decimals": 0
     },
     {
       "id": "capital_gains",
@@ -154,7 +174,8 @@
         "GBR": 0.2,
         "CHE": 0.1
       },
-      "default": 0.25
+      "default": 0.25,
+      "decimals": 0
     },
     {
       "id": "energy",
@@ -177,7 +198,8 @@
         "POL": 0.25,
         "CHE": 0.3
       },
-      "default": 0.33
+      "default": 0.33,
+      "decimals": 0
     },
     {
       "id": "excise",
@@ -187,8 +209,222 @@
       "max": 0.8,
       "step": 0.1,
       "defaults": {},
-      "default": 0.5
+      "default": 0.5,
+      "decimals": 0
+    },
+    {
+      "id": "trade",
+      "name": "Gewerbesteuer",
+      "hint": "Kommunale Steuer auf Unternehmensgewinne (effektiver Satz). Kommt zur Körperschaftsteuer hinzu und bremst Investitionen ähnlich.",
+      "min": 0.0,
+      "max": 0.3,
+      "step": 0.02,
+      "default": 0.0,
+      "defaults": {
+        "DEU": 0.14,
+        "FRA": 0.04,
+        "ITA": 0.04
+      },
+      "capital_weight": 1.0,
+      "decimals": 1
+    },
+    {
+      "id": "wealth",
+      "name": "Vermögensteuer",
+      "hint": "Jährliche Steuer auf Nettovermögen oberhalb des Freibetrags. Trifft fast nur die Vermögenden; zu hohe Sätze vertreiben Kapital und Investitionen.",
+      "min": 0.0,
+      "max": 0.03,
+      "step": 0.0025,
+      "default": 0.0,
+      "defaults": {
+        "CHE": 0.004,
+        "ESP": 0.006,
+        "FRA": 0.007
+      },
+      "capital_weight": 8.0,
+      "decimals": 2
+    },
+    {
+      "id": "inheritance",
+      "name": "Erbschaftsteuer",
+      "hint": "Durchschnittlicher Steuersatz auf Erbschaften und Schenkungen oberhalb des Freibetrags je Erbe.",
+      "min": 0.0,
+      "max": 0.5,
+      "step": 0.05,
+      "default": 0.0,
+      "defaults": {
+        "DEU": 0.12,
+        "FRA": 0.2,
+        "BEL": 0.2,
+        "ESP": 0.1,
+        "GBR": 0.4,
+        "NLD": 0.15,
+        "DNK": 0.15,
+        "CHE": 0.05,
+        "ITA": 0.04,
+        "POL": 0.05
+      },
+      "capital_weight": 0.6,
+      "decimals": 0
+    },
+    {
+      "id": "property",
+      "name": "Grundsteuer",
+      "hint": "Jährliche Steuer auf den Wert von Grundstücken und Gebäuden. Wird zum Teil über die Mieten weitergegeben.",
+      "min": 0.0,
+      "max": 0.03,
+      "step": 0.001,
+      "default": 0.002,
+      "defaults": {
+        "DEU": 0.0018,
+        "FRA": 0.0064,
+        "GBR": 0.014,
+        "ITA": 0.0045,
+        "ESP": 0.005,
+        "NLD": 0.0041,
+        "BEL": 0.0059,
+        "DNK": 0.0059,
+        "AUT": 0.0009,
+        "CHE": 0.0009,
+        "POL": 0.0055,
+        "CZE": 0.0009
+      },
+      "capital_weight": 15.0,
+      "decimals": 2
     }
   ],
-  "_rules": "Änderungsregeln: step = größte Änderung je Beschluss. Jede Steuer und jeder Haushaltsposten kann höchstens einmal pro Quartal geändert werden. Änderungen kosten politisches Kapital."
+  "_rules": "Änderungsregeln: step = größte Änderung je Beschluss. Jede Steuer und jeder Haushaltsposten kann höchstens einmal pro Quartal geändert werden. Änderungen kosten politisches Kapital.",
+  "allowances": [
+    {
+      "id": "income",
+      "name": "Grundfreibetrag Einkommensteuer",
+      "hint": "Bis zu diesem Jahreseinkommen fällt keine Einkommensteuer an. Mehr Freibetrag entlastet vor allem kleine Einkommen, kostet aber Einnahmen bei allen Steuerzahlern.",
+      "unit": "€/Jahr",
+      "min": 0,
+      "max": 30000,
+      "step": 1000,
+      "default": 10000,
+      "defaults": {
+        "DEU": 12096,
+        "AUT": 13308,
+        "FRA": 11497,
+        "ITA": 8500,
+        "ESP": 5550,
+        "GBR": 14700,
+        "NLD": 9000,
+        "BEL": 10910,
+        "DNK": 6900,
+        "CHE": 17000,
+        "POL": 7000,
+        "CZE": 8200
+      },
+      "estimate": [
+        "ITA",
+        "NLD",
+        "DNK",
+        "CHE",
+        "CZE"
+      ]
+    },
+    {
+      "id": "wealth",
+      "name": "Freibetrag Vermögensteuer",
+      "hint": "Vermögen bis zu diesem Betrag je Person bleibt steuerfrei. Je höher, desto weniger Steuerpflichtige und Einnahmen.",
+      "unit": "€",
+      "min": 100000,
+      "max": 10000000,
+      "step": 250000,
+      "default": 1000000,
+      "defaults": {
+        "CHE": 100000,
+        "ESP": 700000,
+        "FRA": 1300000
+      },
+      "estimate": [
+        "CHE"
+      ]
+    },
+    {
+      "id": "inheritance",
+      "name": "Freibetrag Erbschaftsteuer",
+      "hint": "Steuerfreier Betrag je Erbe (Kinder). Darüber wird die Erbschaftsteuer fällig.",
+      "unit": "€",
+      "min": 0,
+      "max": 2000000,
+      "step": 50000,
+      "default": 100000,
+      "defaults": {
+        "DEU": 400000,
+        "FRA": 100000,
+        "BEL": 50000,
+        "ESP": 100000,
+        "GBR": 380000,
+        "NLD": 25000,
+        "DNK": 50000,
+        "CHE": 100000,
+        "ITA": 1000000,
+        "POL": 30000
+      },
+      "estimate": [
+        "BEL",
+        "ESP",
+        "CHE",
+        "DNK"
+      ]
+    }
+  ],
+  "carve_out": {
+    "_info": "Verkehr und Pflege sind eigene Ressorts. Ihr Startanteil (in % des BIP) wird aus Infrastruktur bzw. Gesundheit herausgelöst, die Summe bleibt gleich. Verkehr: Eurostat COFOG 04.5 (2022, gerundet), Pflege: öffentliche Langzeitpflege nach OECD Health Statistics (2021/22, gerundet). Schätzungen.",
+    "transport": {
+      "from": "infrastructure",
+      "pct": {
+        "DEU": 1.6,
+        "FRA": 1.9,
+        "ITA": 1.8,
+        "ESP": 1.6,
+        "NLD": 1.8,
+        "BEL": 2.1,
+        "AUT": 2.3,
+        "DNK": 1.6,
+        "CHE": 1.6,
+        "GBR": 1.8,
+        "POL": 2.0,
+        "CZE": 2.0
+      },
+      "default": 1.8
+    },
+    "care": {
+      "from": "health",
+      "pct": {
+        "DEU": 1.7,
+        "FRA": 1.9,
+        "ITA": 0.9,
+        "ESP": 0.9,
+        "NLD": 2.6,
+        "BEL": 2.1,
+        "AUT": 1.5,
+        "DNK": 2.2,
+        "CHE": 1.9,
+        "GBR": 1.4,
+        "POL": 0.5,
+        "CZE": 1.4
+      },
+      "default": 1.5
+    }
+  },
+  "debt_maturity": {
+    "_info": "Durchschnittliche Restlaufzeit der Staatsschulden in Jahren, Ende 2024 (nationale Schuldenagenturen, ECB, gerundet; teils Schätzung).",
+    "DEU": 7.0,
+    "FRA": 8.5,
+    "ITA": 7.0,
+    "ESP": 7.9,
+    "NLD": 7.5,
+    "BEL": 10.0,
+    "AUT": 10.5,
+    "DNK": 7.5,
+    "CHE": 9.0,
+    "GBR": 14.5,
+    "POL": 4.5,
+    "CZE": 6.0
+  }
 }

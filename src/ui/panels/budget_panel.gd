@@ -1,6 +1,7 @@
 class_name BudgetPanel
 extends SidePanel
-## Staatshaushalt: Einnahmen, Ausgaben je Ressort (einstellbar), Defizit und Schulden.
+## Staatshaushalt mit Reitern: Überblick (Saldo, Schulden, Refinanzierung, Einnahmen), Ausgaben je
+## Ressort mit Unterposten, Steuern und Freibeträge.
 
 var _summary := {}
 var _revenue := {}
@@ -16,24 +17,68 @@ var _prog_sliders := {}      ## Programm-ID -> HSlider (Anteil am Ressort, 0 bis
 var _prog_values := {}
 
 
+const TABS := [["overview", "Überblick"], ["spending", "Ausgaben"], ["taxes", "Steuern"]]
+const REVENUE_ROWS := [["income", "Einkommensteuer"], ["social", "Sozialabgaben"], ["corporate", "Körperschaftsteuer"],
+	["trade", "Gewerbesteuer"], ["vat", "Mehrwertsteuer"], ["capital_gains", "Kapitalertragsteuer"], ["energy", "Energiesteuer"],
+	["excise", "Verbrauchsteuern"], ["wealth", "Vermögensteuer"], ["inheritance", "Erbschaftsteuer"], ["property", "Grundsteuer"],
+	["other", "Sonstige Einnahmen"], ["laws", "Durch Gesetze (z. B. CO2-Preis)"]]
+
+var _tab := "overview"
+var _tab_buttons := {}
+var _pages := {}
+var _taxes: TaxEditor
+
+
 func _init() -> void:
 	super("Staatshaushalt")
+	custom_minimum_size = Vector2(620, 0)
+	var seg := HBoxContainer.new()
+	seg.add_theme_constant_override("separation", 4)
+	content.add_child(seg)
+	for t in TABS:
+		var b := GameTheme.button(t[1], _set_tab.bind(t[0]), "FlatButton")
+		b.toggle_mode = true
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		seg.add_child(b)
+		_tab_buttons[t[0]] = b
+	var root := content
+	for t in TABS:
+		var page := VBoxContainer.new()
+		page.add_theme_constant_override("separation", 8)
+		page.visible = t[0] == _tab
+		root.add_child(page)
+		_pages[t[0]] = page
+	content = _pages["overview"]
 	var grid := add_grid()
 	for row in [
 		["revenue", "Einnahmen", "Summe aller Steuern und Abgaben pro Jahr"],
 		["spending", "Ausgaben", "Summe aller Ausgaben inklusive Zinsen pro Jahr"],
-		["deficit", "Defizit", "Ausgaben minus Einnahmen. Muss mit neuen Schulden bezahlt werden."],
-		["debt", "Staatsschulden", "Gesamte Schulden des Staates"],
+		["deficit", "Neuverschuldung (Defizit)", "Ausgaben minus Einnahmen. Muss jedes Jahr mit neuen Krediten bezahlt werden."],
+		["primary", "Primärsaldo", "Einnahmen minus Ausgaben ohne Zinsen. Positiv heißt: Der Staat finanziert seine laufenden Aufgaben selbst und leiht nur noch für die Zinsen."],
+		["interest", "Zinsausgaben", "Zinsen auf alle Staatsschulden pro Jahr"],
 	]:
 		_summary[row[0]] = add_kpi(grid, row[1], row[2])
-
+	add_section("Schulden und Refinanzierung")
+	var dgrid := add_grid()
+	for row in [
+		["debt", "Staatsschulden", "Gesamte Schulden des Staates"],
+		["avg_rate", "Durchschnittszins der Schulden", "Mittlerer Zins aller laufenden Anleihen. Folgt dem Marktzins nur langsam, weil alte Anleihen erst nach und nach auslaufen."],
+		["new_rate", "Zins für neue Anleihen", "So viel muss der Staat heute für zehnjährige Anleihen zahlen: Leitzins, Inflationserwartung und Risikoaufschlag."],
+		["maturity", "Durchschnittliche Laufzeit", "Je länger die Laufzeit, desto langsamer wirken steigende Zinsen auf den Haushalt."],
+		["rollover", "Refinanzierungsbedarf pro Jahr", "Auslaufende Anleihen plus Neuverschuldung: So viel muss sich der Staat jedes Jahr am Markt neu leihen."],
+		["rating", "Bonität", "Bewertung der Kreditwürdigkeit. Schlechtere Bonität heißt höhere Zinsen."],
+	]:
+		_summary[row[0]] = add_kpi(dgrid, row[1], row[2])
 	add_section("Einnahmen")
 	var rgrid := add_grid()
-	for row in [["income", "Einkommensteuer"], ["social", "Sozialabgaben"], ["corporate", "Körperschaftsteuer"],
-			["vat", "Mehrwertsteuer"], ["capital_gains", "Kapitalertragsteuer"], ["energy", "Energiesteuer"],
-			["excise", "Verbrauchsteuern"], ["other", "Sonstige Einnahmen"], ["laws", "Durch Gesetze (z. B. CO2-Preis)"]]:
+	for row in REVENUE_ROWS:
 		_revenue[row[0]] = add_kpi(rgrid, row[1], "Anteil an den Einnahmen siehe Tooltip")
 
+	content = _pages["taxes"]
+	_taxes = TaxEditor.new()
+	content.add_child(_taxes)
+
+	content = _pages["spending"]
 	add_section("Ausgaben in % des BIP")
 	var hint := GameTheme.label("Ausgaben werden als Anteil an der Wirtschaftsleistung geplant. Viele wirken erst nach Jahren. Klicke auf ein Ressort, um seine Unterposten zu sehen und das Geld darin umzuverteilen. Renten und Soziales folgen aus den Sozialgesetzen (Sozialstaat, F6).", 13, GameTheme.MUTED)
 	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -85,6 +130,7 @@ func _init() -> void:
 	_apply_btn = GameTheme.primary("Haushalt beschließen", _apply)
 	btns.add_child(_apply_btn)
 	btns.add_child(GameTheme.button("Zurücksetzen", _reset))
+	content = root
 
 
 func refresh() -> void:
@@ -92,19 +138,43 @@ func refresh() -> void:
 	if c == null:
 		return
 	set_title("Staatshaushalt · " + c.name)
-	_summary["revenue"].text = "%s (%s)" % [Fmt.bn(c.total_revenue), Fmt.pct(c.total_revenue / c.gdp * 100.0)]
-	_summary["spending"].text = "%s (%s)" % [Fmt.bn(c.total_spending), Fmt.pct(c.total_spending / c.gdp * 100.0)]
+	for k in _tab_buttons:
+		_tab_buttons[k].set_pressed_no_signal(k == _tab)
+	var y := c.gdp
+	_summary["revenue"].text = "%s (%s)" % [Fmt.bn(c.total_revenue), Fmt.pct(c.total_revenue / y * 100.0)]
+	_summary["spending"].text = "%s (%s)" % [Fmt.bn(c.total_spending), Fmt.pct(c.total_spending / y * 100.0)]
 	var d := c.deficit_pct()
 	_summary["deficit"].text = "%s (%s)" % [Fmt.bn(c.deficit), Fmt.pct(d)]
 	_summary["deficit"].add_theme_color_override("font_color", GameTheme.BAD if d > 3.0 else (GameTheme.GOOD if d < 0.0 else GameTheme.TEXT))
+	var interest := float(c.spending.get("interest", 0.0))
+	var primary := c.total_revenue - (c.total_spending - interest)
+	_summary["primary"].text = "%s (%s)" % [("+" if primary >= 0.0 else "−") + Fmt.bn(absf(primary)), Fmt.signed(primary / y * 100.0) + " %"]
+	_summary["primary"].add_theme_color_override("font_color", GameTheme.good_bad(primary))
+	_summary["interest"].text = "%s (%s, %s der Einnahmen)" % [Fmt.bn(interest), Fmt.pct(interest / y * 100.0, 1), Fmt.pct(interest / maxf(1.0, c.total_revenue) * 100.0, 0)]
 	_summary["debt"].text = "%s (%s)" % [Fmt.bn(c.debt), Fmt.pct(c.debt_ratio() * 100.0, 0)]
+	_summary["avg_rate"].text = Fmt.pct(c.avg_debt_rate, 2)
+	_summary["new_rate"].text = Fmt.pct(c.bond_yield, 2)
+	_summary["new_rate"].add_theme_color_override("font_color", GameTheme.BAD if c.bond_yield > c.avg_debt_rate + 1.0 else GameTheme.TEXT)
+	var mat := float(c.calib.get("maturity", 7.0))
+	_summary["maturity"].text = Fmt.number(mat, 1) + " Jahre"
+	var roll := c.debt / mat + maxf(0.0, c.deficit)
+	_summary["rollover"].text = "%s (%s)" % [Fmt.bn(roll), Fmt.pct(roll / y * 100.0)]
+	_summary["rating"].text = FinanceSystem.rating(c) + ("" if FinanceSystem.access_open(c) else "  · kein Marktzugang")
+	_summary["rating"].add_theme_color_override("font_color", GameTheme.TEXT if FinanceSystem.access_open(c) else GameTheme.BAD)
 	for id in _revenue:
 		var v: float = c.revenue.get(id, 0.0)
-		_revenue[id].text = Fmt.bn(v)
+		_revenue[id].text = "%s (%s)" % [Fmt.bn(v), Fmt.pct(v / y * 100.0, 2 if v / y < 0.01 else 1)]
 		_revenue[id].tooltip_text = "%s der Einnahmen" % Fmt.pct(v / c.total_revenue * 100.0)
-	_interest.text = "%s (%s)" % [Fmt.bn(c.spending.get("interest", 0.0)), Fmt.pct(c.spending.get("interest", 0.0) / c.gdp * 100.0, 2)]
+	_taxes.reset()
 	_law_spend.text = Fmt.bn(c.spending.get("laws", 0.0))
 	_reset()
+
+
+func _set_tab(t: String) -> void:
+	_tab = t
+	for k in _pages:
+		_pages[k].visible = k == t
+	refresh()
 
 
 func _reset() -> void:

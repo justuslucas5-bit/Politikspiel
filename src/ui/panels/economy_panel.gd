@@ -17,10 +17,6 @@ var _kpi := {}
 var _chart: LineChart
 var _chart_key := "growth"
 var _chart_buttons := {}
-var _tax_sliders := {}
-var _tax_values := {}
-var _tax_effect: Label
-var _apply_btn: Button
 var _tab := "overview"
 var _tab_buttons := {}
 var _pages := {}
@@ -94,40 +90,9 @@ func _build_overview() -> void:
 	_chart.custom_minimum_size = Vector2(420, 170)
 	content.add_child(_chart)
 
-	add_section("Steuern")
-	var tgrid := GridContainer.new()
-	tgrid.columns = 3
-	tgrid.add_theme_constant_override("h_separation", 10)
-	content.add_child(tgrid)
-	for tax in Game.defs.taxes:
-		var n := GameTheme.label(tax["name"], 14)
-		n.custom_minimum_size = Vector2(150, 0)
-		n.tooltip_text = tax["hint"]
-		n.mouse_filter = Control.MOUSE_FILTER_PASS
-		tgrid.add_child(n)
-		var s := HSlider.new()
-		s.min_value = float(tax["min"]) * 100.0
-		s.max_value = float(tax["max"]) * 100.0
-		s.step = 0.1
-		s.custom_minimum_size = Vector2(190, 20)
-		s.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		s.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		s.value_changed.connect(func(_v): _update_tax_preview())
-		tgrid.add_child(s)
-		var v := GameTheme.label("", 14)
-		v.custom_minimum_size = Vector2(70, 0)
-		v.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-		tgrid.add_child(v)
-		_tax_sliders[tax["id"]] = s
-		_tax_values[tax["id"]] = v
-	_tax_effect = GameTheme.label("", 13, GameTheme.MUTED)
-	_tax_effect.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	content.add_child(_tax_effect)
-	var btns := HBoxContainer.new()
-	content.add_child(btns)
-	_apply_btn = GameTheme.primary("Steuern beschließen", _apply_taxes)
-	btns.add_child(_apply_btn)
-	btns.add_child(GameTheme.button("Zurücksetzen", _reset_taxes))
+	var th := GameTheme.label("Steuern und Freibeträge stellst du im Haushalt ein (F2, Reiter Steuern).", 13, GameTheme.MUTED)
+	th.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	content.add_child(th)
 
 	_on_chart("growth")
 
@@ -204,7 +169,6 @@ func refresh() -> void:
 	_kpi["confidence"].text = Fmt.number(c.confidence * 100.0, 0)
 	_kpi["output_gap"].text = Fmt.pct(c.output_gap() * 100.0 + 100.0, 1)
 	_refresh_chart()
-	_reset_taxes()
 
 
 func _set_kpi(key: String, text: String, color: Color, tooltip: String) -> void:
@@ -228,90 +192,6 @@ func _refresh_chart() -> void:
 	for ch in CHARTS:
 		if ch[0] == _chart_key:
 			_chart.set_data(c.history.get(_chart_key, []), ch[1], ch[2], Game.state.date.month_index() - 1)
-
-
-func _reset_taxes() -> void:
-	var c := player()
-	if c == null:
-		return
-	for id in _tax_sliders:
-		# Pro Beschluss nur ein begrenzter Schritt; während der Sperrfrist ist die Steuer fest
-		var r := FiscalRules.tax_range(Game.defs, c, id)
-		var s: HSlider = _tax_sliders[id]
-		var wait := FiscalRules.cooldown_left(Game.state, c, "tax_" + id)
-		s.editable = wait == 0
-		s.min_value = r.x * 100.0
-		s.max_value = r.y * 100.0
-		s.set_value_no_signal(float(c.taxes[id]) * 100.0)
-		s.tooltip_text = ("Gerade geändert: wieder änderbar in %d Monat(en)" % wait) if wait > 0 else \
-			"Pro Beschluss höchstens ±%s Prozentpunkte" % Fmt.number(FiscalRules.tax_step(Game.defs, id) * 100.0, 0)
-	_update_tax_preview()
-
-
-func _changed_taxes() -> Dictionary:
-	var c := player()
-	var changed := {}
-	for id in _tax_sliders:
-		var v: float = _tax_sliders[id].value / 100.0
-		if absf(v - float(c.taxes[id])) > 0.0001:
-			changed[id] = v
-	return changed
-
-
-func _update_tax_preview() -> void:
-	var c := player()
-	if c == null:
-		return
-	for id in _tax_sliders:
-		var v: float = _tax_sliders[id].value
-		var old: float = float(c.taxes[id]) * 100.0
-		var lbl: Label = _tax_values[id]
-		lbl.text = Fmt.pct(v)
-		lbl.tooltip_text = "Einnahmen: %s pro Jahr" % Fmt.bn(c.revenue.get(id, 0.0))
-		lbl.mouse_filter = Control.MOUSE_FILTER_PASS
-		lbl.add_theme_color_override("font_color", GameTheme.ACCENT if absf(v - old) > 0.01 else GameTheme.TEXT)
-	var changed := _changed_taxes()
-	_apply_btn.disabled = changed.is_empty()
-	if changed.is_empty():
-		var sum := 0.0
-		for id in _tax_sliders:
-			sum += float(c.revenue.get(id, 0.0))
-		_tax_effect.text = "Einnahmen aus diesen Steuern: %s pro Jahr. Jede Steuer kann pro Quartal einmal und nur in kleinen Schritten geändert werden; das kostet politisches Kapital. Vermögen- und Erbschaftsteuer sind Gesetze (Politik, F4)." % Fmt.bn(sum)
-		_tax_effect.add_theme_color_override("font_color", GameTheme.MUTED)
-	else:
-		var notes := []
-		if changed.has("corporate") and changed["corporate"] > c.taxes["corporate"]:
-			notes.append("Höhere Unternehmenssteuern senken über die Jahre die Investitionen.")
-		if changed.has("vat") and changed["vat"] > c.taxes["vat"]:
-			notes.append("Eine höhere Mehrwertsteuer erhöht die Preise in den nächsten Monaten.")
-		if changed.has("income") and changed["income"] > c.taxes["income"]:
-			notes.append("Weniger Nettoeinkommen dämpft den Konsum.")
-		if notes.is_empty():
-			notes.append("Niedrigere Steuern stützen die Wirtschaft, erhöhen aber das Defizit.")
-		var cost := 0.0
-		var blocks := []
-		for id in changed:
-			cost += FiscalRules.tax_cost(c, id, changed[id])
-			var b := Coalition.check_tax(c, id, changed[id])
-			if b != "":
-				blocks.append(Game.defs.tax_name(id) + ": " + b)
-		var cap := FiscalRules.capital(c)
-		_tax_effect.text = "Geplante Änderung. " + " ".join(notes) + "\nKosten: %d politisches Kapital (vorhanden: %d)." % [ceili(cost), int(cap)]
-		if not blocks.is_empty():
-			_tax_effect.text += "\n" + "\n".join(blocks)
-		_tax_effect.add_theme_color_override("font_color", GameTheme.BAD if not blocks.is_empty() or cost > cap else GameTheme.MUTED)
-		_apply_btn.disabled = not blocks.is_empty() or cost > cap
-
-
-func _apply_taxes() -> void:
-	var c := player()
-	var ok := 0
-	for id in _changed_taxes():
-		if Game.issue(SetTaxCommand.new(c.id, id, _tax_sliders[id].value / 100.0)):
-			ok += 1
-	if ok > 0:
-		EventBus.notification.emit(c.id, "Steueränderung beschlossen. Die Wirkung auf Konsum und Investitionen baut sich über Monate auf.", 0)
-	refresh()
 
 
 func category() -> String:

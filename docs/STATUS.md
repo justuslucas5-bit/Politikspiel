@@ -1,6 +1,6 @@
 # Entwicklungsstand
 
-Stand: 6. Dezember 2026 · aktuelle Phase: **Spezifikation Schritt 1 fertig (wirtschaftliches Fundament); als Nächstes Schritt 2 (Haushalt)**
+Stand: 6. Dezember 2026 · aktuelle Phase: **Spezifikation Schritt 2 fertig (Haushalt); als Nächstes Schritt 3 (Maßnahmen mit Vorschau)**
 
 ## Meilenstein 1 – „Die Welt läuft“
 
@@ -190,3 +190,16 @@ höhere Zinsen und eine Schuldenquote von über 180 % nach drei Jahren. Einkomme
 | Unternehmen: Anzahl, Insolvenzen, Gründungen; Konsum- und Investitionsklima, Wettbewerbsfähigkeit | fertig |
 | Dashboard mit Reitern: Überblick, Branchen, Arbeit, Preise, Vergleich | fertig |
 | Tests: Autokrise trifft Zulieferer, Energieschock, Rezession mit automatischen Stabilisatoren (47 Tests) | fertig |
+
+## Spezifikation – Schritt 2: Haushalt
+
+| Bereich | Stand |
+| --- | --- |
+| Neue Steuern mit eigener Bemessungsgrundlage: Gewerbe (Gewinne), Vermögen (Nettovermögen), Erbschaft (vererbtes Vermögen), Grund (Immobilienwert) | fertig |
+| Freibeträge: Grundfreibetrag Einkommensteuer, Freibetrag Vermögen- und Erbschaftsteuer (Pareto-Verteilung der Vermögen) | fertig |
+| Startwerte: Einnahmen 2023 nach OECD Revenue Statistics bzw. Destatis, gerundet, Schätzungen markiert (data/economy/tax_bases.json) | fertig |
+| Verkehr und Pflege als eigene Ressorts mit Unterposten (aus Infrastruktur und Gesundheit herausgelöst) | fertig |
+| Primärsaldo, Neuverschuldung, Durchschnittszins, Zins neuer Anleihen, Laufzeit je Land, Refinanzierungsbedarf | fertig |
+| Haushaltsfenster mit Reitern Überblick, Ausgaben, Steuern; Steuern aus dem Wirtschaftsfenster dorthin verschoben | fertig |
+| Vermögen- und Erbschaftsteuer sind keine Gesetze mehr, sondern echte Steuern | fertig |
+| Tests: Starteinnahmen, Vermögensteuer, Grundfreibetrag, Grundsteuer und Mieten, Refinanzierung, Pflege und Verkehr (53 Tests) | fertig |

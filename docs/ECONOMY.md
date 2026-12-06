@@ -82,3 +82,13 @@ Elastizitäten in den Formeln sind die Balancing-Hebel. Nach jeder Änderung `te
 - **Haushalte** (`household_model.gd`): 5 Einkommensgruppen mit Anteilen an Löhnen, Kapitaleinkommen, Transfers und Steuern, eigener Konsumneigung und eigenem Warenkorb. Der private Konsum folgt den verfügbaren Einkommen.
 - **Preise** (`indicator_system.gd`): VPI = Kern × (0,56 + 0,10·Energie + 0,12·Lebensmittel + 0,22·Mieten). Energie folgt dem Weltmarktpreis (`state.world.energy_price`) und der Energiesteuer.
 - **Kennzahlen**: Erwerbstätigenquote, Löhne, Reallöhne, Jugendarbeitslosigkeit, Fachkräftemangel, Insolvenzen, Gründungen, Konsum- und Investitionsklima, Wettbewerbsfähigkeit, S80/S20.
+
+## Steuern mit eigener Bemessungsgrundlage (Schritt 2, `tax_bases.gd`)
+
+- **Gewerbesteuer:** Satz × steuerpflichtige Gewinne (12 % des BIP) × Ausweichreaktion. Bremst Investitionen ähnlich wie die Körperschaftsteuer.
+- **Vermögensteuer:** Satz × Nettovermögen der Haushalte (Vermögen/BIP je Land) × steuerpflichtiger Anteil über dem Freibetrag. Der Anteil folgt einer Pareto-Verteilung (alpha 1,5). Starke Ausweichreaktion, Investitionen sinken mit dem betroffenen Vermögensanteil.
+- **Erbschaftsteuer:** Satz × jährlich vererbtes Vermögen (2 % des Vermögens) × Anteil über dem Freibetrag je Erbe.
+- **Grundsteuer:** Satz × Immobilienwert (etwa 2,2 × BIP). Die Hälfte wird über die Nebenkosten innerhalb etwa eines Jahres auf die Mieten umgelegt.
+- **Grundfreibetrag:** Jeder Euro mehr kostet 20 % je Steuerpflichtigem (Erwerbstätige und Rentner). Die Entlastung verteilt sich gleichmäßiger als die Steuer selbst.
+- **Kalibrierung:** Ein Erhebungsfaktor je Steuer und Land sorgt dafür, dass die echten Einnahmen 2023 herauskommen. Diese Einnahmen steckten vorher in den sonstigen Einnahmen.
+- **Refinanzierung:** Pro Monat wird der Anteil (Schulden / Laufzeit + Neuverschuldung) / Schulden zum aktuellen Anleihezins neu finanziert. Die Laufzeit je Land steht in budget.json (debt_maturity).

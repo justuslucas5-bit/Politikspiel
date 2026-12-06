@@ -34,7 +34,7 @@ func _decide(state: GameState, c: CountryState, cmds: Array[Command]) -> void:
 		var max_infra := float(defs.budget_index["infrastructure"]["max_pct"])
 		if infra < float(c.calib["base_budget"]["infrastructure"]) * 1.4:
 			cmds.append(SetBudgetCommand.new(c.id, "infrastructure", minf(max_infra, infra + 0.2)))
-	elif (deficit > 4.0 or (deficit > 2.5 and c.debt_ratio() > 1.0)) and c.growth > -1.5:
+	elif (deficit > 3.5 or (deficit > 2.5 and c.debt_ratio() > 0.9)) and c.growth > -1.5:
 		# Sparen: der Reihe nach verschiedene Maßnahmen versuchen. Was die Koalition blockiert oder
 		# gerade erst geändert wurde, wird übersprungen.
 		var options: Array[Command] = []
@@ -46,6 +46,12 @@ func _decide(state: GameState, c: CountryState, cmds: Array[Command]) -> void:
 		var vat: float = c.taxes["vat"]
 		if vat < float(c.calib["base_taxes"]["vat"]) + 0.03:
 			options.append(SetTaxCommand.new(c.id, "vat", vat + 0.005))
+		var prop: float = c.taxes.get("property", 0.0)
+		if prop < float(c.calib["base_taxes"].get("property", 0.0)) + 0.002:
+			options.append(SetTaxCommand.new(c.id, "property", prop + 0.0005))
+		var infra_b: float = c.budget["infrastructure"]
+		if infra_b > float(c.calib["base_budget"]["infrastructure"]) * 0.85:
+			options.append(SetBudgetCommand.new(c.id, "infrastructure", infra_b - 0.05))
 		var law: Dictionary = c.social.get("law", {})
 		if not law.is_empty():
 			# Rentenreform: Rentenalter schrittweise anheben, dann das Rentenniveau senken

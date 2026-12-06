@@ -66,7 +66,7 @@
   {
    "id": "hospitals",
    "name": "Krankenhäuser und Ärzte",
-   "share": 0.55,
+   "share": 0.85,
    "lag_years": 2,
    "desc": "Versorgung, Wartezeiten, Personal",
    "effects": {
@@ -83,30 +83,13 @@
   {
    "id": "prevention",
    "name": "Prävention und öffentliche Gesundheit",
-   "share": 0.1,
+   "share": 0.15,
    "lag_years": 5,
    "desc": "Vorsorge, Impfungen, Gesundheitsämter: weniger Krankheitstage",
    "effects": {
     "labor": 0.8,
     "issues": {
      "health": 0.1
-    }
-   },
-   "ministry": "health"
-  },
-  {
-   "id": "care",
-   "name": "Pflege",
-   "share": 0.35,
-   "lag_years": 1,
-   "desc": "Pflegekräfte und Pflegeheime, entlastet Angehörige",
-   "effects": {
-    "labor": 0.3,
-    "issues": {
-     "health": 0.15
-    },
-    "groups": {
-     "pensioners": 8
     }
    },
    "ministry": "health"
@@ -286,24 +269,9 @@
    "ministry": "police"
   },
   {
-   "id": "transport",
-   "name": "Straßen und Schiene",
-   "share": 0.5,
-   "lag_years": 6,
-   "desc": "Verkehrsnetz: Produktivität und militärischer Nachschub",
-   "effects": {
-    "tfp": 0.15,
-    "mil_supply": 0.15,
-    "groups": {
-     "workers": 2
-    }
-   },
-   "ministry": "infrastructure"
-  },
-  {
    "id": "digital",
    "name": "Digitalnetze",
-   "share": 0.2,
+   "share": 0.4,
    "lag_years": 4,
    "desc": "Glasfaser und Mobilfunk",
    "effects": {
@@ -319,7 +287,7 @@
   {
    "id": "energy_grid",
    "name": "Energienetze",
-   "share": 0.15,
+   "share": 0.3,
    "lag_years": 5,
    "desc": "Stromleitungen und Speicher: günstigere Energie",
    "effects": {
@@ -334,7 +302,7 @@
   {
    "id": "housing_construction",
    "name": "Sozialer Wohnungsbau",
-   "share": 0.15,
+   "share": 0.3,
    "lag_years": 3,
    "desc": "Bezahlbare Wohnungen",
    "effects": {
@@ -540,6 +508,106 @@
     }
    },
    "ministry": "economy_support"
+  },
+  {
+   "id": "roads",
+   "name": "Straßen und Brücken",
+   "share": 0.45,
+   "lag_years": 5,
+   "desc": "Erhalt und Ausbau des Straßennetzes: Güterverkehr, Pendler, Nachschub",
+   "effects": {
+    "tfp": 0.08,
+    "mil_supply": 0.12,
+    "groups": {
+     "workers": 2,
+     "farmers": 2
+    }
+   },
+   "ministry": "transport"
+  },
+  {
+   "id": "rail",
+   "name": "Schiene",
+   "share": 0.35,
+   "lag_years": 7,
+   "desc": "Bahnnetz und Güterverkehr auf der Schiene: Produktivität, weniger Energieverbrauch",
+   "effects": {
+    "tfp": 0.07,
+    "inflation": -0.03,
+    "mil_supply": 0.06,
+    "groups": {
+     "students": 2,
+     "workers": 1
+    }
+   },
+   "ministry": "transport"
+  },
+  {
+   "id": "public_transport",
+   "name": "Nahverkehr",
+   "share": 0.2,
+   "lag_years": 2,
+   "desc": "Busse und Bahnen in Städten: günstiger zur Arbeit, mehr Erwerbstätige",
+   "effects": {
+    "labor": 0.15,
+    "groups": {
+     "students": 4,
+     "low_income": 3,
+     "workers": 2
+    }
+   },
+   "ministry": "transport"
+  },
+  {
+   "id": "care_staff",
+   "name": "Pflegekräfte",
+   "share": 0.5,
+   "lag_years": 1,
+   "desc": "Löhne und Ausbildung in der Pflege: bessere Versorgung, weniger Personalmangel",
+   "effects": {
+    "labor": 0.15,
+    "issues": {
+     "health": 0.15
+    },
+    "groups": {
+     "pensioners": 6,
+     "workers": 1
+    }
+   },
+   "ministry": "care"
+  },
+  {
+   "id": "care_homes",
+   "name": "Pflegeheime",
+   "share": 0.3,
+   "lag_years": 2,
+   "desc": "Plätze und Zuschüsse für Pflegeheime: entlastet Angehörige",
+   "effects": {
+    "labor": 0.2,
+    "issues": {
+     "health": 0.08
+    },
+    "groups": {
+     "pensioners": 5
+    }
+   },
+   "ministry": "care"
+  },
+  {
+   "id": "care_allowance",
+   "name": "Pflegegeld",
+   "share": 0.2,
+   "lag_years": 0.5,
+   "desc": "Geld für die Pflege zu Hause durch Angehörige",
+   "effects": {
+    "consume": 0.15,
+    "labor": -0.05,
+    "groups": {
+     "pensioners": 4,
+     "low_income": 2
+    }
+   },
+   "ministry": "care"
   }
  ]
 }

@@ -81,7 +81,9 @@ func update_prices(state: GameState, c: CountryState) -> float:
 		build_rel = (float(constr["va"]) / c.price_level / c.population) / (float(constr["va0"]) / float(k.get("pop0", c.population)))
 	var target := pow(maxf(0.2, inc_rel), 0.6) / pow(maxf(0.2, build_rel), 0.4) * (1.0 + c.mod("rent") / 100.0)
 	p["housing"] = float(p.get("housing", 1.0)) + (target - float(p.get("housing", 1.0))) * 0.015
-	var r_rel := float(p["housing"])
+	# Grundsteuer wird über die Nebenkosten innerhalb etwa eines Jahres an Mieter weitergegeben
+	p["prop_tax"] = float(p.get("prop_tax", 1.0)) + (TaxBases.rent_factor(c) - float(p.get("prop_tax", 1.0))) * 0.15
+	var r_rel := float(p["housing"]) * float(p["prop_tax"])
 	p["energy"] = c.price_level * e_rel
 	p["food"] = c.price_level * f_rel
 	p["rent"] = c.price_level * r_rel

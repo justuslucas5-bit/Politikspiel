@@ -36,10 +36,14 @@ static func _tax_shares(weights: Array) -> Array:
 static func disposable(flows: Dictionary, transfers: float) -> Array:
 	var tax := _tax_shares(TAX_WEIGHT)
 	var soc := _tax_shares(SOCIAL_WEIGHT)
-	var cap_net: float = 0.5 * (float(flows["profits"]) - float(flows["corporate_tax"]))
+	var cap_net: float = 0.5 * (float(flows["profits"]) - float(flows["corporate_tax"]) - float(flows.get("trade_tax", 0.0)))
+	# Grundfreibetrag: die Entlastung verteilt sich gleichmäßiger als die Einkommensteuer selbst
+	var relief := float(flows.get("income_relief", 0.0))
+	var burden := TaxBases.household_burden(flows.get("asset_taxes", {}))
 	var out := []
 	for q in 5:
-		out.append(float(WAGE_SHARE[q]) * float(flows["wages"]) - float(tax[q]) * float(flows["income_tax"])
+		out.append(float(WAGE_SHARE[q]) * float(flows["wages"]) - float(tax[q]) * (float(flows["income_tax"]) + relief)
+			+ float(TaxBases.RELIEF_SHARE[q]) * relief - float(burden[q])
 			- float(soc[q]) * float(flows["social_contrib"]) + float(CAPITAL_SHARE[q]) * cap_net
 			+ float(TRANSFER_SHARE[q]) * transfers)
 	return out

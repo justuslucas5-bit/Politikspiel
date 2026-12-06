@@ -16,6 +16,11 @@ var budget_items: Array = []
 var budget_index: Dictionary = {}
 var taxes: Array = []
 var tax_index: Dictionary = {}
+var allowances: Array = []            ## Freibeträge (Grundfreibetrag, Vermögen, Erbschaft)
+var allowance_index: Dictionary = {}
+var debt_maturity: Dictionary = {}   ## Land -> durchschnittliche Laufzeit der Staatsschulden (Jahre)
+var budget_carve: Dictionary = {}    ## Verkehr und Pflege: Startanteile, aus anderen Ressorts herausgelöst
+var tax_bases: Dictionary = {}       ## Bemessungsgrundlagen je Land (data/economy/tax_bases.json)
 var map: Dictionary = {}             ## Inhalt von provinces.json
 var laws: Array = []                 ## Gesetze (data/politics/laws.json)
 var law_index: Dictionary = {}
@@ -63,6 +68,12 @@ static func load_all() -> Definitions:
 	var b := load_json(DATA_DIR + "/economy/budget.json")
 	d.budget_items = b["items"]
 	d.taxes = b["taxes"]
+	d.allowances = b.get("allowances", [])
+	d.budget_carve = b.get("carve_out", {})
+	d.debt_maturity = b.get("debt_maturity", {})
+	for a in d.allowances:
+		d.allowance_index[a["id"]] = a
+	d.tax_bases = load_json(DATA_DIR + "/economy/tax_bases.json")
 	for item in d.budget_items:
 		d.budget_index[item["id"]] = item
 	for tax in d.taxes:

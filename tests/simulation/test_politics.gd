@@ -107,12 +107,12 @@ func test_minority_cannot_pass_against_opposition() -> String:
 	var sim := _sim("DEU")
 	var c := sim.state.country("DEU")
 	c.politics["capital"] = 100.0
-	# Rot-Grün ohne Mehrheit: Vermögensteuer findet keine Mehrheit bei Union, Liberalen, Rechten
-	var t := sim.politics.tally(c, "wealth_tax", 1)
+	# Rot-Grün ohne Mehrheit: Finanztransaktionssteuer findet keine Mehrheit bei Union, Liberalen, Rechten
+	var t := sim.politics.tally(c, "transaction_tax", 1)
 	if t["passed"]:
-		return "Minderheitsregierung bringt Vermögensteuer durch (%d zu %d)" % [t["yes"], t["no"]]
-	sim.issue(ChangeLawCommand.new("DEU", "wealth_tax", 1))
-	if int(c.politics["laws"]["wealth_tax"]) != 0:
+		return "Minderheitsregierung bringt Finanztransaktionssteuer durch (%d zu %d)" % [t["yes"], t["no"]]
+	sim.issue(ChangeLawCommand.new("DEU", "transaction_tax", 1))
+	if int(c.politics["laws"]["transaction_tax"]) != 0:
 		return "Gescheitertes Gesetz trotzdem in Kraft"
 	if (c.politics["votes"] as Array).is_empty():
 		return "Abstimmung nicht protokolliert"

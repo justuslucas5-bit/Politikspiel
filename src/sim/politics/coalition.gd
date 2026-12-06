@@ -16,12 +16,13 @@ const BASE_TOLERANCE := 0.5
 const TAX_AXIS := {
 	"income": ["econ", 4.0], "social": ["econ", 4.0], "corporate": ["econ", 3.0],
 	"capital_gains": ["econ", 2.0], "energy": ["social", 1.5],
+	"trade": ["econ", 3.0], "wealth": ["econ", 40.0], "inheritance": ["econ", 2.0], "property": ["econ", 10.0],
 }
 ## Haushaltsposten -> [Achse, Faktor]: Position = (Verhältnis zum Start - 1) * Faktor
 const BUDGET_AXIS := {
 	"social": ["econ", -2.0], "pensions": ["econ", -1.5], "health": ["econ", -1.5], "education": ["econ", -1.0],
 	"administration": ["econ", -1.5], "defense": ["social", 1.2], "police": ["social", 1.5],
-	"development_aid": ["social", -0.8], "environment": ["social", -1.2], "economy_support": ["econ", -0.8],
+	"development_aid": ["social", -0.8], "transport": ["econ", -0.5], "care": ["econ", -1.2], "environment": ["social", -1.2], "economy_support": ["econ", -0.8],
 }
 
 

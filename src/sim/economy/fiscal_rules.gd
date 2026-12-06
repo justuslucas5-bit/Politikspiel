@@ -48,8 +48,24 @@ static func minority_factor(c: CountryState) -> float:
 	return 1.0 if majority else 2.0
 
 
-static func tax_cost(c: CountryState, tax_id: String, rate: float) -> float:
-	return absf(rate - float(c.taxes.get(tax_id, 0.0))) * 100.0 * TAX_CAPITAL_PER_PP * minority_factor(c)
+static func tax_cost(c: CountryState, tax_id: String, rate: float, defs: Definitions = null) -> float:
+	var w := 1.0
+	if defs != null and defs.tax_index.has(tax_id):
+		w = float(defs.tax_index[tax_id].get("capital_weight", 1.0))
+	return absf(rate - float(c.taxes.get(tax_id, 0.0))) * 100.0 * TAX_CAPITAL_PER_PP * w * minority_factor(c)
+
+
+## Freibetrag ändern: kostet nach Größe der Änderung im Verhältnis zum erlaubten Schritt
+static func allowance_cost(defs: Definitions, c: CountryState, id: String, value: float) -> float:
+	var a: Dictionary = defs.allowance_index[id]
+	return 3.0 * absf(value - float(c.allowances.get(id, 0.0))) / float(a["step"]) * minority_factor(c)
+
+
+static func allowance_range(defs: Definitions, c: CountryState, id: String) -> Vector2:
+	var a: Dictionary = defs.allowance_index[id]
+	var cur := float(c.allowances.get(id, 0.0))
+	var s := float(a["step"]) * 3.0
+	return Vector2(maxf(float(a["min"]), cur - s), minf(float(a["max"]), cur + s))
 
 
 static func budget_cost(c: CountryState, item: String, pct: float) -> float:

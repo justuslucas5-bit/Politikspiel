@@ -120,15 +120,20 @@ func _issue_scores(c: CountryState) -> Dictionary:
 	var scores := {
 		"prices": clampf(-(c.inflation - 2.0) / 6.0, -1.0, 0.3),
 		"jobs": clampf(-(c.unemployment - 5.0) / 8.0, -1.0, 0.4),
-		"income_tax": clampf(-(c.taxes["income"] - bt["income"]) * 5.0 - (c.taxes["social"] - bt["social"]) * 4.0, -1.0, 1.0),
+		"income_tax": clampf(-(c.taxes["income"] - bt["income"]) * 5.0 - (c.taxes["social"] - bt["social"]) * 4.0
+			+ (float(c.allowances.get("income", 0.0)) - float(c.calib.get("base_allowances", {}).get("income", 0.0))) / 10000.0, -1.0, 1.0),
 		"corporate_tax": clampf(-(c.taxes["corporate"] - bt["corporate"]) * 4.0
-			- (float(c.taxes.get("capital_gains", 0.0)) - float(bt.get("capital_gains", 0.0))) * 1.5, -1.0, 1.0),
+			- (float(c.taxes.get("capital_gains", 0.0)) - float(bt.get("capital_gains", 0.0))) * 1.5
+			- (float(c.taxes.get("trade", 0.0)) - float(bt.get("trade", 0.0))) * 3.0
+			- (float(c.taxes.get("wealth", 0.0)) - float(bt.get("wealth", 0.0))) * 40.0
+			- (float(c.taxes.get("inheritance", 0.0)) - float(bt.get("inheritance", 0.0))) * 2.0, -1.0, 1.0),
 		"vat": clampf(-(c.taxes["vat"] - bt["vat"]) * 6.0
 			- (float(c.taxes.get("energy", 0.0)) - float(bt.get("energy", 0.0))) * 2.0
-			- (float(c.taxes.get("excise", 0.0)) - float(bt.get("excise", 0.0))) * 0.8, -1.0, 1.0),
+			- (float(c.taxes.get("excise", 0.0)) - float(bt.get("excise", 0.0))) * 0.8
+			- (float(c.taxes.get("property", 0.0)) - float(bt.get("property", 0.0))) * 30.0, -1.0, 1.0),
 		"pensions": 0.0 if not c.social.is_empty() else clampf((c.stocks["pensions"] - 1.0) * 3.0, -1.0, 1.0),
 		"social": 0.0 if not c.social.is_empty() else clampf((c.stocks["social"] - 1.0) * 3.0, -1.0, 1.0),
-		"health": clampf((c.stocks["health"] - 1.0) * 3.0, -1.0, 1.0),
+		"health": clampf((0.7 * float(c.stocks["health"]) + 0.3 * float(c.stocks.get("care", 1.0)) - 1.0) * 3.0, -1.0, 1.0),
 		"education": clampf((c.stocks["education"] - 1.0) * 3.0, -1.0, 1.0),
 		"security": clampf((c.stocks["police"] - 1.0) * 3.0, -1.0, 1.0),
 		"debt": clampf(-(c.debt_ratio() - 0.9), -1.0, 0.5),

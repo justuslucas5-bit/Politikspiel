@@ -160,7 +160,7 @@ func _supply(state: GameState) -> void:
 		if not war:
 			continue   # im Frieden monatlich (monthly_peace_supply)
 		var reach := supply_map(state, cid)
-		var infra := clampf(float(c.stocks.get("infrastructure", 1.0)), 0.6, 1.4)
+		var infra := clampf(0.4 * float(c.stocks.get("infrastructure", 1.0)) + 0.6 * float(c.stocks.get("transport", 1.0)), 0.6, 1.4)
 		var demand := {}
 		for u in by_country[cid]:
 			var p := int(u["province"])
