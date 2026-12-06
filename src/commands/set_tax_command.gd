@@ -44,15 +44,22 @@ func execute(state: GameState, defs: Definitions) -> void:
 		if not Parliament.vote(state, c, what, Coalition.TAX_AXIS[tax_id][0], Coalition.tax_position(c, tax_id, old), Coalition.tax_position(c, tax_id, rate)):
 			return
 	FiscalRules.pay(c, FiscalRules.tax_cost(c, tax_id, rate, defs))
-	Coalition.apply_conflicts(state, c, Coalition.tax_conflicts(c, tax_id, rate), defs.tax_name(tax_id))
-	c.taxes[tax_id] = rate
+	apply_rate(state, defs, c, tax_id, rate)
+
+
+## Setzt den Satz ohne Abstimmung und ohne Kosten (auch für beschlossene Gesetzesvorlagen)
+static func apply_rate(state: GameState, defs: Definitions, c: CountryState, p_tax: String, p_rate: float) -> void:
+	var old: float = c.taxes[p_tax]
+	FiscalRules.mark_changed(state, c, "tax_" + p_tax)
+	Coalition.apply_conflicts(state, c, Coalition.tax_conflicts(c, p_tax, p_rate), defs.tax_name(p_tax))
+	c.taxes[p_tax] = p_rate
 	# Verbrauchsteuern kommen über einige Monate in den Preisen an (Anteil am Warenkorb).
 	# Die Energiesteuer wirkt direkt über den Energiepreis im Warenkorb (IndicatorSystem).
-	match tax_id:
+	match p_tax:
 		"vat":
-			c.vat_shock_pending += 0.8 * ((1.0 + rate) / (1.0 + old) - 1.0)
+			c.vat_shock_pending += 0.8 * ((1.0 + p_rate) / (1.0 + old) - 1.0)
 		"excise":
-			c.vat_shock_pending += EconomySystem.EXCISE_SHARE * ((1.0 + rate) / (1.0 + old) - 1.0)
+			c.vat_shock_pending += EconomySystem.EXCISE_SHARE * ((1.0 + p_rate) / (1.0 + old) - 1.0)
 
 
 func describe(defs: Definitions) -> String:

@@ -50,16 +50,20 @@ func _run() -> void:
 			await _frames(1)
 		var nl: int = (int(Game.state.player().politics["laws"][law["id"]]) + 1) % law["levels"].size()
 		if month % 3 == 0:
-			pp._package.append({"law": law["id"], "level": nl})
+			Legislation.draft.append({"law": law["id"], "level": nl})
 			var law2: Dictionary = Game.defs.laws[(month * 3 + 1) % Game.defs.laws.size()]
-			pp._package.append({"law": law2["id"], "level": (int(Game.state.player().politics["laws"][law2["id"]]) + 1) % law2["levels"].size()})
+			Legislation.draft.append({"law": law2["id"], "level": (int(Game.state.player().politics["laws"][law2["id"]]) + 1) % law2["levels"].size()})
+			if month % 6 == 0:
+				var pc0 := Game.state.player()
+				Legislation.add_to_draft({"type": "tax", "tax": "vat", "value": float(pc0.taxes["vat"]) + 0.01})
+				Legislation.add_to_draft({"type": "social", "key": "child_benefit", "value": float(pc0.social["law"]["child_benefit"]) * 1.05})
 			pp._pkg_open = true
 			pp.refresh()
 			await _frames(1)
 			var pc: Node = pp._package_card(Game.state.player())
 			pc.queue_free()
-			Game.issue(IntroduceBillCommand.new("DEU", pp._package.duplicate(true), pp._package_title()))
-			pp._package.clear()
+			Game.issue(IntroduceBillCommand.new("DEU", Legislation.draft.duplicate(true), pp._package_title()))
+			Legislation.draft.clear()
 		else:
 			pp._submit(Game.state.player(), law["id"], nl, false)
 		pp._set_tab("parl")

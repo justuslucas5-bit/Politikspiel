@@ -99,3 +99,38 @@ func test_interest_groups() -> String:
 	if float(by.get("employers", 0.0)) <= 0.2:
 		return "Arbeitgeber nicht dafür"
 	return ""
+
+
+## Steuern und Sozialleistungen als Vorlage: erst nach der Abstimmung in Kraft, mit Verbandsreaktion
+func test_tax_and_social_bill() -> String:
+	var sim := _sim()
+	var c := sim.state.country("DEU")
+	var lg := Legislation.new(sim.defs)
+	var vat0 := float(c.taxes["vat"])
+	var age0 := float(c.social["law"]["retirement_age"])
+	var items := [{"type": "tax", "tax": "vat", "value": vat0 - 0.01},
+		{"type": "social", "key": "retirement_age", "value": age0 + 1.0}]
+	var err := lg.validate_items(c, items, sim.state)
+	if err != "":
+		return "Vorlage ungültig: " + err
+	var reac := lg.reactions(lg.effect_delta(c, items))
+	var by := {}
+	for r in reac:
+		by[r["id"]] = float(r["score"])
+	print("    MwSt −1 Pp. und Rentenalter +1: Rentnerverbände %+.2f, Gewerkschaften %+.2f, Arbeitgeber %+.2f" % [
+		by.get("pensioners", 0.0), by.get("unions", 0.0), by.get("employers", 0.0)])
+	if float(by.get("employers", 0.0)) <= 0.0:
+		return "Arbeitgeber nicht für längeres Arbeiten"
+	c.politics["capital"] = 100.0
+	if not sim.issue(IntroduceBillCommand.new("DEU", items, "Testreform")):
+		return "Einbringen abgelehnt"
+	if absf(float(c.taxes["vat"]) - vat0) > 0.0001:
+		return "Steuer gilt schon vor der Abstimmung"
+	var t := lg.tally(c, items, {})
+	sim.advance_days(62)
+	var passed := absf(float(c.taxes["vat"]) - (vat0 - 0.01)) < 0.0001
+	if passed != bool(t["passed"]):
+		return "Ergebnis passt nicht zur Erwartung"
+	if passed and absf(float(c.social["law"]["retirement_age"]) - (age0 + 1.0)) > 0.0001:
+		return "Rentenalter nicht übernommen"
+	return ""

@@ -34,7 +34,6 @@ var _tab_buttons := {}
 var _body: VBoxContainer
 var _law_cat := "Alle"          ## Unterthema innerhalb des Ressorts ("Alle" = alles)
 var _ministry := "labor"        ## ausgewähltes Ressort im Gesetzesfenster
-var _package: Array = []        ## Reformpaket in Arbeit: [{"law", "level"}]
 var _pkg_open := false
 var _sel_law := ""
 var _sel_level := -1
@@ -299,7 +298,7 @@ func _build_laws(c: CountryState) -> void:
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		grid.add_child(b)
 	_body.add_child(grid)
-	if not _package.is_empty():
+	if not Legislation.draft.is_empty():
 		_body.add_child(_package_card(c))
 
 	# Abschnitt des gewählten Ressorts: Minister, Unterthemen, Gesetze
@@ -428,15 +427,15 @@ func _law_detail(c: CountryState, law: Dictionary) -> Control:
 		info.add_theme_color_override("font_color", GameTheme.MUTED)
 		return card
 	var in_pkg := false
-	for it in _package:
-		if it["law"] == id:
+	for it in Legislation.draft:
+		if it.get("law", "") == id:
 			in_pkg = true
 	var pk := GameTheme.button("Aus dem Paket" if in_pkg else "Zum Reformpaket", func():
-		for i in range(_package.size() - 1, -1, -1):
-			if _package[i]["law"] == id:
-				_package.remove_at(i)
+		for i in range(Legislation.draft.size() - 1, -1, -1):
+			if Legislation.draft[i].get("law", "") == id:
+				Legislation.draft.remove_at(i)
 		if not in_pkg:
-			_package.append({"law": id, "level": lvl})
+			Legislation.draft.append({"law": id, "level": lvl})
 		refresh())
 	pk.tooltip_text = "Mehrere Gesetze gemeinsam einbringen: eine Abstimmung, 15 % weniger Kapital, aber jede Partei wägt das ganze Paket ab."
 	row.add_child(pk)
@@ -466,12 +465,15 @@ func _bill_sheet(c: CountryState, col: VBoxContainer, items: Array) -> void:
 	for t in ["Gesetz", "Gilt heute", "Neu"]:
 		g.add_child(GameTheme.label(t, 11, GameTheme.MUTED, "SemiBold"))
 	for it in items:
-		var law: Dictionary = Game.defs.law_index[it["law"]]
-		var n := GameTheme.label(law["name"], 13)
+		var cols := lg.item_columns(c, it)
+		if Legislation.item_type(it) == "law":
+			var law: Dictionary = Game.defs.law_index[it["law"]]
+			cols = [law["name"], level_name(c, law, int(c.politics["laws"][it["law"]])), level_name(c, law, int(it["level"]))]
+		var n := GameTheme.label(cols[0], 13)
 		n.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		g.add_child(n)
-		g.add_child(GameTheme.label(level_name(c, law, int(c.politics["laws"][it["law"]])), 13, GameTheme.MUTED))
-		g.add_child(GameTheme.label(level_name(c, law, int(it["level"])), 13, GameTheme.ACCENT, "Medium"))
+		g.add_child(GameTheme.label(cols[1], 13, GameTheme.MUTED))
+		g.add_child(GameTheme.label(cols[2], 13, GameTheme.ACCENT, "Medium"))
 	# Betroffene Bevölkerungsgruppen
 	var grp := []
 	for gid in delta["groups"]:
@@ -571,9 +573,9 @@ func _submit(c: CountryState, law_id: String, level: int, decree: bool) -> void:
 		ok = Game.issue(IntroduceBillCommand.new(c.id, [{"law": law_id, "level": level}]))
 	if ok:
 		_sel_level = -1
-		for i in range(_package.size() - 1, -1, -1):
-			if _package[i]["law"] == law_id:
-				_package.remove_at(i)
+		for i in range(Legislation.draft.size() - 1, -1, -1):
+			if Legislation.draft[i].get("law", "") == law_id:
+				Legislation.draft.remove_at(i)
 	refresh()
 
 
@@ -581,25 +583,26 @@ func _submit(c: CountryState, law_id: String, level: int, decree: bool) -> void:
 func _package_card(c: CountryState) -> Control:
 	var lg := Legislation.new(Game.defs)
 	# Gesetze, die inzwischen anders stehen, fallen aus dem Paket
-	for i in range(_package.size() - 1, -1, -1):
-		if absi(int(_package[i]["level"]) - int(c.politics["laws"][_package[i]["law"]])) != 1:
-			_package.remove_at(i)
+	for i in range(Legislation.draft.size() - 1, -1, -1):
+		var it: Dictionary = Legislation.draft[i]
+		if Legislation.item_type(it) == "law" and absi(int(it["level"]) - int(c.politics["laws"][it["law"]])) != 1:
+			Legislation.draft.remove_at(i)
 	var card := PanelContainer.new()
 	card.theme_type_variation = "CardPanel"
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override("separation", 6)
 	card.add_child(col)
-	col.add_child(GameTheme.heading("Reformpaket (%d Gesetze)" % _package.size(), GameTheme.GOLD))
-	if _package.is_empty():
+	col.add_child(GameTheme.heading("Reformpaket (%d Gesetze)" % Legislation.draft.size(), GameTheme.GOLD))
+	if Legislation.draft.is_empty():
 		return card
-	for it in _package.duplicate():
+	for it in Legislation.draft.duplicate():
 		var row := HBoxContainer.new()
 		var l := GameTheme.label(lg.item_text(c, it), 13)
 		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		l.clip_text = true
 		row.add_child(l)
 		row.add_child(GameTheme.button("✕", func():
-			_package.erase(it)
+			Legislation.draft.erase(it)
 			refresh(), "FlatButton"))
 		col.add_child(row)
 	var open := GameTheme.button("Ganze Vorlage ansehen" if not _pkg_open else "Vorlage zuklappen", func():
@@ -607,9 +610,9 @@ func _package_card(c: CountryState) -> Control:
 		refresh(), "FlatButton")
 	col.add_child(open)
 	if _pkg_open:
-		_bill_sheet(c, col, _package)
-	var t := lg.tally(c, _package)
-	var cost := lg.cost(c, _package)
+		_bill_sheet(c, col, Legislation.draft)
+	var t := lg.tally(c, Legislation.draft)
+	var cost := lg.cost(c, Legislation.draft)
 	var row2 := HBoxContainer.new()
 	row2.add_theme_constant_override("separation", 6)
 	col.add_child(row2)
@@ -618,12 +621,12 @@ func _package_card(c: CountryState) -> Control:
 	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row2.add_child(info)
 	row2.add_child(GameTheme.button("Verwerfen", func():
-		_package.clear()
+		Legislation.draft.clear()
 		refresh(), "FlatButton"))
-	var err := lg.validate_items(c, _package, Game.state)
+	var err := lg.validate_items(c, Legislation.draft, Game.state)
 	var go := GameTheme.primary("Paket einbringen", func():
-		if Game.issue(IntroduceBillCommand.new(c.id, _package.duplicate(true), _package_title())):
-			_package.clear()
+		if Game.issue(IntroduceBillCommand.new(c.id, Legislation.draft.duplicate(true), _package_title())):
+			Legislation.draft.clear()
 			_pkg_open = false
 		refresh())
 	go.disabled = err != "" or float(c.politics["capital"]) < cost
@@ -634,8 +637,11 @@ func _package_card(c: CountryState) -> Control:
 
 func _package_title() -> String:
 	var mins := []
-	for it in _package:
-		var m := String(PoliticsSystem.MINISTRIES.get(Game.defs.law_index[it["law"]].get("ministry", ""), ""))
+	for it in Legislation.draft:
+		var mid: String = {"tax": "finance", "social": "labor"}.get(Legislation.item_type(it), "")
+		if mid == "":
+			mid = String(Game.defs.law_index[it["law"]].get("ministry", ""))
+		var m := String(PoliticsSystem.MINISTRIES.get(mid, ""))
 		if m != "" and not (m in mins):
 			mins.append(m)
 	return "Reformpaket " + " und ".join(mins.slice(0, 2)) + (" u. a." if mins.size() > 2 else "")

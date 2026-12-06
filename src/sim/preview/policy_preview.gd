@@ -57,9 +57,15 @@ func _run(with_commands: bool) -> Array:
 		for cmd in commands:
 			if cmd is Command:
 				(cmd as Command).execute(st, defs)
-			elif cmd is Dictionary and cmd.has("law"):
-				# Gesetz ohne Abstimmung annehmen: Die Vorschau zeigt die Wirkung, falls es durchkommt
-				PoliticsSystem.new(defs).apply_law(st, st.country(country_id), String(cmd["law"]), int(cmd["level"]))
+			elif cmd is Dictionary:
+				# Vorlage ohne Abstimmung annehmen: Die Vorschau zeigt die Wirkung, falls sie durchkommt
+				match String(cmd.get("type", "law")):
+					"tax":
+						SetTaxCommand.apply_rate(st, defs, st.country(country_id), String(cmd["tax"]), float(cmd["value"]))
+					"social":
+						SetSocialCommand.apply_value(st, defs, st.country(country_id), String(cmd["key"]), float(cmd["value"]))
+					_:
+						PoliticsSystem.new(defs).apply_law(st, st.country(country_id), String(cmd["law"]), int(cmd["level"]))
 	var out := []
 	var months := 0
 	for h in HORIZONS:

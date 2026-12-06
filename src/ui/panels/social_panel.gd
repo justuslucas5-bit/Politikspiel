@@ -83,9 +83,17 @@ func _build_lever(lv: Dictionary) -> void:
 	var b := GameTheme.button("Beschließen", _apply.bind(id))
 	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	foot.add_child(b)
+	var bb := GameTheme.button("Vorlage", _as_bill.bind(id))
+	bb.tooltip_text = "Als Gesetzesvorlage ins Parlament: Beratung bis zum Folgemonat, Verhandlungen möglich (Politik > Parlament)."
+	bb.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	foot.add_child(bb)
+	var pk := GameTheme.button("Ins Paket", _to_package.bind(id))
+	pk.tooltip_text = "In das Reformpaket übernehmen (Politik > Ministerien), zusammen mit Gesetzen und Steuern."
+	pk.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	foot.add_child(pk)
 	var fc := PreviewBox.new(func() -> Array: return [SetSocialCommand.new(player().id, id, s.value)], "social")
 	col.add_child(fc)
-	_rows[id] = {"slider": s, "value": v, "preview": prev, "button": b, "current": cur, "forecast": fc}
+	_rows[id] = {"slider": s, "value": v, "preview": prev, "button": b, "current": cur, "forecast": fc, "bill": bb, "pkg": pk}
 
 
 func refresh() -> void:
@@ -149,6 +157,8 @@ func _update_lever(id: String) -> void:
 	lbl.add_theme_color_override("font_color", GameTheme.ACCENT if changed else GameTheme.TEXT)
 	var prev: Label = r["preview"]
 	var btn: Button = r["button"]
+	(r["bill"] as Button).disabled = not changed or FiscalRules.cooldown_left(Game.state, c, "social_" + id) > 0
+	(r["pkg"] as Button).disabled = (r["bill"] as Button).disabled
 	var wait := FiscalRules.cooldown_left(Game.state, c, "social_" + id)
 	if wait > 0:
 		prev.text = "Gerade geändert: wieder möglich in %d Monat(en)." % wait
@@ -206,6 +216,20 @@ func _apply(id: String) -> void:
 	var v: float = _rows[id]["slider"].value
 	if Game.issue(SetSocialCommand.new(c.id, id, v)):
 		EventBus.notification.emit(c.id, "%s beschlossen: %s." % [Game.defs.social_lever_index[id]["name"], _social.format_value(id, v)], 0)
+	refresh()
+
+
+func _as_bill(id: String) -> void:
+	var c := player()
+	var v: float = _rows[id]["slider"].value
+	Game.issue(IntroduceBillCommand.new(c.id, [{"type": "social", "key": id, "value": v}]))
+	refresh()
+
+
+func _to_package(id: String) -> void:
+	var c := player()
+	Legislation.add_to_draft({"type": "social", "key": id, "value": float(_rows[id]["slider"].value)})
+	EventBus.notification.emit(c.id, "%s im Reformpaket (Politik > Ministerien)." % Game.defs.social_lever_index[id]["name"], 0)
 	refresh()
 
 

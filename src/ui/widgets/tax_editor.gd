@@ -7,6 +7,8 @@ var _sliders := {}       ## "t:<id>" oder "a:<id>" -> HSlider
 var _values := {}
 var _effect: Label
 var _apply_btn: Button
+var _bill_btn: Button
+var _pkg_btn: Button
 var _grid: GridContainer
 var _preview: PreviewBox
 
@@ -47,7 +49,14 @@ func _init() -> void:
 	var btns := HBoxContainer.new()
 	add_child(btns)
 	_apply_btn = GameTheme.primary("Steuern beschließen", _apply)
+	_apply_btn.tooltip_text = "Kleine Schritte setzt die Regierung direkt um; große Reformen (neue Steuer, großer Sprung) stimmt das Parlament sofort ab."
 	btns.add_child(_apply_btn)
+	_bill_btn = GameTheme.button("Als Vorlage ins Parlament", _as_bill)
+	_bill_btn.tooltip_text = "Steuersätze als Gesetzesvorlage einbringen: Beratung bis zum Folgemonat, Verhandlungen und Zugeständnisse möglich (Politik > Parlament)."
+	btns.add_child(_bill_btn)
+	_pkg_btn = GameTheme.button("Zum Reformpaket", _to_package)
+	_pkg_btn.tooltip_text = "Steuersätze in das Reformpaket übernehmen (Politik > Ministerien), zusammen mit Gesetzen und Sozialleistungen."
+	btns.add_child(_pkg_btn)
 	btns.add_child(GameTheme.button("Zurücksetzen", reset))
 
 
@@ -189,6 +198,13 @@ func _update() -> void:
 			rl.text = ""
 	var changed := _changed()
 	_apply_btn.disabled = changed.is_empty()
+	var tax_changed := false
+	for k in changed:
+		if String(k).begins_with("t:"):
+			tax_changed = true
+	if _bill_btn != null:
+		_bill_btn.disabled = not tax_changed
+		_pkg_btn.disabled = not tax_changed
 	_preview.invalidate(not changed.is_empty())
 	if changed.is_empty():
 		_effect.text = "Steuereinnahmen gesamt: %s pro Jahr (%s des BIP)." % [Fmt.bn(c.total_revenue), Fmt.pct(c.total_revenue / c.gdp * 100.0)]
@@ -257,4 +273,30 @@ func _apply() -> void:
 			ok += 1
 	if ok > 0:
 		EventBus.notification.emit(c.id, "Steueränderung beschlossen. Die Wirkung auf Konsum und Investitionen baut sich über Monate auf.", 0)
+	reset()
+
+
+## Geänderte Steuersätze als Vorlagen-Änderungen
+func _tax_items() -> Array:
+	var out := []
+	for key in _changed():
+		if String(key).begins_with("t:"):
+			out.append({"type": "tax", "tax": String(key).substr(2), "value": _slider_value(key)})
+	return out
+
+
+func _as_bill() -> void:
+	var c := _player()
+	var items := _tax_items()
+	if items.is_empty():
+		return
+	var title := "Steuerreform" if items.size() > 1 else ""
+	if Game.issue(IntroduceBillCommand.new(c.id, items, title)):
+		reset()
+
+
+func _to_package() -> void:
+	for it in _tax_items():
+		Legislation.add_to_draft(it)
+	EventBus.notification.emit(_player().id, "Steuersätze im Reformpaket (Politik > Ministerien).", 0)
 	reset()

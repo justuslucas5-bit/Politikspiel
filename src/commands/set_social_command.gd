@@ -52,8 +52,15 @@ func execute(state: GameState, defs: Definitions) -> void:
 		if not Parliament.vote(state, c, what, "econ", social.econ_position(c, key, old), social.econ_position(c, key, value)):
 			return
 	FiscalRules.pay(c, FiscalRules.social_cost(c, key, social.cost_delta(c, key, value), value))
-	Coalition.apply_conflicts(state, c, Coalition.social_conflicts(c, social, key, value), defs.social_lever_index[key]["name"])
-	c.social["law"][key] = value
+	apply_value(state, defs, c, key, value)
+
+
+## Setzt den Wert ohne Abstimmung und ohne Kosten (auch für beschlossene Gesetzesvorlagen)
+static func apply_value(state: GameState, defs: Definitions, c: CountryState, p_key: String, p_value: float) -> void:
+	var social := SocialSystem.new(defs)
+	FiscalRules.mark_changed(state, c, "social_" + p_key)
+	Coalition.apply_conflicts(state, c, Coalition.social_conflicts(c, social, p_key, p_value), defs.social_lever_index[p_key]["name"])
+	c.social["law"][p_key] = p_value
 
 
 func describe(defs: Definitions) -> String:

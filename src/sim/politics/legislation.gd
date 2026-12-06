@@ -22,6 +22,17 @@ const MAX_OPEN_BILLS := 6
 
 var defs: Definitions
 
+## Reformpaket, das der Spieler gerade zusammenstellt (aus Ministerien-, Haushalts- und Sozialfenster)
+static var draft: Array = []
+
+
+## Fügt eine Änderung dem Paket hinzu oder ersetzt eine frühere zur selben Regelung
+static func add_to_draft(item: Dictionary) -> void:
+	for i in range(draft.size() - 1, -1, -1):
+		if item_key(draft[i]) == item_key(item):
+			draft.remove_at(i)
+	draft.append(item)
+
 
 func _init(p_defs: Definitions) -> void:
 	defs = p_defs
@@ -31,17 +42,52 @@ func _init(p_defs: Definitions) -> void:
 # Änderungen (items)
 # ---------------------------------------------------------------------------
 
+## Art einer Änderung: "law" (Gesetzesstufe), "tax" (Steuersatz), "social" (Sozialleistung)
+static func item_type(item: Dictionary) -> String:
+	return String(item.get("type", "law"))
+
+
+## Schlüssel, unter dem eine Änderung nur einmal im Parlament liegen darf
+static func item_key(item: Dictionary) -> String:
+	match item_type(item):
+		"tax":
+			return "tax:" + String(item["tax"])
+		"social":
+			return "social:" + String(item["key"])
+	return "law:" + String(item["law"])
+
+
 ## Kurzer Text für eine Änderung, z. B. "Mindestlohn: 50 % -> 55 % vom Medianlohn"
 func item_text(c: CountryState, item: Dictionary) -> String:
+	match item_type(item):
+		"tax":
+			var t: Dictionary = defs.tax_index[item["tax"]]
+			var dec := int(t.get("decimals", 1))
+			return "%s: %s %% → %s %%" % [t["name"], Fmt.number(float(c.taxes[item["tax"]]) * 100.0, dec), Fmt.number(float(item["value"]) * 100.0, dec)]
+		"social":
+			var soc := SocialSystem.new(defs)
+			return "%s: %s → %s" % [defs.social_lever_index[item["key"]]["name"], soc.format_value(item["key"], float(c.social["law"][item["key"]])),
+				soc.format_value(item["key"], float(item["value"]))]
 	var law: Dictionary = defs.law_index[item["law"]]
 	var cur := int(c.politics["laws"][item["law"]])
 	return "%s: %s → %s" % [law["name"], law["levels"][cur]["name"], law["levels"][int(item["level"])]["name"]]
+
+
+## Name, heutiger und neuer Wert (für die Tabelle in der Vorlage)
+func item_columns(c: CountryState, item: Dictionary) -> Array:
+	var txt := item_text(c, item)
+	var name := txt.get_slice(": ", 0)
+	var rest := txt.substr(name.length() + 2)
+	return [name, rest.get_slice(" → ", 0), rest.get_slice(" → ", 1)]
 
 
 ## Wirkung aller Änderungen gegenüber heute (gleiche Schlüssel wie in laws.json)
 func effect_delta(c: CountryState, items: Array) -> Dictionary:
 	var out := {"groups": {}, "issues": {}, "sector": {}}
 	for item in items:
+		if item_type(item) != "law":
+			_merge(out, _fiscal_delta(c, item))
+			continue
 		var law: Dictionary = defs.law_index[item["law"]]
 		var ec: Dictionary = law["levels"][int(item["level"])]["effects"]
 		var es: Dictionary = law["levels"][int(c.politics["laws"][item["law"]])]["effects"]
@@ -66,24 +112,112 @@ func effect_delta(c: CountryState, items: Array) -> Dictionary:
 	return out
 
 
+static func _merge(out: Dictionary, d: Dictionary) -> void:
+	for k in d:
+		if d[k] is Dictionary:
+			for kk in d[k]:
+				out[k][kk] = float(out[k].get(kk, 0.0)) + float(d[k][kk])
+		else:
+			out[k] = float(out.get(k, 0.0)) + float(d[k])
+
+
+## Wirkung einer Steuer- oder Sozialänderung im gleichen Format wie Gesetze. Steuern: über die
+## Themenbewertung der Gruppen (gleiche Formeln wie PopulationSystem._issue_scores) und grobe
+## Einnahmen; Sozialleistungen: aus SocialSystem.effects mit dem neuen Wert.
+func _fiscal_delta(c: CountryState, item: Dictionary) -> Dictionary:
+	var out := {"groups": {}, "issues": {}, "sector": {}}
+	if item_type(item) == "tax":
+		var id := String(item["tax"])
+		var d := float(item["value"]) - float(c.taxes[id])
+		var w := {"income": ["income_tax", -5.0], "social": ["income_tax", -4.0], "corporate": ["corporate_tax", -4.0],
+			"capital_gains": ["corporate_tax", -1.5], "trade": ["corporate_tax", -3.0], "wealth": ["corporate_tax", -40.0],
+			"inheritance": ["corporate_tax", -2.0], "vat": ["vat", -6.0], "energy": ["vat", -2.0], "excise": ["vat", -0.8],
+			"property": ["vat", -30.0]}
+		if w.has(id):
+			var issue: String = w[id][0]
+			var ds := float(w[id][1]) * d
+			out["issues"][issue] = ds
+			for g in defs.groups:
+				var iw := float(g["issues"].get(issue, 0.0))
+				if iw != 0.0:
+					out["groups"][g["id"]] = iw * ds * 50.0
+		# Einnahmen grob: Satzänderung mal Bemessungsgrundlage (Anteil am BIP, geschätzt)
+		var base_share := {"income": 0.45, "social": 0.45, "corporate": 0.1, "capital_gains": 0.03, "trade": 0.08,
+			"wealth": 3.0, "inheritance": 0.02, "vat": 0.45, "energy": 0.05, "excise": 0.05, "property": 3.0}
+		out["revenue"] = d * float(base_share.get(id, 0.1)) * 100.0
+		match id:
+			"social":
+				out["labor_cost"] = d * 100.0 * 0.5
+			"vat", "excise", "energy":
+				out["price_level"] = d * 100.0 * 0.6
+			"corporate", "trade", "capital_gains", "wealth":
+				out["invest"] = -d * 100.0 * (0.8 if id != "wealth" else 8.0)
+		if id == "energy":
+			out["issues"]["environment"] = d * 2.0
+		return out
+	# Sozialleistung: Wirkung mit neuem Wert minus heutige Wirkung
+	var soc := SocialSystem.new(defs)
+	var key := String(item["key"])
+	var law: Dictionary = c.social["law"]
+	var old := float(law[key])
+	var age_eff := float(c.social["age_eff"])
+	var before := soc.effects(c)
+	law[key] = float(item["value"])
+	if key == "retirement_age":
+		c.social["age_eff"] = float(item["value"])
+	var after := soc.effects(c)
+	law[key] = old
+	c.social["age_eff"] = age_eff
+	for k in ["labor", "nat_unemp", "pop_growth"]:
+		out[k] = float(after.get(k, 0.0)) - float(before.get(k, 0.0))
+	for sub in ["groups", "issues"]:
+		var a: Dictionary = after.get(sub, {})
+		var b: Dictionary = before.get(sub, {})
+		for kk in a:
+			out[sub][kk] = float(a[kk]) - float(b.get(kk, 0.0))
+		for kk in b:
+			if not a.has(kk):
+				out[sub][kk] = -float(b[kk])
+	out["spend"] = soc.cost_delta(c, key, float(item["value"])) / maxf(1.0, c.gdp) * 100.0
+	if key in ["pension_level", "retirement_age"]:
+		out["issues"]["pensions"] = float(out["groups"].get("pensioners", 0.0)) / 50.0
+	else:
+		out["issues"]["social"] = float(out["groups"].get("low_income", 0.0)) / 50.0
+	return out
+
+
+## Achse und Positionen (alt, neu) einer Änderung für die Abstimmung
+func _positions(c: CountryState, item: Dictionary) -> Array:
+	match item_type(item):
+		"tax":
+			var id := String(item["tax"])
+			if not Coalition.TAX_AXIS.has(id):
+				return ["econ", 0.0, 0.0]
+			return [Coalition.TAX_AXIS[id][0], Coalition.tax_position(c, id, float(c.taxes[id])), Coalition.tax_position(c, id, float(item["value"]))]
+		"social":
+			var soc := SocialSystem.new(defs)
+			var key := String(item["key"])
+			return ["econ", soc.econ_position(c, key, float(c.social["law"][key])), soc.econ_position(c, key, float(item["value"]))]
+	var law: Dictionary = defs.law_index[item["law"]]
+	return [law["axis"], float(law["levels"][int(c.politics["laws"][item["law"]])]["pos"]), float(law["levels"][int(item["level"])]["pos"])]
+
+
 ## Nutzen je Partei: wie viel näher bringt die Vorlage die Partei an ihr Programm (Summe über die Achsen)
 func _party_gain(c: CountryState, items: Array, pid: String) -> float:
 	var pa: Dictionary = c.politics["parties"][pid]
 	var u := 0.0
 	for item in items:
-		var law: Dictionary = defs.law_index[item["law"]]
-		var x := float(pa[law["axis"]])
-		var old_pos := float(law["levels"][int(c.politics["laws"][item["law"]])]["pos"])
-		var new_pos := float(law["levels"][int(item["level"])]["pos"])
-		u += absf(old_pos - x) - absf(new_pos - x)
+		var pos := _positions(c, item)
+		var x := float(pa[pos[0]])
+		u += absf(float(pos[1]) - x) - absf(float(pos[2]) - x)
 	return u
 
 
 func _move(c: CountryState, items: Array) -> float:
 	var m := 0.0
 	for item in items:
-		var law: Dictionary = defs.law_index[item["law"]]
-		m += absf(float(law["levels"][int(item["level"])]["pos"]) - float(law["levels"][int(c.politics["laws"][item["law"]])]["pos"]))
+		var pos := _positions(c, item)
+		m += absf(float(pos[2]) - float(pos[1]))
 	return m
 
 
@@ -91,7 +225,13 @@ func cost(c: CountryState, items: Array) -> float:
 	var ps := PoliticsSystem.new(defs)
 	var s := 0.0
 	for item in items:
-		s += ps.law_cost(c, item["law"])
+		match item_type(item):
+			"tax":
+				s += FiscalRules.tax_cost(c, item["tax"], float(item["value"]), defs)
+			"social":
+				s += FiscalRules.social_cost(c, item["key"], SocialSystem.new(defs).cost_delta(c, item["key"], float(item["value"])), float(item["value"]))
+			_:
+				s += ps.law_cost(c, item["law"])
 	return s * (PACKAGE_DISCOUNT if items.size() > 1 else 1.0)
 
 
@@ -195,29 +335,55 @@ func validate_items(c: CountryState, items: Array, state: GameState) -> String:
 	if items.is_empty():
 		return "Die Vorlage enthält keine Änderung"
 	var seen := {}
+	var open_keys := {}
+	for b in c.politics.get("bills", []):
+		if b["status"] == "reading":
+			for it in b["items"]:
+				open_keys[item_key(it)] = true
 	for item in items:
-		var id := String(item.get("law", ""))
-		if not defs.law_index.has(id):
-			return "Unbekanntes Gesetz"
-		if seen.has(id):
-			return "Ein Gesetz kann nur einmal in einer Vorlage stehen"
-		seen[id] = true
-		var law: Dictionary = defs.law_index[id]
-		var cur := int(c.politics["laws"][id])
-		var lvl := int(item.get("level", -1))
-		if lvl < 0 or lvl >= (law["levels"] as Array).size() or lvl == cur:
-			return "%s: ungültige Stufe" % law["name"]
-		if absi(lvl - cur) != 1:
-			return "%s: nur eine Stufe auf einmal" % law["name"]
-		var since := state.date.month_index() - int(c.politics["law_changed"].get(id, -999))
-		if since < PoliticsSystem.LAW_COOLDOWN_MONTHS:
-			return "%s wurde gerade erst geändert" % law["name"]
-		for b in c.politics.get("bills", []):
-			if b["status"] == "reading":
-				for it in b["items"]:
-					if it["law"] == id:
-						return "%s liegt schon im Parlament" % law["name"]
+		var key := item_key(item)
+		if seen.has(key):
+			return "Jede Regelung kann nur einmal in einer Vorlage stehen"
+		seen[key] = true
+		if open_keys.has(key):
+			return "%s liegt schon im Parlament" % item_text(c, item).get_slice(":", 0)
+		var err := _validate_item(c, item, state)
+		if err != "":
+			return err
 	return ""
+
+
+func _validate_item(c: CountryState, item: Dictionary, state: GameState) -> String:
+	match item_type(item):
+		"tax":
+			if not defs.tax_index.has(String(item.get("tax", ""))):
+				return "Unbekannte Steuer"
+			if absf(float(item["value"]) - float(c.taxes[item["tax"]])) < 0.00001:
+				return "%s ist bereits so eingestellt" % defs.tax_name(item["tax"])
+			return _strip_capital(SetTaxCommand.new(c.id, item["tax"], float(item["value"])).validate(state, defs))
+		"social":
+			if not defs.social_lever_index.has(String(item.get("key", ""))):
+				return "Unbekanntes Sozialgesetz"
+			return _strip_capital(SetSocialCommand.new(c.id, item["key"], float(item["value"])).validate(state, defs))
+	var id := String(item.get("law", ""))
+	if not defs.law_index.has(id):
+		return "Unbekanntes Gesetz"
+	var law: Dictionary = defs.law_index[id]
+	var cur := int(c.politics["laws"][id])
+	var lvl := int(item.get("level", -1))
+	if lvl < 0 or lvl >= (law["levels"] as Array).size() or lvl == cur:
+		return "%s: ungültige Stufe" % law["name"]
+	if absi(lvl - cur) != 1:
+		return "%s: nur eine Stufe auf einmal" % law["name"]
+	var since := state.date.month_index() - int(c.politics["law_changed"].get(id, -999))
+	if since < PoliticsSystem.LAW_COOLDOWN_MONTHS:
+		return "%s wurde gerade erst geändert" % law["name"]
+	return ""
+
+
+## Kapital prüft die Vorlage selbst (für alle Änderungen zusammen)
+static func _strip_capital(err: String) -> String:
+	return "" if err.begins_with("Zu wenig politisches Kapital") else err
 
 
 func introduce(state: GameState, c: CountryState, items: Array, title: String) -> Dictionary:
@@ -294,7 +460,7 @@ func monthly(state: GameState, c: CountryState, ps: PoliticsSystem, rng: RandomN
 		# Hat sich ein Gesetz inzwischen anders verändert, ist die Vorlage hinfällig
 		var stale := false
 		for item in bill["items"]:
-			if absi(int(item["level"]) - int(p["laws"][item["law"]])) != 1:
+			if item_type(item) == "law" and absi(int(item["level"]) - int(p["laws"][item["law"]])) != 1:
 				stale = true
 		if stale:
 			bill["status"] = "withdrawn"
@@ -307,16 +473,23 @@ func monthly(state: GameState, c: CountryState, ps: PoliticsSystem, rng: RandomN
 			bill["status"] = "passed"
 			p["capital"] = maxf(0.0, float(p["capital"]) - float(bill["cost"]) * 2.0 / 3.0)
 			for item in bill["items"]:
-				var from := int(p["laws"][item["law"]])
-				ps.apply_law(state, c, item["law"], int(item["level"]))
-				ps.record_vote(state, c, item["law"], from, int(item["level"]), t, "vote")
+				match item_type(item):
+					"tax":
+						SetTaxCommand.apply_rate(state, defs, c, item["tax"], float(item["value"]))
+					"social":
+						SetSocialCommand.apply_value(state, defs, c, item["key"], float(item["value"]))
+					_:
+						var from := int(p["laws"][item["law"]])
+						ps.apply_law(state, c, item["law"], int(item["level"]))
+						ps.record_vote(state, c, item["law"], from, int(item["level"]), t, "vote")
 			if state.is_player(c.id):
 				state.add_event(c.id, "Parlament beschließt „%s“ (%d zu %d Stimmen)." % [bill["title"], t["yes"], t["no"]], 1)
 			_protests(state, c, reac, rng)
 		else:
 			bill["status"] = "failed"
 			for item in bill["items"]:
-				ps.record_vote(state, c, item["law"], int(p["laws"][item["law"]]), int(item["level"]), t, "vote")
+				if item_type(item) == "law":
+					ps.record_vote(state, c, item["law"], int(p["laws"][item["law"]]), int(item["level"]), t, "vote")
 			if state.is_player(c.id):
 				state.add_event(c.id, "„%s“ ist im Parlament gescheitert (%d Ja, %d Nein)." % [bill["title"], t["yes"], t["no"]], 2)
 

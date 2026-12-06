@@ -127,7 +127,7 @@ func _run() -> void:
 			(psc[0] as ScrollContainer).scroll_vertical = step[1]
 		await _shot(step[0])
 	# Reformpaket und Vorlage im Parlament
-	pp._package = [{"law": "dismissal", "level": int(Game.state.player().politics["laws"]["dismissal"]) - 1},
+	Legislation.draft = [{"law": "dismissal", "level": int(Game.state.player().politics["laws"]["dismissal"]) - 1},
 		{"law": "temp_work", "level": int(Game.state.player().politics["laws"]["temp_work"]) - 1}]
 	pp._sel_law = ""
 	pp.refresh()
@@ -135,8 +135,8 @@ func _run() -> void:
 		(psc[0] as ScrollContainer).scroll_vertical = 0
 	await _shot("07c6_reformpaket")
 	Game.state.player().politics["capital"] = 100.0
-	Game.issue(IntroduceBillCommand.new(Game.state.player().id, pp._package.duplicate(true), pp._package_title()))
-	pp._package.clear()
+	Game.issue(IntroduceBillCommand.new(Game.state.player().id, Legislation.draft.duplicate(true), pp._package_title()))
+	Legislation.draft.clear()
 	pp._set_tab("parl")
 	await get_tree().process_frame
 	if not psc.is_empty():
