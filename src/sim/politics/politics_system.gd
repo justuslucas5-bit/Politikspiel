@@ -648,7 +648,7 @@ func _unrest(state: GameState, c: CountryState) -> void:
 	for gid in c.groups:
 		var g: Dictionary = c.groups[gid]
 		var mil := float(defs.group_index[gid].get("militancy", 1.0))
-		var v := maxf(0.0, 38.0 - float(g["satisfaction"])) / 38.0 * mil * float(g["share"])
+		var v := maxf(0.0, 35.0 - float(g["satisfaction"])) / 35.0 * mil * float(g["share"])
 		pressure[gid] = v
 		total += v
 		if v > worst_v:

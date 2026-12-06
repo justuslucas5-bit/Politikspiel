@@ -38,6 +38,7 @@ func _run() -> void:
 	game._on_country_confirmed("DEU")
 	Game.sim.advance_days(400)
 	EventBus.month_processed.emit(Game.state.date)
+	game.gov_dialog.hide()   # die Bundestagswahl 2025 hat die Regierung gewechselt
 	await _shot("04_spiel")
 	game._toggle_panel("economy")
 	await _shot("05_wirtschaft")
@@ -45,7 +46,22 @@ func _run() -> void:
 	await _shot("06_haushalt")
 	game._toggle_panel("population")
 	await _shot("07_bevoelkerung")
-	game._toggle_panel("population")
+	game._toggle_panel("politics")
+	await _shot("07a_politik_regierung")
+	var pp: PoliticsPanel = game.panels["politics"]
+	pp._set_tab("parl")
+	await _shot("07b_politik_parlament")
+	pp._set_tab("laws")
+	pp._sel_law = "min_wage"
+	pp._sel_level = 3
+	pp.refresh()
+	await _shot("07c_politik_gesetze")
+	pp._set_tab("vote")
+	await _shot("07d_politik_wahlen")
+	game._toggle_panel("politics")
+	game.gov_dialog.open("Regierungswechsel: Die neue Regierung wird von Christliche Union geführt (Christliche Union, Sozialdemokraten).")
+	await _shot("07e_regierungswechsel")
+	game.gov_dialog.hide()
 	EventBus.map_mode_changed.emit("unemployment")
 	game.mode_bar._select("unemployment")
 	game.province_panel.show_province(10)

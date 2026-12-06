@@ -8,6 +8,9 @@ Speichern und Laden. Details und Aufgabenliste: [docs/STATUS.md](docs/STATUS.md)
 
 ![Landauswahl](docs/bilder/landauswahl.png)
 ![Wirtschaftspanel](docs/bilder/wirtschaft.png)
+![Politik: Regierung und Kabinett](docs/bilder/politik_regierung.png)
+![Politik: Parlament](docs/bilder/politik_parlament.png)
+![Politik: Gesetze mit Wirkung und Abstimmungsprognose](docs/bilder/politik_gesetze.png)
 
 ## Spiel starten
 
@@ -27,7 +30,7 @@ Speichern und Laden. Details und Aufgabenliste: [docs/STATUS.md](docs/STATUS.md)
 | Provinz ansehen | Linksklick |
 | Zeit starten / anhalten | Leertaste oder ▶ oben |
 | Geschwindigkeit | Tasten 1 bis 5, oder + und − |
-| Wirtschaft / Haushalt / Bevölkerung | Knöpfe links, oder F1 / F2 / F3 |
+| Wirtschaft / Haushalt / Bevölkerung / Politik | Leiste links, oder F1 / F2 / F3 / F4 |
 | Spielmenü (Speichern, Laden) | Esc oder „Menü“ oben rechts |
 
 Fahre mit der Maus über Kennzahlen: Die Tooltips zeigen, **woraus** ein Wert entsteht.

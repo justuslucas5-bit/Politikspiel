@@ -9,7 +9,7 @@ signal menu_pressed
 const STATS := [
 	["gdp", "BIP", 1], ["growth", "Wachstum", 1], ["inflation", "Inflation", -1],
 	["unemployment", "Arbeitslos", -1], ["deficit", "Defizit", -1], ["debt", "Schulden", -1],
-	["approval", "Zustimmung", 1],
+	["approval", "Zustimmung", 1], ["capital", "Kapital", 1], ["election", "Wahl in", 0],
 ]
 
 var _flag: Panel
@@ -200,6 +200,16 @@ func refresh() -> void:
 		"Staatsschulden in %% des BIP: %s" % Fmt.bn(c.debt))
 	_set_stat(c, "approval", Fmt.pct(c.approval), GameTheme.BAD if c.approval < 30.0 else GameTheme.TEXT,
 		Fmt.causes("Zustimmung zur Regierung", c.explain.get("approval", []), "Prozentpunkten"))
+	if not c.politics.is_empty():
+		var p := c.politics
+		_set_stat(c, "capital", str(floori(float(p["capital"]))), GameTheme.GOLD,
+			"Politisches Kapital: wird für Gesetze, Ministerwechsel und Neuwahlen gebraucht.\nRegierung: %s" % PoliticsSystem.coalition_text(c))
+		var ne: Array = p["next_election"]
+		var months := maxi(0, int(ne[0]) * 12 + int(ne[1]) - (st.date.year * 12 + st.date.month))
+		var unrest := float(p["unrest"])
+		_set_stat(c, "election", "%d Mon." % months, GameTheme.WARN if months <= 3 else GameTheme.TEXT,
+			"Nächste Wahl: %02d/%d\nUnruhe im Land: %s" % [int(ne[1]), int(ne[0]), Fmt.number(unrest, 1)])
+		_gov.text = ("REGIERUNG · " + PoliticsSystem.party_name(c, p["head"])).to_upper()
 
 
 func _set_stat(c: CountryState, key: String, text: String, color: Color, tip: String) -> void:

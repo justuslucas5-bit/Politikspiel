@@ -12,6 +12,7 @@ var notifications: Notifications
 var country_select: CountrySelect
 var pause_menu: PauseMenu
 var side_nav: SideNav
+var gov_dialog: GovernmentDialog
 var _hud: Array[Control] = []
 
 
@@ -41,15 +42,16 @@ func _ready() -> void:
 	ui.add_child(top_bar)
 
 	side_nav = SideNav.new([["economy", "Wirtschaft", "economy", "F1"], ["budget", "Haushalt", "budget", "F2"],
-			["population", "Volk", "population", "F3"]])
+			["population", "Volk", "population", "F3"], ["politics", "Politik", "politics", "F4"]])
 	side_nav.position = Vector2(12, 76)
 	side_nav.selected.connect(_toggle_panel)
 	ui.add_child(side_nav)
 	_hud.append(side_nav)
-	for entry in [["economy", EconomyPanel], ["budget", BudgetPanel], ["population", PopulationPanel]]:
+	for entry in [["economy", EconomyPanel], ["budget", BudgetPanel], ["population", PopulationPanel],
+			["politics", PoliticsPanel]]:
 		var panel: SidePanel = entry[1].new()
 		panel.position = Vector2(112, 76)
-		panel.size = Vector2(470, 0)
+		panel.size = Vector2(panel.custom_minimum_size.x, 0)
 		panel.anchor_bottom = 1.0
 		panel.offset_bottom = -96
 		panel.hide()
@@ -84,6 +86,12 @@ func _ready() -> void:
 
 	pause_menu = PauseMenu.new()
 	ui.add_child(pause_menu)
+
+	gov_dialog = GovernmentDialog.new()
+	ui.add_child(gov_dialog)
+	EventBus.government_changed.connect(func(id: String, text: String):
+		if id == Game.state.player_country:
+			gov_dialog.open(text))
 
 	camera.fit_map()
 	map.set_zoom_level(camera.zoom.x)
@@ -148,7 +156,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			_toggle_panel("")
 		else:
 			pause_menu.open()
-	elif country_select.visible or pause_menu.visible:
+	elif country_select.visible or pause_menu.visible or gov_dialog.visible:
 		return
 	elif k == KEY_SPACE:
 		Game.toggle_pause()
@@ -164,6 +172,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		_toggle_panel("budget")
 	elif k == KEY_F3:
 		_toggle_panel("population")
+	elif k == KEY_F4:
+		_toggle_panel("politics")
 	else:
 		return
 	get_viewport().set_input_as_handled()

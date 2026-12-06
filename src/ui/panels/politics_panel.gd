@@ -1,0 +1,586 @@
+class_name PoliticsPanel
+extends SidePanel
+## Politik: Regierung und Kabinett, Parlament, Gesetze, Wahlen und Stimmung.
+
+const TABS := [["gov", "Regierung"], ["parl", "Parlament"], ["laws", "Gesetze"], ["vote", "Wahlen"]]
+const EFFECT_TEXT := {
+	"nat_unemp": ["Strukturelle Arbeitslosigkeit", " Pp.", false],
+	"tfp": ["Produktivitätswachstum", " Pp. pro Jahr", true],
+	"invest": ["Investitionen", " %", true],
+	"consume": ["Konsum", " %", true],
+	"labor": ["Arbeitskräfte", " %", true],
+	"trade": ["Exporte", " %", true],
+	"inflation": ["Inflation", " Pp.", false],
+	"price_level": ["Preise (einmalig)", " %", false],
+	"spend": ["Staatsausgaben", " % des BIP", false],
+	"revenue": ["Staatseinnahmen", " % des BIP", true],
+	"risk": ["Zinsaufschlag für Staatsanleihen", " Pp.", false],
+	"confidence": ["Wirtschaftsvertrauen", "", true],
+	"okun": ["Entlassungen im Abschwung", " (Anteil)", false],
+	"pop_growth": ["Bevölkerungswachstum", " Pp. pro Jahr", true],
+	"approval": ["Zustimmung (alle Gruppen)", " Punkte", true],
+	"capital": ["Politisches Kapital pro Monat", " (Anteil)", true],
+	"scandal": ["Skandalrisiko", " (Anteil)", false],
+	"unrest": ["Unruhe", " Punkte", false],
+	"strike": ["Streikneigung", " (Anteil)", false],
+}
+
+var _tab := "gov"
+var _tab_buttons := {}
+var _body: VBoxContainer
+var _law_cat := "Alle"
+var _sel_law := ""
+var _sel_level := -1
+var _open_ministry := ""
+
+
+func _init() -> void:
+	super("Politik")
+	custom_minimum_size = Vector2(560, 0)
+	var seg := HBoxContainer.new()
+	seg.add_theme_constant_override("separation", 4)
+	content.add_child(seg)
+	for t in TABS:
+		var b := GameTheme.button(t[1], _set_tab.bind(t[0]), "FlatButton")
+		b.toggle_mode = true
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		seg.add_child(b)
+		_tab_buttons[t[0]] = b
+	_body = VBoxContainer.new()
+	_body.add_theme_constant_override("separation", 8)
+	content.add_child(_body)
+
+
+func category() -> String:
+	return "Staat"
+
+
+func _set_tab(t: String) -> void:
+	_tab = t
+	refresh()
+
+
+func refresh() -> void:
+	var c := player()
+	if c == null or c.politics.is_empty():
+		return
+	set_title("Politik · " + c.name)
+	for k in _tab_buttons:
+		_tab_buttons[k].set_pressed_no_signal(k == _tab)
+	for ch in _body.get_children():
+		ch.queue_free()
+	match _tab:
+		"gov": _build_gov(c)
+		"parl": _build_parl(c)
+		"laws": _build_laws(c)
+		"vote": _build_vote(c)
+
+
+# ---------------------------------------------------------------------------
+# Regierung
+# ---------------------------------------------------------------------------
+
+func _build_gov(c: CountryState) -> void:
+	var p := c.politics
+	var gt: Dictionary = Game.defs.government_types[p["gov_type"]]
+	_body.add_child(GameTheme.heading("Regierungsform"))
+	_body.add_child(GameTheme.label(gt["name"], 16, GameTheme.TEXT, "SemiBold"))
+	_body.add_child(_wrap(gt["desc"], 13, GameTheme.MUTED))
+
+	_body.add_child(_gap(4))
+	_body.add_child(GameTheme.heading("Regierung"))
+	var gov_seats := PoliticsSystem.government_seats(c)
+	var total := int(p["seats_total"])
+	for pid in p["government"]:
+		var pa: Dictionary = p["parties"][pid]
+		var row := _party_row(pa, "%d Sitze%s" % [pa["seats"], "  · führt die Regierung" if pid == p["head"] else ""])
+		_body.add_child(row)
+	for pid in p["support"]:
+		_body.add_child(_party_row(p["parties"][pid], "toleriert die Regierung", 0.6))
+	var maj := gov_seats * 2 > total
+	_body.add_child(_meter("Sitze der Regierung", float(gov_seats) / total, "%d von %d (%s)" % [gov_seats, total,
+		"Mehrheit" if maj else "Minderheitsregierung"], GameTheme.GOOD if maj else GameTheme.WARN, 0.5))
+
+	_body.add_child(_gap(4))
+	_body.add_child(GameTheme.heading("Politisches Kapital"))
+	var cap := float(p["capital"])
+	var m := _meter("Verfügbar", cap / PoliticsSystem.CAPITAL_MAX, "%d / %d" % [floori(cap), int(PoliticsSystem.CAPITAL_MAX)], GameTheme.GOLD)
+	m.tooltip_text = "Wächst jeden Monat, schneller bei hoher Zustimmung und mit eigener Mehrheit.\nWird für Gesetze, Ministerwechsel und Neuwahlen gebraucht. Skandale und Proteste kosten Kapital."
+	_body.add_child(m)
+
+	var row2 := HBoxContainer.new()
+	var ne: Array = p["next_election"]
+	var months := int(ne[0]) * 12 + int(ne[1]) - (Game.state.date.year * 12 + Game.state.date.month)
+	var el := GameTheme.label("Nächste Wahl: %s %d (in %d Monaten)%s" % [_month_name(int(ne[1])), int(ne[0]), maxi(0, months),
+		"  · vorgezogen" if p["early"] else ""], 14)
+	el.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row2.add_child(el)
+	if gt["early_election"] and not p["early"]:
+		var b := GameTheme.button("Neuwahl ansetzen", func(): Game.issue(CallElectionCommand.new(c.id)))
+		b.tooltip_text = "Kostet %d Kapital. Gewählt wird in zwei Monaten." % int(CallElectionCommand.COST)
+		row2.add_child(b)
+	_body.add_child(row2)
+
+	_body.add_child(_gap(4))
+	_body.add_child(GameTheme.heading("Kabinett"))
+	_body.add_child(_wrap("Kompetente Minister verbessern ihr Ressort (z. B. Finanzen senken die Zinsen). Wenig loyale Minister streiten öffentlich, manche neigen zu Skandalen.", 12, GameTheme.MUTED))
+	for mid in PoliticsSystem.MINISTRIES:
+		_body.add_child(_minister_row(c, mid))
+		if _open_ministry == mid:
+			_body.add_child(_candidates(c, mid))
+
+
+func _minister_row(c: CountryState, mid: String) -> Control:
+	var mi: Dictionary = c.politics["cabinet"][mid]
+	var card := PanelContainer.new()
+	card.theme_type_variation = "CardPanel"
+	var row := HBoxContainer.new()
+	card.add_child(row)
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 0)
+	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(col)
+	col.add_child(GameTheme.label(PoliticsSystem.MINISTRIES[mid], 11, GameTheme.MUTED, "SemiBold"))
+	var nm := HBoxContainer.new()
+	nm.add_child(_dot(Color.html(String(c.politics["parties"][mi["party"]]["color"]))))
+	nm.add_child(GameTheme.label(mi["name"], 15, GameTheme.TEXT, "Medium"))
+	col.add_child(nm)
+	row.add_child(_stars("Kompetenz", int(mi["competence"])))
+	row.add_child(_stars("Loyalität", int(mi["loyalty"])))
+	var risk := float(mi["scandal"])
+	var rl := GameTheme.label("Skandal\n" + ("hoch" if risk > 0.7 else ("mittel" if risk > 0.4 else "gering")), 11,
+		GameTheme.BAD if risk > 0.7 else GameTheme.MUTED)
+	rl.custom_minimum_size = Vector2(52, 0)
+	row.add_child(rl)
+	var b := GameTheme.button("Schließen" if _open_ministry == mid else "Ersetzen", func():
+		_open_ministry = "" if _open_ministry == mid else mid
+		refresh(), "FlatButton")
+	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(b)
+	return card
+
+
+func _candidates(c: CountryState, mid: String) -> Control:
+	var box := VBoxContainer.new()
+	var m := MarginContainer.new()
+	m.add_theme_constant_override("margin_left", 18)
+	m.add_child(box)
+	box.add_child(GameTheme.label("Kandidaten (Wechsel kostet %d Kapital):" % int(AppointMinisterCommand.COST), 12, GameTheme.MUTED))
+	for cand in Game.sim.politics.candidates(Game.state, c, mid):
+		var row := HBoxContainer.new()
+		row.add_child(_dot(Color.html(String(c.politics["parties"][cand["party"]]["color"]))))
+		var n := GameTheme.label("%s (%s)" % [cand["name"], PoliticsSystem.party_name(c, cand["party"])], 13)
+		n.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		n.clip_text = true
+		row.add_child(n)
+		row.add_child(_stars("", int(cand["competence"])))
+		row.add_child(_stars("", int(cand["loyalty"])))
+		var cd: Dictionary = cand
+		row.add_child(GameTheme.button("Ernennen", func():
+			if Game.issue(AppointMinisterCommand.new(c.id, mid, cd)):
+				_open_ministry = ""
+			refresh()))
+		box.add_child(row)
+	return m
+
+
+# ---------------------------------------------------------------------------
+# Parlament
+# ---------------------------------------------------------------------------
+
+func _build_parl(c: CountryState) -> void:
+	var p := c.politics
+	var h := Hemicycle.new()
+	h.set_parliament(c)
+	_body.add_child(h)
+	var sys := "Mehrheitswahlrecht" if p["system"] == "majoritarian" else "Verhältniswahlrecht"
+	if p["system"] != "majoritarian" and float(p["threshold"]) > 0.0:
+		sys += " mit %s-Hürde" % Fmt.pct(float(p["threshold"]), 1 if fmod(float(p["threshold"]), 1.0) > 0.0 else 0)
+	_body.add_child(GameTheme.label(sys, 12, GameTheme.MUTED))
+	var grid := GridContainer.new()
+	grid.columns = 4
+	grid.add_theme_constant_override("h_separation", 14)
+	grid.add_theme_constant_override("v_separation", 4)
+	_body.add_child(grid)
+	for t in ["Partei", "Sitze", "Umfrage", "Rolle"]:
+		grid.add_child(GameTheme.label(t, 11, GameTheme.MUTED, "SemiBold"))
+	var order: Array = p["parties"].keys()
+	order.sort_custom(func(a, b): return int(p["parties"][a]["seats"]) * 1000 + float(p["parties"][a]["poll"]) \
+		> int(p["parties"][b]["seats"]) * 1000 + float(p["parties"][b]["poll"]))
+	for pid in order:
+		var pa: Dictionary = p["parties"][pid]
+		var nm := HBoxContainer.new()
+		nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		nm.add_child(_dot(Color.html(String(pa["color"]))))
+		var l := GameTheme.label(pa["name"], 14)
+		l.tooltip_text = "Wirtschaft: %s · Gesellschaft: %s" % [_pos_text(float(pa["econ"]), true), _pos_text(float(pa["social"]), false)]
+		l.mouse_filter = Control.MOUSE_FILTER_PASS
+		nm.add_child(l)
+		grid.add_child(nm)
+		grid.add_child(GameTheme.label(str(pa["seats"]), 14))
+		grid.add_child(GameTheme.label(Fmt.pct(float(pa["poll"])), 14))
+		var role := "Regierung" if pid in p["government"] else ("Tolerierung" if pid in p["support"] else "Opposition")
+		if pid in p["isolated"]:
+			role += " · isoliert"
+		grid.add_child(GameTheme.label(role, 13, GameTheme.ACCENT if pid in p["government"] else GameTheme.MUTED))
+
+
+# ---------------------------------------------------------------------------
+# Gesetze
+# ---------------------------------------------------------------------------
+
+func _build_laws(c: CountryState) -> void:
+	var p := c.politics
+	var top := HBoxContainer.new()
+	var opt := OptionButton.new()
+	var cats := ["Alle"]
+	for law in Game.defs.laws:
+		if not (law["category"] in cats):
+			cats.append(law["category"])
+	for i in cats.size():
+		opt.add_item(cats[i])
+		if cats[i] == _law_cat:
+			opt.select(i)
+	opt.item_selected.connect(func(i: int): _law_cat = cats[i]; refresh())
+	top.add_child(opt)
+	var cap := GameTheme.label("Kapital: %d" % floori(float(p["capital"])), 14, GameTheme.GOLD, "SemiBold")
+	cap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	cap.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	top.add_child(cap)
+	_body.add_child(top)
+	var last_cat := ""
+	for law in Game.defs.laws:
+		if _law_cat != "Alle" and law["category"] != _law_cat:
+			continue
+		if law["category"] != last_cat:
+			last_cat = law["category"]
+			_body.add_child(_gap(2))
+			_body.add_child(GameTheme.heading(last_cat))
+		_body.add_child(_law_row(c, law))
+		if _sel_law == law["id"]:
+			_body.add_child(_law_detail(c, law))
+
+
+func _law_row(c: CountryState, law: Dictionary) -> Control:
+	var p := c.politics
+	var cur := int(p["laws"][law["id"]])
+	var b := Button.new()
+	b.theme_type_variation = "FlatButton"
+	b.custom_minimum_size = Vector2(0, 34)
+	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	b.toggle_mode = true
+	b.set_pressed_no_signal(_sel_law == law["id"])
+	b.tooltip_text = law["desc"]
+	var id: String = law["id"]
+	b.pressed.connect(func():
+		_sel_law = "" if _sel_law == id else id
+		_sel_level = -1
+		refresh())
+	var row := HBoxContainer.new()
+	row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	row.offset_left = 10
+	row.offset_right = -10
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.add_child(row)
+	var n := GameTheme.label(law["name"], 14)
+	n.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	n.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(n)
+	var changed := cur != int(p["law_start"][law["id"]])
+	var v := GameTheme.label(law["levels"][cur]["name"], 14, GameTheme.ACCENT if changed else GameTheme.MUTED, "Medium")
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(v)
+	return b
+
+
+func _law_detail(c: CountryState, law: Dictionary) -> Control:
+	var p := c.politics
+	var id: String = law["id"]
+	var cur := int(p["laws"][id])
+	var card := PanelContainer.new()
+	card.theme_type_variation = "CardPanel"
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 8)
+	card.add_child(col)
+	col.add_child(_wrap(law["desc"], 13, GameTheme.MUTED))
+	# Stufen als Leiste; nur Nachbarstufen sind wählbar
+	var lv := HBoxContainer.new()
+	lv.add_theme_constant_override("separation", 4)
+	col.add_child(lv)
+	var levels: Array = law["levels"]
+	for i in levels.size():
+		var b := GameTheme.button(levels[i]["name"], func(): _sel_level = i; refresh())
+		b.toggle_mode = true
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.clip_text = true
+		b.tooltip_text = levels[i]["name"]
+		b.add_theme_font_size_override("font_size", 12)
+		b.set_pressed_no_signal(i == cur or i == _sel_level)
+		b.disabled = absi(i - cur) != 1 and i != cur
+		if i == cur:
+			b.tooltip_text += " (aktuell)"
+		lv.add_child(b)
+	if _sel_level < 0 or _sel_level == cur:
+		col.add_child(GameTheme.label("Wähle eine benachbarte Stufe, um die Wirkung und die erwartete Abstimmung zu sehen.", 12, GameTheme.MUTED))
+		return card
+	# Wirkungen
+	col.add_child(GameTheme.heading("Wirkung gegenüber heute"))
+	var effects := _effect_lines(levels[cur]["effects"], levels[_sel_level]["effects"])
+	if effects.is_empty():
+		col.add_child(GameTheme.label("Keine messbaren Wirkungen.", 13, GameTheme.MUTED))
+	var eg := GridContainer.new()
+	eg.columns = 2
+	eg.add_theme_constant_override("h_separation", 16)
+	col.add_child(eg)
+	for e in effects:
+		var n := GameTheme.label(e[0], 13)
+		n.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		eg.add_child(n)
+		eg.add_child(GameTheme.label(e[1], 13, e[2], "Medium"))
+	# Abstimmung
+	var t: Dictionary = Game.sim.politics.tally(c, id, _sel_level)
+	col.add_child(GameTheme.heading("Erwartete Abstimmung"))
+	var total := int(p["seats_total"])
+	col.add_child(_meter("Ja-Stimmen", float(t["yes"]) / total, "%d Ja · %d Nein" % [t["yes"], t["no"]],
+		GameTheme.GOOD if t["passed"] else GameTheme.BAD, 0.5))
+	var parts := []
+	for pid in t["by_party"]:
+		parts.append("%s %s" % [PoliticsSystem.party_name(c, pid), "✓" if t["by_party"][pid] else "✗"])
+	col.add_child(_wrap(" · ".join(parts), 12, GameTheme.MUTED))
+	# Handeln
+	var cost := Game.sim.politics.law_cost(c, id)
+	var since := Game.state.date.month_index() - int(p["law_changed"].get(id, -999))
+	var row := HBoxContainer.new()
+	col.add_child(row)
+	var info := GameTheme.label("Kosten: %d Kapital" % ceili(cost), 13, GameTheme.GOLD)
+	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(info)
+	var lvl := _sel_level
+	if since < PoliticsSystem.LAW_COOLDOWN_MONTHS:
+		info.text = "Gerade geändert. Wieder möglich in %d Monaten." % (PoliticsSystem.LAW_COOLDOWN_MONTHS - since)
+		info.add_theme_color_override("font_color", GameTheme.MUTED)
+		return card
+	if Game.defs.government_types[p["gov_type"]]["decree"]:
+		var d := GameTheme.button("Per Dekret", func(): _submit(c, id, lvl, true))
+		d.tooltip_text = "Ohne Abstimmung durchsetzen. Kostet %d Kapital, Zustimmung und erzeugt Unruhe." % ceili(cost * 1.5)
+		d.disabled = float(p["capital"]) < cost * 1.5
+		row.add_child(d)
+	var go := GameTheme.primary("Ins Parlament einbringen", func(): _submit(c, id, lvl, false))
+	go.disabled = float(p["capital"]) < cost
+	if not t["passed"]:
+		go.tooltip_text = "Voraussichtlich keine Mehrheit. Scheitert das Gesetz, ist ein Drittel des Kapitals verloren."
+	row.add_child(go)
+	return card
+
+
+func _submit(c: CountryState, law_id: String, level: int, decree: bool) -> void:
+	if Game.issue(ChangeLawCommand.new(c.id, law_id, level, decree)):
+		_sel_level = -1
+	refresh()
+
+
+func _effect_lines(from: Dictionary, to: Dictionary) -> Array:
+	var out := []
+	for k in EFFECT_TEXT:
+		var d := float(to.get(k, 0.0)) - float(from.get(k, 0.0))
+		if absf(d) < 0.0001:
+			continue
+		var spec: Array = EFFECT_TEXT[k]
+		var good: bool = (d > 0.0) == bool(spec[2])
+		var dec := 2 if absf(d) < 0.1 else 1
+		out.append([spec[0], Fmt.signed(d, dec) + spec[1], GameTheme.GOOD if good else GameTheme.BAD])
+	for sub in ["issues", "groups"]:
+		var a: Dictionary = from.get(sub, {})
+		var b: Dictionary = to.get(sub, {})
+		var keys := {}
+		for key in a:
+			keys[key] = true
+		for key in b:
+			keys[key] = true
+		for key in keys:
+			var d := float(b.get(key, 0.0)) - float(a.get(key, 0.0))
+			if absf(d) < 0.0001:
+				continue
+			if sub == "groups":
+				out.append(["Zufriedenheit " + String(Game.defs.group_index[key]["name"]), Fmt.signed(d, 0) + " Punkte",
+					GameTheme.good_bad(d)])
+			else:
+				out.append(["Bewertung " + String(Game.defs.issues.get(key, key)), Fmt.signed(d * 100.0, 0) + " Punkte",
+					GameTheme.good_bad(d)])
+	return out
+
+
+# ---------------------------------------------------------------------------
+# Wahlen und Stimmung
+# ---------------------------------------------------------------------------
+
+func _build_vote(c: CountryState) -> void:
+	var p := c.politics
+	_body.add_child(GameTheme.heading("Aktuelle Umfrage"))
+	var order: Array = p["parties"].keys()
+	order.sort_custom(func(a, b): return float(p["parties"][a]["poll"]) > float(p["parties"][b]["poll"]))
+	var last: Dictionary = (p["elections"] as Array).back()["votes"] if not (p["elections"] as Array).is_empty() else {}
+	var top_poll := float(p["parties"][order[0]]["poll"])
+	for pid in order:
+		var pa: Dictionary = p["parties"][pid]
+		var txt := Fmt.pct(float(pa["poll"]))
+		if last.has(pid):
+			txt += "  (%s)" % Fmt.signed(float(pa["poll"]) - float(last[pid]))
+		_body.add_child(_bar(pa["name"], float(pa["poll"]) / maxf(1.0, top_poll), txt, Color.html(String(pa["color"]))))
+	_body.add_child(_wrap("In Klammern: Veränderung seit der letzten Wahl. Unzufriedene Gruppen wenden sich von der Regierung ab und den Parteien zu, die ihnen politisch nahestehen.", 12, GameTheme.MUTED))
+
+	_body.add_child(_gap(4))
+	_body.add_child(GameTheme.heading("Stimmung im Land"))
+	var u := float(p["unrest"])
+	var um := _meter("Unruhe", u / 50.0, "%s (%s)" % [Fmt.number(u, 1), "ruhig" if u < 5 else ("angespannt" if u < 15 else "explosiv")],
+		GameTheme.GOOD if u < 5 else (GameTheme.WARN if u < 15 else GameTheme.BAD))
+	um.tooltip_text = "Entsteht, wenn Gruppen sehr unzufrieden sind (unter 35 Punkten). Ab etwa 6 drohen Proteste, Streiks kosten Wirtschaftsleistung."
+	_body.add_child(um)
+	var pressure: Dictionary = p.get("pressure", {})
+	var worst := []
+	for gid in pressure:
+		if float(pressure[gid]) > 0.01:
+			worst.append([float(pressure[gid]), gid])
+	worst.sort_custom(func(a, b): return a[0] > b[0])
+	if worst.is_empty():
+		_body.add_child(GameTheme.label("Keine Gruppe ist so unzufrieden, dass sie protestiert.", 13, GameTheme.MUTED))
+	for w in worst.slice(0, 3):
+		_body.add_child(GameTheme.label("• %s sind unzufrieden (%s von 100 Punkten)" % [Game.defs.group_index[w[1]]["name"],
+			Fmt.number(float(c.groups[w[1]]["satisfaction"]), 0)], 13, GameTheme.WARN))
+
+	if not (p["elections"] as Array).is_empty():
+		var e: Dictionary = (p["elections"] as Array).back()
+		_body.add_child(_gap(4))
+		_body.add_child(GameTheme.heading("Letzte Wahl · " + String(e["date"])))
+		var res := []
+		var vorder: Array = e["votes"].keys()
+		vorder.sort_custom(func(a, b): return float(e["votes"][a]) > float(e["votes"][b]))
+		for pid in vorder.slice(0, 6):
+			res.append("%s %s (%d)" % [PoliticsSystem.party_name(c, pid), Fmt.pct(float(e["votes"][pid])), int(e["seats"][pid])])
+		_body.add_child(_wrap(" · ".join(res), 13))
+
+	var votes: Array = p["votes"]
+	if not votes.is_empty():
+		_body.add_child(_gap(4))
+		_body.add_child(GameTheme.heading("Letzte Abstimmungen"))
+		for i in range(votes.size() - 1, maxi(-1, votes.size() - 7), -1):
+			var v: Dictionary = votes[i]
+			var law: Dictionary = Game.defs.law_index[v["law"]]
+			var how := "per Dekret" if v["how"] == "decree" else ("angenommen %d:%d" % [v["yes"], v["no"]] if v["passed"] else "abgelehnt %d:%d" % [v["yes"], v["no"]])
+			_body.add_child(GameTheme.label("%s  %s → %s  (%s)" % [v["date"], law["name"], law["levels"][v["to"]]["name"], how], 12,
+				GameTheme.TEXT if v["passed"] else GameTheme.BAD))
+
+
+# ---------------------------------------------------------------------------
+# Bausteine
+# ---------------------------------------------------------------------------
+
+func _party_row(pa: Dictionary, info: String, alpha: float = 1.0) -> Control:
+	var row := HBoxContainer.new()
+	row.modulate.a = alpha
+	row.add_child(_dot(Color.html(String(pa["color"]))))
+	var n := GameTheme.label(pa["name"], 15, GameTheme.TEXT, "Medium")
+	n.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(n)
+	row.add_child(GameTheme.label(info, 13, GameTheme.MUTED))
+	return row
+
+
+func _meter(name: String, frac: float, value: String, color: Color, marker: float = -1.0) -> Control:
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 3)
+	col.mouse_filter = Control.MOUSE_FILTER_PASS
+	var top := HBoxContainer.new()
+	top.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var n := GameTheme.label(name, 13, GameTheme.MUTED)
+	n.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	top.add_child(n)
+	top.add_child(GameTheme.label(value, 13, GameTheme.TEXT, "Medium"))
+	col.add_child(top)
+	var bar := _BarRect.new()
+	bar.frac = clampf(frac, 0.0, 1.0)
+	bar.color = color
+	bar.marker = marker
+	col.add_child(bar)
+	return col
+
+
+func _bar(name: String, frac: float, value: String, color: Color) -> Control:
+	var row := HBoxContainer.new()
+	var n := GameTheme.label(name, 13)
+	n.custom_minimum_size = Vector2(190, 0)
+	n.clip_text = true
+	row.add_child(n)
+	var bar := _BarRect.new()
+	bar.frac = clampf(frac, 0.0, 1.0)
+	bar.color = color
+	bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(bar)
+	var v := GameTheme.label(value, 13, GameTheme.TEXT, "Medium")
+	v.custom_minimum_size = Vector2(110, 0)
+	v.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	row.add_child(v)
+	return row
+
+
+func _stars(title: String, n: int) -> Control:
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 0)
+	col.custom_minimum_size = Vector2(70, 0)
+	if title != "":
+		col.add_child(GameTheme.label(title, 10, GameTheme.MUTED))
+	var s := ""
+	for i in 5:
+		s += "●" if i < n else "○"
+	var col_c := GameTheme.GOOD if n >= 4 else (GameTheme.BAD if n <= 1 else GameTheme.TEXT)
+	col.add_child(GameTheme.label(s, 12, col_c))
+	return col
+
+
+func _dot(col: Color) -> Control:
+	var d := Panel.new()
+	d.custom_minimum_size = Vector2(10, 10)
+	d.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	d.add_theme_stylebox_override("panel", GameTheme.flat(col, Color.TRANSPARENT, 5, 0, 0))
+	return d
+
+
+func _wrap(text: String, size: int, color: Color = GameTheme.TEXT) -> Label:
+	var l := GameTheme.label(text, size, color)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	return l
+
+
+func _gap(h: int) -> Control:
+	var c := Control.new()
+	c.custom_minimum_size = Vector2(0, h)
+	return c
+
+
+func _pos_text(v: float, econ: bool) -> String:
+	if econ:
+		return "links" if v < -0.3 else ("marktliberal" if v > 0.3 else "Mitte")
+	return "progressiv" if v < -0.3 else ("konservativ" if v > 0.3 else "Mitte")
+
+
+func _month_name(m: int) -> String:
+	return ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober",
+		"November", "Dezember"][m - 1]
+
+
+class _BarRect:
+	extends Control
+	var frac := 0.0
+	var color := GameTheme.ACCENT
+	var marker := -1.0
+
+	func _init() -> void:
+		custom_minimum_size = Vector2(0, 8)
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	func _draw() -> void:
+		draw_rect(Rect2(Vector2.ZERO, size), Color(1, 1, 1, 0.07))
+		draw_rect(Rect2(Vector2.ZERO, Vector2(size.x * frac, size.y)), color)
+		if marker >= 0.0:
+			draw_line(Vector2(size.x * marker, -2), Vector2(size.x * marker, size.y + 2), GameTheme.TEXT, 1.5)
