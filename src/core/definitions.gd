@@ -21,6 +21,17 @@ var families: Dictionary = {}        ## Parteifamilien
 var government_types: Dictionary = {}
 var politics: Dictionary = {}        ## Land-ID -> Startwerte Politik (Parteien, Regierung, Gesetze)
 var names: Dictionary = {}           ## Sprache -> {first, last}
+var equipment: Array = []            ## Militärische Ausrüstung
+var equipment_index: Dictionary = {}
+var battalions: Dictionary = {}      ## Bataillonstyp -> Werte
+var battalion_order: Array = []
+var templates: Array = []            ## Standard-Divisionsvorlagen
+var forces: Dictionary = {}          ## Land -> Startstreitkräfte
+var terrain: Dictionary = {}         ## Provinz-ID -> "mountain" / "urban"
+var ports: Dictionary = {}           ## Provinz-ID -> true
+var graph: Dictionary = {}           ## Provinz-ID -> Array von [Nachbar, km, Art ("land", "strait", "sea")]
+var province_center: Dictionary = {} ## Provinz-ID -> Vector2 (Kartenpixel)
+var province_names: Dictionary = {}  ## Provinz-ID -> Name
 
 
 static func load_all() -> Definitions:
@@ -55,7 +66,43 @@ static func load_all() -> Definitions:
 	d.names = load_json(DATA_DIR + "/politics/names.json")["names"]
 	for id in d.countries:
 		d.politics[id] = load_json(DATA_DIR + "/politics/countries/" + id + ".json")
+	d._load_military()
 	return d
+
+
+func _load_military() -> void:
+	equipment = load_json(DATA_DIR + "/military/equipment.json")["equipment"]
+	for e in equipment:
+		equipment_index[e["id"]] = e
+	var u := load_json(DATA_DIR + "/military/units.json")
+	for b in u["battalions"]:
+		battalions[b["id"]] = b
+		battalion_order.append(b["id"])
+	templates = u["templates"]
+	forces = load_json(DATA_DIR + "/military/forces.json")["countries"]
+	var geo := load_json(DATA_DIR + "/military/geography.json")
+	for k in geo["terrain"]:
+		terrain[int(k)] = geo["terrain"][k]
+	for p in geo["ports"]:
+		ports[int(p)] = true
+	# Provinznetz für Bewegung und Nachschub
+	var kmpp := float(map.get("km_per_pixel", 1.4))
+	for p in map["provinces"]:
+		province_center[int(p["id"])] = Vector2(float(p["label"][0]), float(p["label"][1]))
+		province_names[int(p["id"])] = String(p["name"])
+	for p in map["provinces"]:
+		var id := int(p["id"])
+		var edges := []
+		for n in p["neighbors"]:
+			if province_center.has(int(n)):
+				edges.append([int(n), province_center[id].distance_to(province_center[int(n)]) * kmpp, "land"])
+		graph[id] = edges
+	for l in geo["links"]:
+		var a := int(l[0])
+		var b := int(l[1])
+		var km: float = province_center[a].distance_to(province_center[b]) * kmpp
+		graph[a].append([b, km, l[2]])
+		graph[b].append([a, km, l[2]])
 
 
 static func load_json(path: String) -> Dictionary:

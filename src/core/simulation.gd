@@ -16,6 +16,7 @@ var economy: EconomySystem
 var population: PopulationSystem
 var ai: SimpleAI
 var politics: PoliticsSystem
+var military: MilitarySystem
 
 
 func _init(p_defs: Definitions, p_state: GameState) -> void:
@@ -26,6 +27,7 @@ func _init(p_defs: Definitions, p_state: GameState) -> void:
 	ai = SimpleAI.new(defs)
 	politics = PoliticsSystem.new(defs)
 	politics.government_changed.connect(func(id: String, t: String): government_changed.emit(id, t))
+	military = MilitarySystem.new(defs)
 	# Ältere Spielstände ohne Politik nachrüsten
 	if not state.countries.is_empty():
 		var missing := false
@@ -34,6 +36,8 @@ func _init(p_defs: Definitions, p_state: GameState) -> void:
 				missing = true
 		if missing:
 			politics.initialize(state, int(state.world.get("rng_seed", 20250101)))
+		if not state.world.get("military_ready", false):
+			military.initialize(state)
 
 
 ## Neues Spiel ab 1. Januar 2025 mit den Startwerten aus data/.
@@ -59,6 +63,7 @@ static func new_game(p_defs: Definitions, player_country: String = "", seed_valu
 	sim.economy.initialize(s)
 	sim.population.initialize(s)
 	sim.politics.initialize(s, seed_value)
+	sim.military.initialize(s)
 	return sim
 
 
@@ -77,6 +82,7 @@ func issue(cmd: Command) -> bool:
 ## Einen Tag weiterrechnen.
 func advance_day() -> void:
 	var flags := state.date.advance()
+	military.daily(state)
 	if flags & GameDate.NEW_MONTH:
 		_monthly()
 	day_passed.emit(state.date)
@@ -90,13 +96,15 @@ func advance_days(n: int) -> void:
 		advance_day()
 
 
-## Feste Reihenfolge: Wirtschaft -> Bevölkerung -> Politik -> KI
+## Feste Reihenfolge: Wirtschaft -> Bevölkerung -> Politik -> Militär -> KI
+## (Bewegung und Kampf laufen täglich in military.daily)
 func _monthly() -> void:
 	for c in state.countries.values():
 		(c as CountryState).explain.clear()
 	economy.monthly(state)
 	population.monthly(state)
 	politics.monthly(state)
+	military.monthly(state)
 	for cmd in ai.monthly(state):
 		issue(cmd)
 	for cmd in politics.ai_commands(state):

@@ -1,0 +1,146 @@
+{
+ "_info": "Startstreitkräfte je Land. reserve_factor = zusätzliche Ausrüstung im Lager (Anteil des Bedarfs).",
+ "countries": {
+  "DEU": {
+   "divisions": {
+    "mech_div": 3,
+    "armor_div": 2,
+    "infantry_div": 2
+   },
+   "fighters": 140,
+   "warships": 17,
+   "transport_aircraft": 50,
+   "capital": 55,
+   "reserve_factor": 0.25
+  },
+  "FRA": {
+   "divisions": {
+    "mech_div": 4,
+    "armor_div": 1,
+    "infantry_div": 3,
+    "special_div": 1
+   },
+   "fighters": 220,
+   "warships": 20,
+   "transport_aircraft": 60,
+   "capital": 102,
+   "reserve_factor": 0.25
+  },
+  "GBR": {
+   "divisions": {
+    "mech_div": 3,
+    "armor_div": 1,
+    "infantry_div": 3,
+    "special_div": 1
+   },
+   "fighters": 140,
+   "warships": 17,
+   "transport_aircraft": 45,
+   "capital": 105,
+   "reserve_factor": 0.25
+  },
+  "ITA": {
+   "divisions": {
+    "mech_div": 3,
+    "armor_div": 1,
+    "infantry_div": 4,
+    "special_div": 1
+   },
+   "fighters": 190,
+   "warships": 18,
+   "transport_aircraft": 35,
+   "capital": 127,
+   "reserve_factor": 0.25
+  },
+  "ESP": {
+   "divisions": {
+    "mech_div": 3,
+    "armor_div": 1,
+    "infantry_div": 4
+   },
+   "fighters": 150,
+   "warships": 12,
+   "transport_aircraft": 30,
+   "capital": 86,
+   "reserve_factor": 0.25
+  },
+  "POL": {
+   "divisions": {
+    "mech_div": 5,
+    "armor_div": 3,
+    "infantry_div": 4
+   },
+   "fighters": 90,
+   "warships": 3,
+   "transport_aircraft": 20,
+   "capital": 159,
+   "reserve_factor": 0.25
+  },
+  "NLD": {
+   "divisions": {
+    "mech_div": 2,
+    "infantry_div": 1
+   },
+   "fighters": 40,
+   "warships": 6,
+   "transport_aircraft": 10,
+   "capital": 146,
+   "reserve_factor": 0.25
+  },
+  "BEL": {
+   "divisions": {
+    "mech_div": 1,
+    "infantry_div": 1
+   },
+   "fighters": 40,
+   "warships": 2,
+   "transport_aircraft": 10,
+   "capital": 10,
+   "reserve_factor": 0.25
+  },
+  "CHE": {
+   "divisions": {
+    "mech_div": 2,
+    "infantry_div": 3
+   },
+   "fighters": 30,
+   "warships": 0,
+   "transport_aircraft": 5,
+   "capital": 18,
+   "reserve_factor": 0.25
+  },
+  "AUT": {
+   "divisions": {
+    "mech_div": 1,
+    "infantry_div": 2
+   },
+   "fighters": 15,
+   "warships": 0,
+   "transport_aircraft": 5,
+   "capital": 9,
+   "reserve_factor": 0.25
+  },
+  "CZE": {
+   "divisions": {
+    "mech_div": 1,
+    "infantry_div": 1
+   },
+   "fighters": 14,
+   "warships": 0,
+   "transport_aircraft": 5,
+   "capital": 47,
+   "reserve_factor": 0.25
+  },
+  "DNK": {
+   "divisions": {
+    "mech_div": 1,
+    "infantry_div": 1
+   },
+   "fighters": 30,
+   "warships": 6,
+   "transport_aircraft": 5,
+   "capital": 69,
+   "reserve_factor": 0.25
+  }
+ }
+}

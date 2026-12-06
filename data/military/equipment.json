@@ -1,0 +1,65 @@
+{
+ "_info": "Ausrüstung. cost_m = Stückpreis in Millionen Euro.",
+ "equipment": [
+  {
+   "id": "small_arms",
+   "name": "Handwaffen und Ausrüstung",
+   "cost_m": 0.012,
+   "unit": "Sätze"
+  },
+  {
+   "id": "trucks",
+   "name": "LKW",
+   "cost_m": 0.15,
+   "unit": "Fahrzeuge"
+  },
+  {
+   "id": "ifv",
+   "name": "Schützenpanzer",
+   "cost_m": 6.0,
+   "unit": "Fahrzeuge"
+  },
+  {
+   "id": "tanks",
+   "name": "Kampfpanzer",
+   "cost_m": 11.0,
+   "unit": "Fahrzeuge"
+  },
+  {
+   "id": "artillery",
+   "name": "Artillerie",
+   "cost_m": 8.0,
+   "unit": "Geschütze"
+  },
+  {
+   "id": "air_defense",
+   "name": "Flugabwehrsysteme",
+   "cost_m": 18.0,
+   "unit": "Systeme"
+  },
+  {
+   "id": "fighters",
+   "name": "Kampfflugzeuge",
+   "cost_m": 95.0,
+   "unit": "Flugzeuge"
+  },
+  {
+   "id": "transport_aircraft",
+   "name": "Transportflugzeuge",
+   "cost_m": 70.0,
+   "unit": "Flugzeuge"
+  },
+  {
+   "id": "warships",
+   "name": "Kriegsschiffe",
+   "cost_m": 650.0,
+   "unit": "Schiffe"
+  },
+  {
+   "id": "supplies",
+   "name": "Munition, Treibstoff und Ersatzteile",
+   "cost_m": 1.0,
+   "unit": "Pakete"
+  }
+ ]
+}

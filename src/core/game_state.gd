@@ -11,6 +11,10 @@ var country_ids: PackedStringArray = []      ## feste Reihenfolge = feste Rechen
 var countries: Dictionary = {}               ## ID -> CountryState
 var province_owner: PackedStringArray = []   ## Index = Provinznummer, Wert = Land-ID
 var world: Dictionary = {}                   ## globale Werte (Zentralbanken, Weltmarkt)
+var province_controller: PackedStringArray = [] ## wer eine Provinz gerade kontrolliert (im Krieg besetzt)
+var units: Dictionary = {}                   ## Divisions-ID -> Division (Dictionary)
+var wars: Array = []                         ## laufende Kriege
+var next_unit_id: int = 1
 var command_log: Array = []                  ## letzte Befehle als Text
 
 ## Ereignisse dieses Tages, werden nach jedem Tag an die Oberfläche weitergegeben.
@@ -27,6 +31,28 @@ func player() -> CountryState:
 
 func is_player(id: String) -> bool:
 	return id == player_country
+
+
+## Liegen zwei Länder miteinander im Krieg?
+func at_war(a: String, b: String) -> bool:
+	for w in wars:
+		if (a in w["attackers"] and b in w["defenders"]) or (b in w["attackers"] and a in w["defenders"]):
+			return true
+	return false
+
+
+func enemies_of(id: String) -> PackedStringArray:
+	var out := PackedStringArray()
+	for w in wars:
+		var side: Array = []
+		if id in w["attackers"]:
+			side = w["defenders"]
+		elif id in w["defenders"]:
+			side = w["attackers"]
+		for e in side:
+			if not out.has(e):
+				out.append(e)
+	return out
 
 
 func add_event(country_id: String, text: String, level: int = 0) -> void:
@@ -52,6 +78,10 @@ func to_dict() -> Dictionary:
 		"province_owner": Array(province_owner),
 		"world": world.duplicate(true),
 		"command_log": command_log.duplicate(),
+		"province_controller": Array(province_controller),
+		"units": units.duplicate(true),
+		"wars": wars.duplicate(true),
+		"next_unit_id": next_unit_id,
 	}
 
 
@@ -65,4 +95,8 @@ static func from_dict(d: Dictionary) -> GameState:
 	s.province_owner = PackedStringArray(d["province_owner"])
 	s.world = (d["world"] as Dictionary).duplicate(true)
 	s.command_log = (d.get("command_log", []) as Array).duplicate()
+	s.province_controller = PackedStringArray(d.get("province_controller", d["province_owner"]))
+	s.units = (d.get("units", {}) as Dictionary).duplicate(true)
+	s.wars = (d.get("wars", []) as Array).duplicate(true)
+	s.next_unit_id = int(d.get("next_unit_id", 1))
 	return s

@@ -206,7 +206,7 @@ func _step_country(state: GameState, c: CountryState, partner_idx: float, p_worl
 	c.capital += (c.investment / c.price_level - DEPRECIATION * c.capital) * DT
 	var health_factor := 1.0 + 0.04 * clampf(c.stocks["health"] - 1.0, -0.5, 1.0)
 	c.potential_real = c.tfp * pow(c.capital, ALPHA) * pow(_labor(c), 1.0 - ALPHA) * health_factor \
-		* (1.0 - c.mod("strike"))
+		* (1.0 - c.mod("strike")) * (1.0 + c.mod("territory")) * (1.0 - 0.8 * c.mod("occupied"))
 
 	# 3) Zinsen
 	c.policy_rate = state.world["central_banks"][_area_of(c)]["rate"]

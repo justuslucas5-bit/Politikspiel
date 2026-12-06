@@ -77,6 +77,9 @@ var flags: Dictionary = {}
 var politics: Dictionary = {}      ## Parteien, Regierung, Gesetze, Kabinett, Kapital (siehe PoliticsSystem)
 var mods: Dictionary = {}          ## Wirkungen von Gesetzen, Ministern und Unruhe auf Wirtschaft und Gruppen
 
+# --- Militär ---
+var military: Dictionary = {}      ## Vorlagen, Lager, Produktion, Armeen, Mobilisierung (siehe MilitarySystem)
+
 ## Erklärungen für Tooltips: Kennzahl -> Array von [Ursache, Beitrag]. Wird nicht gespeichert.
 var explain: Dictionary = {}
 
@@ -90,7 +93,7 @@ const SAVE_FIELDS: PackedStringArray = [
 	"profits", "disposable_income",
 	"taxes", "budget", "revenue", "spending", "total_revenue", "total_spending", "deficit", "stocks",
 	"sectors", "groups", "approval", "gini", "calib", "history", "recent_real_gdp", "recent_prices",
-	"flags", "politics", "mods",
+	"flags", "politics", "mods", "military",
 ]
 
 
@@ -111,9 +114,9 @@ func output_gap() -> float:
 	return gdp_real / potential_real - 1.0 if potential_real > 0.0 else 0.0
 
 
-## Wirkung aus der Politik (0, wenn nicht gesetzt)
+## Wirkung aus Politik und Militär (0, wenn nicht gesetzt)
 func mod(key: String) -> float:
-	return float(mods.get(key, 0.0))
+	return float(mods.get(key, 0.0)) + float(military.get("mods", {}).get(key, 0.0))
 
 
 func push_history(key: String, value: float, max_len: int = 1200) -> void:
