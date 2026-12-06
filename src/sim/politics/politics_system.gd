@@ -169,8 +169,9 @@ func _step_country(state: GameState, c: CountryState) -> void:
 	_cabinet_events(state, c)
 	_coalition_step(state, c)
 
-	# 4) Unruhe, Proteste, Streiks
+	# 4) Unruhe, Proteste, Streiks; Folgen für Abwanderung und Kapitalflucht
 	_unrest(state, c)
+	consequences(state, c)
 
 	# 5) Wirkungen einblenden
 	_update_mods(c, MOD_PHASE_IN)
@@ -511,7 +512,7 @@ func record_vote(state: GameState, c: CountryState, law_id: String, from_level: 
 ## Gesamtwirkung aller Gesetze relativ zum Start, plus Minister, plus Unruhe.
 func target_mods(c: CountryState) -> Dictionary:
 	var p := c.politics
-	var t := {"groups": {}, "issues": {}}
+	var t := {"groups": {}, "issues": {}, "sector": {}}
 	for law in defs.laws:
 		var cur := int(p["laws"][law["id"]])
 		var start := int(p["law_start"][law["id"]])
@@ -523,7 +524,7 @@ func target_mods(c: CountryState) -> Dictionary:
 			var d := float(ec.get(k, 0.0)) - float(es.get(k, 0.0))
 			if d != 0.0:
 				t[k] = float(t.get(k, 0.0)) + d
-		for sub in ["groups", "issues"]:
+		for sub in ["groups", "issues", "sector"]:
 			var a: Dictionary = ec.get(sub, {})
 			var b: Dictionary = es.get(sub, {})
 			var keys := {}
@@ -565,7 +566,7 @@ func _update_mods(c: CountryState, rate: float) -> void:
 		# Wirkungen auf Stimmung und Kapital sofort, auf die Wirtschaft schrittweise
 		var r := 1.0 if k in ["capital", "scandal", "unrest", "approval"] else rate
 		m[k] = cur + (target - cur) * r
-	for sub in ["groups", "issues"]:
+	for sub in ["groups", "issues", "sector"]:
 		if not m.has(sub):
 			m[sub] = {}
 		var keys := {}
@@ -801,7 +802,7 @@ func _unrest(state: GameState, c: CountryState) -> void:
 		if v > worst_v:
 			worst_v = v
 			worst = gid
-	var unrest := clampf(total * 1.2 + mod(c, "unrest"), 0.0, 100.0)
+	var unrest := clampf(total * 1.2 + mod(c, "unrest") + float(p.get("fx", {}).get("unrest", 0.0)), 0.0, 100.0)
 	p["unrest"] = float(p["unrest"]) + (unrest - float(p["unrest"])) * 0.4
 	c.mods["strike"] = 0.0
 	var u := float(p["unrest"])
@@ -820,6 +821,54 @@ func _unrest(state: GameState, c: CountryState) -> void:
 			if state.is_player(c.id):
 				state.add_event(c.id, "Proteste: %s gehen gegen die Regierung auf die Straße." % gname, 1)
 	p["pressure"] = pressure
+
+
+## Harte Folgen falscher Politik (eigene Faustformeln, schrittweise eingeblendet):
+## - Abwanderung: hohe Abgaben auf Arbeit, hohe Arbeitslosigkeit und Unruhe treiben
+##   Fachkräfte ins Ausland (weniger Bevölkerung, Arbeitskräfte und Produktivität).
+## - Kapitalflucht: hohe Unternehmens-, Kapital- und Vermögensteuern sowie Unruhe
+##   lassen Betriebe abwandern (weniger Investitionen, weniger Vertrauen).
+## - Ungleichheit und Teuerung: ein steigender Gini und hohe Inflation erzeugen Unruhe.
+## Die Werte landen in politics.fx und wirken über CountryState.mod().
+func consequences(state: GameState, c: CountryState) -> void:
+	var p := c.politics
+	if not p.has("gini0"):
+		p["gini0"] = c.gini
+	var bt: Dictionary = c.calib.get("base_taxes", {})
+	var tx := func(k: String) -> float: return float(c.taxes.get(k, 0.0)) - float(bt.get(k, c.taxes.get(k, 0.0)))
+	var labor_burden := maxf(0.0, 5.0 * tx.call("income") + 4.0 * tx.call("social")
+		+ 2.0 * tx.call("inheritance") + 25.0 * tx.call("wealth"))
+	var capital_burden := maxf(0.0, 4.0 * tx.call("corporate") + 1.5 * tx.call("capital_gains")
+		+ 40.0 * tx.call("wealth") + 3.0 * tx.call("trade"))
+	var jobs := maxf(0.0, c.unemployment - 7.0) / 10.0
+	var unr := maxf(0.0, float(p["unrest"]) - 12.0) / 40.0
+	var emig := clampf(0.5 * labor_burden + 0.6 * jobs + 0.5 * unr, 0.0, 1.5)
+	var flight := clampf(capital_burden + 0.5 * unr, 0.0, 1.5)
+	var dg := c.gini - float(p["gini0"])
+	var target := {
+		"pop_growth": -0.35 * emig,
+		"labor": -1.5 * emig,
+		"tfp": -0.04 * emig - 0.03 * flight,
+		"invest": -4.0 * flight,
+		"confidence": -0.012 * flight,
+		"unrest": 150.0 * maxf(0.0, dg) + 0.8 * maxf(0.0, c.inflation - 4.0),
+	}
+	var fx: Dictionary = p.get("fx", {})
+	for k in target:
+		var cur := float(fx.get(k, 0.0))
+		fx[k] = cur + (float(target[k]) - cur) * 0.1
+	p["fx"] = fx
+	p["emigration"] = emig
+	p["capital_flight"] = flight
+	if state.is_player(c.id):
+		var warned: Dictionary = p.get("fx_warned", {})
+		for pair in [["emigration", emig, "Abwanderung: Gut ausgebildete Fachkräfte verlassen %s wegen hoher Abgaben, fehlender Jobs oder Unruhe."],
+				["flight", flight, "Kapitalflucht: Unternehmen verlagern Investitionen aus %s ins Ausland."]]:
+			var on := float(pair[1]) > 0.3
+			if on and not bool(warned.get(pair[0], false)):
+				state.add_event(c.id, String(pair[2]) % c.name, 2)
+			warned[pair[0]] = on if on else (float(pair[1]) > 0.15 and bool(warned.get(pair[0], false)))
+		p["fx_warned"] = warned
 
 
 # ---------------------------------------------------------------------------

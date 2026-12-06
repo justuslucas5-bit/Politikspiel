@@ -112,7 +112,11 @@
   "abortion": 2,
   "surveillance": 2,
   "short_time": 0,
-  "debt_brake": 1
+  "debt_brake": 1,
+  "joint_taxation": 0,
+  "sick_pay": 0,
+  "sugar_tax": 1,
+  "organ_donation": 1
  },
  "seat_method": "majoritarian",
  "turnout": 59.7,

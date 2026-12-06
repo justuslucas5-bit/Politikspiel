@@ -253,8 +253,23 @@ höhere Zinsen und eine Schuldenquote von über 180 % nach drei Jahren. Einkomme
 | Geldpolitik wirkt auch direkt über Wechselkurs und Erwartungen auf die Inflation | fertig |
 | Lohngesetze mit Wechselspiel: Mindestlohn (Kaufkraft unten, Lohnkosten, Preise, Gewinne, Investitionen, Einstiegsjobs), Gewerkschaften, Arbeitszeit; Mietendeckel senkt Mieten und Wohnungsbau | fertig |
 | Investitionen hängen jetzt auch von der Ertragslage der Unternehmen ab | fertig |
-| Regierungsprogramm zum Start: Sozial, Mitte-links, Wie bisher, Mitte-rechts, Wirtschaftsliberal, mit konkreten Gesetzen, Steuern, Sozialleistungen und Haushalt | fertig |
+| Regierungsprogramm zum Start | wieder entfernt (Lucas will die Regierung selbst zusammenstellen, siehe unten) |
 | Spieltempo: 1 / 2,5 / 5 / 10 / 20 Tage pro Sekunde (vorher bis 90) | fertig |
 | Musik mit Stimmungen (Menü, Frieden, Krise, Krieg), gemeinfrei (FreePD), Lautstärke im Spielmenü, Taste M | fertig |
 | Titelbild „Europa bei Nacht“, aus den gemeinfreien Kartendaten gezeichnet | fertig |
-| Tests: Mindestlohn, Mietendeckel, Regierungsprogramme (72 Tests) | fertig |
+| Tests: Mindestlohn, Mietendeckel (72 Tests) | fertig |
+
+## Nachtrag 3 vom 6.12.2026: Regierung selbst zusammenstellen, 29 neue Gesetze, harte Folgen
+
+| Bereich | Stand |
+| --- | --- |
+| Keine vorgefertigte Ausrichtung mehr. Beim Start öffnet sich „Schritt 1: Wahlergebnis festlegen“ mit Reglern für alle Parteien; danach Koalition frei wählen (z. B. Union und Liberale) | fertig |
+| Neue Gesetze Arbeit: Zeitarbeit und Befristung, Urlaubsanspruch, Lohnfortzahlung bei Krankheit, Elterngeld, Feiertage | fertig |
+| Neue Gesetze Soziales: Frührente nach langer Beitragszeit, Ehegattensplitting, Pendlerpauschale | fertig |
+| Neue Gesetze Wirtschaft: Ladenöffnung, Wettbewerbsrecht, Industriestrompreis, Agrarsubventionen, E-Auto-Prämie, Rüstungsexporte, Lieferkettengesetz | fertig |
+| Neue Gesetze Umwelt/Verkehr: Fracking, ÖPNV-Ticket; Tempolimit wirkt jetzt auf die Umweltbewertung | fertig |
+| Neue Gesetze Gesundheit, Bildung, Gesellschaft, Sicherheit, Migration: Zuckersteuer, Organspende, Sterbehilfe, Ganztagsschulen, Schulferien, Prostitution, Wahlalter, Lobbyregister, Strafrecht, Todesstrafe, Fachkräfteeinwanderung, Rückkehrhilfe | fertig |
+| Gesetze können einzelne Branchen treffen (Schlüssel `sector` in laws.json: Exportnachfrage, mit `_cap` die Kapazität) | fertig |
+| Startstände je Land, wo bekannt (z. B. Ehegattensplitting, Widerspruchslösung, Frührente, Sonntagsöffnung, Deutschlandticket) | fertig |
+| Harte Folgen (`PoliticsSystem.consequences`): Abwanderung von Fachkräften (hohe Abgaben auf Arbeit, Arbeitslosigkeit, Unruhe), Kapitalflucht (Unternehmens-, Kapital-, Vermögensteuern), Unruhe durch steigende Ungleichheit und hohe Inflation; Meldung an den Spieler | fertig |
+| Prüfung mit `tools/econ/law_probe2.gd`; Tests: Frührente, Branchengesetz, harte Folgen (74 Tests) | fertig |

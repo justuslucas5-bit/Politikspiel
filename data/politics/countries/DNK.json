@@ -156,7 +156,10 @@
   "immigration": 1,
   "asylum": 0,
   "civil_service": 1,
-  "debt_brake": 2
+  "debt_brake": 2,
+  "joint_taxation": 0,
+  "return_aid": 1,
+  "parental_leave": 2
  },
  "seat_method": "hare",
  "turnout": 84.2,

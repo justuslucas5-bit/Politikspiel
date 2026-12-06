@@ -134,7 +134,10 @@
   "federalism": 0,
   "referendums": 0,
   "immigration": 1,
-  "civil_service": 0
+  "civil_service": 0,
+  "joint_taxation": 0,
+  "organ_donation": 1,
+  "assisted_suicide": 2
  },
  "seat_method": "dhondt",
  "turnout": 77.8,

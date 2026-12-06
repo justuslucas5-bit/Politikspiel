@@ -110,7 +110,15 @@
   "transaction_tax": 1,
   "abortion": 2,
   "gun_law": 0,
-  "debt_brake": 0
+  "debt_brake": 0,
+  "sick_pay": 1,
+  "paid_leave": 2,
+  "arms_exports": 2,
+  "supply_chain": 1,
+  "sugar_tax": 1,
+  "organ_donation": 1,
+  "prostitution": 0,
+  "ev_bonus": 1
  },
  "seat_method": "majoritarian",
  "turnout": 66.6,

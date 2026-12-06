@@ -88,7 +88,10 @@
   "abortion": 2,
   "federalism": 2,
   "referendums": 0,
-  "debt_brake": 1
+  "debt_brake": 1,
+  "sick_pay": 1,
+  "organ_donation": 1,
+  "assisted_suicide": 2
  },
  "seat_method": "dhondt",
  "turnout": 66.6,

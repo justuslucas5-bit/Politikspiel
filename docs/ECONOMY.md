@@ -133,3 +133,29 @@ Was übernommen und was angepasst wurde:
   - Weniger Gewinn bedeutet weniger Investitionen (Faktor 0,8 auf die Gewinnquote).
   - Beschäftigungsverluste wirken über die strukturelle Arbeitslosigkeit, und arbeitsintensive Branchen (Handel, Gastgewerbe) bekommen mehr Insolvenzen.
 - **Mietendeckel:** Die Mieten folgen langsam dem gesetzlichen Ziel. Weil die Investitionen fallen, wird weniger gebaut.
+
+## Harte Folgen falscher Politik (`PoliticsSystem.consequences`)
+
+Eigene Faustformeln, monatlich zu 10 % eingeblendet, wirken über `CountryState.mod()` (Ablage `politics.fx`):
+
+- Abgabendruck Arbeit A = max(0, 5·ΔEinkommensteuer + 4·ΔSozialbeiträge + 2·ΔErbschaftsteuer + 25·ΔVermögensteuer) (Δ gegenüber Start, als Anteil).
+- Abwanderung E = 0,5·A + 0,6·max(0, ALQ − 7)/10 + 0,5·max(0, Unruhe − 12)/40, höchstens 1,5.
+  Folgen: Bevölkerungswachstum −0,35·E Pp./Jahr, Arbeitskräfte −1,5·E %, Produktivität −0,04·E Pp.
+- Kapitalflucht K = max(0, 4·ΔKörperschaftsteuer + 1,5·ΔKapitalertragsteuer + 40·ΔVermögensteuer + 3·ΔGewerbesteuer) + 0,5·Unruheanteil.
+  Folgen: Investitionen −4·K %, Vertrauen −0,012·K, Produktivität −0,03·K Pp.
+- Unruhe zusätzlich +150·(Gini − Gini zum Start) und +0,8 je Prozentpunkt Inflation über 4 %.
+
+Beispiel Deutschland, Einkommen- und Körperschaftsteuer je +12 Pp.: nach 2 Jahren Abwanderung 0,5, Kapitalflucht 0,7, Bevölkerung −0,17 %, Investitionen −25 %.
+
+## Neue Gesetze, Prüfwerte (Deutschland, nach 3 Jahren, `tools/econ/law_probe2.gd`)
+
+| Gesetz | BIP | Sonstiges |
+| --- | --- | --- |
+| Frührente abschaffen | +0,8 % | Defizit −0,6 % des BIP, Unruhe +11 |
+| Lohnfortzahlung streichen | +0,4 % | Investitionen +1,4 %, Konsum −0,3 %, Unruhe +11 |
+| Zwei Feiertage weniger | +0,5 % | Unruhe +5 |
+| Agrarsubventionen streichen | −0,2 % | Inflation im 1. Jahr +0,6 Pp., Exporte −0,3 % |
+| Industriestrompreis | +0,1 % | Exporte +0,5 %, Defizit +0,2 % des BIP |
+| Schwaches Kartellrecht | −0,2 % | Inflation im 1. Jahr +0,4 Pp. |
+| Fachkräfteeinwanderung erleichtern | +0,65 % | Bevölkerung +0,15 % |
+| 30 Tage Urlaub | −0,9 % | Investitionen −1,6 % |

@@ -117,7 +117,11 @@
   "federalism": 2,
   "debt_brake": 2,
   "school_system": 0,
-  "gun_law": 0
+  "gun_law": 0,
+  "early_retirement": 2,
+  "public_transport_ticket": 1,
+  "shop_hours": 0,
+  "supply_chain": 1
  },
  "seat_method": "sainte_lague",
  "turnout": 76.4,

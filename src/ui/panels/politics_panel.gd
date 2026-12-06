@@ -438,6 +438,24 @@ func _effect_lines(from: Dictionary, to: Dictionary) -> Array:
 			else:
 				out.append(["Bewertung " + String(Game.defs.issues.get(key, key)), Fmt.signed(d * 100.0, 0) + " Punkte",
 					GameTheme.good_bad(d)])
+	var sa: Dictionary = from.get("sector", {})
+	var sb: Dictionary = to.get("sector", {})
+	var skeys := {}
+	for key in sa:
+		skeys[key] = true
+	for key in sb:
+		skeys[key] = true
+	for key in skeys:
+		var d := float(sb.get(key, 0.0)) - float(sa.get(key, 0.0))
+		if absf(d) < 0.0001:
+			continue
+		var sid := String(key).trim_suffix("_cap")
+		var sname := sid
+		for sec in Game.defs.sectors:
+			if sec["id"] == sid:
+				sname = String(sec["name"])
+		var what := "Kapazität " if String(key).ends_with("_cap") else "Exporte "
+		out.append([what + sname, Fmt.signed(d * 100.0, 1) + " %", GameTheme.good_bad(d)])
 	return out
 
 

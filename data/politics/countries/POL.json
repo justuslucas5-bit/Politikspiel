@@ -100,7 +100,11 @@
   "immigration": 1,
   "asylum": 0,
   "civil_service": 1,
-  "speed_limit": 0
+  "speed_limit": 0,
+  "fracking": 1,
+  "sugar_tax": 1,
+  "organ_donation": 1,
+  "assisted_suicide": 0
  },
  "seat_method": "dhondt",
  "turnout": 74.4,

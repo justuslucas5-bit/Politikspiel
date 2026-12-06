@@ -115,7 +115,9 @@
   "debt_brake": 2,
   "civil_service": 0,
   "state_companies": 1,
-  "health_system": 1
+  "health_system": 1,
+  "shop_hours": 0,
+  "assisted_suicide": 2
  },
  "seat_method": "dhondt",
  "turnout": 46.6,

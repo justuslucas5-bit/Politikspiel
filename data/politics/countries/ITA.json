@@ -121,7 +121,11 @@
   "civil_service": 1,
   "immigration": 1,
   "asylum": 0,
-  "debt_brake": 1
+  "debt_brake": 1,
+  "joint_taxation": 0,
+  "sick_pay": 1,
+  "early_retirement": 2,
+  "organ_donation": 1
  },
  "seat_method": "dhondt",
  "turnout": 63.9,

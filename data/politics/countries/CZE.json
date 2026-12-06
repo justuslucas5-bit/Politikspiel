@@ -119,7 +119,10 @@
   "abortion": 2,
   "federalism": 0,
   "referendums": 0,
-  "civil_service": 1
+  "civil_service": 1,
+  "joint_taxation": 0,
+  "organ_donation": 1,
+  "parental_leave": 2
  },
  "seat_method": "dhondt",
  "turnout": 65.4,

@@ -97,7 +97,12 @@
   "conscription": 2,
   "gun_law": 1,
   "federalism": 2,
-  "debt_brake": 1
+  "debt_brake": 1,
+  "joint_taxation": 0,
+  "public_transport_ticket": 1,
+  "voting_age": 1,
+  "shop_hours": 0,
+  "organ_donation": 1
  },
  "seat_method": "dhondt",
  "turnout": 77.7,

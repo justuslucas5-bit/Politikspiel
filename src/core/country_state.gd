@@ -129,7 +129,7 @@ func output_gap() -> float:
 func mod(key: String) -> float:
 	return float(mods.get(key, 0.0)) + float(military.get("mods", {}).get(key, 0.0)) + float(prog_mods.get(key, 0.0)) \
 		+ float(soc_mods.get(key, 0.0)) + float(finance.get("mods", {}).get(key, 0.0)) \
-		+ float(diplomacy.get("mods", {}).get(key, 0.0))
+		+ float(diplomacy.get("mods", {}).get(key, 0.0)) + float(politics.get("fx", {}).get(key, 0.0))
 
 
 func push_history(key: String, value: float, max_len: int = 1200) -> void:

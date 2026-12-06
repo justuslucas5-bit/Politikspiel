@@ -1,5 +1,5 @@
 extends RefCounted
-## Gesetze mit vollem Wechselspiel und Regierungsprogramm zum Start.
+## Gesetze mit vollem Wechselspiel und harte Folgen falscher Politik.
 
 
 func _pair() -> Array:
@@ -56,45 +56,64 @@ func test_rent_cap() -> String:
 	return ""
 
 
-## Regierungsprogramm: wirtschaftsliberal senkt Steuern, Mindestlohn und Sozialleistungen, sozial umgekehrt
-func test_start_programs() -> String:
-	var defs := Definitions.load_all()
-	var lib := Simulation.new_game(defs, "DEU")
-	var soc := Simulation.new_game(defs, "DEU")
-	var keep := Simulation.new_game(defs, "DEU")
-	var cl := lib.state.country("DEU")
-	var cs := soc.state.country("DEU")
-	var ck := keep.state.country("DEU")
-	var tax0 := float(cl.taxes["corporate"])
-	if not lib.issue(StartProgramCommand.new("DEU", "liberal")) or not soc.issue(StartProgramCommand.new("DEU", "social")):
-		return "Programm abgelehnt"
-	if float(cl.taxes["corporate"]) >= tax0 or float(cs.taxes["corporate"]) <= tax0:
-		return "Unternehmensteuer folgt der Ausrichtung nicht"
-	if int(cl.politics["laws"]["min_wage"]) >= int(cs.politics["laws"]["min_wage"]):
-		return "Mindestlohn folgt der Ausrichtung nicht"
-	if float(cs.taxes["wealth"]) <= 0.0:
-		return "Soziales Programm ohne Vermögensteuer"
-	# Linke Partner sind mit einem wirtschaftsliberalen Programm unzufrieden
-	var gov: Array = (ck.politics["government"] as Array).duplicate()
-	lib.issue(FormGovernmentCommand.new("DEU", gov))
-	keep.issue(FormGovernmentCommand.new("DEU", gov))
-	var worst := 100.0
-	var worst_k := 100.0
-	for pid in gov:
-		worst = minf(worst, float(cl.politics["mood"][pid]))
-		worst_k = minf(worst_k, float(ck.politics["mood"][pid]))
-	for s in [lib, soc, keep]:
-		s.state.world["skip_votes"] = true
-		s.advance_days(1095)
-	var poor_l := float(cl.indicators["households"][0]["income_month"])
-	var poor_s := float(cs.indicators["households"][0]["income_month"])
-	print("    Nach 3 Jahren: Investitionen liberal %+.1f %% / sozial %+.1f %%, Geringverdiener %.0f / %.0f €, Gini %.1f / %.1f, Defizit %.1f / %.1f / %.1f %%, Klima %.0f statt %.0f" % [
-		(cl.investment / ck.investment - 1) * 100, (cs.investment / ck.investment - 1) * 100, poor_l, poor_s, cl.gini, cs.gini,
-		cl.deficit_pct(), cs.deficit_pct(), ck.deficit_pct(), worst, worst_k])
-	if cl.investment <= cs.investment:
-		return "Wirtschaftsliberales Programm bringt nicht mehr Investitionen"
-	if poor_l >= poor_s:
-		return "Soziales Programm hilft Geringverdienern nicht"
-	if worst >= worst_k:
-		return "Programm wirkt nicht aufs Koalitionsklima"
+## Frührente abschaffen: mehr Arbeitskräfte und weniger Defizit, aber Unmut
+func test_early_retirement() -> String:
+	var p := _pair()
+	var a: Simulation = p[0]
+	var b: Simulation = p[1]
+	ChangeLawCommand.new("DEU", "early_retirement", 0, true).execute(a.state, a.defs)
+	a.advance_days(730)
+	b.advance_days(730)
+	var ca := a.state.country("DEU")
+	var cb := b.state.country("DEU")
+	if ca.gdp_real <= cb.gdp_real:
+		return "Mehr Arbeitskräfte erhöhen das BIP nicht"
+	if ca.deficit_pct() >= cb.deficit_pct():
+		return "Rentenkasse spart nichts"
+	if float(ca.politics["unrest"]) <= float(cb.politics["unrest"]):
+		return "Kein Unmut bei Arbeitnehmern"
+	return ""
+
+
+## Industriestrompreis wirkt auf die Exporte der Branchen
+func test_sector_law() -> String:
+	var p := _pair()
+	var a: Simulation = p[0]
+	var b: Simulation = p[1]
+	ChangeLawCommand.new("DEU", "industry_power", 1, true).execute(a.state, a.defs)
+	a.advance_days(365)
+	b.advance_days(365)
+	var ca := a.state.country("DEU")
+	var cb := b.state.country("DEU")
+	if SectorSystem.sector_mod(ca, "steel") <= 0.02:
+		return "Branchenwirkung kommt nicht an"
+	if ca.exports <= cb.exports:
+		return "Exporte steigen nicht"
+	if ca.deficit_pct() <= cb.deficit_pct():
+		return "Subvention kostet nichts"
+	return ""
+
+
+## Massive Steuererhöhungen: Abwanderung und Kapitalflucht
+func test_harsh_consequences() -> String:
+	var p := _pair()
+	var a: Simulation = p[0]
+	var b: Simulation = p[1]
+	var ca := a.state.country("DEU")
+	var cb := b.state.country("DEU")
+	SetTaxCommand.new("DEU", "income", float(ca.taxes["income"]) + 0.12).execute(a.state, a.defs)
+	SetTaxCommand.new("DEU", "corporate", float(ca.taxes["corporate"]) + 0.12).execute(a.state, a.defs)
+	a.advance_days(730)
+	b.advance_days(730)
+	print("    Steuern +12 Pp.: Abwanderung %.2f, Kapitalflucht %.2f, Bevölkerung %+.2f %%, Investitionen %+.1f %%" % [
+		float(ca.politics["emigration"]), float(ca.politics["capital_flight"]), (ca.population / cb.population - 1) * 100,
+		(ca.investment / cb.investment - 1) * 100])
+	if float(ca.politics["emigration"]) < 0.2:
+		return "Keine Abwanderung"
+	if float(ca.politics["capital_flight"]) < 0.2:
+		return "Keine Kapitalflucht"
+	if ca.population >= cb.population:
+		return "Bevölkerung schrumpft nicht"
+	if float(cb.politics.get("emigration", 0.0)) > 0.05:
+		return "Abwanderung ohne Grund"
 	return ""

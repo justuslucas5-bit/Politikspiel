@@ -1,5 +1,5 @@
 {
- "_info": "Gesetze. Jede Stufe hat eine Position (pos) auf der Achse econ oder social und Wirkungen. Wirkungen zählen immer relativ zur Startstufe des Landes, damit der Spielstart den echten Zahlen entspricht. Schlüssel: nat_unemp (Prozentpunkte strukturelle Arbeitslosigkeit), tfp (Prozentpunkte Produktivitätswachstum pro Jahr), invest/consume/labor/trade (% Änderung), inflation (Prozentpunkte), price_level (% einmalig), spend/revenue (% des BIP), risk (Prozentpunkte Anleihezins), confidence, okun (Anteil), pop_growth (Prozentpunkte), strike/unrest/scandal/capital (Faktoren), approval (Punkte), groups (Zufriedenheitspunkte je Gruppe), issues (Themenbewertung).",
+ "_info": "Gesetze. Jede Stufe hat eine Position (pos) auf der Achse econ oder social und Wirkungen. Wirkungen zählen immer relativ zur Startstufe des Landes, damit der Spielstart den echten Zahlen entspricht. Schlüssel: nat_unemp (Prozentpunkte strukturelle Arbeitslosigkeit), tfp (Prozentpunkte Produktivitätswachstum pro Jahr), invest/consume/labor/trade (% Änderung), inflation (Prozentpunkte), price_level (% einmalig), spend/revenue (% des BIP), risk (Prozentpunkte Anleihezins), confidence, okun (Anteil), pop_growth (Prozentpunkte), strike/unrest/scandal/capital (Faktoren), approval (Punkte), groups (Zufriedenheitspunkte je Gruppe), issues (Themenbewertung). sector (Zuschlag auf die Nachfrage nach Exporten einer Branche als Anteil; Schlüssel mit _cap begrenzt die Produktionskapazität).",
  "laws": [
   {
    "id": "min_wage",
@@ -1157,7 +1157,11 @@
     {
      "name": "130 km/h",
      "pos": -0.1,
-     "effects": {}
+     "effects": {
+      "issues": {
+       "environment": 0.02
+      }
+     }
     },
     {
      "name": "120 km/h",
@@ -1167,6 +1171,9 @@
        "students": 2,
        "workers": -2,
        "wealthy": -2
+      },
+      "issues": {
+       "environment": 0.04
       }
      }
     }
@@ -1869,6 +1876,1135 @@
       "spend": 0.3,
       "tfp": -0.01,
       "approval": 0.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "temp_work",
+   "name": "Zeitarbeit und Befristung",
+   "category": "Arbeit",
+   "axis": "econ",
+   "cost": 10,
+   "default": 1,
+   "desc": "Wie frei Betriebe Leiharbeit und befristete Verträge nutzen dürfen. Freie Regeln senken Lohnkosten und bringen Arbeitslose schneller in Jobs, machen Arbeit aber unsicherer: In Krisen wird schneller entlassen.",
+   "levels": [
+    {
+     "name": "Weitgehend frei",
+     "pos": 0.7,
+     "effects": {
+      "nat_unemp": -0.35,
+      "labor_cost": -0.5,
+      "okun": 0.2,
+      "invest": 1,
+      "groups": {
+       "workers": -6,
+       "entrepreneurs": 5,
+       "unemployed": 2,
+       "low_income": -3
+      }
+     }
+    },
+    {
+     "name": "Geregelt",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Stark begrenzt",
+     "pos": -0.7,
+     "effects": {
+      "nat_unemp": 0.35,
+      "labor_cost": 0.6,
+      "okun": -0.1,
+      "invest": -1,
+      "groups": {
+       "workers": 5,
+       "entrepreneurs": -6,
+       "unemployed": -3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "paid_leave",
+   "name": "Urlaubsanspruch",
+   "category": "Arbeit",
+   "axis": "econ",
+   "cost": 10,
+   "default": 1,
+   "desc": "Gesetzlicher Mindesturlaub. Mehr Urlaub heißt weniger Arbeitsstunden im Jahr (weniger Produktion, höhere Kosten je Stunde), stärkt aber Tourismus und Zufriedenheit.",
+   "levels": [
+    {
+     "name": "20 Tage",
+     "pos": 0.5,
+     "effects": {
+      "labor": 0.8,
+      "labor_cost": -0.5,
+      "groups": {
+       "workers": -7,
+       "entrepreneurs": 3
+      }
+     }
+    },
+    {
+     "name": "24 Tage",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "30 Tage",
+     "pos": -0.6,
+     "effects": {
+      "labor": -1.2,
+      "labor_cost": 0.8,
+      "price_level": 0.1,
+      "sector": {
+       "tourism": 0.03
+      },
+      "groups": {
+       "workers": 7,
+       "entrepreneurs": -5
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "sick_pay",
+   "name": "Lohnfortzahlung bei Krankheit",
+   "category": "Arbeit",
+   "axis": "econ",
+   "cost": 10,
+   "default": 2,
+   "desc": "Wer zahlt den Lohn, wenn jemand krank ist. Kürzungen senken Krankenstand und Lohnkosten, treffen aber vor allem Geringverdiener und verschleppte Krankheiten kosten später.",
+   "levels": [
+    {
+     "name": "Keine (Krankenkasse ab Tag 1, 60 %)",
+     "pos": 0.9,
+     "effects": {
+      "labor": 0.6,
+      "labor_cost": -1.0,
+      "consume": -0.3,
+      "issues": {
+       "health": -0.06
+      },
+      "groups": {
+       "workers": -10,
+       "low_income": -8,
+       "entrepreneurs": 6
+      }
+     }
+    },
+    {
+     "name": "Ein Karenztag ohne Lohn",
+     "pos": 0.4,
+     "effects": {
+      "labor": 0.3,
+      "labor_cost": -0.4,
+      "issues": {
+       "health": -0.02
+      },
+      "groups": {
+       "workers": -5,
+       "low_income": -4,
+       "entrepreneurs": 3
+      }
+     }
+    },
+    {
+     "name": "6 Wochen voller Lohn",
+     "pos": 0.0,
+     "effects": {}
+    }
+   ]
+  },
+  {
+   "id": "parental_leave",
+   "name": "Elterngeld",
+   "category": "Arbeit",
+   "axis": "social",
+   "cost": 10,
+   "default": 1,
+   "desc": "Lohnersatz für Eltern im ersten Lebensjahr eines Kindes. Großzügiges Elterngeld erhöht die Geburtenrate leicht und hilft Familien, kostet aber Geld und Arbeitsstunden.",
+   "levels": [
+    {
+     "name": "Keins",
+     "pos": 0.6,
+     "effects": {
+      "spend": -0.2,
+      "pop_growth": -0.04,
+      "labor": 0.2,
+      "groups": {
+       "workers": -4,
+       "students": -3
+      }
+     }
+    },
+    {
+     "name": "12 bis 14 Monate, 65 %",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "24 Monate, 80 %",
+     "pos": -0.6,
+     "effects": {
+      "spend": 0.3,
+      "pop_growth": 0.06,
+      "labor": -0.4,
+      "groups": {
+       "workers": 4,
+       "students": 3,
+       "entrepreneurs": -3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "holidays",
+   "name": "Gesetzliche Feiertage",
+   "category": "Arbeit",
+   "axis": "econ",
+   "cost": 10,
+   "default": 1,
+   "desc": "Anzahl der arbeitsfreien Feiertage. Jeder Feiertag kostet grob 0,1 bis 0,2 % der Jahresproduktion.",
+   "levels": [
+    {
+     "name": "Zwei Feiertage weniger",
+     "pos": 0.6,
+     "effects": {
+      "labor": 0.7,
+      "groups": {
+       "workers": -8,
+       "civil_servants": -4,
+       "entrepreneurs": 4
+      }
+     }
+    },
+    {
+     "name": "Wie bisher",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Zwei Feiertage mehr",
+     "pos": -0.4,
+     "effects": {
+      "labor": -0.7,
+      "sector": {
+       "tourism": 0.02
+      },
+      "groups": {
+       "workers": 6,
+       "entrepreneurs": -4
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "early_retirement",
+   "name": "Frührente nach langer Beitragszeit",
+   "category": "Soziales",
+   "axis": "econ",
+   "cost": 10,
+   "default": 1,
+   "desc": "Ob Menschen mit sehr langer Beitragszeit früher ohne Abschläge in Rente gehen dürfen. Abschlagsfreie Frührente ist beliebt, entzieht aber erfahrene Fachkräfte und kostet die Rentenkasse viel.",
+   "levels": [
+    {
+     "name": "Abgeschafft",
+     "pos": 0.7,
+     "effects": {
+      "spend": -0.3,
+      "labor": 0.7,
+      "groups": {
+       "workers": -6,
+       "pensioners": -5,
+       "entrepreneurs": 3
+      }
+     }
+    },
+    {
+     "name": "Mit Abschlägen",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Abschlagsfrei nach 45 Jahren",
+     "pos": -0.6,
+     "effects": {
+      "spend": 0.4,
+      "labor": -0.8,
+      "groups": {
+       "workers": 6,
+       "pensioners": 3,
+       "entrepreneurs": -3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "joint_taxation",
+   "name": "Ehegattensplitting",
+   "category": "Soziales",
+   "axis": "social",
+   "cost": 10,
+   "default": 1,
+   "desc": "Ehepaare werden gemeinsam besteuert. Das senkt die Steuer, wenn einer viel und einer wenig verdient, hält aber Zweitverdiener vom Arbeiten ab.",
+   "levels": [
+    {
+     "name": "Abgeschafft (Einzelbesteuerung)",
+     "pos": -0.4,
+     "effects": {
+      "revenue": 0.3,
+      "labor": 0.6,
+      "groups": {
+       "pensioners": -4,
+       "wealthy": -3,
+       "workers": -1
+      }
+     }
+    },
+    {
+     "name": "Vorhanden",
+     "pos": 0.3,
+     "effects": {}
+    }
+   ]
+  },
+  {
+   "id": "commuter",
+   "name": "Pendlerpauschale",
+   "category": "Soziales",
+   "axis": "econ",
+   "cost": 10,
+   "default": 1,
+   "desc": "Steuerabzug für den Arbeitsweg. Senkt die Steuer für Pendler, belohnt aber lange Autofahrten.",
+   "levels": [
+    {
+     "name": "Abgeschafft",
+     "pos": -0.2,
+     "effects": {
+      "revenue": 0.2,
+      "labor": -0.1,
+      "issues": {
+       "environment": 0.03
+      },
+      "groups": {
+       "workers": -5,
+       "farmers": -4
+      }
+     }
+    },
+    {
+     "name": "Normal",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Erhöht",
+     "pos": 0.3,
+     "effects": {
+      "revenue": -0.15,
+      "labor": 0.05,
+      "issues": {
+       "environment": -0.02
+      },
+      "groups": {
+       "workers": 3,
+       "farmers": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "sugar_tax",
+   "name": "Zuckersteuer",
+   "category": "Gesundheit",
+   "axis": "social",
+   "cost": 10,
+   "default": 0,
+   "desc": "Abgabe auf stark gezuckerte Getränke. Bringt etwas Geld und senkt langfristig Krankheitskosten, verteuert aber Lebensmittel leicht.",
+   "levels": [
+    {
+     "name": "Keine",
+     "pos": 0.3,
+     "effects": {}
+    },
+    {
+     "name": "Eingeführt",
+     "pos": -0.3,
+     "effects": {
+      "revenue": 0.04,
+      "price_level": 0.05,
+      "issues": {
+       "health": 0.04
+      },
+      "sector": {
+       "agriculture": -0.005
+      },
+      "groups": {
+       "low_income": -2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "organ_donation",
+   "name": "Organspende",
+   "category": "Gesundheit",
+   "axis": "social",
+   "cost": 10,
+   "default": 0,
+   "desc": "Zustimmungslösung (nur wer zustimmt) oder Widerspruchslösung (jeder ist Spender, außer er widerspricht).",
+   "levels": [
+    {
+     "name": "Zustimmungslösung",
+     "pos": 0.3,
+     "effects": {}
+    },
+    {
+     "name": "Widerspruchslösung",
+     "pos": -0.2,
+     "effects": {
+      "issues": {
+       "health": 0.02
+      },
+      "groups": {
+       "pensioners": -1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "assisted_suicide",
+   "name": "Sterbehilfe",
+   "category": "Gesundheit",
+   "axis": "social",
+   "cost": 10,
+   "default": 1,
+   "desc": "Ob Ärzte oder Vereine Schwerkranken beim Suizid helfen dürfen.",
+   "levels": [
+    {
+     "name": "Verboten",
+     "pos": 0.7,
+     "effects": {
+      "groups": {
+       "students": -3,
+       "pensioners": 1
+      }
+     }
+    },
+    {
+     "name": "Streng geregelt",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Liberal",
+     "pos": -0.7,
+     "effects": {
+      "groups": {
+       "students": 2,
+       "pensioners": -2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "prostitution",
+   "name": "Prostitution",
+   "category": "Gesellschaft",
+   "axis": "social",
+   "cost": 10,
+   "default": 1,
+   "desc": "Wie der Staat Sexarbeit behandelt.",
+   "levels": [
+    {
+     "name": "Verboten (Freier bestraft)",
+     "pos": 0.5,
+     "effects": {
+      "spend": 0.02,
+      "revenue": -0.01,
+      "issues": {
+       "security": 0.01
+      }
+     }
+    },
+    {
+     "name": "Legal und reguliert",
+     "pos": -0.3,
+     "effects": {}
+    },
+    {
+     "name": "Kaum reguliert",
+     "pos": -0.6,
+     "effects": {
+      "revenue": -0.01,
+      "issues": {
+       "security": -0.03
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "voting_age",
+   "name": "Wahlalter",
+   "category": "Gesellschaft",
+   "axis": "social",
+   "cost": 10,
+   "default": 0,
+   "desc": "Ab welchem Alter man bei Parlamentswahlen wählen darf.",
+   "levels": [
+    {
+     "name": "18 Jahre",
+     "pos": 0.3,
+     "effects": {}
+    },
+    {
+     "name": "16 Jahre",
+     "pos": -0.4,
+     "effects": {
+      "groups": {
+       "students": 5,
+       "pensioners": -2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "lobby_register",
+   "name": "Lobbyregister und Parteispenden",
+   "category": "Gesellschaft",
+   "axis": "social",
+   "cost": 10,
+   "default": 1,
+   "desc": "Wie offen Lobbykontakte und Großspenden gelegt werden müssen. Strenge Regeln senken das Skandalrisiko, verärgern aber Wirtschaft und Reiche.",
+   "levels": [
+    {
+     "name": "Kaum Regeln",
+     "pos": 0.5,
+     "effects": {
+      "scandal": 0.4,
+      "approval": -0.5,
+      "groups": {
+       "wealthy": 3,
+       "entrepreneurs": 2
+      }
+     }
+    },
+    {
+     "name": "Register",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Streng mit Spendenobergrenze",
+     "pos": -0.5,
+     "effects": {
+      "scandal": -0.3,
+      "capital": -0.05,
+      "groups": {
+       "wealthy": -4,
+       "entrepreneurs": -2,
+       "workers": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "criminal_law",
+   "name": "Strafrecht",
+   "category": "Sicherheit",
+   "axis": "social",
+   "cost": 10,
+   "default": 1,
+   "desc": "Wie hart Straftaten bestraft werden. Härtere Strafen beruhigen das Sicherheitsgefühl, füllen aber Gefängnisse (teuer).",
+   "levels": [
+    {
+     "name": "Mild, Resozialisierung",
+     "pos": -0.6,
+     "effects": {
+      "spend": -0.05,
+      "issues": {
+       "security": -0.06
+      },
+      "groups": {
+       "students": 3,
+       "pensioners": -4
+      }
+     }
+    },
+    {
+     "name": "Normal",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Hart, Mindeststrafen",
+     "pos": 0.6,
+     "effects": {
+      "spend": 0.12,
+      "issues": {
+       "security": 0.05
+      },
+      "groups": {
+       "students": -3,
+       "pensioners": 4
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "death_penalty",
+   "name": "Todesstrafe",
+   "category": "Sicherheit",
+   "axis": "social",
+   "cost": 10,
+   "default": 0,
+   "desc": "In der EU ist die Todesstrafe ausgeschlossen. Wer sie einführt, bekommt Ärger mit Partnern und Handelspartnern.",
+   "levels": [
+    {
+     "name": "Abgeschafft",
+     "pos": -0.2,
+     "effects": {}
+    },
+    {
+     "name": "Wieder eingeführt",
+     "pos": 1.0,
+     "effects": {
+      "trade": -4,
+      "confidence": -0.01,
+      "issues": {
+       "security": 0.02
+      },
+      "unrest": 3,
+      "groups": {
+       "students": -8,
+       "pensioners": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "skilled_migration",
+   "name": "Fachkräfteeinwanderung",
+   "category": "Migration",
+   "axis": "social",
+   "cost": 10,
+   "default": 1,
+   "desc": "Wie leicht qualifizierte Arbeitskräfte von außerhalb der EU kommen dürfen. Mehr Fachkräfte lindern Engpässe und steigern die Produktivität.",
+   "levels": [
+    {
+     "name": "Streng (Vorrangprüfung)",
+     "pos": 0.6,
+     "effects": {
+      "labor": -0.4,
+      "tfp": -0.02,
+      "groups": {
+       "entrepreneurs": -5,
+       "workers": 2
+      }
+     }
+    },
+    {
+     "name": "Punktesystem",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Sehr leicht (Jobsuche-Visum)",
+     "pos": -0.5,
+     "effects": {
+      "labor": 0.7,
+      "tfp": 0.03,
+      "pop_growth": 0.06,
+      "rent": 0.6,
+      "groups": {
+       "entrepreneurs": 5,
+       "workers": -2,
+       "low_income": -2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "return_aid",
+   "name": "Rückkehrhilfe",
+   "category": "Migration",
+   "axis": "social",
+   "cost": 10,
+   "default": 0,
+   "desc": "Geld für Migranten, die freiwillig in ihr Herkunftsland zurückkehren.",
+   "levels": [
+    {
+     "name": "Keine",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Großzügig",
+     "pos": 0.5,
+     "effects": {
+      "spend": 0.03,
+      "pop_growth": -0.03,
+      "labor": -0.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "shop_hours",
+   "name": "Ladenöffnungszeiten",
+   "category": "Wirtschaft",
+   "axis": "econ",
+   "cost": 10,
+   "default": 1,
+   "desc": "Wann Geschäfte öffnen dürfen. Freie Zeiten bringen etwas mehr Konsum und Jobs im Handel, aber Sonntagsarbeit.",
+   "levels": [
+    {
+     "name": "Streng (Sonntag zu, 20 Uhr)",
+     "pos": -0.4,
+     "effects": {
+      "consume": -0.2,
+      "sector": {
+       "trade_services": -0.01
+      },
+      "groups": {
+       "workers": 2,
+       "entrepreneurs": -3
+      }
+     }
+    },
+    {
+     "name": "Normal",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Völlig frei",
+     "pos": 0.6,
+     "effects": {
+      "consume": 0.25,
+      "nat_unemp": -0.05,
+      "sector": {
+       "trade_services": 0.01
+      },
+      "groups": {
+       "workers": -4,
+       "entrepreneurs": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "competition",
+   "name": "Wettbewerbsrecht",
+   "category": "Wirtschaft",
+   "axis": "econ",
+   "cost": 10,
+   "default": 1,
+   "desc": "Wie streng Kartelle und Fusionen kontrolliert werden. Schwaches Kartellrecht erlaubt Marktmacht: höhere Preise, weniger Innovation, aber höhere Gewinne.",
+   "levels": [
+    {
+     "name": "Schwach",
+     "pos": 0.6,
+     "effects": {
+      "price_level": 0.4,
+      "tfp": -0.04,
+      "inflation": 0.05,
+      "groups": {
+       "wealthy": 4,
+       "entrepreneurs": 2,
+       "low_income": -4
+      }
+     }
+    },
+    {
+     "name": "Normal",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Streng (Zerschlagung möglich)",
+     "pos": -0.5,
+     "effects": {
+      "price_level": -0.25,
+      "tfp": 0.03,
+      "invest": -0.5,
+      "groups": {
+       "wealthy": -4,
+       "low_income": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "industry_power",
+   "name": "Industriestrompreis",
+   "category": "Wirtschaft",
+   "axis": "econ",
+   "cost": 10,
+   "default": 0,
+   "desc": "Staatlich verbilligter Strom für energieintensive Betriebe (Chemie, Stahl). Hält Industrie und Exporte im Land, kostet aber viel Geld.",
+   "levels": [
+    {
+     "name": "Kein",
+     "pos": 0.3,
+     "effects": {}
+    },
+    {
+     "name": "Subventioniert",
+     "pos": -0.2,
+     "effects": {
+      "spend": 0.25,
+      "sector": {
+       "chemicals": 0.04,
+       "steel": 0.05,
+       "machinery": 0.01
+      },
+      "groups": {
+       "workers": 2,
+       "entrepreneurs": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "farm_subsidies",
+   "name": "Agrarsubventionen",
+   "category": "Wirtschaft",
+   "axis": "econ",
+   "cost": 10,
+   "default": 1,
+   "desc": "Zuschüsse für Bauern. Ohne sie geben viele Höfe auf, Lebensmittel werden teurer, Bauern protestieren.",
+   "levels": [
+    {
+     "name": "Gestrichen",
+     "pos": 0.8,
+     "effects": {
+      "spend": -0.3,
+      "price_level": 0.3,
+      "sector": {
+       "agriculture": -0.08,
+       "agriculture_cap": -0.05
+      },
+      "groups": {
+       "farmers": -20
+      }
+     }
+    },
+    {
+     "name": "Standard",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Erhöht",
+     "pos": -0.4,
+     "effects": {
+      "spend": 0.2,
+      "sector": {
+       "agriculture": 0.03
+      },
+      "groups": {
+       "farmers": 8
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ev_bonus",
+   "name": "Kaufprämie für E-Autos",
+   "category": "Wirtschaft",
+   "axis": "econ",
+   "cost": 10,
+   "default": 0,
+   "desc": "Zuschuss beim Kauf eines Elektroautos. Hilft der Autoindustrie und dem Klima, Mitnahmeeffekte kosten aber Geld.",
+   "levels": [
+    {
+     "name": "Keine",
+     "pos": 0.3,
+     "effects": {}
+    },
+    {
+     "name": "4.500 € je Auto",
+     "pos": -0.3,
+     "effects": {
+      "spend": 0.1,
+      "consume": 0.1,
+      "sector": {
+       "automotive": 0.02
+      },
+      "issues": {
+       "environment": 0.03
+      },
+      "groups": {
+       "wealthy": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "arms_exports",
+   "name": "Rüstungsexporte",
+   "category": "Wirtschaft",
+   "axis": "social",
+   "cost": 10,
+   "default": 1,
+   "desc": "Welche Länder Waffen kaufen dürfen. Lockere Regeln bringen Aufträge für die Rüstungsindustrie, schaden aber dem Ansehen.",
+   "levels": [
+    {
+     "name": "Fast verboten",
+     "pos": -0.6,
+     "effects": {
+      "sector": {
+       "defense": -0.3
+      },
+      "groups": {
+       "students": 3,
+       "entrepreneurs": -2
+      }
+     }
+    },
+    {
+     "name": "Restriktiv",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Locker",
+     "pos": 0.6,
+     "effects": {
+      "sector": {
+       "defense": 0.15
+      },
+      "scandal": 0.15,
+      "groups": {
+       "students": -4,
+       "entrepreneurs": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "fracking",
+   "name": "Fracking (Schiefergas)",
+   "category": "Umwelt",
+   "axis": "econ",
+   "cost": 10,
+   "default": 0,
+   "desc": "Ob heimisches Schiefergas gefördert werden darf. Günstigere Energie und mehr Unabhängigkeit, aber Proteste und Umweltrisiken.",
+   "levels": [
+    {
+     "name": "Verboten",
+     "pos": -0.3,
+     "effects": {}
+    },
+    {
+     "name": "Erlaubt",
+     "pos": 0.6,
+     "effects": {
+      "price_level": -0.25,
+      "invest": 0.5,
+      "sector": {
+       "mining": 0.15,
+       "energy": 0.03
+      },
+      "issues": {
+       "environment": -0.08
+      },
+      "unrest": 1,
+      "groups": {
+       "farmers": -3,
+       "students": -4,
+       "entrepreneurs": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "supply_chain",
+   "name": "Lieferkettengesetz",
+   "category": "Wirtschaft",
+   "axis": "econ",
+   "cost": 10,
+   "default": 0,
+   "desc": "Pflicht für Unternehmen, Menschenrechte und Umwelt bei Zulieferern zu prüfen. Kostet Bürokratie und etwas Handel.",
+   "levels": [
+    {
+     "name": "Keins",
+     "pos": 0.5,
+     "effects": {
+      "tfp": 0.01,
+      "trade": 0.3,
+      "groups": {
+       "entrepreneurs": 3,
+       "students": -2
+      }
+     }
+    },
+    {
+     "name": "Für Großkonzerne",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Streng für alle",
+     "pos": -0.6,
+     "effects": {
+      "tfp": -0.03,
+      "invest": -0.6,
+      "trade": -0.8,
+      "groups": {
+       "entrepreneurs": -6,
+       "students": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "public_transport_ticket",
+   "name": "ÖPNV-Ticket",
+   "category": "Umwelt",
+   "axis": "econ",
+   "cost": 10,
+   "default": 0,
+   "desc": "Preis für Busse und Bahnen. Günstige Tickets entlasten Pendler und das Klima, der Staat gleicht die Verluste der Verkehrsbetriebe aus.",
+   "levels": [
+    {
+     "name": "Normale Tarife",
+     "pos": 0.4,
+     "effects": {
+      "spend": -0.05,
+      "price_level": 0.05
+     }
+    },
+    {
+     "name": "Günstiges Monatsticket",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Kostenlos",
+     "pos": -0.7,
+     "effects": {
+      "spend": 0.3,
+      "price_level": -0.15,
+      "consume": 0.1,
+      "issues": {
+       "environment": 0.04
+      },
+      "groups": {
+       "students": 5,
+       "low_income": 4,
+       "workers": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "all_day_school",
+   "name": "Ganztagsschulen",
+   "category": "Bildung",
+   "axis": "social",
+   "cost": 10,
+   "default": 1,
+   "desc": "Ob Schulen bis zum Nachmittag betreuen. Eltern können mehr arbeiten, Kinder lernen mehr, kostet Personal.",
+   "levels": [
+    {
+     "name": "Kaum",
+     "pos": 0.4,
+     "effects": {
+      "spend": -0.08,
+      "labor": -0.3,
+      "tfp": -0.01
+     }
+    },
+    {
+     "name": "Teilweise",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Rechtsanspruch",
+     "pos": -0.4,
+     "effects": {
+      "spend": 0.15,
+      "labor": 0.4,
+      "tfp": 0.01,
+      "issues": {
+       "education": 0.04
+      },
+      "groups": {
+       "workers": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "school_holidays",
+   "name": "Schulferien",
+   "category": "Bildung",
+   "axis": "social",
+   "cost": 10,
+   "default": 1,
+   "desc": "Länge der Sommerferien. Kürzere Ferien bringen mehr Lernzeit, aber weniger Familienurlaub.",
+   "levels": [
+    {
+     "name": "Kurz (5 Wochen)",
+     "pos": 0.3,
+     "effects": {
+      "tfp": 0.01,
+      "sector": {
+       "tourism": -0.01
+      },
+      "groups": {
+       "students": -4
+      }
+     }
+    },
+    {
+     "name": "Normal (6 Wochen)",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Lang (10 Wochen)",
+     "pos": -0.3,
+     "effects": {
+      "tfp": -0.01,
+      "labor": -0.1,
+      "sector": {
+       "tourism": 0.01
+      },
+      "groups": {
+       "students": 4
+      }
      }
     }
    ]

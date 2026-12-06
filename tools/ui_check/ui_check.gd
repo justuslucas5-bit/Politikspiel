@@ -37,16 +37,13 @@ func _run() -> void:
 	await _shot("03_land_gewaehlt")
 	game._on_country_confirmed("DEU")
 	var cdlg: CoalitionDialog = game.coalition_dialog
-	cdlg._start_btn.button_pressed = true
-	cdlg._toggle_start()
 	await get_tree().process_frame
-	cdlg._vote_sliders["GR"].value = 27.0
-	cdlg._vote_sliders["SD"].value = 12.0
+	cdlg._vote_sliders["CD"].value = 36.0
+	cdlg._vote_sliders["LIB"].value = 12.0
 	await _shot("03a_startlage")
 	cdlg._apply_start()
-	game.coalition_dialog._selected = ["GR", "CD"]
+	game.coalition_dialog._selected = ["CD", "LIB"]
 	game.coalition_dialog._rebuild()
-	game.coalition_dialog._pick_program("center_right")
 	await _shot("03b_regierungsbildung")
 	game.coalition_dialog._confirm()
 	game.coalition_dialog.hide()
@@ -114,6 +111,15 @@ func _run() -> void:
 	pp._sel_level = 3
 	pp.refresh()
 	await _shot("07c_politik_gesetze")
+	pp._law_cat = "Wirtschaft"
+	pp._sel_law = "farm_subsidies"
+	pp._sel_level = 0
+	pp.refresh()
+	await get_tree().process_frame
+	var psc := pp.find_children("*", "ScrollContainer", true, false)
+	if not psc.is_empty():
+		(psc[0] as ScrollContainer).scroll_vertical = 420
+	await _shot("07c2_politik_gesetz_agrar")
 	pp._set_tab("vote")
 	await _shot("07d_politik_wahlen")
 	game._toggle_panel("politics")
