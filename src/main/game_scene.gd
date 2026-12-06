@@ -13,6 +13,7 @@ var country_select: CountrySelect
 var pause_menu: PauseMenu
 var side_nav: SideNav
 var gov_dialog: GovernmentDialog
+var news_dialog: NewsDialog
 var coalition_dialog: CoalitionDialog
 var military_layer: MilitaryLayer
 var unit_info: UnitInfo
@@ -124,6 +125,13 @@ func _ready() -> void:
 	EventBus.government_changed.connect(func(id: String, text: String):
 		if id == Game.state.player_country and not coalition_dialog.visible:
 			gov_dialog.open(text))
+	# Fernsehnachrichten: nach jedem Tag und jedem Befehl prüfen, ob eine Meldung ansteht
+	news_dialog = NewsDialog.new()
+	ui.add_child(news_dialog)
+	EventBus.day_passed.connect(func(_d): _poll_news.call_deferred())
+	EventBus.state_changed.connect(func(): _poll_news.call_deferred())
+	coalition_dialog.visibility_changed.connect(func(): _poll_news.call_deferred())
+	gov_dialog.visibility_changed.connect(func(): _poll_news.call_deferred())
 
 	camera.fit_map()
 	map.set_zoom_level(camera.zoom.x)
@@ -170,6 +178,11 @@ func _start_pick_objective(army_id: String) -> void:
 
 func _on_country_confirmed(country_id: String) -> void:
 	Game.set_player_country(country_id)
+	Game.state.world["player_name"] = country_select.player_name()
+	Game.state.world["player_gender"] = country_select.player_gender()
+	Settings.player_name = country_select.player_name()
+	Settings.player_gender = country_select.player_gender()
+	Settings.save()
 	_set_selecting(false)
 	_focus_country(country_id)
 	map.select_province(-1)
@@ -177,6 +190,12 @@ func _on_country_confirmed(country_id: String) -> void:
 	top_bar.refresh()
 	Music.update_mood()
 	coalition_dialog.open(country_id)
+
+
+func _poll_news() -> void:
+	if country_select.visible or coalition_dialog.visible or gov_dialog.visible or pause_menu.visible:
+		return
+	news_dialog.poll()
 
 
 func _focus_country(country_id: String) -> void:
@@ -214,7 +233,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			_toggle_panel("")
 		else:
 			pause_menu.open()
-	elif country_select.visible or pause_menu.visible or gov_dialog.visible or coalition_dialog.visible:
+	elif country_select.visible or pause_menu.visible or gov_dialog.visible or coalition_dialog.visible or news_dialog.visible:
 		return
 	elif k == KEY_SPACE:
 		Game.toggle_pause()

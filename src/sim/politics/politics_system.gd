@@ -277,6 +277,12 @@ func hold_election(state: GameState, c: CountryState) -> void:
 		"government": p["government"].duplicate(), "head": p["head"]})
 	if hist.size() > 8:
 		hist.pop_front()
+	if state.is_player(c.id):
+		var best := ""
+		for pid in votes:
+			if best == "" or float(votes[pid]) > float(votes[best]):
+				best = pid
+		News.election(state, c, party_name(c, best), float(votes[best]))
 	# Neue Regierung: frische Umfragebasis (Flitterwochen), neues Kabinett, etwas Kapital
 	for pid in parties:
 		var pa: Dictionary = parties[pid]

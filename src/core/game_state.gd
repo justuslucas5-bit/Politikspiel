@@ -19,6 +19,8 @@ var command_log: Array = []                  ## letzte Befehle als Text
 
 ## Ereignisse dieses Tages, werden nach jedem Tag an die Oberfläche weitergegeben.
 var pending_events: Array = []
+## Fernsehmeldungen für den Spieler, die noch nicht gezeigt wurden (siehe News)
+var news: Array = []
 
 
 func country(id: String) -> CountryState:

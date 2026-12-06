@@ -45,6 +45,8 @@ func execute(state: GameState, defs: Definitions) -> void:
 			return
 	FiscalRules.pay(c, FiscalRules.tax_cost(c, tax_id, rate, defs))
 	apply_rate(state, defs, c, tax_id, rate)
+	var dec := int(defs.tax_index[tax_id].get("decimals", 1))
+	News.policy_changed(state, c, defs.tax_name(tax_id), Fmt.number(old * 100.0, dec) + " %", Fmt.number(rate * 100.0, dec) + " %", rate > old)
 
 
 ## Setzt den Satz ohne Abstimmung und ohne Kosten (auch für beschlossene Gesetzesvorlagen)

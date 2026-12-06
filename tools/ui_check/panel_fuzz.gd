@@ -126,6 +126,15 @@ func _run() -> void:
 		prj.refresh()
 		await _frames(1)
 		game._toggle_panel("projects")
+		# Fernsehnachrichten: anzeigen, weiterblättern, schließen
+		if month % 4 == 0:
+			News.add(Game.state, "DEU", "Testmeldung %d" % month, "Dies ist eine Testmeldung.", 2)
+		game.news_dialog.poll()
+		await _frames(2)
+		if game.news_dialog.visible:
+			game.news_dialog._show_next()
+			await _frames(1)
+			game.news_dialog._finish()
 		Parliament.vote(Game.state, Game.state.player(), "Nachtragshaushalt Test", "econ", 0.0, 0.3)
 		Game.sim.advance_days(30)
 		EventBus.month_processed.emit(Game.state.date)

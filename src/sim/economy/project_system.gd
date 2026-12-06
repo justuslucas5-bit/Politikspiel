@@ -144,6 +144,8 @@ func _complete(state: GameState, c: CountryState, a: Dictionary) -> void:
 	if log.size() > 20:
 		log.pop_front()
 	state.add_event(c.id, "Fertig gebaut: %s (%s)." % [p["name"], p["size"]], 0)
+	if float(p["cost"]) >= 4.0:
+		News.project_done(state, c, String(p["name"]), String(p["size"]))
 
 
 ## Strombilanz der gebauten Anlagen (TWh pro Jahr) und Wirkung auf die Energiekosten

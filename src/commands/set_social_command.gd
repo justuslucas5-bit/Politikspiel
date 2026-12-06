@@ -53,6 +53,7 @@ func execute(state: GameState, defs: Definitions) -> void:
 			return
 	FiscalRules.pay(c, FiscalRules.social_cost(c, key, social.cost_delta(c, key, value), value))
 	apply_value(state, defs, c, key, value)
+	News.policy_changed(state, c, String(defs.social_lever_index[key]["name"]), social.format_value(key, old), social.format_value(key, value), value > old)
 
 
 ## Setzt den Wert ohne Abstimmung und ohne Kosten (auch für beschlossene Gesetzesvorlagen)

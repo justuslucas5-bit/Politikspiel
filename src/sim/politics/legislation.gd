@@ -501,6 +501,10 @@ func monthly(state: GameState, c: CountryState, ps: PoliticsSystem, rng: RandomN
 			continue
 		var t := tally(c, bill["items"], bill["concessions"])
 		var reac := reactions(effect_delta(c, bill["items"]))
+		var news_lines := []
+		if state.is_player(c.id):
+			for item in bill["items"]:
+				news_lines.append(item_text(c, item))
 		bill["yes"] = t["yes"]
 		bill["no"] = t["no"]
 		if t["passed"]:
@@ -518,6 +522,7 @@ func monthly(state: GameState, c: CountryState, ps: PoliticsSystem, rng: RandomN
 						ps.record_vote(state, c, item["law"], from, int(item["level"]), t, "vote")
 			if state.is_player(c.id):
 				state.add_event(c.id, "Parlament beschließt „%s“ (%d zu %d Stimmen)." % [bill["title"], t["yes"], t["no"]], 1)
+				News.bill_decided(state, c, bill, true, news_lines, reac)
 			_protests(state, c, reac, rng)
 		else:
 			bill["status"] = "failed"
@@ -526,6 +531,7 @@ func monthly(state: GameState, c: CountryState, ps: PoliticsSystem, rng: RandomN
 					ps.record_vote(state, c, item["law"], int(p["laws"][item["law"]]), int(item["level"]), t, "vote")
 			if state.is_player(c.id):
 				state.add_event(c.id, "„%s“ ist im Parlament gescheitert (%d Ja, %d Nein)." % [bill["title"], t["yes"], t["no"]], 2)
+				News.bill_decided(state, c, bill, false, news_lines, reac)
 
 
 ## Nach dem Beschluss: stark ablehnende Verbände protestieren, Gewerkschaften können streiken

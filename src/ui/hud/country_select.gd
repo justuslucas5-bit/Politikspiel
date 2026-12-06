@@ -10,6 +10,10 @@ var _flag: ColorRect
 var _info: Label
 var _play: Button
 var _chosen := ""
+var _name_edit: LineEdit
+var _gender := "m"
+var _g_m: Button
+var _g_f: Button
 
 
 func _init() -> void:
@@ -48,10 +52,42 @@ func _init() -> void:
 	head.add_child(_title)
 	_info = GameTheme.label("", 15)
 	col.add_child(_info)
+	# Name des Spielers: so stellt ihn die Nachrichtensprecherin vor
+	var nrow := HBoxContainer.new()
+	nrow.add_theme_constant_override("separation", 8)
+	col.add_child(nrow)
+	nrow.add_child(GameTheme.label("Dein Name", 14, GameTheme.MUTED))
+	_name_edit = LineEdit.new()
+	_name_edit.placeholder_text = "Vorname Nachname"
+	_name_edit.max_length = 40
+	_name_edit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_name_edit.text = Settings.player_name
+	nrow.add_child(_name_edit)
+	_g_m = GameTheme.button("Herr", func(): _set_gender("m"), "FlatButton")
+	_g_f = GameTheme.button("Frau", func(): _set_gender("f"), "FlatButton")
+	for b in [_g_m, _g_f]:
+		b.toggle_mode = true
+		nrow.add_child(b)
+	_set_gender(Settings.player_gender)
 	_play = GameTheme.primary("Spielen", func(): confirmed.emit(_chosen))
 	_play.add_theme_font_size_override("font_size", 18)
 	col.add_child(_play)
 	_card.hide()
+
+
+func _set_gender(g: String) -> void:
+	_gender = g
+	_g_m.set_pressed_no_signal(g == "m")
+	_g_f.set_pressed_no_signal(g == "f")
+
+
+## Name und Anrede für Nachrichten und Amtsbezeichnung
+func player_name() -> String:
+	return _name_edit.text.strip_edges()
+
+
+func player_gender() -> String:
+	return _gender
 
 
 func choose(country_id: String) -> void:

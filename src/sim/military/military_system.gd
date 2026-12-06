@@ -345,6 +345,9 @@ func capitulate(state: GameState, loser: String, winner: String) -> void:
 
 
 func end_wars_between(state: GameState, a: String, b: String) -> void:
+	if state.at_war(a, b):
+		News.peace(state, state.country(a), state.country(b).name)
+		News.peace(state, state.country(b), state.country(a).name)
 	var keep := []
 	for w in state.wars:
 		var ab: bool = (a in w["attackers"] and b in w["defenders"]) or (b in w["attackers"] and a in w["defenders"])
@@ -382,6 +385,8 @@ func declare_war(state: GameState, attacker: String, defender: String) -> void:
 	a.military["rally"] = -8.0       # Angriffskriege sind in Demokratien unbeliebt
 	d.military["rally"] = 6.0        # Verteidiger rücken zusammen
 	state.add_event(attacker, "%s erklärt %s den Krieg." % [a.name, d.name], 2)
+	News.war(state, a, d.name, true)
+	News.war(state, d, a.name, false)
 	if not state.is_player(attacker):
 		state.add_event(defender, "%s erklärt %s den Krieg!" % [a.name, d.name], 2)
 

@@ -7,6 +7,7 @@ var _dialog: SaveLoadDialog
 var _was_paused := true
 var _auto: CheckBox
 var _pause_box: CheckBox
+var _news_box: CheckBox
 
 
 func _init() -> void:
@@ -44,6 +45,11 @@ func _init() -> void:
 	pause.button_pressed = true
 	pause.toggled.connect(func(on): Settings.pause_on_warnings = on; Settings.save())
 	col.add_child(pause)
+	_news_box = CheckBox.new()
+	_news_box.text = "Nachrichten im Fernsehen"
+	_news_box.tooltip_text = "Bei wichtigen Ereignissen meldet sich die Nachrichtensprecherin."
+	_news_box.toggled.connect(func(on): Settings.news_enabled = on; Settings.save())
+	col.add_child(_news_box)
 	var mrow := HBoxContainer.new()
 	mrow.add_theme_constant_override("separation", 8)
 	col.add_child(mrow)
@@ -99,6 +105,7 @@ func open() -> void:
 	Game.set_paused(true)
 	_auto.set_pressed_no_signal(Settings.autosave_enabled)
 	_pause_box.set_pressed_no_signal(Settings.pause_on_warnings)
+	_news_box.set_pressed_no_signal(Settings.news_enabled)
 	_box.show()
 	_dialog.hide()
 	show()

@@ -302,3 +302,12 @@ höhere Zinsen und eine Schuldenquote von über 180 % nach drei Jahren. Einkomme
 | Wohnungen senken Mieten, Infrastruktur und Forschung heben die Produktivität (über drei Jahre), Fabriken und Häfen stärken Branchen, Kliniken und Schulen wirken auf Themen und Gruppen | fertig |
 | Fenster „Bauen“ (F8): Lage, Baustellen mit Fortschritt, Katalog nach Bereichen mit Kosten, Bauzeit und Wirkung für das eigene Land | fertig |
 | KI-Länder bauen noch nicht selbst | offen |
+
+## Fernsehnachrichten (Wunsch vom 6.12.2026)
+
+| Bereich | Stand |
+| --- | --- |
+| Name und Anrede bei der Landauswahl; Amtsbezeichnung je Land (Bundeskanzler/in, Premierminister/in …) | fertig |
+| `News` (src/sim/news.gd): Meldungen bei Amtsantritt (Koalition, Erwartungen, Ausgangslage), Beschluss oder Scheitern von Vorlagen (mit Verbänden), direkten Steuer- und Sozialänderungen, Wahl, Krieg und Frieden, Ramschstatus, Staatspleite, Eröffnung großer Bauprojekte | fertig |
+| Nicht zu häufig: wichtige Meldungen immer, kleinere frühestens 45 Tage nach der letzten Sendung, höchstens 3 in der Warteschlange | fertig |
+| `NewsDialog`: TV-Fenster mit gezeichneter Sprecherin (`NewsStudio`, nur Formen), Bauchbinde, Laufband mit Kennzahlen, Text läuft mit, Spiel pausiert; Weiter, Alle schließen, Nachrichten ausschalten (auch im Spielmenü) | fertig |

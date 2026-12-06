@@ -183,6 +183,8 @@ func monthly(state: GameState, c: CountryState, cut_amount: float) -> void:
 		var down := _rank(new_rating) > _rank(old_rating)
 		state.add_event(c.id, "Ratingagenturen stufen %s auf %s %s." % [c.name, new_rating, "herab" if down else "herauf"],
 			2 if down and not investment_grade(c) else (1 if down else 0))
+		if down and not investment_grade(c):
+			News.finance(state, c, "Ramschstatus für %s" % c.name, "Schwarzer Tag an den Finanzmärkten: Die Ratingagenturen stufen %s auf %s herab. Damit gelten die Staatsanleihen als Ramsch. Der Staat muss deutlich höhere Zinsen zahlen, die Opposition fordert ein Sparprogramm." % [c.name, new_rating])
 
 
 func _default(state: GameState, c: CountryState) -> void:
@@ -196,6 +198,7 @@ func _default(state: GameState, c: CountryState) -> void:
 	c.confidence = maxf(0.5, c.confidence - 0.25)
 	c.investment_share *= 0.8
 	state.add_event(c.id, "STAATSPLEITE: %s kann seine Schulden nicht mehr bedienen. Die Hälfte der Staatsschulden wird gestrichen, Banken und Sparer verlieren Geld. Für zwei Jahre leiht niemand dem Staat Geld." % c.name, 3)
+	News.finance(state, c, "Staatspleite in %s" % c.name, "Eilmeldung: %s ist zahlungsunfähig. Die Hälfte der Staatsschulden wird gestrichen, Banken und Sparer verlieren Geld. Vor den Banken bilden sich lange Schlangen. Für zwei Jahre wird niemand dem Staat Geld leihen." % c.name)
 
 
 func _event(state: GameState, c: CountryState, text: String, level: int) -> void:

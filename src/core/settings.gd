@@ -10,6 +10,11 @@ var music_volume: float = 0.6
 var music_muted: bool = false
 ## Empfindlichkeit beim Scrollen (Mausrad, Trackpad) für Karte und Listen. 1 = Godot-Standard.
 var scroll_sensitivity: float = 0.5
+## Fernsehnachrichten bei wichtigen Ereignissen
+var news_enabled: bool = true
+## zuletzt eingegebener Name und Anrede (Vorschlag für das nächste Spiel)
+var player_name: String = ""
+var player_gender: String = "m"
 
 
 func _ready() -> void:
@@ -21,6 +26,9 @@ func _ready() -> void:
 		music_volume = cfg.get_value("audio", "music_volume", music_volume)
 		music_muted = cfg.get_value("audio", "music_muted", music_muted)
 		scroll_sensitivity = cfg.get_value("input", "scroll_sensitivity", scroll_sensitivity)
+		news_enabled = cfg.get_value("game", "news", news_enabled)
+		player_name = cfg.get_value("player", "name", player_name)
+		player_gender = cfg.get_value("player", "gender", player_gender)
 
 
 func save() -> void:
@@ -31,6 +39,9 @@ func save() -> void:
 	cfg.set_value("audio", "music_volume", music_volume)
 	cfg.set_value("audio", "music_muted", music_muted)
 	cfg.set_value("input", "scroll_sensitivity", scroll_sensitivity)
+	cfg.set_value("game", "news", news_enabled)
+	cfg.set_value("player", "name", player_name)
+	cfg.set_value("player", "gender", player_gender)
 	cfg.save(PATH)
 
 

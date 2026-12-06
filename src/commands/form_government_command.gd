@@ -41,6 +41,8 @@ func execute(state: GameState, defs: Definitions) -> void:
 	p["mood"] = Coalition.start_mood(c, ranked)
 	p["exit_months"] = {}
 	state.add_event(country_id, "Neue Regierung: %s. %s." % [PoliticsSystem.coalition_text(c), Coalition.profile_text(Coalition.profile(c))], 1)
+	News.government_formed(state, c, not bool(c.flags.get("formed_once", false)))
+	c.flags["formed_once"] = true
 
 
 func describe(_defs: Definitions) -> String:

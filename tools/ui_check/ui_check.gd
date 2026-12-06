@@ -34,6 +34,7 @@ func _run() -> void:
 	add_child(game)
 	await _shot("02_landauswahl")
 	game.country_select.choose("DEU")
+	game.country_select._name_edit.text = "Alex Neumann"
 	await _shot("03_land_gewaehlt")
 	game._on_country_confirmed("DEU")
 	var cdlg: CoalitionDialog = game.coalition_dialog
@@ -47,7 +48,15 @@ func _run() -> void:
 	await _shot("03b_regierungsbildung")
 	game.coalition_dialog._confirm()
 	game.coalition_dialog.hide()
+	for i in 3:
+		await get_tree().process_frame
+	await get_tree().create_timer(4.0).timeout
+	await _shot("03c_nachrichten_amtsantritt")
+	game.news_dialog._text.visible_characters = -1
+	game.news_dialog._finish()
+	Game.state.news.clear()
 	Game.sim.advance_days(400)
+	Game.state.news.clear()
 	EventBus.month_processed.emit(Game.state.date)
 	game.gov_dialog.hide()   # die Bundestagswahl 2025 hat die Regierung gewechselt
 	game.coalition_dialog.hide()
