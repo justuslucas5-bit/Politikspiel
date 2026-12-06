@@ -1,6 +1,6 @@
 # Entwicklungsstand
 
-Stand: 6. Dezember 2026 · aktuelle Phase: **Spezifikation Schritt 2 fertig (Haushalt); als Nächstes Schritt 3 (Maßnahmen mit Vorschau)**
+Stand: 6. Dezember 2026 · aktuelle Phase: **Spezifikation Schritt 3 fertig (Vorschau auf Maßnahmen); als Nächstes Schritt 4 (Parteien, Regierung, Minister)**
 
 ## Meilenstein 1 – „Die Welt läuft“
 
@@ -203,3 +203,13 @@ höhere Zinsen und eine Schuldenquote von über 180 % nach drei Jahren. Einkomme
 | Haushaltsfenster mit Reitern Überblick, Ausgaben, Steuern; Steuern aus dem Wirtschaftsfenster dorthin verschoben | fertig |
 | Vermögen- und Erbschaftsteuer sind keine Gesetze mehr, sondern echte Steuern | fertig |
 | Tests: Starteinnahmen, Vermögensteuer, Grundfreibetrag, Grundsteuer und Mieten, Refinanzierung, Pflege und Verkehr (53 Tests) | fertig |
+
+## Spezifikation – Schritt 3: Maßnahmen mit Vorschau
+
+| Bereich | Stand |
+| --- | --- |
+| PolicyPreview: rechnet fünf Jahre zweimal (mit und ohne Maßnahme) auf einer Kopie des Spielstands, in einem eigenen Thread | fertig |
+| Wirkung nach 6 Monaten, 2 und 5 Jahren auf BIP, Arbeitslosigkeit, Inflation, Investitionen, Defizit, Schulden, Einkommen arm/reich, Zustimmung | fertig |
+| Unsicherheit (±) wächst mit dem Horizont und hängt von der Art der Maßnahme ab (Verhaltensreaktionen unsicherer als Ausgaben) | fertig |
+| Knopf „Folgen abschätzen“ bei Steuern, Haushalt, Sozialgesetzen und Gesetzen | fertig |
+| Tests: Vorschau stimmt mit dem tatsächlichen Verlauf überein, verändert den Spielstand nicht (55 Tests) | fertig |

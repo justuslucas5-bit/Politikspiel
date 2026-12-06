@@ -27,6 +27,7 @@ var _tab := "overview"
 var _tab_buttons := {}
 var _pages := {}
 var _taxes: TaxEditor
+var _forecast: PreviewBox
 
 
 func _init() -> void:
@@ -125,6 +126,8 @@ func _init() -> void:
 	_preview = GameTheme.label("", 13, GameTheme.MUTED)
 	_preview.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	content.add_child(_preview)
+	_forecast = PreviewBox.new(_planned, "budget")
+	content.add_child(_forecast)
 	var btns := HBoxContainer.new()
 	content.add_child(btns)
 	_apply_btn = GameTheme.primary("Haushalt beschließen", _apply)
@@ -224,6 +227,7 @@ func _update_preview() -> void:
 		l.add_theme_color_override("font_color", GameTheme.ACCENT if absf(v - old) > 0.001 else GameTheme.TEXT)
 	var changed := _changed()
 	_apply_btn.disabled = changed.is_empty()
+	_forecast.invalidate(not changed.is_empty())
 	if changed.is_empty():
 		_preview.text = ""
 	else:
@@ -242,6 +246,15 @@ func _update_preview() -> void:
 			_preview.text += "\n" + "\n".join(blocks)
 		_preview.add_theme_color_override("font_color", GameTheme.BAD if not blocks.is_empty() or cost > cap else GameTheme.MUTED)
 		_apply_btn.disabled = not blocks.is_empty() or cost > cap
+
+
+func _planned() -> Array:
+	var c := player()
+	var out := []
+	var ch := _changed()
+	for id in ch:
+		out.append(SetBudgetCommand.new(c.id, id, ch[id]))
+	return out
 
 
 func _apply() -> void:

@@ -83,7 +83,9 @@ func _build_lever(lv: Dictionary) -> void:
 	var b := GameTheme.button("Beschließen", _apply.bind(id))
 	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	foot.add_child(b)
-	_rows[id] = {"slider": s, "value": v, "preview": prev, "button": b, "current": cur}
+	var fc := PreviewBox.new(func() -> Array: return [SetSocialCommand.new(player().id, id, s.value)], "social")
+	col.add_child(fc)
+	_rows[id] = {"slider": s, "value": v, "preview": prev, "button": b, "current": cur, "forecast": fc}
 
 
 func refresh() -> void:
@@ -143,6 +145,7 @@ func _update_lever(id: String) -> void:
 	var lbl: Label = r["value"]
 	lbl.text = _social.format_value(id, v)
 	var changed := absf(v - old) > 0.0001
+	(r["forecast"] as PreviewBox).invalidate(changed and FiscalRules.cooldown_left(Game.state, c, "social_" + id) == 0)
 	lbl.add_theme_color_override("font_color", GameTheme.ACCENT if changed else GameTheme.TEXT)
 	var prev: Label = r["preview"]
 	var btn: Button = r["button"]

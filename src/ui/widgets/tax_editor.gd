@@ -8,6 +8,7 @@ var _values := {}
 var _effect: Label
 var _apply_btn: Button
 var _grid: GridContainer
+var _preview: PreviewBox
 
 
 func _init() -> void:
@@ -41,6 +42,8 @@ func _init() -> void:
 	_effect = GameTheme.label("", 13, GameTheme.MUTED)
 	_effect.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	add_child(_effect)
+	_preview = PreviewBox.new(_planned, "tax")
+	add_child(_preview)
 	var btns := HBoxContainer.new()
 	add_child(btns)
 	_apply_btn = GameTheme.primary("Steuern beschließen", _apply)
@@ -186,6 +189,7 @@ func _update() -> void:
 			rl.text = ""
 	var changed := _changed()
 	_apply_btn.disabled = changed.is_empty()
+	_preview.invalidate(not changed.is_empty())
 	if changed.is_empty():
 		_effect.text = "Steuereinnahmen gesamt: %s pro Jahr (%s des BIP)." % [Fmt.bn(c.total_revenue), Fmt.pct(c.total_revenue / c.gdp * 100.0)]
 		_effect.add_theme_color_override("font_color", GameTheme.MUTED)
@@ -226,6 +230,17 @@ func _update() -> void:
 		_effect.text += "\n" + "\n".join(blocks)
 	_effect.add_theme_color_override("font_color", GameTheme.BAD if not blocks.is_empty() or cost > cap else GameTheme.MUTED)
 	_apply_btn.disabled = not blocks.is_empty() or cost > cap
+
+
+## Geplante Änderungen als Befehle (für die Vorschau)
+func _planned() -> Array:
+	var c := _player()
+	var out := []
+	for key in _changed():
+		var id: String = key.substr(2)
+		var v := _slider_value(key)
+		out.append(SetTaxCommand.new(c.id, id, v) if key.begins_with("t:") else SetAllowanceCommand.new(c.id, id, v))
+	return out
 
 
 func _apply() -> void:

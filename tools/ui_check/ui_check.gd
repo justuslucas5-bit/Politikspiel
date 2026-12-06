@@ -58,6 +58,17 @@ func _run() -> void:
 	var bp: BudgetPanel = game.panels["budget"]
 	bp._set_tab("taxes")
 	await _shot("06c_haushalt_steuern")
+	var te: TaxEditor = bp._taxes
+	te._sliders["t:vat"].value = te._sliders["t:vat"].max_value
+	te._preview._start()
+	while te._preview._thread != null:
+		await get_tree().process_frame
+	await get_tree().process_frame
+	var tsc := bp.find_children("*", "ScrollContainer", true, false)
+	if not tsc.is_empty():
+		(tsc[0] as ScrollContainer).scroll_vertical = 10000
+	await _shot("06d_steuern_vorschau")
+	te.reset()
 	bp._set_tab("spending")
 	bp._toggle_ministry("defense")
 	bp._toggle_ministry("education")

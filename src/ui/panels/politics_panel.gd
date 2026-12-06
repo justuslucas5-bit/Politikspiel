@@ -337,6 +337,10 @@ func _law_detail(c: CountryState, law: Dictionary) -> Control:
 		n.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		eg.add_child(n)
 		eg.add_child(GameTheme.label(e[1], 13, e[2], "Medium"))
+	var lvl_sel := _sel_level
+	var fc := PreviewBox.new(func() -> Array: return [{"law": id, "level": lvl_sel}], "law")
+	col.add_child(fc)
+	fc.invalidate(true)
 	# Abstimmung
 	var t: Dictionary = Game.sim.politics.tally(c, id, _sel_level)
 	col.add_child(GameTheme.heading("Erwartete Abstimmung"))
