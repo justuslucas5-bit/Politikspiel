@@ -36,6 +36,8 @@ static func leader(state: GameState, country_id: String) -> String:
 	return title(state, country_id) + ("" if n == "" else " " + n)
 
 
+const ARCHIVE_SIZE := 5
+
 static func add(state: GameState, country_id: String, headline: String, text: String, prio: int = 1) -> void:
 	if country_id != state.player_country or country_id == "":
 		return
@@ -48,7 +50,13 @@ static func add(state: GameState, country_id: String, headline: String, text: St
 			return
 		state.news.pop_front()
 	state.world["news_last_day"] = day
-	state.news.append({"headline": headline, "text": text, "date": state.date.format_long(), "prio": prio})
+	var item := {"headline": headline, "text": text, "date": state.date.format_long(), "prio": prio}
+	state.news.append(item)
+	# Archiv der letzten Sendungen (zum erneuten Ansehen im Spielmenü)
+	var arch: Array = state.world.get_or_add("news_archive", [])
+	arch.append(item.duplicate())
+	while arch.size() > ARCHIVE_SIZE:
+		arch.pop_front()
 
 
 # ---------------------------------------------------------------------------

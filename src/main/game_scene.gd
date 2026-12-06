@@ -129,6 +129,7 @@ func _ready() -> void:
 	# Fernsehnachrichten: nach jedem Tag und jedem Befehl prüfen, ob eine Meldung ansteht
 	news_dialog = NewsDialog.new()
 	ui.add_child(news_dialog)
+	pause_menu.news_replay.connect(func(): news_dialog.replay())
 	EventBus.day_passed.connect(func(_d): _poll_news.call_deferred())
 	EventBus.state_changed.connect(func(): _poll_news.call_deferred())
 	coalition_dialog.visibility_changed.connect(func(): _poll_news.call_deferred())

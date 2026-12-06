@@ -11,6 +11,7 @@ var _close: Button
 var _was_paused := true
 var _reveal := 0.0
 var _current: Dictionary = {}
+var _shown_at := 0
 
 const CHARS_PER_SEC := 55.0
 
@@ -80,8 +81,23 @@ func poll() -> void:
 		return
 	_was_paused = Game.paused
 	Game.set_paused(true)
+	_shown_at = Time.get_ticks_msec()
+	print("[Nachrichten] Sendung startet: %d Meldung(en)" % Game.state.news.size())
 	show()
 	_show_next()
+
+
+## Letzte Sendungen noch einmal zeigen (Knopf im Spielmenü)
+func replay() -> void:
+	var arch: Array = Game.state.world.get("news_archive", []) if Game.state else []
+	if arch.is_empty() or visible:
+		return
+	for item in arch:
+		Game.state.news.append((item as Dictionary).duplicate())
+	var was := Settings.news_enabled
+	Settings.news_enabled = true
+	poll()
+	Settings.news_enabled = was
 
 
 func _show_next() -> void:
@@ -109,7 +125,6 @@ func _update_buttons() -> void:
 	_close.text = "Weiter" if more == 0 else "Alle schließen"
 	if more == 0:
 		_close.theme_type_variation = ""
-		_close.grab_focus()
 
 
 func _process(delta: float) -> void:
@@ -133,6 +148,10 @@ func _finish() -> void:
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
+	# In der ersten Sekunde keine Tasten: sonst schließt die Leertaste (Zeit starten) die Sendung sofort
+	if visible and Time.get_ticks_msec() - _shown_at < 1500:
+		get_viewport().set_input_as_handled()
+		return
 	if visible and event.is_pressed() and (event as InputEventKey).keycode in [KEY_ESCAPE, KEY_ENTER, KEY_KP_ENTER, KEY_SPACE]:
 		if (event as InputEventKey).keycode != KEY_ESCAPE and not Game.state.news.is_empty():
 			_show_next()

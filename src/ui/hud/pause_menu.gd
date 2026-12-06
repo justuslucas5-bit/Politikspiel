@@ -7,6 +7,7 @@ var _dialog: SaveLoadDialog
 var _was_paused := true
 var _auto: CheckBox
 var _pause_box: CheckBox
+signal news_replay
 var _news_box: CheckBox
 var _voice_box: CheckBox
 
@@ -60,6 +61,9 @@ func _init() -> void:
 		if not on:
 			NewsVoice.stop())
 	col.add_child(_voice_box)
+	col.add_child(GameTheme.button("Letzte Nachrichten ansehen", func():
+		close()
+		news_replay.emit(), "FlatButton"))
 	var mrow := HBoxContainer.new()
 	mrow.add_theme_constant_override("separation", 8)
 	col.add_child(mrow)
