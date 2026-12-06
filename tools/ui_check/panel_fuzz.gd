@@ -1,0 +1,75 @@
+extends Node
+## Robustheitstest der Oberfläche: klickt sich durch alle Reiter und Gesetze, über Jahre hinweg.
+## Aufruf: godot --headless res://tools/ui_check/panel_fuzz.tscn
+
+func _ready() -> void:
+	await _run()
+	print("FUZZ FERTIG")
+	get_tree().quit()
+
+
+func _frames(n: int = 2) -> void:
+	for i in n:
+		await get_tree().process_frame
+
+
+func _run() -> void:
+	Game.new_game()
+	var game: Node = load("res://src/main/game.tscn").instantiate()
+	add_child(game)
+	game.country_select.choose("DEU")
+	game._on_country_confirmed("DEU")
+	var cdlg: CoalitionDialog = game.coalition_dialog
+	await _frames()
+	cdlg._vote_sliders["CD"].value = 36.0
+	cdlg._vote_sliders["LIB"].value = 12.0
+	cdlg._apply_start()
+	cdlg._selected = ["CD", "LIB"]
+	cdlg._rebuild()
+	cdlg._confirm()
+	cdlg.hide()
+	game._toggle_panel("politics")
+	var pp: PoliticsPanel = game.panels["politics"]
+	for month in 60:
+		for tab in ["gov", "parl", "laws", "vote"]:
+			pp._set_tab(tab)
+			await _frames(1)
+		pp._set_tab("laws")
+		var law: Dictionary = Game.defs.laws[month % Game.defs.laws.size()]
+		for lvl in law["levels"].size():
+			pp._sel_law = law["id"]
+			pp._sel_level = lvl
+			pp.refresh()
+			await _frames(1)
+		# Vorschau starten und sofort den Reiter wechseln
+		var boxes := pp.find_children("*", "PreviewBox", true, false)
+		if not boxes.is_empty() and month % 7 == 0:
+			(boxes[0] as PreviewBox)._start()
+			await _frames(1)
+		var nl: int = (int(Game.state.player().politics["laws"][law["id"]]) + 1) % law["levels"].size()
+		pp._submit(Game.state.player(), law["id"], nl, month % 2 == 0)
+		pp._set_tab("vote")
+		await _frames(1)
+		for cat in ["Alle", "Arbeit", "Gesellschaft", "Wirtschaft"]:
+			pp._set_tab("laws")
+			pp._law_cat = cat
+			pp.refresh()
+			await _frames(1)
+		if month % 6 == 0:
+			for key in ["economy", "budget", "population", "military", "social", "diplomacy", "politics"]:
+				game._toggle_panel(key)
+				var panel: Node = game.panels[key]
+				if "TABS" in panel:
+					for t in panel.TABS:
+						panel._set_tab(t[0])
+						await _frames(1)
+				await _frames(1)
+		Parliament.vote(Game.state, Game.state.player(), "Nachtragshaushalt Test", "econ", 0.0, 0.3)
+		Game.sim.advance_days(30)
+		EventBus.month_processed.emit(Game.state.date)
+		if game.gov_dialog.visible:
+			game.gov_dialog.hide()
+		if cdlg.visible:
+			cdlg._selected = cdlg._selected if not cdlg._selected.is_empty() else []
+			cdlg.hide()
+		await _frames(1)

@@ -514,9 +514,14 @@ func _build_vote(c: CountryState) -> void:
 		_body.add_child(GameTheme.heading("Letzte Abstimmungen"))
 		for i in range(votes.size() - 1, maxi(-1, votes.size() - 7), -1):
 			var v: Dictionary = votes[i]
-			var law: Dictionary = Game.defs.law_index[v["law"]]
 			var how := "per Dekret" if v["how"] == "decree" else ("angenommen %d:%d" % [v["yes"], v["no"]] if v["passed"] else "abgelehnt %d:%d" % [v["yes"], v["no"]])
-			_body.add_child(GameTheme.label("%s  %s → %s  (%s)" % [v["date"], law["name"], law["levels"][v["to"]]["name"], how], 12,
+			# Gesetze haben Stufen; Haushalts- und Sozialreformen stehen nur als Text im Protokoll
+			var what := String(v["law"])
+			var law: Dictionary = Game.defs.law_index.get(v["law"], {})
+			if not law.is_empty():
+				var levels: Array = law["levels"]
+				what = "%s → %s" % [law["name"], levels[clampi(int(v["to"]), 0, levels.size() - 1)]["name"]]
+			_body.add_child(GameTheme.label("%s  %s  (%s)" % [v["date"], what, how], 12,
 				GameTheme.TEXT if v["passed"] else GameTheme.BAD))
 
 
