@@ -53,6 +53,8 @@ var disposable_income: float = 0.0
 # --- Staatshaushalt ---
 var taxes: Dictionary = {}         ## Steuer-ID -> Satz
 var budget: Dictionary = {}        ## Haushaltsposten-ID -> % des Potenzial-BIP (beschlossen)
+var programs: Dictionary = {}      ## Ressort -> {Programm -> Anteil am Ressort}
+var prog_mods: Dictionary = {}     ## Wirkungen der Programme (siehe ProgramSystem)
 var budget_eff: Dictionary = {}    ## tatsächlich ausgegeben: folgt dem Beschluss über mehrere Monate
 var revenue: Dictionary = {}       ## Einnahmequelle -> Mrd. €
 var spending: Dictionary = {}      ## Ausgabeposten -> Mrd. €
@@ -92,7 +94,7 @@ const SAVE_FIELDS: PackedStringArray = [
 	"policy_rate", "bond_yield", "avg_debt_rate", "debt",
 	"consumption", "investment", "government", "transfers", "exports", "imports", "wages",
 	"profits", "disposable_income",
-	"taxes", "budget", "budget_eff", "revenue", "spending", "total_revenue", "total_spending", "deficit", "stocks",
+	"taxes", "budget", "budget_eff", "programs", "prog_mods", "revenue", "spending", "total_revenue", "total_spending", "deficit", "stocks",
 	"sectors", "groups", "approval", "gini", "calib", "history", "recent_real_gdp", "recent_prices",
 	"flags", "politics", "mods", "military",
 ]
@@ -117,7 +119,7 @@ func output_gap() -> float:
 
 ## Wirkung aus Politik und Militär (0, wenn nicht gesetzt)
 func mod(key: String) -> float:
-	return float(mods.get(key, 0.0)) + float(military.get("mods", {}).get(key, 0.0))
+	return float(mods.get(key, 0.0)) + float(military.get("mods", {}).get(key, 0.0)) + float(prog_mods.get(key, 0.0))
 
 
 func push_history(key: String, value: float, max_len: int = 1200) -> void:

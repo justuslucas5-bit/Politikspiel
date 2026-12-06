@@ -50,6 +50,14 @@ func _run() -> void:
 	await _shot("05_wirtschaft")
 	game._toggle_panel("budget")
 	await _shot("06_haushalt")
+	var bp: BudgetPanel = game.panels["budget"]
+	bp._toggle_ministry("defense")
+	bp._toggle_ministry("education")
+	await get_tree().process_frame
+	var sc := bp.find_children("*", "ScrollContainer", true, false)
+	if not sc.is_empty():
+		(sc[0] as ScrollContainer).scroll_vertical = 520
+	await _shot("06b_haushalt_unterposten")
 	game._toggle_panel("population")
 	await _shot("07_bevoelkerung")
 	game._toggle_panel("politics")

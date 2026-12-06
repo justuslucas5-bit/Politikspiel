@@ -14,6 +14,7 @@ Wahlen, Gesetze) und Militär (Divisionen, Produktion, Fronten, Krieg und Friede
 ![Militär: Front, Truppen und Angriffe](docs/bilder/militaer_karte.png)
 ![Militär: Divisionen und Vorlagen-Editor](docs/bilder/militaer_divisionen.png)
 ![Regierungsbildung mit Koalitionsregeln](docs/bilder/regierungsbildung.png)
+![Haushalt mit Unterposten](docs/bilder/haushalt_unterposten.png)
 
 ## Spiel starten
 

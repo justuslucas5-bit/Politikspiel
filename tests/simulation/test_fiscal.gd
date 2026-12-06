@@ -118,3 +118,44 @@ func test_coalition_blocks_against_profile() -> String:
 	if Coalition.check_tax(c, "corporate", float(c.taxes["corporate"]) + 0.05) == "":
 		return "Liberale lassen höhere Unternehmenssteuern zu"
 	return ""
+
+
+func test_programs_have_own_effects() -> String:
+	var defs := Definitions.load_all()
+	var a := Simulation.new_game(defs, "DEU")
+	var b := Simulation.new_game(defs, "DEU")
+	var cb := b.state.country("DEU")
+	# Bildung: mehr Kitas statt Hochschulen -> mehr Arbeitskräfte, Studenten unzufriedener
+	var shares := SetProgramsCommand.rebalanced(cb.programs["education"], "childcare", 0.30)
+	if not b.issue(SetProgramsCommand.new("DEU", "education", shares)):
+		return "Umverteilung im Bildungsressort abgelehnt"
+	if b.issue(SetProgramsCommand.new("DEU", "education", SetProgramsCommand.rebalanced(cb.programs["education"], "childcare", 0.6))):
+		return "Zu große oder zu häufige Umverteilung erlaubt"
+	a.advance_days(365 * 3)
+	b.advance_days(365 * 3)
+	var ca := a.state.country("DEU")
+	print("    Kitas 15 -> 30 %% der Bildung: Arbeitskräfte %+.2f %%, Studenten %+.1f Punkte" % [
+		cb.mod("labor") - ca.mod("labor"), float(cb.groups["students"]["satisfaction"]) - float(ca.groups["students"]["satisfaction"])])
+	if cb.mod("labor") <= ca.mod("labor"):
+		return "Mehr Kitas bringen keine zusätzlichen Arbeitskräfte"
+	if cb.mod("tfp") >= ca.mod("tfp"):
+		return "Weniger Hochschulgeld kostet keine Produktivität"
+	return ""
+
+
+func test_defense_programs_reach_military() -> String:
+	var defs := Definitions.load_all()
+	var sim := Simulation.new_game(defs, "POL")
+	var c := sim.state.country("POL")
+	var pool0 := sim.military.manpower_pool(sim.state, c)
+	var budget0 := sim.military.procurement_budget(c)
+	# Doppeltes Geld für Logistik und Personal (Modelltest ohne Regeln)
+	c.programs["defense"] = SetProgramsCommand.rebalanced(c.programs["defense"], "personnel", 0.55)
+	sim.advance_days(365)
+	if sim.military.manpower_pool(sim.state, c) <= pool0:
+		return "Mehr Geld für Personal vergrößert das Personal nicht"
+	if sim.military.procurement_budget(c) >= budget0:
+		return "Weniger Anteil für Beschaffung verringert das Beschaffungsbudget nicht"
+	if c.mod("mil_manpower") <= 0.0:
+		return "Wirkung mil_manpower fehlt"
+	return ""

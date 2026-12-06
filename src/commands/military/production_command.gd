@@ -31,7 +31,10 @@ func execute(state: GameState, _defs: Definitions) -> void:
 	var c := state.country(country_id)
 	for e in lines:
 		c.military["lines"][e] = float(lines[e])
-	c.military["procurement_share"] = share
+	if absf(share - float(c.military["procurement_share"])) > 0.001:
+		c.military["procurement_share"] = share
+		if c.programs.has("defense"):
+			c.programs["defense"] = SetProgramsCommand.rebalanced(c.programs["defense"], "procurement", share)
 
 
 func describe(_defs: Definitions) -> String:

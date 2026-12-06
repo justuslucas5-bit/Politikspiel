@@ -214,7 +214,8 @@ func men_in_service(state: GameState, cid: String) -> int:
 func manpower_pool(state: GameState, c: CountryState) -> int:
 	var law := int(c.politics.get("laws", {}).get("conscription", 1)) if not c.politics.is_empty() else 1
 	var mob: Dictionary = MOBILIZATION[int(c.military["mobilization"])]
-	return int(c.population * 1e6 * MANPOWER_SHARE[clampi(law, 0, 2)] * float(mob["manpower"]))
+	# Mehr Geld für Personal und Sold (Unterposten der Verteidigung) vergrößert das Personal
+	return int(c.population * 1e6 * MANPOWER_SHARE[clampi(law, 0, 2)] * float(mob["manpower"]) * maxf(0.3, 1.0 + c.mod("mil_manpower") / 100.0))
 
 
 func manpower_free(state: GameState, c: CountryState) -> int:
@@ -223,7 +224,8 @@ func manpower_free(state: GameState, c: CountryState) -> int:
 
 ## Monatliches Beschaffungsbudget in Millionen Euro.
 func procurement_budget(c: CountryState) -> float:
-	return float(c.spending.get("defense", 0.0)) * 1000.0 / 12.0 * float(c.military.get("procurement_share", PROCUREMENT_SHARE))
+	var share := float(c.programs.get("defense", {}).get("procurement", c.military.get("procurement_share", PROCUREMENT_SHARE)))
+	return float(c.spending.get("defense", 0.0)) * 1000.0 / 12.0 * share
 
 
 ## Fehlende Ausrüstung, um eine neue Division einer Vorlage aufzustellen ("" = alles da).

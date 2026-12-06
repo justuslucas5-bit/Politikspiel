@@ -31,17 +31,20 @@ const BUDGET_EXECUTION := 0.18  ## Anteil pro Monat, mit dem Ministerien neue Ha
 const INFLATION_TARGET := 2.0
 const STOCK_ITEMS: PackedStringArray = [
 	"education", "health", "social", "pensions", "defense", "police", "infrastructure",
-	"research", "administration", "development_aid",
+	"research", "administration", "development_aid", "environment", "economy_support",
 ]
 const PURCHASE_ITEMS: PackedStringArray = [
 	"education", "health", "defense", "police", "infrastructure", "research", "administration",
+	"environment", "economy_support",
 ]
 
 var defs: Definitions
+var programs: ProgramSystem
 
 
 func _init(p_defs: Definitions) -> void:
 	defs = p_defs
+	programs = ProgramSystem.new(defs)
 
 
 # ---------------------------------------------------------------------------
@@ -73,6 +76,7 @@ func _init_country(c: CountryState) -> void:
 	c.taxes = (src["taxes"] as Dictionary).duplicate()
 	_add_missing_taxes(c)
 	c.budget = (src["budget_pct_gdp"] as Dictionary).duplicate()
+	_add_missing_budget(c)
 	c.budget_eff = c.budget.duplicate()
 	c.sectors = (src["sectors_pct_gdp"] as Dictionary).duplicate()
 	c.investment_share = INVESTMENT_SHARE
@@ -115,6 +119,7 @@ func _init_country(c: CountryState) -> void:
 	k["auto_share"] = (y0 - (c0 + i0 + parts["purchases"] + x0 - m0)) / y0
 
 	# Einnahmen: ein Ausgleichsposten sorgt dafür, dass das echte Defizit herauskommt
+	programs.init_country(c)
 	var spend0: float = parts["purchases"] + parts["social"] + parts["pensions"] + parts["aid"] + interest
 	var deficit0 := float(src["deficit_pct_gdp"]) / 100.0 * y0
 	var vat0 := _vat_revenue(c, c0)
@@ -212,19 +217,18 @@ func _step_country(state: GameState, c: CountryState, partner_idx: float, p_worl
 		var lag := float(defs.budget_index[item]["lag_years"])
 		c.stocks[item] += (ratio - c.stocks[item]) * DT / lag
 
+	# Unterposten (Schulen, Krankenhäuser, Kitas ...) wirken mit eigener Verzögerung
+	programs.monthly(c, DT)
+
 	# 2) Angebot: Produktivität, Bevölkerung, Kapital
-	var edu := clampf(c.stocks["education"] - 1.0, -0.5, 1.0)
-	var res := clampf(c.stocks["research"] - 1.0, -0.5, 1.5)
-	var infra := clampf(c.stocks["infrastructure"] - 1.0, -0.5, 1.0)
-	var g_tfp: float = k["trend_tfp"] + 0.006 * edu + 0.008 * res + 0.004 * infra + c.mod("tfp") / 100.0
+	var g_tfp: float = k["trend_tfp"] + c.mod("tfp") / 100.0
 	c.tfp *= pow(1.0 + g_tfp, DT)
 	c.population *= pow(1.0 + (c.population_growth + c.mod("pop_growth")) / 100.0, DT)
 	# Gesetze verschieben die strukturelle Arbeitslosigkeit langsam
 	var u_nat_target := float(k.get("u0", c.natural_unemployment)) + c.mod("nat_unemp")
 	c.natural_unemployment += (u_nat_target - c.natural_unemployment) * 0.04
 	c.capital += (c.investment / c.price_level - DEPRECIATION * c.capital) * DT
-	var health_factor := 1.0 + 0.04 * clampf(c.stocks["health"] - 1.0, -0.5, 1.0)
-	c.potential_real = c.tfp * pow(c.capital, ALPHA) * pow(_labor(c), 1.0 - ALPHA) * health_factor \
+	c.potential_real = c.tfp * pow(c.capital, ALPHA) * pow(_labor(c), 1.0 - ALPHA) \
 		* (1.0 - c.mod("strike")) * (1.0 + c.mod("territory")) * (1.0 - 0.8 * c.mod("occupied"))
 
 	# 3) Zinsen
@@ -470,6 +474,12 @@ func _extra_taxes(c: CountryState, y: float, cons: float) -> Dictionary:
 	}
 
 
+func _add_missing_budget(c: CountryState) -> void:
+	for item in defs.budget_items:
+		if not c.budget.has(item["id"]):
+			c.budget[item["id"]] = float(item.get("default_pct", 0.0))
+
+
 func _add_missing_taxes(c: CountryState) -> void:
 	for t in defs.taxes:
 		if not c.taxes.has(t["id"]):
@@ -484,8 +494,16 @@ func _migrate(c: CountryState) -> void:
 	for t in c.taxes:
 		if not bt.has(t):
 			bt[t] = c.taxes[t]
-	if c.budget_eff.is_empty():
-		c.budget_eff = c.budget.duplicate()
+	if c.budget.size() < defs.budget_items.size():
+		_add_missing_budget(c)
+		for item in c.budget:
+			if not c.calib["base_budget"].has(item):
+				c.calib["base_budget"][item] = c.budget[item]
+				c.stocks[item] = 1.0
+	if c.budget_eff.is_empty() or c.budget_eff.size() < c.budget.size():
+		for item in c.budget:
+			if not c.budget_eff.has(item):
+				c.budget_eff[item] = c.budget[item]
 	# Arbeitsangebot reagiert langsam auf die Abgabenlast (Steuern und Sozialabgaben auf Arbeit)
 	var wedge: float = c.taxes["income"] + c.taxes["social"] - bt["income"] - bt["social"]
 	var target := clampf(1.0 - 0.2 * wedge, 0.92, 1.06)
@@ -500,10 +518,7 @@ func _bud(c: CountryState, item: String) -> float:
 func _potential_growth(c: CountryState) -> float:
 	var k := c.calib
 	var g_k := c.investment_share / (c.capital / c.gdp_real) - DEPRECIATION
-	var edu := clampf(c.stocks["education"] - 1.0, -0.5, 1.0)
-	var res := clampf(c.stocks["research"] - 1.0, -0.5, 1.5)
-	var infra := clampf(c.stocks["infrastructure"] - 1.0, -0.5, 1.0)
-	var g_tfp: float = k["trend_tfp"] + 0.006 * edu + 0.008 * res + 0.004 * infra
+	var g_tfp: float = k["trend_tfp"] + c.mod("tfp") / 100.0
 	return (g_tfp + ALPHA * g_k + (1.0 - ALPHA) * c.population_growth / 100.0) * 100.0
 
 

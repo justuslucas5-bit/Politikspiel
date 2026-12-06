@@ -10,6 +10,10 @@ var _interest: Label
 var _law_spend: Label
 var _preview: Label
 var _apply_btn: Button
+var _names := {}
+var _prog_boxes := {}
+var _prog_sliders := {}      ## Programm-ID -> HSlider (Anteil am Ressort, 0 bis 100)
+var _prog_values := {}
 
 
 func _init() -> void:
@@ -31,34 +35,45 @@ func _init() -> void:
 		_revenue[row[0]] = add_kpi(rgrid, row[1], "Anteil an den Einnahmen siehe Tooltip")
 
 	add_section("Ausgaben in % des BIP")
-	var hint := GameTheme.label("Ausgaben werden als Anteil an der Wirtschaftsleistung geplant. Viele wirken erst nach Jahren.", 13, GameTheme.MUTED)
+	var hint := GameTheme.label("Ausgaben werden als Anteil an der Wirtschaftsleistung geplant. Viele wirken erst nach Jahren. Klicke auf ein Ressort, um seine Unterposten zu sehen und das Geld darin umzuverteilen.", 13, GameTheme.MUTED)
 	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	content.add_child(hint)
-	var sgrid := GridContainer.new()
-	sgrid.columns = 3
-	sgrid.add_theme_constant_override("h_separation", 10)
-	content.add_child(sgrid)
+	var list := VBoxContainer.new()
+	list.add_theme_constant_override("separation", 2)
+	content.add_child(list)
 	for item in Game.defs.budget_items:
-		var n := GameTheme.label(item["name"], 14)
-		n.custom_minimum_size = Vector2(150, 0)
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 8)
+		list.add_child(row)
+		var id: String = item["id"]
+		var has_progs: bool = Game.defs.ministry_programs.has(id)
+		var n := GameTheme.button(("▸ " if has_progs else "   ") + String(item["name"]), _toggle_ministry.bind(id), "FlatButton")
+		n.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		n.custom_minimum_size = Vector2(190, 0)
 		n.tooltip_text = "%s\nWirkung: %s\nVolle Wirkung nach etwa %s Jahren" % [item["name"], item["effect"], Fmt.number(float(item["lag_years"]), 1)]
-		n.mouse_filter = Control.MOUSE_FILTER_PASS
-		sgrid.add_child(n)
+		row.add_child(n)
+		_names[id] = n
 		var s := HSlider.new()
 		s.min_value = 0.0
 		s.max_value = float(item["max_pct"])
 		s.step = 0.0
-		s.custom_minimum_size = Vector2(170, 20)
+		s.custom_minimum_size = Vector2(150, 20)
 		s.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		s.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		s.value_changed.connect(func(_v): _update_preview())
-		sgrid.add_child(s)
+		row.add_child(s)
 		var v := GameTheme.label("", 14)
-		v.custom_minimum_size = Vector2(110, 0)
+		v.custom_minimum_size = Vector2(130, 0)
 		v.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-		sgrid.add_child(v)
-		_sliders[item["id"]] = s
-		_values[item["id"]] = v
+		row.add_child(v)
+		_sliders[id] = s
+		_values[id] = v
+		if has_progs:
+			var box := VBoxContainer.new()
+			box.add_theme_constant_override("separation", 2)
+			box.visible = false
+			list.add_child(box)
+			_prog_boxes[id] = box
 	var igrid := add_grid()
 	_interest = add_kpi(igrid, "Zinsen auf Staatsschulden", "Ergibt sich aus Schuldenstand und Zinsniveau. Nicht direkt einstellbar.")
 	_law_spend = add_kpi(igrid, "Mehrkosten durch Gesetze", "Ausgaben, die durch geänderte Gesetze entstehen (z. B. Grundeinkommen, früheres Rentenalter). Negativ = Einsparung.")
@@ -166,6 +181,100 @@ func _apply() -> void:
 	if ok > 0:
 		EventBus.notification.emit(c.id, "Haushaltsänderung beschlossen. Die Ministerien setzen sie in den nächsten Monaten um.", 0)
 	refresh()
+
+
+func _toggle_ministry(id: String) -> void:
+	if not _prog_boxes.has(id):
+		return
+	var box: VBoxContainer = _prog_boxes[id]
+	box.visible = not box.visible
+	_names[id].text = ("▾ " if box.visible else "▸ ") + Game.defs.budget_name(id)
+	if box.visible:
+		_build_programs(id)
+
+
+## Unterposten eines Ressorts: Anteile verschieben (höchstens 15 Prozentpunkte je Beschluss)
+func _build_programs(ministry: String) -> void:
+	var c := player()
+	var box: VBoxContainer = _prog_boxes[ministry]
+	for ch in box.get_children():
+		ch.queue_free()
+	var card := PanelContainer.new()
+	card.theme_type_variation = "CardPanel"
+	box.add_child(card)
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 2)
+	card.add_child(col)
+	var cur: Dictionary = c.programs.get(ministry, {})
+	var wait := FiscalRules.cooldown_left(Game.state, c, "prog_" + ministry)
+	for pid in Game.defs.ministry_programs[ministry]:
+		var p: Dictionary = Game.defs.program_index[pid]
+		var row := HBoxContainer.new()
+		col.add_child(row)
+		var l := GameTheme.label(p["name"], 13)
+		l.custom_minimum_size = Vector2(190, 0)
+		l.clip_text = true
+		l.mouse_filter = Control.MOUSE_FILTER_PASS
+		l.tooltip_text = "%s\n%s\nVolle Wirkung nach etwa %s Jahren" % [p["desc"], Game.sim.economy.programs.describe_effects(p), Fmt.number(float(p["lag_years"]), 1)]
+		row.add_child(l)
+		var s := HSlider.new()
+		var share := float(cur.get(pid, p["share"]))
+		s.min_value = maxf(0.0, share - SetProgramsCommand.MAX_SHIFT) * 100.0
+		s.max_value = minf(1.0, share + SetProgramsCommand.MAX_SHIFT) * 100.0
+		s.step = 1.0
+		s.value = roundf(share * 100.0)
+		s.editable = wait == 0
+		s.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		s.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		s.value_changed.connect(func(_v): _update_programs(ministry))
+		row.add_child(s)
+		var v := GameTheme.label("", 13)
+		v.custom_minimum_size = Vector2(130, 0)
+		v.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		row.add_child(v)
+		_prog_sliders[pid] = s
+		_prog_values[pid] = v
+	var foot := HBoxContainer.new()
+	col.add_child(foot)
+	var info := GameTheme.label("", 12, GameTheme.MUTED)
+	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	info.name = "Info"
+	foot.add_child(info)
+	var b := GameTheme.button("Aufteilung beschließen", func():
+		var shares := {}
+		var sum := 0.0
+		for pid in Game.defs.ministry_programs[ministry]:
+			sum += float(_prog_sliders[pid].value)
+		for pid in Game.defs.ministry_programs[ministry]:
+			shares[pid] = float(_prog_sliders[pid].value) / sum
+		if Game.issue(SetProgramsCommand.new(c.id, ministry, shares)):
+			EventBus.notification.emit(c.id, "%s neu aufgeteilt." % Game.defs.budget_name(ministry), 0)
+		_build_programs(ministry))
+	b.name = "Apply"
+	b.disabled = wait > 0
+	foot.add_child(b)
+	if wait > 0:
+		info.text = "Gerade neu aufgeteilt: wieder möglich in %d Monat(en)." % wait
+	_update_programs(ministry)
+
+
+func _update_programs(ministry: String) -> void:
+	var c := player()
+	var sum := 0.0
+	for pid in Game.defs.ministry_programs[ministry]:
+		sum += float(_prog_sliders[pid].value)
+	var total := float(c.spending.get(ministry, 0.0))
+	for pid in Game.defs.ministry_programs[ministry]:
+		var share := float(_prog_sliders[pid].value) / maxf(1.0, sum)
+		var cur := float(c.programs.get(ministry, {}).get(pid, 0.0))
+		var lbl: Label = _prog_values[pid]
+		lbl.text = "%s  %s" % [Fmt.pct(share * 100.0, 0), Fmt.bn(total * share)]
+		lbl.add_theme_color_override("font_color", GameTheme.ACCENT if absf(share - cur) > 0.005 else GameTheme.TEXT)
+	var box: VBoxContainer = _prog_boxes[ministry]
+	var info: Label = box.find_child("Info", true, false)
+	if info and FiscalRules.cooldown_left(Game.state, c, "prog_" + ministry) == 0:
+		info.text = "Anteile werden auf 100 %% umgerechnet. Höchstens ±15 Prozentpunkte je Programm und Beschluss, kostet %d politisches Kapital." % int(SetProgramsCommand.CAPITAL_COST)
 
 
 func category() -> String:

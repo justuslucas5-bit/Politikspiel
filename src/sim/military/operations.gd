@@ -200,7 +200,7 @@ func _compute_supply_map(state: GameState, cid: String) -> Dictionary:
 	var logistics := 0.0
 	for a in c.military["armies"].values():
 		logistics = maxf(logistics, float(a["general"]["logistics"]))
-	var reach_km := 650.0 + 50.0 * logistics
+	var reach_km := (650.0 + 50.0 * logistics) * maxf(0.5, 1.0 + c.mod("mil_supply"))
 	var value := {}
 	for s in sources:
 		var dist := {s: 0.0}
@@ -367,7 +367,8 @@ func _factor(state: GameState, u: Dictionary, attacking: bool) -> float:
 	var gen := _general(state, u)
 	var skill := float(gen.get("attack" if attacking else "defense", 3))
 	return float(u["strength"]) * (0.4 + 0.6 * float(u["org"])) * (0.35 + 0.65 * float(u["supply"])) \
-		* (1.0 + 0.05 * (skill - 3.0)) * (1.0 + 0.2 * float(u["xp"]))
+		* (1.0 + 0.05 * (skill - 3.0)) * (1.0 + 0.2 * float(u["xp"])) \
+		* maxf(0.6, 1.0 + state.country(u["country"]).mod("mil_quality"))
 
 
 func _general(state: GameState, u: Dictionary) -> Dictionary:
@@ -460,8 +461,11 @@ func _recover(state: GameState) -> void:
 		if int(u["training"]) > 0:
 			continue
 		var sup := float(u["supply"])
+		var c := state.country(u["country"])
 		if not u["combat"]:
-			u["org"] = minf(1.0, float(u["org"]) + 0.04 * sup)
+			# Ausbildung und Übungen: schnellere Erholung, langsam wachsende Erfahrung im Frieden
+			u["org"] = minf(1.0, float(u["org"]) + 0.04 * sup * maxf(0.4, 1.0 + c.mod("mil_readiness")))
+			u["xp"] = minf(0.25, float(u["xp"]) + 0.0002 * maxf(0.0, 1.0 + c.mod("mil_xp"))) if float(u["xp"]) < 0.25 else u["xp"]
 			if (u["path"] as Array).is_empty() and int(u["target"]) == -1:
 				var cap := ENTRENCH_MAX + 0.03 * (float(_general(state, u).get("defense", 3)) - 3.0)
 				u["entrench"] = minf(cap, float(u["entrench"]) + 0.02)

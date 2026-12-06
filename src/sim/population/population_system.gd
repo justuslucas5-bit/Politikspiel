@@ -125,7 +125,13 @@ func _issue_scores(c: CountryState) -> Dictionary:
 		"security": clampf((c.stocks["police"] - 1.0) * 3.0, -1.0, 1.0),
 		"debt": clampf(-(c.debt_ratio() - 0.9), -1.0, 0.5),
 		"growth": clampf(c.growth / 3.0, -1.0, 1.0),
+		"environment": 0.0,
 	}
+	# Unterposten der Ressorts (z. B. Krankenhäuser, Polizei, Erneuerbare) verschieben einzelne Themen
+	var prog_issues: Dictionary = c.prog_mods.get("issues", {})
+	for issue in prog_issues:
+		if scores.has(issue):
+			scores[issue] = clampf(float(scores[issue]) + float(prog_issues[issue]), -1.0, 1.0)
 	# Gesetze und Minister verschieben einzelne Themen (z. B. Sicherheit, Gesundheit)
 	for issue in law_issues:
 		if scores.has(issue):
@@ -156,6 +162,10 @@ func _target_satisfaction(c: CountryState, gid: String, issues: Dictionary, inco
 	if absf(law_points) > 0.05:
 		value += law_points
 		parts.append(["Gesetze und Reformen", law_points])
+	var prog_points := float(c.prog_mods.get("groups", {}).get(gid, 0.0))
+	if absf(prog_points) > 0.05:
+		value += prog_points
+		parts.append(["Ausgabenprogramme des Staates", prog_points])
 	parts.sort_custom(func(a, b): return absf(a[1]) > absf(b[1]))
 	return {"value": clampf(value, 0.0, 100.0), "parts": parts}
 

@@ -1,0 +1,564 @@
+{
+ "_info": "Unterposten (Programme) je Ressort. share = Anteil am Ressort zu Spielbeginn. effects gelten bei Verdopplung der Ausgaben für das Programm (Kürzungen wirken linear negativ). Schlüssel wie bei Gesetzen; mil_* wirken auf das Militär; issues und groups auf die Bevölkerung. lag_years = Zeit bis zur vollen Wirkung.",
+ "programs": [
+  {
+   "id": "schools",
+   "name": "Schulen",
+   "share": 0.45,
+   "lag_years": 6,
+   "desc": "Lehrkräfte, Schulbau, Ausstattung",
+   "effects": {
+    "tfp": 0.25,
+    "issues": {
+     "education": 0.4
+    },
+    "groups": {
+     "workers": 3
+    }
+   },
+   "ministry": "education"
+  },
+  {
+   "id": "universities",
+   "name": "Hochschulen",
+   "share": 0.25,
+   "lag_years": 8,
+   "desc": "Studienplätze, Lehre, Universitätsforschung",
+   "effects": {
+    "tfp": 0.35,
+    "groups": {
+     "students": 10
+    }
+   },
+   "ministry": "education"
+  },
+  {
+   "id": "vocational",
+   "name": "Berufsausbildung",
+   "share": 0.15,
+   "lag_years": 4,
+   "desc": "Ausbildungsplätze, Weiterbildung, Umschulung",
+   "effects": {
+    "nat_unemp": -0.6,
+    "tfp": 0.1,
+    "groups": {
+     "workers": 2
+    }
+   },
+   "ministry": "education"
+  },
+  {
+   "id": "childcare",
+   "name": "Kitas und frühe Bildung",
+   "share": 0.15,
+   "lag_years": 2,
+   "desc": "Betreuungsplätze, mehr Eltern können arbeiten",
+   "effects": {
+    "labor": 1.2,
+    "pop_growth": 0.05,
+    "groups": {
+     "workers": 4,
+     "low_income": 3
+    }
+   },
+   "ministry": "education"
+  },
+  {
+   "id": "hospitals",
+   "name": "Krankenhäuser und Ärzte",
+   "share": 0.55,
+   "lag_years": 2,
+   "desc": "Versorgung, Wartezeiten, Personal",
+   "effects": {
+    "labor": 0.3,
+    "issues": {
+     "health": 0.4
+    },
+    "groups": {
+     "pensioners": 4
+    }
+   },
+   "ministry": "health"
+  },
+  {
+   "id": "prevention",
+   "name": "Prävention und öffentliche Gesundheit",
+   "share": 0.1,
+   "lag_years": 5,
+   "desc": "Vorsorge, Impfungen, Gesundheitsämter: weniger Krankheitstage",
+   "effects": {
+    "labor": 0.8,
+    "issues": {
+     "health": 0.1
+    }
+   },
+   "ministry": "health"
+  },
+  {
+   "id": "care",
+   "name": "Pflege",
+   "share": 0.35,
+   "lag_years": 1,
+   "desc": "Pflegekräfte und Pflegeheime, entlastet Angehörige",
+   "effects": {
+    "labor": 0.3,
+    "issues": {
+     "health": 0.15
+    },
+    "groups": {
+     "pensioners": 8
+    }
+   },
+   "ministry": "health"
+  },
+  {
+   "id": "unemployment",
+   "name": "Arbeitslosengeld",
+   "share": 0.35,
+   "lag_years": 0.5,
+   "desc": "Höhe und Dauer des Arbeitslosengeldes; großzügig = weniger Druck zur Jobsuche",
+   "effects": {
+    "nat_unemp": 0.5,
+    "consume": 0.3,
+    "groups": {
+     "unemployed": 15
+    }
+   },
+   "ministry": "social"
+  },
+  {
+   "id": "basic_support",
+   "name": "Grundsicherung",
+   "share": 0.3,
+   "lag_years": 0.5,
+   "desc": "Existenzminimum für alle ohne ausreichendes Einkommen",
+   "effects": {
+    "consume": 0.4,
+    "groups": {
+     "low_income": 10,
+     "unemployed": 6
+    }
+   },
+   "ministry": "social"
+  },
+  {
+   "id": "family",
+   "name": "Familie und Kinder",
+   "share": 0.25,
+   "lag_years": 1,
+   "desc": "Kindergeld, Elterngeld, Familienleistungen",
+   "effects": {
+    "pop_growth": 0.08,
+    "groups": {
+     "workers": 4,
+     "low_income": 4
+    }
+   },
+   "ministry": "social"
+  },
+  {
+   "id": "housing_benefit",
+   "name": "Wohngeld",
+   "share": 0.1,
+   "lag_years": 1,
+   "desc": "Zuschüsse zur Miete für Geringverdiener und Studenten",
+   "effects": {
+    "groups": {
+     "low_income": 6,
+     "students": 4
+    }
+   },
+   "ministry": "social"
+  },
+  {
+   "id": "statutory",
+   "name": "Gesetzliche Rente",
+   "share": 0.85,
+   "lag_years": 0.5,
+   "desc": "Renten der Arbeitnehmer",
+   "effects": {
+    "consume": 0.5,
+    "groups": {
+     "pensioners": 12
+    }
+   },
+   "ministry": "pensions"
+  },
+  {
+   "id": "civil_pensions",
+   "name": "Beamtenpensionen",
+   "share": 0.15,
+   "lag_years": 0.5,
+   "desc": "Versorgung ehemaliger Beamter",
+   "effects": {
+    "groups": {
+     "civil_servants": 8,
+     "pensioners": 3
+    }
+   },
+   "ministry": "pensions"
+  },
+  {
+   "id": "personnel",
+   "name": "Personal und Sold",
+   "share": 0.4,
+   "lag_years": 0.5,
+   "desc": "Mehr und besser bezahlte Soldaten: größeres Personalreservoir",
+   "effects": {
+    "mil_manpower": 25,
+    "labor": -0.1,
+    "groups": {
+     "civil_servants": 2
+    }
+   },
+   "ministry": "defense"
+  },
+  {
+   "id": "procurement",
+   "name": "Beschaffung",
+   "share": 0.28,
+   "lag_years": 0.3,
+   "desc": "Kauf von Panzern, Flugzeugen, Munition (Rüstungsproduktion)",
+   "effects": {},
+   "ministry": "defense"
+  },
+  {
+   "id": "training",
+   "name": "Ausbildung und Übungen",
+   "share": 0.17,
+   "lag_years": 1,
+   "desc": "Einsatzbereitschaft: schnellere Erholung der Organisation, mehr Erfahrung",
+   "effects": {
+    "mil_readiness": 0.25,
+    "mil_xp": 0.5
+   },
+   "ministry": "defense"
+  },
+  {
+   "id": "rnd",
+   "name": "Wehrforschung",
+   "share": 0.08,
+   "lag_years": 5,
+   "desc": "Bessere Waffen und Ausrüstung: höhere Kampfkraft",
+   "effects": {
+    "mil_quality": 0.1,
+    "tfp": 0.03
+   },
+   "ministry": "defense"
+  },
+  {
+   "id": "logistics",
+   "name": "Logistik und Depots",
+   "share": 0.07,
+   "lag_years": 2,
+   "desc": "Depots, Transportkapazität: Nachschub reicht weiter",
+   "effects": {
+    "mil_supply": 0.25
+   },
+   "ministry": "defense"
+  },
+  {
+   "id": "police",
+   "name": "Polizei",
+   "share": 0.6,
+   "lag_years": 1,
+   "desc": "Polizeibeamte, Ausstattung",
+   "effects": {
+    "issues": {
+     "security": 0.4
+    },
+    "groups": {
+     "pensioners": 2
+    }
+   },
+   "ministry": "police"
+  },
+  {
+   "id": "justice",
+   "name": "Justiz",
+   "share": 0.3,
+   "lag_years": 2,
+   "desc": "Gerichte, schnelle Verfahren, Rechtssicherheit für Unternehmen",
+   "effects": {
+    "confidence": 0.02,
+    "invest": 0.8,
+    "issues": {
+     "security": 0.1
+    }
+   },
+   "ministry": "police"
+  },
+  {
+   "id": "civil_protection",
+   "name": "Katastrophenschutz",
+   "share": 0.1,
+   "lag_years": 2,
+   "desc": "Feuerwehr, THW, Hochwasserschutz",
+   "effects": {
+    "issues": {
+     "security": 0.1
+    },
+    "groups": {
+     "farmers": 2
+    }
+   },
+   "ministry": "police"
+  },
+  {
+   "id": "transport",
+   "name": "Straßen und Schiene",
+   "share": 0.5,
+   "lag_years": 6,
+   "desc": "Verkehrsnetz: Produktivität und militärischer Nachschub",
+   "effects": {
+    "tfp": 0.15,
+    "mil_supply": 0.15,
+    "groups": {
+     "workers": 2
+    }
+   },
+   "ministry": "infrastructure"
+  },
+  {
+   "id": "digital",
+   "name": "Digitalnetze",
+   "share": 0.2,
+   "lag_years": 4,
+   "desc": "Glasfaser und Mobilfunk",
+   "effects": {
+    "tfp": 0.15,
+    "invest": 1.0,
+    "groups": {
+     "students": 3,
+     "entrepreneurs": 3
+    }
+   },
+   "ministry": "infrastructure"
+  },
+  {
+   "id": "energy_grid",
+   "name": "Energienetze",
+   "share": 0.15,
+   "lag_years": 5,
+   "desc": "Stromleitungen und Speicher: günstigere Energie",
+   "effects": {
+    "inflation": -0.1,
+    "invest": 0.8,
+    "groups": {
+     "entrepreneurs": 3
+    }
+   },
+   "ministry": "infrastructure"
+  },
+  {
+   "id": "housing_construction",
+   "name": "Sozialer Wohnungsbau",
+   "share": 0.15,
+   "lag_years": 3,
+   "desc": "Bezahlbare Wohnungen",
+   "effects": {
+    "inflation": -0.1,
+    "groups": {
+     "low_income": 5,
+     "students": 4,
+     "workers": 2
+    }
+   },
+   "ministry": "infrastructure"
+  },
+  {
+   "id": "basic",
+   "name": "Grundlagenforschung",
+   "share": 0.55,
+   "lag_years": 8,
+   "desc": "Universitäten und Institute, langfristige Produktivität",
+   "effects": {
+    "tfp": 0.25,
+    "groups": {
+     "students": 4
+    }
+   },
+   "ministry": "research"
+  },
+  {
+   "id": "applied",
+   "name": "Innovation und Transfer",
+   "share": 0.45,
+   "lag_years": 4,
+   "desc": "Förderung von Unternehmensforschung und Gründungen",
+   "effects": {
+    "tfp": 0.2,
+    "invest": 1.5,
+    "groups": {
+     "entrepreneurs": 4
+    }
+   },
+   "ministry": "research"
+  },
+  {
+   "id": "staff",
+   "name": "Verwaltungspersonal",
+   "share": 0.65,
+   "lag_years": 0.5,
+   "desc": "Beamte und Angestellte im öffentlichen Dienst",
+   "effects": {
+    "groups": {
+     "civil_servants": 12
+    }
+   },
+   "ministry": "administration"
+  },
+  {
+   "id": "digital_admin",
+   "name": "Digitale Verwaltung",
+   "share": 0.2,
+   "lag_years": 3,
+   "desc": "Schnellere Genehmigungen, weniger Bürokratie",
+   "effects": {
+    "confidence": 0.02,
+    "invest": 0.8,
+    "revenue": 0.1
+   },
+   "ministry": "administration"
+  },
+  {
+   "id": "tax_enforcement",
+   "name": "Steuerfahndung",
+   "share": 0.15,
+   "lag_years": 1,
+   "desc": "Weniger Steuerhinterziehung: mehr Einnahmen",
+   "effects": {
+    "revenue": 0.4,
+    "groups": {
+     "wealthy": -5,
+     "entrepreneurs": -2
+    }
+   },
+   "ministry": "administration"
+  },
+  {
+   "id": "bilateral",
+   "name": "Bilaterale Hilfe",
+   "share": 0.6,
+   "lag_years": 1,
+   "desc": "Projekte in Partnerländern (später diplomatischer Einfluss)",
+   "effects": {
+    "groups": {
+     "students": 2
+    }
+   },
+   "ministry": "development_aid"
+  },
+  {
+   "id": "humanitarian",
+   "name": "Humanitäre Hilfe",
+   "share": 0.4,
+   "lag_years": 0.5,
+   "desc": "Nothilfe bei Katastrophen und Krisen",
+   "effects": {
+    "groups": {
+     "students": 2
+    }
+   },
+   "ministry": "development_aid"
+  },
+  {
+   "id": "renewables",
+   "name": "Ausbau erneuerbarer Energien",
+   "share": 0.45,
+   "lag_years": 5,
+   "desc": "Wind, Sonne, Speicher: langfristig günstigere und sauberere Energie",
+   "effects": {
+    "inflation": -0.05,
+    "invest": 0.6,
+    "issues": {
+     "environment": 0.4
+    },
+    "groups": {
+     "students": 5,
+     "farmers": -1
+    }
+   },
+   "ministry": "environment"
+  },
+  {
+   "id": "conservation",
+   "name": "Natur- und Gewässerschutz",
+   "share": 0.3,
+   "lag_years": 3,
+   "desc": "Schutzgebiete, saubere Flüsse",
+   "effects": {
+    "issues": {
+     "environment": 0.3
+    },
+    "groups": {
+     "farmers": -3,
+     "students": 3
+    }
+   },
+   "ministry": "environment"
+  },
+  {
+   "id": "adaptation",
+   "name": "Klimaanpassung",
+   "share": 0.25,
+   "lag_years": 4,
+   "desc": "Hochwasser- und Dürreschutz",
+   "effects": {
+    "issues": {
+     "environment": 0.1
+    },
+    "labor": 0.1,
+    "groups": {
+     "farmers": 5
+    }
+   },
+   "ministry": "environment"
+  },
+  {
+   "id": "industry",
+   "name": "Industrieförderung",
+   "share": 0.4,
+   "lag_years": 2,
+   "desc": "Zuschüsse für Fabriken und Schlüsselindustrien",
+   "effects": {
+    "invest": 1.5,
+    "nat_unemp": -0.2,
+    "groups": {
+     "workers": 3,
+     "entrepreneurs": 4
+    }
+   },
+   "ministry": "economy_support"
+  },
+  {
+   "id": "sme",
+   "name": "Mittelstand und Gründungen",
+   "share": 0.3,
+   "lag_years": 2,
+   "desc": "Kredite und Beratung für kleine Unternehmen",
+   "effects": {
+    "invest": 1.0,
+    "nat_unemp": -0.2,
+    "groups": {
+     "entrepreneurs": 6
+    }
+   },
+   "ministry": "economy_support"
+  },
+  {
+   "id": "agriculture",
+   "name": "Agrarförderung",
+   "share": 0.3,
+   "lag_years": 0.5,
+   "desc": "Direktzahlungen an Landwirte",
+   "effects": {
+    "inflation": -0.05,
+    "groups": {
+     "farmers": 15
+    }
+   },
+   "ministry": "economy_support"
+  }
+ ]
+}

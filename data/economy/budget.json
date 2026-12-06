@@ -39,7 +39,7 @@
       "kind": "purchase",
       "lag_years": 1.0,
       "max_pct": 10.0,
-      "effect": "Rüstungsindustrie, später Streitkräfte"
+      "effect": "Personal, Beschaffung, Ausbildung, Wehrforschung, Logistik der Streitkräfte"
     },
     {
       "id": "police",
@@ -64,6 +64,24 @@
       "lag_years": 5.0,
       "max_pct": 6.0,
       "effect": "Produktivitätswachstum nach Jahren"
+    },
+    {
+      "id": "environment",
+      "name": "Umwelt und Energie",
+      "kind": "purchase",
+      "lag_years": 4.0,
+      "max_pct": 4.0,
+      "default_pct": 0.7,
+      "effect": "Erneuerbare Energien, Naturschutz, Klimaanpassung"
+    },
+    {
+      "id": "economy_support",
+      "name": "Wirtschaftsförderung",
+      "kind": "purchase",
+      "lag_years": 2.0,
+      "max_pct": 4.0,
+      "default_pct": 1.0,
+      "effect": "Industrie, Mittelstand, Landwirtschaft"
     },
     {
       "id": "administration",

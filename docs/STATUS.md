@@ -116,6 +116,17 @@ Stand: 6. Dezember 2026 · aktuelle Phase: **Überarbeitung nach Lucas' Rückmel
 Gemessen: Alle Steuern auf 0 % (ohne Spielregeln erzwungen) ergeben höchstens etwa 8 % Wachstum, danach Inflation,
 höhere Zinsen und eine Schuldenquote von über 180 % nach drei Jahren. Einkommensteuer −3 Prozentpunkte: etwa +1 % BIP nach einem Jahr.
 
+## Überarbeitung 2 – Ressorts mit Unterposten
+
+| Bereich | Stand |
+| --- | --- |
+| 12 Ressorts, neu: Umwelt und Energie, Wirtschaftsförderung | fertig |
+| 40 Unterposten mit eigenen Wirkungen und Verzögerungen (z. B. Schulen, Hochschulen, Kitas, Pflege, Arbeitslosengeld, Steuerfahndung, Erneuerbare) | fertig |
+| Umverteilung innerhalb eines Ressorts: höchstens 15 Prozentpunkte je Programm, einmal pro Quartal | fertig |
+| Neues Thema "Umwelt und Klima" für Studenten, Beamte, Wohlhabende, Landwirte | fertig |
+| Verteidigung aufgeteilt: Personal (mehr Soldaten), Beschaffung (Rüstungsproduktion), Ausbildung (Erholung, Erfahrung), Wehrforschung (Kampfkraft), Logistik (Nachschubreichweite) | fertig |
+| Tests: 2 neue Tests (Programmwirkung, Verteidigung wirkt aufs Militär), zusammen 37 | fertig |
+
 ## Bekannte Grenzen (bewusst, kommen später)
 
 - Wirtschaft wird pro Land gerechnet; Provinzen haben noch keine eigenen Wirtschaftsdaten.
@@ -130,12 +141,12 @@ höhere Zinsen und eine Schuldenquote von über 180 % nach drei Jahren. Einkomme
 
 ## Nächste Schritte
 
-1. Überarbeitung 2: Haushalt feiner (Unterposten je Ressort, neue Ressorts Umwelt und Wirtschaftsförderung) mit eigenen Wirkungen.
-2. Überarbeitung 3: Militär detaillierter, Verteidigungshaushalt in Personal, Beschaffung, Ausbildung, Forschung und Logistik.
+1. Überarbeitung 3: militärische Operationen detaillierter (geplante Offensiven, Reserven, Luftunterstützung).
 3. Phase 5 – Diplomatie und KI: Bündnisse, Verträge, Sanktionen, Nutzen-KI mit Persönlichkeiten.
 
 ## Änderungsprotokoll
 
+- 2026-12-06: Überarbeitung 2: Ressorts mit 40 Unterposten, Verteidigung an das Militär gekoppelt.
 - 2026-12-06: Überarbeitung 1: realistischere Wirtschaft, Änderungsregeln, Regierungsbildung mit Koalitionsregeln.
 - 2026-12-06: Phase 4 Militär (Simulation, Karte, Panel).
 - 2026-12-06: Phase 3 Politik und neues Design.
