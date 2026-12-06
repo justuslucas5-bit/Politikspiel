@@ -24,6 +24,7 @@ var tax_bases: Dictionary = {}       ## Bemessungsgrundlagen je Land (data/econo
 var map: Dictionary = {}             ## Inhalt von provinces.json
 var laws: Array = []                 ## Gesetze (data/politics/laws.json)
 var law_index: Dictionary = {}
+var interest_groups: Array = []      ## Verbände und Interessengruppen (data/politics/interest_groups.json)
 var families: Dictionary = {}        ## Parteifamilien
 var government_types: Dictionary = {}
 var politics: Dictionary = {}        ## Land-ID -> Startwerte Politik (Parteien, Regierung, Gesetze)
@@ -83,6 +84,7 @@ static func load_all() -> Definitions:
 	d.laws = load_json(DATA_DIR + "/politics/laws.json")["laws"]
 	for law in d.laws:
 		d.law_index[law["id"]] = law
+	d.interest_groups = load_json(DATA_DIR + "/politics/interest_groups.json")["groups"]
 	d.families = load_json(DATA_DIR + "/politics/families.json")["families"]
 	d.government_types = load_json(DATA_DIR + "/politics/government_types.json")["types"]
 	d.names = load_json(DATA_DIR + "/politics/names.json")["names"]

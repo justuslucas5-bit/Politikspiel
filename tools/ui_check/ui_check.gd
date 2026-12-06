@@ -109,18 +109,44 @@ func _run() -> void:
 	pp._set_tab("laws")
 	pp._ministry = "labor"
 	pp._sel_law = "min_wage"
-	pp._sel_level = 3
+	pp._sel_level = int(Game.state.player().politics["laws"]["min_wage"]) + 1
 	pp.refresh()
 	await _shot("07c_politik_gesetze")
+	# Prognose abwarten (läuft im Hintergrund), dann die Vorlage durchblättern
+	for i in 600:
+		var busy := false
+		for k in PreviewBox._jobs:
+			if PreviewBox._jobs[k]["thread"] != null:
+				busy = true
+		if not busy and i > 5:
+			break
+		await get_tree().create_timer(0.1).timeout
+	var psc := pp.find_children("*", "ScrollContainer", true, false)
+	for step in [["07c3_vorlage_teil1", 520], ["07c4_vorlage_teil2", 1150], ["07c5_vorlage_teil3", 1700]]:
+		if not psc.is_empty():
+			(psc[0] as ScrollContainer).scroll_vertical = step[1]
+		await _shot(step[0])
+	# Reformpaket und Vorlage im Parlament
+	pp._package = [{"law": "dismissal", "level": int(Game.state.player().politics["laws"]["dismissal"]) - 1},
+		{"law": "temp_work", "level": int(Game.state.player().politics["laws"]["temp_work"]) - 1}]
+	pp._sel_law = ""
+	pp.refresh()
+	if not psc.is_empty():
+		(psc[0] as ScrollContainer).scroll_vertical = 0
+	await _shot("07c6_reformpaket")
+	Game.state.player().politics["capital"] = 100.0
+	Game.issue(IntroduceBillCommand.new(Game.state.player().id, pp._package.duplicate(true), pp._package_title()))
+	pp._package.clear()
+	pp._set_tab("parl")
+	await get_tree().process_frame
+	if not psc.is_empty():
+		(psc[0] as ScrollContainer).scroll_vertical = 900
+	await _shot("07c7_vorlage_im_parlament")
 	pp._ministry = "environment"
+	pp._set_tab("laws")
 	pp._sel_law = "farm_subsidies"
 	pp._sel_level = 0
 	pp.refresh()
-	await get_tree().process_frame
-	var psc := pp.find_children("*", "ScrollContainer", true, false)
-	if not psc.is_empty():
-		(psc[0] as ScrollContainer).scroll_vertical = 420
-	await _shot("07c2_politik_gesetz_agrar")
 	pp._set_tab("vote")
 	await _shot("07d_politik_wahlen")
 	game._toggle_panel("politics")

@@ -1,0 +1,243 @@
+{
+ "_info": "Interessengruppen und Verbände. Sie reagieren auf Gesetzesvorlagen. groups: Gewicht der Zufriedenheitsänderung einer Bevölkerungsgruppe (Punkte), keys: Gewicht einer Wirkung des Gesetzes (je Einheit des Schlüssels), issues: Gewicht einer Themenbewertung. Reaktion = tanh(Summe/scale), -1 (Widerstand) bis +1 (Unterstützung). pos: politische Nähe (econ, social), damit Parteien mit ähnlicher Position auf den Verband hören. militancy: Neigung zu Protesten, strike: kann streiken. Eigene Werte, Schätzungen.",
+ "groups": [
+  {
+   "id": "employees",
+   "name": "Arbeitnehmer",
+   "pos": [
+    -0.2,
+    0.0
+   ],
+   "groups": {
+    "workers": 1.0
+   },
+   "keys": {
+    "low_wage": 1.0,
+    "labor_cost": 0.6,
+    "nat_unemp": -3,
+    "rent": -0.3
+   },
+   "militancy": 0.6,
+   "strike": false
+  },
+  {
+   "id": "employers",
+   "name": "Arbeitgeberverbände",
+   "pos": [
+    0.7,
+    0.2
+   ],
+   "groups": {
+    "entrepreneurs": 1.0
+   },
+   "keys": {
+    "labor_cost": -2.5,
+    "invest": 1.0,
+    "tfp": 15,
+    "revenue": -2,
+    "confidence": 60
+   },
+   "militancy": 0.2,
+   "strike": false
+  },
+  {
+   "id": "unions",
+   "name": "Gewerkschaften",
+   "pos": [
+    -0.7,
+    -0.1
+   ],
+   "groups": {
+    "workers": 1.0,
+    "low_income": 0.5,
+    "civil_servants": 0.4
+   },
+   "keys": {
+    "low_wage": 2.0,
+    "labor_cost": 1.2,
+    "nat_unemp": -3,
+    "strike": 4,
+    "okun": -4
+   },
+   "militancy": 1.4,
+   "strike": true
+  },
+  {
+   "id": "pensioners",
+   "name": "Rentner- und Seniorenverbände",
+   "pos": [
+    -0.2,
+    0.4
+   ],
+   "groups": {
+    "pensioners": 1.4
+   },
+   "keys": {
+    "price_level": -1.5
+   },
+   "issues": {
+    "pensions": 20,
+    "health": 10
+   },
+   "militancy": 0.7,
+   "strike": false
+  },
+  {
+   "id": "families",
+   "name": "Familienverbände",
+   "pos": [
+    -0.1,
+    0.3
+   ],
+   "groups": {
+    "workers": 0.4,
+    "low_income": 0.4
+   },
+   "keys": {
+    "pop_growth": 40,
+    "rent": -0.6,
+    "price_level": -1
+   },
+   "issues": {
+    "education": 10
+   },
+   "militancy": 0.4,
+   "strike": false
+  },
+  {
+   "id": "students",
+   "name": "Studierende",
+   "pos": [
+    -0.4,
+    -0.7
+   ],
+   "groups": {
+    "students": 1.2
+   },
+   "keys": {
+    "rent": -0.6
+   },
+   "issues": {
+    "education": 12,
+    "environment": 8
+   },
+   "militancy": 1.0,
+   "strike": false
+  },
+  {
+   "id": "unemployed",
+   "name": "Arbeitslosen- und Sozialverbände",
+   "pos": [
+    -0.8,
+    -0.2
+   ],
+   "groups": {
+    "unemployed": 1.0,
+    "low_income": 0.8
+   },
+   "keys": {
+    "nat_unemp": -2,
+    "low_wage": 0.6,
+    "rent": -0.5
+   },
+   "issues": {
+    "social": 15
+   },
+   "militancy": 0.8,
+   "strike": false
+  },
+  {
+   "id": "selfemployed",
+   "name": "Selbstständige",
+   "pos": [
+    0.6,
+    0.0
+   ],
+   "groups": {
+    "entrepreneurs": 0.6
+   },
+   "keys": {
+    "labor_cost": -0.8,
+    "revenue": -3,
+    "tfp": 10
+   },
+   "militancy": 0.5,
+   "strike": false
+  },
+  {
+   "id": "sme",
+   "name": "Mittelstand",
+   "pos": [
+    0.5,
+    0.3
+   ],
+   "groups": {
+    "entrepreneurs": 0.8
+   },
+   "keys": {
+    "labor_cost": -1.5,
+    "revenue": -2,
+    "tfp": 12,
+    "price_level": -0.5
+   },
+   "militancy": 0.5,
+   "strike": false
+  },
+  {
+   "id": "corporations",
+   "name": "Großunternehmen",
+   "pos": [
+    0.8,
+    0.0
+   ],
+   "groups": {
+    "wealthy": 0.6,
+    "entrepreneurs": 0.4
+   },
+   "keys": {
+    "invest": 1.2,
+    "trade": 0.8,
+    "labor_cost": -1.0,
+    "confidence": 60,
+    "risk": -3
+   },
+   "sector_weight": 40,
+   "militancy": 0.1,
+   "strike": false
+  },
+  {
+   "id": "farmers",
+   "name": "Bauernverband",
+   "pos": [
+    0.3,
+    0.6
+   ],
+   "groups": {
+    "farmers": 1.5
+   },
+   "sector": {
+    "agriculture": 60,
+    "agriculture_cap": 60
+   },
+   "militancy": 1.3,
+   "strike": false
+  },
+  {
+   "id": "environment",
+   "name": "Umweltverbände",
+   "pos": [
+    -0.5,
+    -0.6
+   ],
+   "groups": {},
+   "issues": {
+    "environment": 40
+   },
+   "keys": {
+    "tfp": 0
+   },
+   "militancy": 0.9,
+   "strike": false
+  }
+ ]
+}

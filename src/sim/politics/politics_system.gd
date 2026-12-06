@@ -96,6 +96,7 @@ func init_country(state: GameState, c: CountryState) -> void:
 	p["law_start"] = laws.duplicate()
 	p["law_changed"] = {}
 	p["votes"] = []
+	p["bills"] = []
 	p["elections"] = []
 	p["unrest"] = 0.0
 	p["low_months"] = 0
@@ -172,6 +173,8 @@ func _step_country(state: GameState, c: CountryState) -> void:
 	# 4) Unruhe, Proteste, Streiks; Folgen für Abwanderung und Kapitalflucht
 	_unrest(state, c)
 	consequences(state, c)
+	# 4b) Gesetzesvorlagen im Parlament abstimmen
+	Legislation.new(defs).monthly(state, c, self, rng)
 
 	# 5) Wirkungen einblenden
 	_update_mods(c, MOD_PHASE_IN)

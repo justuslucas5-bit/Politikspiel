@@ -34,6 +34,8 @@ var _tab_buttons := {}
 var _body: VBoxContainer
 var _law_cat := "Alle"          ## Unterthema innerhalb des Ressorts ("Alle" = alles)
 var _ministry := "labor"        ## ausgewähltes Ressort im Gesetzesfenster
+var _package: Array = []        ## Reformpaket in Arbeit: [{"law", "level"}]
+var _pkg_open := false
 var _sel_law := ""
 var _sel_level := -1
 var _open_ministry := ""
@@ -252,6 +254,7 @@ func _build_parl(c: CountryState) -> void:
 		if pid in p["isolated"]:
 			role += " · isoliert"
 		grid.add_child(GameTheme.label(role, 13, GameTheme.ACCENT if pid in p["government"] else GameTheme.MUTED))
+	_bills_section(c)
 
 
 # ---------------------------------------------------------------------------
@@ -296,6 +299,8 @@ func _build_laws(c: CountryState) -> void:
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		grid.add_child(b)
 	_body.add_child(grid)
+	if not _package.is_empty():
+		_body.add_child(_package_card(c))
 
 	# Abschnitt des gewählten Ressorts: Minister, Unterthemen, Gesetze
 	_body.add_child(_gap(4))
@@ -321,19 +326,19 @@ func _build_laws(c: CountryState) -> void:
 			cb.set_pressed_no_signal(_law_cat == cat)
 			seg.add_child(cb)
 		_body.add_child(seg)
-	var last_cat := ""
-	for law in Game.defs.laws:
-		if law.get("ministry", "") != _ministry:
+	# nach Unterthema gruppiert, in der Reihenfolge des ersten Auftretens
+	for cat in cats.slice(1):
+		if _law_cat != "Alle" and cat != _law_cat:
 			continue
-		if _law_cat != "Alle" and law["category"] != _law_cat:
-			continue
-		if law["category"] != last_cat and cats.size() > 2:
-			last_cat = law["category"]
+		if cats.size() > 2:
 			_body.add_child(_gap(2))
-			_body.add_child(GameTheme.label(last_cat.to_upper(), 11, GameTheme.MUTED, "SemiBold"))
-		_body.add_child(_law_row(c, law))
-		if _sel_law == law["id"]:
-			_body.add_child(_law_detail(c, law))
+			_body.add_child(GameTheme.label(String(cat).to_upper(), 11, GameTheme.MUTED, "SemiBold"))
+		for law in Game.defs.laws:
+			if law.get("ministry", "") != _ministry or law["category"] != cat:
+				continue
+			_body.add_child(_law_row(c, law))
+			if _sel_law == law["id"]:
+				_body.add_child(_law_detail(c, law))
 
 
 func _law_row(c: CountryState, law: Dictionary) -> Control:
@@ -398,64 +403,304 @@ func _law_detail(c: CountryState, law: Dictionary) -> Control:
 	if _sel_level < 0 or _sel_level == cur:
 		col.add_child(GameTheme.label("Wähle eine benachbarte Stufe, um die Wirkung und die erwartete Abstimmung zu sehen.", 12, GameTheme.MUTED))
 		return card
-	# Wirkungen
-	col.add_child(GameTheme.heading("Wirkung gegenüber heute"))
-	var effects := _effect_lines(levels[cur]["effects"], levels[_sel_level]["effects"])
-	if effects.is_empty():
-		col.add_child(GameTheme.label("Keine messbaren Wirkungen.", 13, GameTheme.MUTED))
-	var eg := GridContainer.new()
-	eg.columns = 2
-	eg.add_theme_constant_override("h_separation", 16)
-	col.add_child(eg)
-	for e in effects:
-		var n := GameTheme.label(e[0], 13)
+	_bill_sheet(c, col, [{"law": id, "level": _sel_level}])
+	# Handeln
+	var lg := Legislation.new(Game.defs)
+	var items := [{"law": id, "level": _sel_level}]
+	var cost := lg.cost(c, items)
+	var since := Game.state.date.month_index() - int(p["law_changed"].get(id, -999))
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 6)
+	col.add_child(row)
+	var info := GameTheme.label("Kosten: %d Kapital" % ceili(cost), 13, GameTheme.GOLD)
+	info.tooltip_text = "Ein Drittel beim Einbringen, der Rest bei Annahme. Scheitert die Vorlage oder ziehst du sie zurück, ist das erste Drittel verloren."
+	info.mouse_filter = Control.MOUSE_FILTER_PASS
+	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(info)
+	var lvl := _sel_level
+	var err := lg.validate_items(c, items, Game.state)
+	if since < PoliticsSystem.LAW_COOLDOWN_MONTHS:
+		info.text = "Gerade geändert. Wieder möglich in %d Monaten." % (PoliticsSystem.LAW_COOLDOWN_MONTHS - since)
+		info.add_theme_color_override("font_color", GameTheme.MUTED)
+		return card
+	if err != "":
+		info.text = err
+		info.add_theme_color_override("font_color", GameTheme.MUTED)
+		return card
+	var in_pkg := false
+	for it in _package:
+		if it["law"] == id:
+			in_pkg = true
+	var pk := GameTheme.button("Aus dem Paket" if in_pkg else "Zum Reformpaket", func():
+		for i in range(_package.size() - 1, -1, -1):
+			if _package[i]["law"] == id:
+				_package.remove_at(i)
+		if not in_pkg:
+			_package.append({"law": id, "level": lvl})
+		refresh())
+	pk.tooltip_text = "Mehrere Gesetze gemeinsam einbringen: eine Abstimmung, 15 % weniger Kapital, aber jede Partei wägt das ganze Paket ab."
+	row.add_child(pk)
+	if Game.defs.government_types[p["gov_type"]]["decree"]:
+		var dcost := PoliticsSystem.new(Game.defs).law_cost(c, id) * 1.5
+		var d := GameTheme.button("Per Dekret", func(): _submit(c, id, lvl, true))
+		d.tooltip_text = "Sofort und ohne Abstimmung durchsetzen. Kostet %d Kapital, Zustimmung und erzeugt Unruhe." % ceili(dcost)
+		d.disabled = float(p["capital"]) < dcost
+		row.add_child(d)
+	var go := GameTheme.primary("Vorlage einbringen", func(): _submit(c, id, lvl, false))
+	go.disabled = float(p["capital"]) < cost
+	go.tooltip_text = "Das Parlament berät einen Monat und stimmt dann ab. Bis dahin kannst du verhandeln oder die Vorlage zurückziehen (Reiter Parlament)."
+	row.add_child(go)
+	return card
+
+
+## Gesetzesvorlage mit allen Angaben: alter und neuer Stand, betroffene Gruppen, Wirkungskette,
+## Folgen kurz-, mittel- und langfristig (Haushalt, BIP, Beliebtheit), Verbände, erwartete Zustimmung
+func _bill_sheet(c: CountryState, col: VBoxContainer, items: Array) -> void:
+	var lg := Legislation.new(Game.defs)
+	var delta := lg.effect_delta(c, items)
+	# Gilt heute und neu
+	var g := GridContainer.new()
+	g.columns = 3
+	g.add_theme_constant_override("h_separation", 12)
+	col.add_child(g)
+	for t in ["Gesetz", "Gilt heute", "Neu"]:
+		g.add_child(GameTheme.label(t, 11, GameTheme.MUTED, "SemiBold"))
+	for it in items:
+		var law: Dictionary = Game.defs.law_index[it["law"]]
+		var n := GameTheme.label(law["name"], 13)
 		n.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		eg.add_child(n)
-		eg.add_child(GameTheme.label(e[1], 13, e[2], "Medium"))
-	var lvl_sel := _sel_level
-	var fc := PreviewBox.new(func() -> Array: return [{"law": id, "level": lvl_sel}], "law")
+		g.add_child(n)
+		g.add_child(GameTheme.label(law["levels"][int(c.politics["laws"][it["law"]])]["name"], 13, GameTheme.MUTED))
+		g.add_child(GameTheme.label(law["levels"][int(it["level"])]["name"], 13, GameTheme.ACCENT, "Medium"))
+	# Betroffene Bevölkerungsgruppen
+	var grp := []
+	for gid in delta["groups"]:
+		var d := float(delta["groups"][gid])
+		if absf(d) >= 0.5:
+			grp.append([d, gid])
+	grp.sort_custom(func(a, b): return absf(a[0]) > absf(b[0]))
+	if not grp.is_empty():
+		col.add_child(GameTheme.heading("Betroffene Bevölkerungsgruppen"))
+		var gg := GridContainer.new()
+		gg.columns = 2
+		gg.add_theme_constant_override("h_separation", 16)
+		col.add_child(gg)
+		for e in grp:
+			var n := GameTheme.label(String(Game.defs.group_index[e[1]]["name"]), 13)
+			n.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			gg.add_child(n)
+			gg.add_child(GameTheme.label(Fmt.signed(float(e[0]), 0) + " Punkte Zufriedenheit", 13, GameTheme.good_bad(float(e[0])), "Medium"))
+	# Wirkungskette (was das Gesetz im Modell verändert)
+	var rest := delta.duplicate(true)
+	rest.erase("groups")
+	var mech := _effect_lines({}, rest)
+	if not mech.is_empty():
+		col.add_child(GameTheme.heading("Wirkungskette im Modell"))
+		var eg := GridContainer.new()
+		eg.columns = 2
+		eg.add_theme_constant_override("h_separation", 16)
+		col.add_child(eg)
+		for e in mech:
+			var n := GameTheme.label(e[0], 13)
+			n.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			eg.add_child(n)
+			eg.add_child(GameTheme.label(e[1], 13, e[2], "Medium"))
+		col.add_child(_wrap("Volle Wirkung, sie baut sich über Monate auf. Was daraus für Löhne, Preise, Jobs und Steuern folgt, rechnet die Simulation; das zeigt die Prognose.", 11, GameTheme.MUTED))
+	# Folgen kurz-, mittel- und langfristig
+	col.add_child(GameTheme.heading("Erwartete Folgen: Haushalt, BIP, Beliebtheit"))
+	var its := items.duplicate(true)
+	var fc := PreviewBox.new(func() -> Array: return its, "law")
 	col.add_child(fc)
 	fc.invalidate(true)
-	# Abstimmung
-	var t: Dictionary = Game.sim.politics.tally(c, id, _sel_level)
+	fc.auto_start("%s|%d|%s" % [c.id, Game.state.date.month_index(), JSON.stringify(its)])
+	# Verbände
+	var reac := lg.reactions(delta)
+	col.add_child(GameTheme.heading("Verbände und Interessengruppen"))
+	if reac.is_empty():
+		col.add_child(GameTheme.label("Kein Verband bezieht deutlich Stellung.", 13, GameTheme.MUTED))
+	for r in reac.slice(0, 7):
+		var sc := float(r["score"])
+		var word := _reaction_word(sc)
+		if sc < -0.45:
+			word += " (Proteste" + (", Streik)" if bool(r["strike"]) else ")")
+		col.add_child(_bar(String(r["name"]), absf(sc), word, GameTheme.GOOD if sc > 0 else GameTheme.BAD))
+	# Erwartete Zustimmung
+	var t := lg.tally(c, items)
 	col.add_child(GameTheme.heading("Erwartete Abstimmung"))
-	var total := int(p["seats_total"])
+	var total := int(c.politics["seats_total"])
 	col.add_child(_meter("Ja-Stimmen", float(t["yes"]) / total, "%d Ja · %d Nein" % [t["yes"], t["no"]],
 		GameTheme.GOOD if t["passed"] else GameTheme.BAD, 0.5))
 	var parts := []
 	for pid in t["by_party"]:
 		parts.append("%s %s" % [PoliticsSystem.party_name(c, pid), "✓" if t["by_party"][pid] else "✗"])
-	col.add_child(_wrap(" · ".join(parts), 12, GameTheme.MUTED))
-	# Handeln
-	var cost := Game.sim.politics.law_cost(c, id)
-	var since := Game.state.date.month_index() - int(p["law_changed"].get(id, -999))
-	var row := HBoxContainer.new()
-	col.add_child(row)
-	var info := GameTheme.label("Kosten: %d Kapital" % ceili(cost), 13, GameTheme.GOLD)
-	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	row.add_child(info)
-	var lvl := _sel_level
-	if since < PoliticsSystem.LAW_COOLDOWN_MONTHS:
-		info.text = "Gerade geändert. Wieder möglich in %d Monaten." % (PoliticsSystem.LAW_COOLDOWN_MONTHS - since)
-		info.add_theme_color_override("font_color", GameTheme.MUTED)
-		return card
-	if Game.defs.government_types[p["gov_type"]]["decree"]:
-		var d := GameTheme.button("Per Dekret", func(): _submit(c, id, lvl, true))
-		d.tooltip_text = "Ohne Abstimmung durchsetzen. Kostet %d Kapital, Zustimmung und erzeugt Unruhe." % ceili(cost * 1.5)
-		d.disabled = float(p["capital"]) < cost * 1.5
-		row.add_child(d)
-	var go := GameTheme.primary("Ins Parlament einbringen", func(): _submit(c, id, lvl, false))
-	go.disabled = float(p["capital"]) < cost
-	if not t["passed"]:
-		go.tooltip_text = "Voraussichtlich keine Mehrheit. Scheitert das Gesetz, ist ein Drittel des Kapitals verloren."
-	row.add_child(go)
-	return card
+	col.add_child(_wrap(" · ".join(parts) + ". Verbände beeinflussen Parteien, die ihnen nahestehen. Im Parlament kannst du mit Zugeständnissen Stimmen gewinnen.", 12, GameTheme.MUTED))
+
+
+static func _reaction_word(sc: float) -> String:
+	if sc > 0.6:
+		return "unterstützt stark"
+	if sc > 0.2:
+		return "unterstützt"
+	if sc > 0.0:
+		return "eher dafür"
+	if sc > -0.2:
+		return "eher dagegen"
+	if sc > -0.6:
+		return "lehnt ab"
+	return "massiver Widerstand"
 
 
 func _submit(c: CountryState, law_id: String, level: int, decree: bool) -> void:
-	if Game.issue(ChangeLawCommand.new(c.id, law_id, level, decree)):
+	var ok := false
+	if decree:
+		ok = Game.issue(ChangeLawCommand.new(c.id, law_id, level, true))
+	else:
+		ok = Game.issue(IntroduceBillCommand.new(c.id, [{"law": law_id, "level": level}]))
+	if ok:
 		_sel_level = -1
+		for i in range(_package.size() - 1, -1, -1):
+			if _package[i]["law"] == law_id:
+				_package.remove_at(i)
 	refresh()
+
+
+## Reformpaket in Arbeit: mehrere Gesetze, eine Abstimmung
+func _package_card(c: CountryState) -> Control:
+	var lg := Legislation.new(Game.defs)
+	# Gesetze, die inzwischen anders stehen, fallen aus dem Paket
+	for i in range(_package.size() - 1, -1, -1):
+		if absi(int(_package[i]["level"]) - int(c.politics["laws"][_package[i]["law"]])) != 1:
+			_package.remove_at(i)
+	var card := PanelContainer.new()
+	card.theme_type_variation = "CardPanel"
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 6)
+	card.add_child(col)
+	col.add_child(GameTheme.heading("Reformpaket (%d Gesetze)" % _package.size(), GameTheme.GOLD))
+	if _package.is_empty():
+		return card
+	for it in _package.duplicate():
+		var row := HBoxContainer.new()
+		var l := GameTheme.label(lg.item_text(c, it), 13)
+		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		l.clip_text = true
+		row.add_child(l)
+		row.add_child(GameTheme.button("✕", func():
+			_package.erase(it)
+			refresh(), "FlatButton"))
+		col.add_child(row)
+	var open := GameTheme.button("Ganze Vorlage ansehen" if not _pkg_open else "Vorlage zuklappen", func():
+		_pkg_open = not _pkg_open
+		refresh(), "FlatButton")
+	col.add_child(open)
+	if _pkg_open:
+		_bill_sheet(c, col, _package)
+	var t := lg.tally(c, _package)
+	var cost := lg.cost(c, _package)
+	var row2 := HBoxContainer.new()
+	row2.add_theme_constant_override("separation", 6)
+	col.add_child(row2)
+	var info := GameTheme.label("%d Kapital · erwartet %d Ja, %d Nein" % [ceili(cost), t["yes"], t["no"]], 13,
+		GameTheme.GOOD if t["passed"] else GameTheme.BAD)
+	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row2.add_child(info)
+	row2.add_child(GameTheme.button("Verwerfen", func():
+		_package.clear()
+		refresh(), "FlatButton"))
+	var err := lg.validate_items(c, _package, Game.state)
+	var go := GameTheme.primary("Paket einbringen", func():
+		if Game.issue(IntroduceBillCommand.new(c.id, _package.duplicate(true), _package_title())):
+			_package.clear()
+			_pkg_open = false
+		refresh())
+	go.disabled = err != "" or float(c.politics["capital"]) < cost
+	go.tooltip_text = err if err != "" else "Eine Abstimmung über alle Gesetze. Mehr als zwei Gesetze: zwei Monate Beratung."
+	row2.add_child(go)
+	return card
+
+
+func _package_title() -> String:
+	var mins := []
+	for it in _package:
+		var m := String(PoliticsSystem.MINISTRIES.get(Game.defs.law_index[it["law"]].get("ministry", ""), ""))
+		if m != "" and not (m in mins):
+			mins.append(m)
+	return "Reformpaket " + " und ".join(mins.slice(0, 2)) + (" u. a." if mins.size() > 2 else "")
+
+
+## Vorlagen im Parlament: Abstimmungstermin, erwartetes Ergebnis, Zugeständnisse, Zurückziehen
+func _bills_section(c: CountryState) -> void:
+	var lg := Legislation.new(Game.defs)
+	var open := lg.open_bills(c)
+	_body.add_child(_gap(4))
+	_body.add_child(GameTheme.heading("Vorlagen in Beratung"))
+	if open.is_empty():
+		_body.add_child(GameTheme.label("Keine. Gesetze bringst du im Reiter Ministerien ein.", 13, GameTheme.MUTED))
+	for bill in open:
+		var card := PanelContainer.new()
+		card.theme_type_variation = "CardPanel"
+		var col := VBoxContainer.new()
+		col.add_theme_constant_override("separation", 6)
+		card.add_child(col)
+		_body.add_child(card)
+		var vm := int(bill["vote_month"])
+		col.add_child(GameTheme.label(String(bill["title"]), 15, GameTheme.TEXT, "Medium"))
+		col.add_child(GameTheme.label("Abstimmung Anfang %s %d" % [_month_name(vm % 12 + 1), vm / 12], 12, GameTheme.MUTED))
+		for it in bill["items"]:
+			col.add_child(GameTheme.label("• " + lg.item_text(c, it), 12))
+		var t := lg.tally(c, bill["items"], bill["concessions"])
+		var total := int(c.politics["seats_total"])
+		col.add_child(_meter("Erwartet", float(t["yes"]) / total, "%d Ja · %d Nein" % [t["yes"], t["no"]],
+			GameTheme.GOOD if t["passed"] else GameTheme.BAD, 0.5))
+		# Zugeständnisse an Parteien, die (noch) dagegen sind, nach Nähe sortiert
+		var cands := []
+		for pid in t["by_party"]:
+			if not t["by_party"][pid] and not bill["concessions"].has(pid):
+				cands.append([float(t["margin"][pid]), pid])
+		cands.sort_custom(func(a, b): return a[0] > b[0])
+		if not cands.is_empty():
+			col.add_child(GameTheme.label("Verhandeln: Zugeständnis (Übergangsfristen, Ausnahmen, ein Projekt der Partei)", 12, GameTheme.MUTED))
+			var flow := HFlowContainer.new()
+			flow.add_theme_constant_override("h_separation", 4)
+			flow.add_theme_constant_override("v_separation", 4)
+			col.add_child(flow)
+			for cd in cands.slice(0, 4):
+				var pid: String = cd[1]
+				var k := lg.concession_cost(c, bill, pid)
+				var t2 := lg.tally(c, bill["items"], _with(bill["concessions"], pid))
+				var b := GameTheme.button("%s · %d Kapital" % [PoliticsSystem.party_name(c, pid), ceili(k)], func():
+					Game.issue(ConcessionCommand.new(c.id, int(bill["id"]), pid))
+					refresh(), "FlatButton")
+				b.tooltip_text = "Danach stimmt %s %s." % [PoliticsSystem.party_name(c, pid), "zu" if t2["by_party"].get(pid, false) else "wahrscheinlich trotzdem nicht zu"]
+				b.disabled = float(c.politics["capital"]) < k
+				flow.add_child(b)
+		if not bill["concessions"].is_empty():
+			var names := []
+			for pid in bill["concessions"]:
+				names.append(PoliticsSystem.party_name(c, pid))
+			col.add_child(GameTheme.label("Zugesagt: " + ", ".join(names), 12, GameTheme.GOLD))
+		var wd := GameTheme.button("Zurückziehen", func():
+			Game.issue(WithdrawBillCommand.new(c.id, int(bill["id"])))
+			refresh(), "FlatButton")
+		col.add_child(wd)
+	var done := []
+	for b in c.politics.get("bills", []):
+		if b["status"] != "reading":
+			done.append(b)
+	if not done.is_empty():
+		_body.add_child(GameTheme.heading("Zuletzt entschieden"))
+		for i in range(done.size() - 1, maxi(-1, done.size() - 6), -1):
+			var b: Dictionary = done[i]
+			var st: String = {"passed": "angenommen", "failed": "gescheitert", "withdrawn": "zurückgezogen"}.get(b["status"], "")
+			if b.has("yes"):
+				st += " %d:%d" % [b["yes"], b["no"]]
+			_body.add_child(GameTheme.label("%s  (%s)" % [b["title"], st], 12, GameTheme.TEXT if b["status"] == "passed" else GameTheme.BAD))
+
+
+static func _with(d: Dictionary, key: String) -> Dictionary:
+	var out := d.duplicate()
+	out[key] = true
+	return out
 
 
 func _effect_lines(from: Dictionary, to: Dictionary) -> Array:

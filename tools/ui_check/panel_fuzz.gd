@@ -14,6 +14,7 @@ func _frames(n: int = 2) -> void:
 
 
 func _run() -> void:
+	PreviewBox.auto_enabled = false
 	Game.new_game()
 	var game: Node = load("res://src/main/game.tscn").instantiate()
 	add_child(game)
@@ -48,7 +49,32 @@ func _run() -> void:
 			(boxes[0] as PreviewBox)._start()
 			await _frames(1)
 		var nl: int = (int(Game.state.player().politics["laws"][law["id"]]) + 1) % law["levels"].size()
-		pp._submit(Game.state.player(), law["id"], nl, month % 2 == 0)
+		if month % 3 == 0:
+			pp._package.append({"law": law["id"], "level": nl})
+			var law2: Dictionary = Game.defs.laws[(month * 3 + 1) % Game.defs.laws.size()]
+			pp._package.append({"law": law2["id"], "level": (int(Game.state.player().politics["laws"][law2["id"]]) + 1) % law2["levels"].size()})
+			pp._pkg_open = true
+			pp.refresh()
+			await _frames(1)
+			var pc: Node = pp._package_card(Game.state.player())
+			pc.queue_free()
+			Game.issue(IntroduceBillCommand.new("DEU", pp._package.duplicate(true), pp._package_title()))
+			pp._package.clear()
+		else:
+			pp._submit(Game.state.player(), law["id"], nl, false)
+		pp._set_tab("parl")
+		await _frames(1)
+		var lg := Legislation.new(Game.defs)
+		for b in lg.open_bills(Game.state.player()):
+			var t := lg.tally(Game.state.player(), b["items"], b["concessions"])
+			for pid in t["by_party"]:
+				if not t["by_party"][pid]:
+					Game.issue(ConcessionCommand.new("DEU", int(b["id"]), pid))
+					break
+			if month % 4 == 1:
+				Game.issue(WithdrawBillCommand.new("DEU", int(b["id"])))
+		pp.refresh()
+		await _frames(1)
 		pp._set_tab("vote")
 		await _frames(1)
 		for mid in PoliticsSystem.MINISTRIES:

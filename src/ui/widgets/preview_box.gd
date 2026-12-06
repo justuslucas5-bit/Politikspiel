@@ -11,6 +11,13 @@ var _status: Label
 var _grid: GridContainer
 var _thread: Thread
 var _preview: PolicyPreview
+var _key := ""                 ## gesetzt: Rechnung wird geteilt und überlebt das Neuzeichnen der Oberfläche
+
+## Geteilte Rechnungen: Schlüssel -> {"thread": Thread, "result": Array}. Das Fenster zeichnet sich
+## jeden Monat neu; so wird eine laufende Rechnung nicht abgebrochen oder doppelt gestartet.
+static var _jobs: Dictionary = {}
+## Für automatische Oberflächentests abschaltbar
+static var auto_enabled := true
 
 
 func _init(source: Callable, kind: String = "tax") -> void:
@@ -46,7 +53,41 @@ func invalidate(has_changes: bool) -> void:
 	visible = has_changes
 
 
+## Startet die Rechnung automatisch, geteilt unter einem Schlüssel (z. B. Vorlage + Monat)
+func auto_start(key: String) -> void:
+	_key = key
+	if not auto_enabled:
+		return
+	if _jobs.has(key) and _jobs[key]["thread"] == null:
+		_show(_jobs[key]["result"])
+		return
+	_btn.disabled = true
+	_status.text = "Berechne die nächsten fünf Jahre …"
+	if not _jobs.has(key):
+		var cmds: Array = _source.call()
+		var c := Game.state.player()
+		if cmds.is_empty() or c == null:
+			return
+		var pv := PolicyPreview.new(Game.defs, Game.state, c.id, cmds, _kind)
+		var th := Thread.new()
+		th.start(pv.compute)
+		_jobs[key] = {"thread": th, "result": [], "preview": pv}
+		# alte, fertige Rechnungen aufräumen
+		if _jobs.size() > 24:
+			for k in _jobs.keys():
+				if _jobs[k]["thread"] == null and k != key:
+					_jobs.erase(k)
+					if _jobs.size() <= 16:
+						break
+	set_process(true)
+
+
 func _start() -> void:
+	if _key != "":
+		if _jobs.has(_key) and _jobs[_key]["thread"] == null:
+			_jobs.erase(_key)
+		auto_start(_key)
+		return
 	var cmds: Array = _source.call()
 	var c := Game.state.player()
 	if cmds.is_empty() or c == null or _thread != null:
@@ -60,6 +101,20 @@ func _start() -> void:
 
 
 func _process(_delta: float) -> void:
+	if _key != "":
+		if not _jobs.has(_key):
+			set_process(false)
+			return
+		var job: Dictionary = _jobs[_key]
+		if job["thread"] != null:
+			if (job["thread"] as Thread).is_alive():
+				return
+			job["result"] = (job["thread"] as Thread).wait_to_finish()
+			job["thread"] = null
+		set_process(false)
+		_btn.disabled = false
+		_show(job["result"])
+		return
 	if _thread == null or _thread.is_alive():
 		return
 	var res: Array = _thread.wait_to_finish()
