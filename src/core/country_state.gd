@@ -62,6 +62,9 @@ var total_revenue: float = 0.0
 var total_spending: float = 0.0
 var deficit: float = 0.0
 var stocks: Dictionary = {}        ## verzögerte Wirkung je Haushaltsposten, 1 = Ausgangsniveau
+var social: Dictionary = {}        ## Sozialgesetze, Empfänger, Eichung (siehe SocialSystem)
+var soc_mods: Dictionary = {}      ## Wirkungen der Sozialgesetze
+var finance: Dictionary = {}       ## Bonität, Marktzugang, Zwangskürzungen, Staatspleite (siehe FinanceSystem)
 
 # --- Sektoren und Gesellschaft ---
 var sectors: Dictionary = {}       ## Sektor-ID -> Anteil am BIP in %
@@ -94,7 +97,7 @@ const SAVE_FIELDS: PackedStringArray = [
 	"policy_rate", "bond_yield", "avg_debt_rate", "debt",
 	"consumption", "investment", "government", "transfers", "exports", "imports", "wages",
 	"profits", "disposable_income",
-	"taxes", "budget", "budget_eff", "programs", "prog_mods", "revenue", "spending", "total_revenue", "total_spending", "deficit", "stocks",
+	"taxes", "budget", "budget_eff", "programs", "prog_mods", "revenue", "spending", "total_revenue", "total_spending", "deficit", "stocks", "social", "soc_mods", "finance",
 	"sectors", "groups", "approval", "gini", "calib", "history", "recent_real_gdp", "recent_prices",
 	"flags", "politics", "mods", "military",
 ]
@@ -119,7 +122,8 @@ func output_gap() -> float:
 
 ## Wirkung aus Politik und Militär (0, wenn nicht gesetzt)
 func mod(key: String) -> float:
-	return float(mods.get(key, 0.0)) + float(military.get("mods", {}).get(key, 0.0)) + float(prog_mods.get(key, 0.0))
+	return float(mods.get(key, 0.0)) + float(military.get("mods", {}).get(key, 0.0)) + float(prog_mods.get(key, 0.0)) \
+		+ float(soc_mods.get(key, 0.0)) + float(finance.get("mods", {}).get(key, 0.0))
 
 
 func push_history(key: String, value: float, max_len: int = 1200) -> void:

@@ -35,6 +35,9 @@ var province_names: Dictionary = {}  ## Provinz-ID -> Name
 var programs: Array = []             ## Unterposten der Ressorts (data/economy/programs.json)
 var program_index: Dictionary = {}
 var ministry_programs: Dictionary = {} ## Ressort -> Array von Programm-IDs
+var social: Dictionary = {}           ## Sozialgesetze und Demografie (data/economy/social.json)
+var social_levers: Array = []
+var social_lever_index: Dictionary = {}
 
 
 static func load_all() -> Definitions:
@@ -76,6 +79,10 @@ static func load_all() -> Definitions:
 		if not d.ministry_programs.has(pr["ministry"]):
 			d.ministry_programs[pr["ministry"]] = []
 		d.ministry_programs[pr["ministry"]].append(pr["id"])
+	d.social = load_json(DATA_DIR + "/economy/social.json")
+	d.social_levers = d.social["levers"]
+	for lv in d.social_levers:
+		d.social_lever_index[lv["id"]] = lv
 	return d
 
 

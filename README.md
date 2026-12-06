@@ -15,6 +15,8 @@ Wahlen, Gesetze) und Militär (Divisionen, Produktion, Fronten, Krieg und Friede
 ![Militär: Divisionen und Vorlagen-Editor](docs/bilder/militaer_divisionen.png)
 ![Regierungsbildung mit Koalitionsregeln](docs/bilder/regierungsbildung.png)
 ![Haushalt mit Unterposten](docs/bilder/haushalt_unterposten.png)
+![Sozialstaat mit konkreten Stellschrauben](docs/bilder/sozialstaat.png)
+![Finanzkrise nach 0 % Steuern: Bonität D, Staatspleite](docs/bilder/finanzkrise.png)
 
 ## Spiel starten
 
@@ -34,7 +36,7 @@ Wahlen, Gesetze) und Militär (Divisionen, Produktion, Fronten, Krieg und Friede
 | Provinz ansehen | Linksklick |
 | Zeit starten / anhalten | Leertaste oder ▶ oben |
 | Geschwindigkeit | Tasten 1 bis 5, oder + und − |
-| Wirtschaft / Haushalt / Bevölkerung / Politik / Militär | Leiste links, oder F1 bis F5 |
+| Wirtschaft / Haushalt / Bevölkerung / Politik / Militär / Sozialstaat | Leiste links, oder F1 bis F6 |
 | Truppen auswählen | Linksklick auf ein Truppensymbol (mit Umschalt mehrere) |
 | Truppen bewegen / angreifen | Rechtsklick auf eine Provinz |
 | Spielmenü (Speichern, Laden) | Esc oder „Menü“ oben rechts |

@@ -99,10 +99,18 @@ func _income_sources(c: CountryState) -> Dictionary:
 	return {
 		"wages": net_wages / p,
 		"profits": net_profits / p,
-		"pensions": c.spending.get("pensions", 0.0) / p,
+		"pensions": c.spending.get("pensions", 0.0) / p * _pension_dilution(c),
 		"social": c.spending.get("social", 0.0) / p,
 		"public_wages": public_wages / p,
 	}
+
+
+## Renten je Rentner statt je Einwohner: Mehr Rentner bedeuten nicht höhere Renten
+func _pension_dilution(c: CountryState) -> float:
+	var st: Dictionary = c.social.get("stats", {})
+	if not st.has("pensioners") or float(st["pensioners"]) <= 0.0:
+		return 1.0
+	return c.population / float(st["pensioners"])
 
 
 ## Bewertung der Themen von -1 (sehr schlecht) bis +1 (sehr gut).
@@ -118,8 +126,8 @@ func _issue_scores(c: CountryState) -> Dictionary:
 		"vat": clampf(-(c.taxes["vat"] - bt["vat"]) * 6.0
 			- (float(c.taxes.get("energy", 0.0)) - float(bt.get("energy", 0.0))) * 2.0
 			- (float(c.taxes.get("excise", 0.0)) - float(bt.get("excise", 0.0))) * 0.8, -1.0, 1.0),
-		"pensions": clampf((c.stocks["pensions"] - 1.0) * 3.0, -1.0, 1.0),
-		"social": clampf((c.stocks["social"] - 1.0) * 3.0, -1.0, 1.0),
+		"pensions": 0.0 if not c.social.is_empty() else clampf((c.stocks["pensions"] - 1.0) * 3.0, -1.0, 1.0),
+		"social": 0.0 if not c.social.is_empty() else clampf((c.stocks["social"] - 1.0) * 3.0, -1.0, 1.0),
 		"health": clampf((c.stocks["health"] - 1.0) * 3.0, -1.0, 1.0),
 		"education": clampf((c.stocks["education"] - 1.0) * 3.0, -1.0, 1.0),
 		"security": clampf((c.stocks["police"] - 1.0) * 3.0, -1.0, 1.0),
@@ -132,6 +140,16 @@ func _issue_scores(c: CountryState) -> Dictionary:
 	for issue in prog_issues:
 		if scores.has(issue):
 			scores[issue] = clampf(float(scores[issue]) + float(prog_issues[issue]), -1.0, 1.0)
+	# Sozialgesetze (Rentenniveau, Rentenalter, Regelsatz ...) bestimmen die Themen Renten und Soziales
+	var soc_issues: Dictionary = c.soc_mods.get("issues", {})
+	for issue in soc_issues:
+		if scores.has(issue):
+			scores[issue] = clampf(float(scores[issue]) + float(soc_issues[issue]), -1.0, 1.0)
+	# Zwangskürzungen ohne Zugang zu den Finanzmärkten treffen Renten und Soziales sofort
+	var cut := float(c.finance.get("cut", 0.0))
+	if cut > 0.0:
+		for issue in ["pensions", "social", "health", "education", "security"]:
+			scores[issue] = clampf(float(scores[issue]) - 3.0 * cut, -1.0, 1.0)
 	# Gesetze und Minister verschieben einzelne Themen (z. B. Sicherheit, Gesundheit)
 	for issue in law_issues:
 		if scores.has(issue):
@@ -166,6 +184,10 @@ func _target_satisfaction(c: CountryState, gid: String, issues: Dictionary, inco
 	if absf(prog_points) > 0.05:
 		value += prog_points
 		parts.append(["Ausgabenprogramme des Staates", prog_points])
+	var soc_points := float(c.soc_mods.get("groups", {}).get(gid, 0.0))
+	if absf(soc_points) > 0.05:
+		value += soc_points
+		parts.append(["Sozialgesetze (Rente, Grundsicherung, Kindergeld)", soc_points])
 	parts.sort_custom(func(a, b): return absf(a[1]) > absf(b[1]))
 	return {"value": clampf(value, 0.0, 100.0), "parts": parts}
 

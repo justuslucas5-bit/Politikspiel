@@ -35,7 +35,7 @@ func _init() -> void:
 		_revenue[row[0]] = add_kpi(rgrid, row[1], "Anteil an den Einnahmen siehe Tooltip")
 
 	add_section("Ausgaben in % des BIP")
-	var hint := GameTheme.label("Ausgaben werden als Anteil an der Wirtschaftsleistung geplant. Viele wirken erst nach Jahren. Klicke auf ein Ressort, um seine Unterposten zu sehen und das Geld darin umzuverteilen.", 13, GameTheme.MUTED)
+	var hint := GameTheme.label("Ausgaben werden als Anteil an der Wirtschaftsleistung geplant. Viele wirken erst nach Jahren. Klicke auf ein Ressort, um seine Unterposten zu sehen und das Geld darin umzuverteilen. Renten und Soziales folgen aus den Sozialgesetzen (Sozialstaat, F6).", 13, GameTheme.MUTED)
 	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	content.add_child(hint)
 	var list := VBoxContainer.new()
@@ -115,12 +115,14 @@ func _reset() -> void:
 		var r := FiscalRules.budget_range(Game.defs, c, id)
 		var s: HSlider = _sliders[id]
 		var wait := FiscalRules.cooldown_left(Game.state, c, "budget_" + id)
-		s.editable = wait == 0
+		s.editable = wait == 0 and not id in SetSocialCommand.LAW_DRIVEN
 		s.min_value = r.x
 		s.max_value = r.y
 		s.set_value_no_signal(float(c.budget[id]))
 		s.tooltip_text = ("Gerade geändert: wieder änderbar in %d Monat(en)" % wait) if wait > 0 else \
 			"Pro Beschluss höchstens ±%s %% des BIP" % Fmt.number(FiscalRules.budget_step(c, id), 2)
+		if id in SetSocialCommand.LAW_DRIVEN:
+			s.tooltip_text = "Ergibt sich aus den Sozialgesetzen (Empfänger × Leistung). Ändern über Sozialstaat (F6)."
 	_update_preview()
 
 
@@ -223,7 +225,7 @@ func _build_programs(ministry: String) -> void:
 		s.max_value = minf(1.0, share + SetProgramsCommand.MAX_SHIFT) * 100.0
 		s.step = 1.0
 		s.value = roundf(share * 100.0)
-		s.editable = wait == 0
+		s.editable = wait == 0 and not ministry in SetSocialCommand.LAW_DRIVEN
 		s.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		s.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		s.value_changed.connect(func(_v): _update_programs(ministry))
@@ -252,7 +254,8 @@ func _build_programs(ministry: String) -> void:
 			EventBus.notification.emit(c.id, "%s neu aufgeteilt." % Game.defs.budget_name(ministry), 0)
 		_build_programs(ministry))
 	b.name = "Apply"
-	b.disabled = wait > 0
+	b.disabled = wait > 0 or ministry in SetSocialCommand.LAW_DRIVEN
+	b.visible = not ministry in SetSocialCommand.LAW_DRIVEN
 	foot.add_child(b)
 	if wait > 0:
 		info.text = "Gerade neu aufgeteilt: wieder möglich in %d Monat(en)." % wait
@@ -273,7 +276,9 @@ func _update_programs(ministry: String) -> void:
 		lbl.add_theme_color_override("font_color", GameTheme.ACCENT if absf(share - cur) > 0.005 else GameTheme.TEXT)
 	var box: VBoxContainer = _prog_boxes[ministry]
 	var info: Label = box.find_child("Info", true, false)
-	if info and FiscalRules.cooldown_left(Game.state, c, "prog_" + ministry) == 0:
+	if info and ministry in SetSocialCommand.LAW_DRIVEN:
+		info.text = "Diese Aufteilung ergibt sich aus den Sozialgesetzen. Ändern über Sozialstaat (F6)."
+	elif info and FiscalRules.cooldown_left(Game.state, c, "prog_" + ministry) == 0:
 		info.text = "Anteile werden auf 100 %% umgerechnet. Höchstens ±15 Prozentpunkte je Programm und Beschluss, kostet %d politisches Kapital." % int(SetProgramsCommand.CAPITAL_COST)
 
 

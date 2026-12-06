@@ -204,61 +204,6 @@
    ]
   },
   {
-   "id": "retirement_age",
-   "name": "Renteneintrittsalter",
-   "category": "Arbeit",
-   "axis": "econ",
-   "cost": 18,
-   "default": 2,
-   "desc": "Ab wann es die volle Rente gibt. Ein höheres Alter entlastet die Rentenkasse und erhöht das Arbeitsangebot, ist aber unbeliebt.",
-   "levels": [
-    {
-     "name": "63 Jahre",
-     "pos": -0.6,
-     "effects": {
-      "labor": -4,
-      "spend": 1.4,
-      "groups": {
-       "pensioners": 8,
-       "workers": 6,
-       "wealthy": -2
-      }
-     }
-    },
-    {
-     "name": "65 Jahre",
-     "pos": -0.2,
-     "effects": {
-      "labor": -2,
-      "spend": 0.7,
-      "groups": {
-       "pensioners": 4,
-       "workers": 3,
-       "wealthy": -1
-      }
-     }
-    },
-    {
-     "name": "67 Jahre",
-     "pos": 0.2,
-     "effects": {}
-    },
-    {
-     "name": "70 Jahre",
-     "pos": 0.7,
-     "effects": {
-      "labor": 3.5,
-      "spend": -1.2,
-      "groups": {
-       "pensioners": -12,
-       "workers": -10,
-       "wealthy": 3
-      }
-     }
-    }
-   ]
-  },
-  {
    "id": "short_time",
    "name": "Kurzarbeitergeld",
    "category": "Arbeit",
@@ -283,52 +228,6 @@
      "effects": {
       "okun": -0.35,
       "spend": 0.05
-     }
-    }
-   ]
-  },
-  {
-   "id": "unemployment_benefit",
-   "name": "Arbeitslosengeld",
-   "category": "Soziales",
-   "axis": "econ",
-   "cost": 10,
-   "default": 1,
-   "desc": "Höhe und Dauer der Unterstützung bei Arbeitslosigkeit.",
-   "levels": [
-    {
-     "name": "Minimal",
-     "pos": 0.7,
-     "effects": {
-      "spend": -0.5,
-      "nat_unemp": -0.5,
-      "consume": -0.4,
-      "groups": {
-       "unemployed": -15,
-       "low_income": -5,
-       "wealthy": 3,
-       "entrepreneurs": 2
-      }
-     }
-    },
-    {
-     "name": "Mittel",
-     "pos": 0.0,
-     "effects": {}
-    },
-    {
-     "name": "Großzügig",
-     "pos": -0.6,
-     "effects": {
-      "spend": 0.6,
-      "nat_unemp": 0.6,
-      "consume": 0.4,
-      "groups": {
-       "unemployed": 12,
-       "low_income": 4,
-       "wealthy": -3,
-       "entrepreneurs": -2
-      }
      }
     }
    ]
@@ -376,50 +275,6 @@
        "wealthy": -15,
        "entrepreneurs": -10,
        "workers": 4
-      }
-     }
-    }
-   ]
-  },
-  {
-   "id": "child_benefit",
-   "name": "Kindergeld",
-   "category": "Soziales",
-   "axis": "econ",
-   "cost": 10,
-   "default": 1,
-   "desc": "Monatliche Zahlung für Familien mit Kindern.",
-   "levels": [
-    {
-     "name": "Niedrig",
-     "pos": 0.4,
-     "effects": {
-      "spend": -0.3,
-      "consume": -0.3,
-      "pop_growth": -0.03,
-      "groups": {
-       "workers": -3,
-       "low_income": -5,
-       "farmers": -2
-      }
-     }
-    },
-    {
-     "name": "Mittel",
-     "pos": 0.0,
-     "effects": {}
-    },
-    {
-     "name": "Hoch",
-     "pos": -0.4,
-     "effects": {
-      "spend": 0.4,
-      "consume": 0.4,
-      "pop_growth": 0.04,
-      "groups": {
-       "workers": 3,
-       "low_income": 5,
-       "farmers": 2
       }
      }
     }

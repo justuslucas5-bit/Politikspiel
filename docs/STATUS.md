@@ -1,6 +1,6 @@
 # Entwicklungsstand
 
-Stand: 6. Dezember 2026 · aktuelle Phase: **Überarbeitung nach Lucas' Rückmeldung (realistischere Wirtschaft, Regierungsbildung); danach Phase 5**
+Stand: 6. Dezember 2026 · aktuelle Phase: **Überarbeitung 4 fertig (Finanzmärkte, Sozialstaat); als Nächstes Phase 5**
 
 ## Meilenstein 1 – „Die Welt läuft“
 
@@ -136,6 +136,20 @@ höhere Zinsen und eine Schuldenquote von über 180 % nach drei Jahren. Einkomme
 | Einrücken in unverteidigte Provinzen braucht Marschzeit; einzelne Divisionen verlassen ihren Abschnitt nicht, wenn Gefahr droht | fertig |
 | KI bereitet Offensiven vor und greift erst bei deutlicher Überlegenheit an; Kriege dauern länger | fertig |
 
+## Überarbeitung 4 – Volkswirtschaft mit Finanzmärkten und Sozialgesetzen
+
+| Bereich | Stand |
+| --- | --- |
+| Sozialstaat (F6) mit 7 Stellschrauben: Rentenalter, Rentenniveau, Regelsatz der Grundsicherung (€/Monat), Anspruchsregeln, Arbeitslosengeld (Höhe, Dauer), Kindergeld (€/Monat) | fertig |
+| Kosten = Empfänger × Leistung (Rentner, Arbeitslose, Empfänger, Kinder; echte Euro-Werte, geeicht auf echte Haushaltszahlen 2025) | fertig |
+| Alterung der Gesellschaft (+0,12 Pp. Anteil 65+ pro Jahr), Euro-Beträge jährlich an die Inflation angepasst | fertig |
+| Bonität AAA bis D, Risikoaufschlag, schnelle Herabstufung und langsame Heraufstufung | fertig |
+| Verlust des Marktzugangs: Zwangskürzungen (Euro) oder Gelddrucken mit Inflation (eigene Währung), Hilfsprogramm, Staatspleite mit Schuldenschnitt | fertig |
+| Keine feste Wachstumsgrenze mehr: Kapazität hängt von freien Arbeitskräften ab, Aufholwachstum durch gute Institutionen | fertig |
+| KI spart mit Rentenreform, Mehrwertsteuer, Verwaltung, Verteidigung und überspringt blockierte Maßnahmen | fertig |
+| Alte Gesetze Rentenalter, Arbeitslosengeld und Kindergeld durch die neuen Stellschrauben ersetzt | fertig |
+| Tests: 7 neue (Rente, Regelsatz, Sperre, Koalition, 0 % Steuern, Gelddrucken, stabile Bonität), zusammen 43 | fertig |
+
 ## Bekannte Grenzen (bewusst, kommen später)
 
 - Wirtschaft wird pro Land gerechnet; Provinzen haben noch keine eigenen Wirtschaftsdaten.
@@ -150,10 +164,11 @@ höhere Zinsen und eine Schuldenquote von über 180 % nach drei Jahren. Einkomme
 
 ## Nächste Schritte
 
-1. Überarbeitung 4: Volkswirtschaft mit konkreten Stellschrauben (Rentenniveau, Regelsätze, Anspruchsregeln) und Finanzierungskrisen.
-3. Phase 5 – Diplomatie und KI: Bündnisse, Verträge, Sanktionen, Nutzen-KI mit Persönlichkeiten.
+1. Phase 5 – Diplomatie und KI: Bündnisse, Verträge, Sanktionen, Nutzen-KI mit Persönlichkeiten.
 
 ## Änderungsprotokoll
+
+- 2026-12-06: Überarbeitung 4: Sozialstaat mit konkreten Stellschrauben, Finanzmärkte mit Bonität, Finanzierungskrise und Staatspleite, Aufholwachstum.
 
 - 2026-12-06: Überarbeitung 3: Offensiven planen, Befestigen, Reserve, Luftunterstützung, langsamere Fronten.
 - 2026-12-06: Überarbeitung 2: Ressorts mit 40 Unterposten, Verteidigung an das Militär gekoppelt.

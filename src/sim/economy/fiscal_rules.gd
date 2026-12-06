@@ -56,6 +56,17 @@ static func budget_cost(c: CountryState, item: String, pct: float) -> float:
 	return absf(pct - float(c.budget.get(item, 0.0))) * BUDGET_CAPITAL_PER_PP * minority_factor(c)
 
 
+## Sozialgesetz: Grundkosten plus Anteil an der Größe des Eingriffs (Mehrkosten oder Einsparung in % des BIP)
+static func social_cost(c: CountryState, key: String, cost_delta_bn: float, value: float) -> float:
+	var base := 4.0
+	var size := absf(cost_delta_bn) / maxf(1.0, c.gdp) * 100.0 * BUDGET_CAPITAL_PER_PP * 2.0
+	if key == "retirement_age":
+		size += absf(value - float(c.social["law"][key])) * 6.0
+	elif key == "basic_rules":
+		size += absf(value - float(c.social["law"][key])) * 6.0
+	return (base + size) * minority_factor(c)
+
+
 static func capital(c: CountryState) -> float:
 	return float(c.politics.get("capital", 1000.0))
 

@@ -103,27 +103,6 @@ func test_majority_law_passes_and_works() -> String:
 	return ""
 
 
-func test_retirement_age_raises_potential() -> String:
-	var a := _sim("GBR")
-	var b := _sim("GBR")
-	var c := a.state.country("GBR")
-	c.politics["capital"] = 100.0
-	var from := int(c.politics["laws"]["retirement_age"])
-	if not a.issue(ChangeLawCommand.new("GBR", "retirement_age", from + 1)):
-		return "Rentenreform abgelehnt"
-	a.advance_days(365 * 5)
-	b.advance_days(365 * 5)
-	var ca := a.state.country("GBR")
-	var cb := b.state.country("GBR")
-	if ca.potential_real <= cb.potential_real:
-		return "Höheres Rentenalter erhöht das Potenzial nicht"
-	if ca.groups["pensioners"]["satisfaction"] >= cb.groups["pensioners"]["satisfaction"]:
-		return "Rentner sind über späteren Ruhestand nicht unzufriedener"
-	print("    Rentenalter +1 Stufe nach 5 Jahren: Potenzial %+.2f %%, Defizit %.2f statt %.2f %% des BIP" % [
-		(ca.potential_real / cb.potential_real - 1.0) * 100.0, ca.deficit_pct(), cb.deficit_pct()])
-	return ""
-
-
 func test_minority_cannot_pass_against_opposition() -> String:
 	var sim := _sim("DEU")
 	var c := sim.state.country("DEU")
@@ -145,11 +124,11 @@ func test_decree_in_france() -> String:
 	var c := sim.state.country("FRA")
 	c.politics["capital"] = 100.0
 	var before := c.approval
-	if not sim.issue(ChangeLawCommand.new("FRA", "retirement_age", 2, true)):
+	if not sim.issue(ChangeLawCommand.new("FRA", "dismissal", 1, true)):
 		return "Dekret abgelehnt"
-	if int(c.politics["laws"]["retirement_age"]) != 2:
+	if int(c.politics["laws"]["dismissal"]) != 1:
 		return "Dekret wirkt nicht"
-	if sim.issue(ChangeLawCommand.new("GBR", "retirement_age", 2, true)):
+	if sim.issue(ChangeLawCommand.new("GBR", "dismissal", 1, true)):
 		return "Dekret in Großbritannien erlaubt"
 	sim.advance_days(31)
 	if c.approval >= before:

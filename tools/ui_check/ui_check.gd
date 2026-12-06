@@ -60,6 +60,21 @@ func _run() -> void:
 	await _shot("06b_haushalt_unterposten")
 	game._toggle_panel("population")
 	await _shot("07_bevoelkerung")
+	game._toggle_panel("social")
+	await _shot("07s_sozialstaat")
+	var sp: SocialPanel = game.panels["social"]
+	var c0 := Game.state.player()
+	c0.politics["capital"] = 100.0
+	(sp._rows["retirement_age"]["slider"] as HSlider).value = float(c0.social["law"]["retirement_age"]) + 1.0
+	(sp._rows["basic_rate"]["slider"] as HSlider).value = float(c0.social["law"]["basic_rate"]) + 50.0
+	await get_tree().process_frame
+	var ssc := sp.find_children("*", "ScrollContainer", true, false)
+	if not ssc.is_empty():
+		(ssc[0] as ScrollContainer).scroll_vertical = 480
+	await _shot("07t_sozialstaat_gesetze")
+	if not ssc.is_empty():
+		(ssc[0] as ScrollContainer).scroll_vertical = 900
+	await _shot("07u_sozialstaat_gesetze2")
 	game._toggle_panel("politics")
 	await _shot("07a_politik_regierung")
 	var pp: PoliticsPanel = game.panels["politics"]
@@ -86,6 +101,16 @@ func _run() -> void:
 	await _shot("09_zoom")
 	game.pause_menu.open()
 	await _shot("10_menue")
+	# Finanzkrise: alle Steuern auf 0 (direkt gesetzt, ohne Spielregeln)
+	game.pause_menu.hide()
+	get_tree().paused = false
+	var pc := Game.state.player()
+	for t in pc.taxes:
+		pc.taxes[t] = 0.0
+	Game.sim.advance_days(150)
+	EventBus.month_processed.emit(Game.state.date)
+	game._toggle_panel("economy")
+	await _shot("12_finanzkrise")
 
 
 func _military(game: Node) -> void:

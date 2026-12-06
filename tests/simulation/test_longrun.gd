@@ -10,7 +10,7 @@ func _years(sim: Simulation, years: int) -> void:
 
 func test_fifty_years_stay_plausible() -> String:
 	var defs := Definitions.load_all()
-	var sim := Simulation.new_game(defs, "DEU")
+	var sim := Simulation.new_game(defs, "")   # alle Länder von der KI regiert
 	var start := Time.get_ticks_msec()
 	for y in 50:
 		sim.advance_days(365)

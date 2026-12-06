@@ -26,7 +26,10 @@ const ENERGY_SHARE := 0.07      ## Anteil von Energie am Konsum (Bemessung der E
 const EXCISE_SHARE := 0.023     ## Anteil von Tabak, Alkohol und Zucker am Konsum
 const CAPITAL_INCOME := 0.03    ## Kapitalerträge der Haushalte als Anteil am BIP
 const CONSUMPTION_SMOOTHING := 0.2  ## Haushalte passen ihren Konsum pro Monat zu 20 % an das neue Einkommen an
-const CAPACITY_MARGIN := 0.05   ## so weit kann die Wirtschaft kurzfristig über ihrem Potenzial arbeiten
+const CAPACITY_BASE := 0.015   ## Überstunden und Sonderschichten: so weit geht es immer über das Potenzial
+const CAPACITY_PER_SLACK := 0.6 ## zusätzlich je Prozentpunkt freier Arbeitskräfte (Arbeitslose über dem Minimum)
+const CONVERGENCE := 0.025      ## Aufholwachstum: Pp. Produktivitätswachstum je Einheit Rückstand × Qualität
+const QUALITY_ITEMS: PackedStringArray = ["education", "research", "infrastructure", "administration", "police"]
 const BUDGET_EXECUTION := 0.18  ## Anteil pro Monat, mit dem Ministerien neue Haushaltsbeschlüsse umsetzen
 const INFLATION_TARGET := 2.0
 const STOCK_ITEMS: PackedStringArray = [
@@ -40,11 +43,15 @@ const PURCHASE_ITEMS: PackedStringArray = [
 
 var defs: Definitions
 var programs: ProgramSystem
+var social: SocialSystem
+var finance: FinanceSystem
 
 
 func _init(p_defs: Definitions) -> void:
 	defs = p_defs
 	programs = ProgramSystem.new(defs)
+	social = SocialSystem.new(defs)
+	finance = FinanceSystem.new()
 
 
 # ---------------------------------------------------------------------------
@@ -95,8 +102,10 @@ func _init_country(c: CountryState) -> void:
 	# Zinsen: Durchschnittszins der Schulden so, dass die echte Zinslast herauskommt
 	var interest := float(src["interest_pct_gdp"]) / 100.0 * y0
 	c.avg_debt_rate = interest / c.debt * 100.0 if c.debt > 0.0 else 0.0
-	c.bond_yield = _bond_yield(c, float(src["deficit_pct_gdp"]))
-	k["r_real0"] = c.bond_yield - c.expected_inflation
+	var start_rating := String(defs.social["countries"].get(c.id, {}).get("rating", "A"))
+	c.finance = {"score": FinanceSystem.score_of(start_rating)}
+	c.bond_yield = finance.bond_yield(c, TERM_PREMIUM)
+	k["r_real0"] = c.bond_yield - 0.5 * FinanceSystem.spread(float(c.finance["score"])) - c.expected_inflation
 
 	# Angebotsseite: Kapital und Produktivität so, dass Potenzial = BIP
 	c.capital = CAPITAL_OUTPUT * y0
@@ -146,7 +155,9 @@ func _init_country(c: CountryState) -> void:
 	c.wages = flows["wages"]
 	c.profits = flows["profits"]
 	c.disposable_income = flows["disposable"]
+	social.init_country(c)
 	_update_budget(c, parts, flows, vat0, interest, extra0)
+	finance.init_country(c, start_rating)
 
 	# Verlauf der letzten 12 Monate rückwärts ergänzen, damit Jahresraten sofort stimmen
 	c.recent_real_gdp.clear()
@@ -175,6 +186,12 @@ func _init_central_banks(state: GameState) -> void:
 
 func monthly(state: GameState) -> void:
 	_update_central_banks(state)
+	# Produktivität des führenden Landes (Maßstab für Aufholwachstum)
+	var frontier := 0.0
+	for id in state.country_ids:
+		var fc := state.country(id)
+		frontier = maxf(frontier, fc.potential_real / maxf(0.001, _labor(fc)))
+	state.world["frontier"] = frontier
 	var p_world := _world_price(state)
 	# Nachfrage der Handelspartner: tatsächliche Importe im Vergleich zu dem, was sie bei
 	# normaler Auslastung importieren würden. Eine Rezession beim Nachbarn senkt die eigenen Exporte.
@@ -204,6 +221,8 @@ func _step_country(state: GameState, c: CountryState, partner_idx: float, p_worl
 	var k := c.calib
 	var ex := {}
 	_migrate(c)
+	# Sozialgesetze: Empfänger × Leistung ergibt die Ausgaben für Renten und Soziales
+	social.monthly(c, c.potential_real * c.price_level, state.date.month)
 
 	# 0) Ministerien setzen Haushaltsbeschlüsse schrittweise um (Ausschreibungen, Personal, Projekte)
 	for item in c.budget:
@@ -221,7 +240,8 @@ func _step_country(state: GameState, c: CountryState, partner_idx: float, p_worl
 	programs.monthly(c, DT)
 
 	# 2) Angebot: Produktivität, Bevölkerung, Kapital
-	var g_tfp: float = k["trend_tfp"] + c.mod("tfp") / 100.0
+	k["catch_up"] = _catch_up(state, c)
+	var g_tfp: float = k["trend_tfp"] + c.mod("tfp") / 100.0 + float(k["catch_up"])
 	c.tfp *= pow(1.0 + g_tfp, DT)
 	c.population *= pow(1.0 + (c.population_growth + c.mod("pop_growth")) / 100.0, DT)
 	# Gesetze verschieben die strukturelle Arbeitslosigkeit langsam
@@ -233,9 +253,13 @@ func _step_country(state: GameState, c: CountryState, partner_idx: float, p_worl
 
 	# 3) Zinsen
 	c.policy_rate = state.world["central_banks"][_area_of(c)]["rate"]
-	c.bond_yield = _bond_yield(c, c.deficit_pct())
-	c.avg_debt_rate += (c.bond_yield - c.avg_debt_rate) * DT / 7.0
-	var real_rate := c.bond_yield - c.expected_inflation
+	c.bond_yield = finance.bond_yield(c, TERM_PREMIUM)
+	# Alte Anleihen laufen aus und werden zum aktuellen Zins ersetzt (Ø Laufzeit 7 Jahre).
+	# Ohne Marktzugang gibt es keine neuen Anleihen: der Durchschnittszins bleibt.
+	if FinanceSystem.access_open(c):
+		c.avg_debt_rate += (c.bond_yield - c.avg_debt_rate) * DT / 7.0
+	# Unternehmen und Haushalte zahlen nur einen Teil des staatlichen Risikoaufschlags mit
+	var real_rate := c.bond_yield - 0.5 * FinanceSystem.spread(float(c.finance.get("score", 60.0))) - c.expected_inflation
 	var interest := c.avg_debt_rate / 100.0 * c.debt
 
 	# 4) Preise dieses Monats: zugrunde liegende Inflation plus Mehrwertsteuer-Effekt
@@ -268,12 +292,14 @@ func _step_country(state: GameState, c: CountryState, partner_idx: float, p_worl
 			+ (float(k["auto_share"]) + c.demand_adjustment) * ypot_n
 		y = 0.5 * y + 0.5 * y_new
 
-	# Kapazitätsgrenze: Mehr als etwa 5 % über dem Potenzial kann die Wirtschaft nicht liefern.
-	# Überschüssige Nachfrage fließt zur Hälfte in Importe, der Rest treibt die Preise.
+	# Kapazität: Über das Potenzial hinaus kann nur produziert werden, solange es freie Arbeitskräfte
+	# gibt (Arbeitslose über dem Minimum) plus etwas Überstunden. Was darüber hinaus nachgefragt
+	# wird, fließt zur Hälfte in Importe, der Rest treibt Preise und Löhne.
 	var demand_ratio := y / ypot_n
 	var output_ratio := demand_ratio
+	var margin := capacity_margin(c)
 	if demand_ratio > 1.0:
-		output_ratio = 1.0 + CAPACITY_MARGIN * tanh((demand_ratio - 1.0) / CAPACITY_MARGIN)
+		output_ratio = 1.0 + margin * tanh((demand_ratio - 1.0) / margin)
 	var excess := (demand_ratio - output_ratio) * ypot_n
 	imp += 0.5 * excess
 	y = output_ratio * ypot_n
@@ -294,7 +320,7 @@ func _step_country(state: GameState, c: CountryState, partner_idx: float, p_worl
 	c.gdp_real = c.gdp / c.price_level
 	var gap := c.output_gap()
 	# Langfristig passen sich Löhne und Preise an, die Wirtschaft kehrt zum Potenzial zurück
-	c.demand_adjustment = clampf(c.demand_adjustment - 0.025 * gap, -0.08, 0.08)
+	c.demand_adjustment = clampf(c.demand_adjustment - 0.025 * gap, -0.08, 0.15)
 
 	# 6) Investitionen passen sich langsam an Steuern, Zinsen und Vertrauen an
 	var t_corp: float = c.taxes["corporate"]
@@ -326,12 +352,21 @@ func _step_country(state: GameState, c: CountryState, partner_idx: float, p_worl
 
 	# 8) Inflation (Phillips-Kurve): Erwartungen + Auslastung
 	var pressure := float(k.get("demand_pressure", 0.0))
-	var pi_star := c.expected_inflation + 0.3 * gap * 100.0 + 0.25 * pressure * 100.0 + c.mod("inflation")
+	# Gelddrucken: Finanziert die Zentralbank den Staat, verliert die Währung an Wert
+	var printing := 2.0 * float(c.finance.get("monetized", 0.0))
+	var pi_star := c.expected_inflation + 0.3 * gap * 100.0 + 0.25 * pressure * 100.0 + c.mod("inflation") + printing
 	# Löhne und Preise sinken nur widerwillig: Deflation bleibt schwach
 	if pi_star < 0.0:
 		pi_star *= 0.35
 	c.underlying_inflation += (pi_star - c.underlying_inflation) * 0.12
-	c.expected_inflation += (0.75 * INFLATION_TARGET + 0.25 * c.inflation - c.expected_inflation) * 0.05
+	# Erwartungen bleiben am Ziel verankert, solange die Zentralbank glaubwürdig ist. Hohe Inflation und
+	# Gelddrucken lösen den Anker: dann erwarten alle weiter steigende Preise (Lohn-Preis-Spirale).
+	var anchor := 0.75
+	if c.inflation > 5.0:
+		anchor -= 0.04 * (c.inflation - 5.0)
+	anchor = clampf(anchor - 0.04 * float(c.finance.get("monetized", 0.0)), 0.05, 0.75)
+	var exp_speed := 0.05 if anchor >= 0.75 else 0.12
+	c.expected_inflation += (anchor * INFLATION_TARGET + (1.0 - anchor) * c.inflation - c.expected_inflation) * exp_speed
 	_push_recent(c.recent_prices, c.price_level)
 	_push_recent(c.recent_real_gdp, c.gdp_real)
 	c.inflation = (c.recent_prices[-1] / c.recent_prices[0] - 1.0) * 100.0
@@ -340,6 +375,7 @@ func _step_country(state: GameState, c: CountryState, partner_idx: float, p_worl
 		["Inflationserwartung", c.expected_inflation],
 		["Auslastung der Wirtschaft", 0.3 * gap * 100.0],
 		["Übernachfrage (mehr Nachfrage als Produktion)", 0.25 * pressure * 100.0],
+		["Gelddrucken der Zentralbank für den Staat", printing],
 		["Mehrwertsteuer und Sondereffekte", c.inflation - c.underlying_inflation],
 	]
 	ex["growth"] = [
@@ -351,10 +387,11 @@ func _step_country(state: GameState, c: CountryState, partner_idx: float, p_worl
 	var vat := _vat_revenue(c, cons)
 	_update_budget(c, parts, flows, vat, interest, _extra_taxes(c, y, cons))
 	c.debt = maxf(0.0, c.debt + c.deficit * DT)
+	finance.monthly(state, c, float(parts["cut_amount"]))
 	ex["bond_yield"] = [
 		["Leitzins der Zentralbank", c.policy_rate],
 		["Laufzeitprämie", TERM_PREMIUM],
-		["Risikoaufschlag wegen Schulden und Defizit", c.bond_yield - c.policy_rate - TERM_PREMIUM],
+		["Risikoaufschlag (Bonität %s)" % FinanceSystem.rating(c), c.bond_yield - c.policy_rate - TERM_PREMIUM],
 	]
 
 	# 10) Vertrauen
@@ -378,10 +415,30 @@ func _labor(c: CountryState) -> float:
 		* float(c.calib.get("labor_tax_factor", 1.0))
 
 
-func _bond_yield(c: CountryState, deficit_pct: float) -> float:
-	var risk := 2.0 * pow(maxf(0.0, c.debt_ratio() - 0.9), 1.5) + 0.25 * clampf(deficit_pct - 3.0, 0.0, 20.0)
-	risk = maxf(0.0, minf(risk, 12.0) + c.mod("risk"))
-	return c.policy_rate + TERM_PREMIUM + risk
+## Wie weit die Wirtschaft kurzfristig über ihr Potenzial hinaus produzieren kann (Anteil)
+func capacity_margin(c: CountryState) -> float:
+	var floor_u := maxf(1.5, 0.4 * c.natural_unemployment)
+	return clampf(CAPACITY_BASE + CAPACITY_PER_SLACK * maxf(0.0, c.unemployment - floor_u) / 100.0, 0.01, 0.15)
+
+
+## Aufholwachstum: Länder mit niedrigerer Produktivität als das führende Land können schneller
+## wachsen, aber nur mit guten Institutionen (Bildung, Forschung, Infrastruktur, Verwaltung, Justiz).
+## Zu Beginn (alle Bestände = 1) ist der Beitrag 0, denn das heutige Aufholtempo steckt im Trend.
+func _catch_up(state: GameState, c: CountryState) -> float:
+	var frontier := float(state.world.get("frontier", 0.0))
+	var prod := c.potential_real / maxf(0.001, _labor(c))
+	if frontier <= 0.0 or prod <= 0.0:
+		return 0.0
+	var gap := log(maxf(1.0, frontier / prod))
+	return CONVERGENCE * gap * clampf(quality(c) - 1.0, -0.5, 1.5)
+
+
+## Qualität der Institutionen, 1 = wie zu Spielbeginn
+func quality(c: CountryState) -> float:
+	var q := 0.0
+	for item in QUALITY_ITEMS:
+		q += float(c.stocks.get(item, 1.0))
+	return q / QUALITY_ITEMS.size()
 
 
 ## Staatsausgaben aus dem Haushalt. Basis ist das nominale Produktionspotenzial,
@@ -393,19 +450,26 @@ func _spending_parts(c: CountryState, ypot_n: float) -> Dictionary:
 		var v: float = _bud(c, item) / 100.0 * ypot_n
 		items[item] = v
 		purchases += v
-	var u0: float = c.calib.get("u0", c.unemployment)
-	# Soziales steigt automatisch, wenn mehr Menschen arbeitslos sind
-	var social: float = _bud(c, "social") / 100.0 * ypot_n * maxf(0.5, 1.0 + 0.04 * (c.unemployment - u0))
+	# Soziales und Renten ergeben sich aus den Sozialgesetzen (siehe SocialSystem) und steigen
+	# automatisch, wenn mehr Menschen arbeitslos sind oder in Rente gehen
+	var social_spend: float = _bud(c, "social") / 100.0 * ypot_n
 	var pensions: float = _bud(c, "pensions") / 100.0 * ypot_n
 	var aid: float = _bud(c, "development_aid") / 100.0 * ypot_n
-	items["social"] = social
+	items["social"] = social_spend
 	items["pensions"] = pensions
 	items["development_aid"] = aid
 	# Zusatzkosten durch Gesetze (z. B. Grundeinkommen), wirken wie Staatsausgaben
 	var law_cost := c.mod("spend") / 100.0 * ypot_n
 	items["laws"] = law_cost
 	purchases += law_cost
-	return {"purchases": purchases, "social": social, "pensions": pensions, "aid": aid, "items": items}
+	# Ohne Zugang zu den Finanzmärkten muss der Staat zwangsweise kürzen (alle Posten gleichmäßig)
+	var keep := 1.0 - float(c.finance.get("cut", 0.0))
+	var cut_amount := (purchases + social_spend + pensions + aid) * (1.0 - keep)
+	if keep < 1.0:
+		for key in items:
+			items[key] = float(items[key]) * keep
+	return {"purchases": purchases * keep, "social": social_spend * keep, "pensions": pensions * keep, "aid": aid * keep,
+		"items": items, "cut_amount": cut_amount}
 
 
 ## Einkommen, direkte Steuern und verfügbares Einkommen bei gegebenem BIP.
@@ -518,7 +582,7 @@ func _bud(c: CountryState, item: String) -> float:
 func _potential_growth(c: CountryState) -> float:
 	var k := c.calib
 	var g_k := c.investment_share / (c.capital / c.gdp_real) - DEPRECIATION
-	var g_tfp: float = k["trend_tfp"] + c.mod("tfp") / 100.0
+	var g_tfp: float = k["trend_tfp"] + c.mod("tfp") / 100.0 + float(k.get("catch_up", 0.0))
 	return (g_tfp + ALPHA * g_k + (1.0 - ALPHA) * c.population_growth / 100.0) * 100.0
 
 

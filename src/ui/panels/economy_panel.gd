@@ -32,6 +32,8 @@ func _init() -> void:
 		["unemployment", "Arbeitslosigkeit", "Anteil der Erwerbspersonen ohne Arbeit"],
 		["policy_rate", "Leitzins", "Zins der Zentralbank. Sie reagiert auf Inflation und Konjunktur."],
 		["bond_yield", "Zins auf Staatsanleihen", "Was der Staat für neue Schulden zahlen muss"],
+		["rating", "Bonität", "Wie Ratingagenturen die Kreditwürdigkeit des Staates einschätzen (AAA = beste Note). Hängt ab von Schulden, Defizit, Zinslast, Wachstum, Inflation und Vertrauen. Unter BBB- gilt ein Staat als riskant, unter CCC verliert er den Zugang zu den Finanzmärkten."],
+		["access", "Finanzmärkte", "Kann der Staat sich Geld leihen? Ohne Marktzugang müssen Ausgaben zwangsweise gekürzt werden (Euro-Länder) oder die Zentralbank druckt Geld (eigene Währung)."],
 		["investment", "Investitionsquote", "Investitionen der Unternehmen in % des BIP"],
 		["trade", "Handelsbilanz", "Exporte minus Importe"],
 		["confidence", "Wirtschaftsvertrauen", "Stimmung bei Unternehmen und Verbrauchern (100 = normal)"],
@@ -124,6 +126,35 @@ func refresh() -> void:
 	_kpi["policy_rate"].text = Fmt.pct(c.policy_rate, 2)
 	_set_kpi("bond_yield", Fmt.pct(c.bond_yield, 2), GameTheme.TEXT,
 		Fmt.causes("Zins auf Staatsanleihen %s" % Fmt.pct(c.bond_yield, 2), c.explain.get("bond_yield", []), "Prozentpunkten", 2))
+	var f := c.finance
+	var score := float(f.get("score", 60.0))
+	var rating := FinanceSystem.rating(c)
+	_set_kpi("rating", "%s (%d/100)" % [rating, roundi(score)],
+		GameTheme.GOOD if score >= 75.0 else (GameTheme.TEXT if score >= 45.0 else (GameTheme.WARN if score >= 20.0 else GameTheme.BAD)),
+		"Bonität %s\nDefizit, mit dem Ratingagenturen rechnen: %s des BIP (strukturell %s)\nRisikoaufschlag: %s\n\nHerabstufungen kommen schnell, Heraufstufungen brauchen Jahre." % [
+			rating, Fmt.pct(float(f.get("raw_deficit", 0.0))), Fmt.pct(float(f.get("struct_deficit", 0.0))), Fmt.pct(FinanceSystem.spread(score), 2)])
+	var access := "Offen"
+	var acc_col := GameTheme.GOOD
+	var acc_tip := "Der Staat kann neue Anleihen verkaufen."
+	if not FinanceSystem.access_open(c):
+		acc_col = GameTheme.BAD
+		access = "Geschlossen"
+		acc_tip = "Niemand kauft mehr Staatsanleihen."
+		if int(f.get("default_months", -1)) >= 0 and int(f["default_months"]) < FinanceSystem.EXCLUSION_MONTHS:
+			access = "Pleite (Ausschluss)"
+			acc_tip += " Nach der Staatspleite bleibt das Land %d Monate ausgeschlossen." % (FinanceSystem.EXCLUSION_MONTHS - int(f["default_months"]))
+		elif float(f.get("rescue_pct", 0.0)) > 0.0:
+			access = "Hilfsprogramm"
+			acc_tip += " Internationale Geldgeber finanzieren noch %s des BIP pro Jahr, die Hilfe läuft aus." % Fmt.pct(float(f["rescue_pct"]))
+		if float(f.get("cut", 0.0)) > 0.005:
+			acc_tip += "\nZwangskürzung aller Ausgaben: %s" % Fmt.pct(float(f["cut"]) * 100.0, 0)
+		if float(f.get("monetized", 0.0)) > 0.05:
+			acc_tip += "\nDie Zentralbank druckt Geld: %s des BIP pro Jahr (treibt die Inflation)" % Fmt.pct(float(f["monetized"]))
+	elif score < 30.0:
+		access = "Unter Druck"
+		acc_col = GameTheme.WARN
+		acc_tip = "Anleger werden nervös. Fällt die Bonität unter CCC, verliert der Staat den Marktzugang."
+	_set_kpi("access", access, acc_col, acc_tip)
 	_set_kpi("investment", Fmt.pct(c.investment / c.gdp * 100.0), GameTheme.TEXT,
 		Fmt.causes("Investitionen: Abweichung vom Normalniveau", c.explain.get("investment", []), "Prozent"))
 	var trade := c.exports - c.imports

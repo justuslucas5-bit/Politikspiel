@@ -23,6 +23,8 @@ func validate(state: GameState, defs: Definitions) -> String:
 		return "Unbekanntes Land"
 	if not defs.ministry_programs.has(ministry):
 		return "Dieses Ressort hat keine Unterposten"
+	if ministry in SetSocialCommand.LAW_DRIVEN:
+		return "Renten und Sozialleistungen werden über die Sozialgesetze gesteuert (Sozialstaat, F6)"
 	var cur: Dictionary = c.programs.get(ministry, {})
 	var sum := 0.0
 	for pid in defs.ministry_programs[ministry]:

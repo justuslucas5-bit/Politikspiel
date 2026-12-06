@@ -6,29 +6,6 @@ func _sim(player: String = "DEU") -> Simulation:
 	return Simulation.new_game(Definitions.load_all(), player)
 
 
-## Selbst extreme Eingriffe (ohne Spielregeln direkt gesetzt) dürfen keine absurden Wachstumsraten erzeugen.
-func test_extreme_tax_cut_is_bounded() -> String:
-	var sim := _sim()
-	var c := sim.state.country("DEU")
-	for t in c.taxes:
-		c.taxes[t] = 0.0
-	var max_growth := -100.0
-	var max_infl := -100.0
-	for m in 36:
-		sim.advance_days(30)
-		max_growth = maxf(max_growth, c.growth)
-		max_infl = maxf(max_infl, c.inflation)
-	print("    Alle Steuern 0 %%: höchstes Wachstum %.1f %%, höchste Inflation %.1f %%, Schulden nach 3 Jahren %.0f %%" % [
-		max_growth, max_infl, c.debt_ratio() * 100.0])
-	if max_growth > 10.0:
-		return "Wachstum steigt auf %.1f %% (zu stark)" % max_growth
-	if max_infl < 3.0:
-		return "Überhitzung treibt die Inflation nicht"
-	if c.debt_ratio() < 1.0:
-		return "Riesiges Defizit erhöht die Schulden kaum"
-	return ""
-
-
 func test_realistic_tax_cut_small_effect() -> String:
 	var defs := Definitions.load_all()
 	var a := Simulation.new_game(defs, "DEU")

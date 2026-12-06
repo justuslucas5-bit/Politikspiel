@@ -41,8 +41,33 @@ modellierten Steuern auf die echten Gesamteinnahmen bringt.
 | Einkommensteuer rauf | mehr Einnahmen, weniger Konsum | Ausweichverhalten verkleinert die Bemessungsgrundlage |
 | Bildung / Forschung rauf | Staatsausgaben, Defizit | höheres Produktivitätswachstum nach Jahren |
 | Infrastruktur rauf | Bauwirtschaft, Nachfrage | Produktivität nach Jahren |
-| Renten / Soziales rauf | Konsum, Zufriedenheit der Gruppen | Defizit, Schulden, Zinslast |
+| Rentenalter rauf | weniger Rentner, unbeliebt | mehr Arbeitskräfte, höheres Potenzial, kleineres Defizit |
+| Regelsatz / Arbeitslosengeld rauf | Konsum, weniger Armut | mehr Empfänger, höhere strukturelle Arbeitslosigkeit, Defizit |
 | Dauerhaftes Defizit | Nachfrage | Schulden, Risikoaufschlag, höhere Zinsen, weniger Investitionen |
+
+## Sozialstaat (src/sim/economy/social_system.gd)
+
+Renten und Soziales sind keine Schieberegler mehr. Jeden Monat gilt: Ausgaben = Empfänger × Leistung.
+Rentner hängen vom Rentenalter und der Alterung ab, Empfänger der Grundsicherung von Arbeitslosigkeit,
+Regelsatz, Anspruchsregeln und der Dauer des Arbeitslosengeldes. Euro-Beträge sind echte Werte; beim
+Start wird so geeicht, dass die echten Ausgaben 2025 herauskommen. Was das Modell nicht einzeln abbildet
+(Pflege, Wohnkosten, Behinderung), bleibt ein fester Anteil am BIP.
+
+## Finanzmärkte (src/sim/economy/finance_system.gd)
+
+Bonität 0 bis 100 (AAA bis D) aus Schulden, Defizit (vor allem strukturell), Zinslast, Wachstum,
+Inflation und Vertrauen, plus ein Länder-Ruf, der beim Start so gesetzt wird, dass die echte Note
+herauskommt. Risikoaufschlag = 0,15 × (e^((90 − Punkte)/18) − 1). Unter 12 Punkten ist der Marktzugang weg:
+Euro-Länder müssen kürzen (Hilfsprogramm bis 6 % des BIP, abnehmend über 3 Jahre), Länder mit eigener
+Währung drucken Geld (bis 15 % des BIP, treibt Inflation und löst die Erwartungen). Reicht das nicht:
+Staatspleite mit 50 % Schuldenschnitt und 2 Jahren Ausschluss.
+
+## Wachstum
+
+Keine feste Obergrenze. Kurzfristig kann die Wirtschaft so weit über ihr Potenzial, wie es freie
+Arbeitskräfte gibt (plus 1,5 % Überstunden). Dauerhaft wächst nur das Potenzial: Kapital, Arbeitskräfte,
+Produktivität. Länder hinter dem Produktivitätsführer holen schneller auf, wenn ihre Institutionen
+(Bildung, Forschung, Infrastruktur, Verwaltung, Justiz) besser werden.
 
 ## Stellschrauben
 

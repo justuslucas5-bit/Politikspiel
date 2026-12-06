@@ -79,5 +79,11 @@ func _draw() -> void:
 				var ang := -PI / 2.0 + i * PI / 5.0
 				star.append(p.call(0.5 + cos(ang) * r, 0.45 + sin(ang) * r))
 			draw_colored_polygon(star, color)
+		"social":
+			# Herz in einer offenen Hand
+			draw_circle(p.call(0.38, 0.3), s * 0.13, color)
+			draw_circle(p.call(0.62, 0.3), s * 0.13, color)
+			draw_colored_polygon(PackedVector2Array([p.call(0.26, 0.36), p.call(0.74, 0.36), p.call(0.5, 0.62)]), color)
+			draw_polyline(PackedVector2Array([p.call(0.1, 0.62), p.call(0.3, 0.78), p.call(0.7, 0.78), p.call(0.9, 0.62)]), color, w, true)
 		_:
 			draw_circle(size / 2.0, s * 0.3, color)

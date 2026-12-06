@@ -19,6 +19,8 @@ func validate(state: GameState, defs: Definitions) -> String:
 		return "Unbekanntes Land"
 	if not defs.budget_index.has(item_id):
 		return "Unbekannter Haushaltsposten"
+	if item_id in SetSocialCommand.LAW_DRIVEN:
+		return "Renten und Sozialleistungen werden über die Sozialgesetze gesteuert (Sozialstaat, F6)"
 	var max_pct := float(defs.budget_index[item_id]["max_pct"])
 	if pct < 0.0 or pct > max_pct + 0.0001:
 		return "%s muss zwischen 0 und %.0f %% des BIP liegen" % [defs.budget_name(item_id), max_pct]

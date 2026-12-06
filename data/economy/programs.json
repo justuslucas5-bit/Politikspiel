@@ -116,45 +116,30 @@
    "name": "Arbeitslosengeld",
    "share": 0.35,
    "lag_years": 0.5,
-   "desc": "Höhe und Dauer des Arbeitslosengeldes; großzügig = weniger Druck zur Jobsuche",
-   "effects": {
-    "nat_unemp": 0.5,
-    "consume": 0.3,
-    "groups": {
-     "unemployed": 15
-    }
-   },
-   "ministry": "social"
+   "desc": "Folgt aus den Sozialgesetzen (Höhe und Dauer des Arbeitslosengeldes, Zahl der Arbeitslosen).",
+   "effects": {},
+   "ministry": "social",
+   "law_driven": true
   },
   {
    "id": "basic_support",
    "name": "Grundsicherung",
    "share": 0.3,
    "lag_years": 0.5,
-   "desc": "Existenzminimum für alle ohne ausreichendes Einkommen",
-   "effects": {
-    "consume": 0.4,
-    "groups": {
-     "low_income": 10,
-     "unemployed": 6
-    }
-   },
-   "ministry": "social"
+   "desc": "Folgt aus den Sozialgesetzen (Regelsatz, Anspruchsregeln, Zahl der Empfänger).",
+   "effects": {},
+   "ministry": "social",
+   "law_driven": true
   },
   {
    "id": "family",
    "name": "Familie und Kinder",
    "share": 0.25,
    "lag_years": 1,
-   "desc": "Kindergeld, Elterngeld, Familienleistungen",
-   "effects": {
-    "pop_growth": 0.08,
-    "groups": {
-     "workers": 4,
-     "low_income": 4
-    }
-   },
-   "ministry": "social"
+   "desc": "Folgt aus den Sozialgesetzen (Kindergeld je Kind, Zahl der Kinder).",
+   "effects": {},
+   "ministry": "social",
+   "law_driven": true
   },
   {
    "id": "housing_benefit",
@@ -175,14 +160,10 @@
    "name": "Gesetzliche Rente",
    "share": 0.85,
    "lag_years": 0.5,
-   "desc": "Renten der Arbeitnehmer",
-   "effects": {
-    "consume": 0.5,
-    "groups": {
-     "pensioners": 12
-    }
-   },
-   "ministry": "pensions"
+   "desc": "Folgt aus den Sozialgesetzen (Rentenalter, Rentenniveau, Zahl der Rentner).",
+   "effects": {},
+   "ministry": "pensions",
+   "law_driven": true
   },
   {
    "id": "civil_pensions",

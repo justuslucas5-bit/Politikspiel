@@ -10,7 +10,7 @@ extends RefCounted
 ## Zustimmung zur Regierung (beliebte Regierungen halten ihre Fraktionen besser zusammen).
 
 const MAX_PAIR_DISTANCE := 1.25     ## größter erlaubter ideologischer Abstand zweier Partner
-const BASE_TOLERANCE := 0.4
+const BASE_TOLERANCE := 0.5
 
 ## Steuer -> [Achse, Faktor]: Position = (Startsatz - Satz) * Faktor
 const TAX_AXIS := {
@@ -170,3 +170,13 @@ static func check_budget(c: CountryState, item: String, pct: float) -> String:
 		return ""
 	var up := pct > float(c.budget[item])
 	return "%s blockiert: %s widerspricht ihrem Programm." % [party, "diese Erhöhung" if up else "diese Kürzung"]
+
+
+## Sozialgesetz (Rentenalter, Regelsatz usw.): "" = Koalition trägt mit, sonst Begründung
+static func check_social(c: CountryState, social: SocialSystem, key: String, value: float) -> String:
+	var old := float(c.social["law"][key])
+	var party := _veto(c, "econ", social.econ_position(c, key, old), social.econ_position(c, key, value))
+	if party == "":
+		return ""
+	var tighter := social.econ_position(c, key, value) > social.econ_position(c, key, old)
+	return "%s blockiert: %s widerspricht ihrem Programm." % [party, "dieser Sozialabbau" if tighter else "dieser Ausbau des Sozialstaats"]
