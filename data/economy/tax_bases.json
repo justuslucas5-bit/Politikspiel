@@ -1,127 +1,1927 @@
 {
-  "_info": "Bemessungsgrundlagen der Vermögens-, Erbschafts-, Grund- und Gewerbesteuer. wealth_ratio = Nettovermögen der Haushalte / BIP (ECB Distributional Wealth Accounts, OECD, gerundet, teils Schätzung). property_ratio = Wert von Grundstücken und Gebäuden / BIP (Schätzung). revenue_pct = Einnahmen 2023 in % des BIP (OECD Revenue Statistics, gerundet; Gewerbesteuer DEU: Destatis 2023, FRA CVAE/CFE und ITA IRAP geschätzt). Daraus wird beim Spielstart ein Erhebungsfaktor so bestimmt, dass die echten Einnahmen herauskommen.",
-  "pareto_alpha": 1.5,
-  "inheritance_flow": 0.02,
-  "countries": {
-    "DEU": {
-      "wealth_ratio": 3.8,
-      "property_ratio": 2.2,
-      "revenue_pct": {
-        "trade": 1.8,
-        "wealth": 0.0,
-        "inheritance": 0.28,
-        "property": 0.4
-      }
-    },
-    "FRA": {
-      "wealth_ratio": 4.8,
-      "property_ratio": 2.6,
-      "revenue_pct": {
-        "trade": 0.5,
-        "wealth": 0.07,
-        "inheritance": 0.65,
-        "property": 1.4
-      }
-    },
-    "ITA": {
-      "wealth_ratio": 5.2,
-      "property_ratio": 2.6,
-      "revenue_pct": {
-        "trade": 1.2,
-        "wealth": 0.0,
-        "inheritance": 0.05,
-        "property": 1.0
-      }
-    },
-    "ESP": {
-      "wealth_ratio": 4.6,
-      "property_ratio": 2.4,
-      "revenue_pct": {
-        "trade": 0.0,
-        "wealth": 0.1,
-        "inheritance": 0.2,
-        "property": 1.1
-      }
-    },
-    "NLD": {
-      "wealth_ratio": 3.9,
-      "property_ratio": 2.0,
-      "revenue_pct": {
-        "trade": 0.0,
-        "wealth": 0.0,
-        "inheritance": 0.25,
-        "property": 0.9
-      }
-    },
-    "BEL": {
-      "wealth_ratio": 4.9,
-      "property_ratio": 2.3,
-      "revenue_pct": {
-        "trade": 0.0,
-        "wealth": 0.0,
-        "inheritance": 0.75,
-        "property": 1.3
-      }
-    },
-    "AUT": {
-      "wealth_ratio": 3.9,
-      "property_ratio": 2.1,
-      "revenue_pct": {
-        "trade": 0.0,
-        "wealth": 0.0,
-        "inheritance": 0.0,
-        "property": 0.2
-      }
-    },
-    "DNK": {
-      "wealth_ratio": 3.4,
-      "property_ratio": 2.0,
-      "revenue_pct": {
-        "trade": 0.0,
-        "wealth": 0.0,
-        "inheritance": 0.2,
-        "property": 1.3
-      }
-    },
-    "CHE": {
-      "wealth_ratio": 6.0,
-      "property_ratio": 2.5,
-      "revenue_pct": {
-        "trade": 0.0,
-        "wealth": 1.1,
-        "inheritance": 0.2,
-        "property": 0.2
-      }
-    },
-    "GBR": {
-      "wealth_ratio": 5.4,
-      "property_ratio": 2.4,
-      "revenue_pct": {
-        "trade": 0.0,
-        "wealth": 0.0,
-        "inheritance": 0.27,
-        "property": 3.1
-      }
-    },
-    "POL": {
-      "wealth_ratio": 2.6,
-      "property_ratio": 2.0,
-      "revenue_pct": {
-        "trade": 0.0,
-        "wealth": 0.0,
-        "inheritance": 0.03,
-        "property": 1.2
-      }
-    },
-    "CZE": {
-      "wealth_ratio": 2.9,
-      "property_ratio": 2.0,
-      "revenue_pct": {
-        "trade": 0.0,
-        "wealth": 0.0,
-        "inheritance": 0.0,
-        "property": 0.2
-      }
-    }
+ "_info": "Bemessungsgrundlagen der Vermögens-, Erbschafts-, Grund- und Gewerbesteuer. wealth_ratio = Nettovermögen der Haushalte / BIP (ECB Distributional Wealth Accounts, OECD, gerundet, teils Schätzung). property_ratio = Wert von Grundstücken und Gebäuden / BIP (Schätzung). revenue_pct = Einnahmen 2023 in % des BIP (OECD Revenue Statistics, gerundet; Gewerbesteuer DEU: Destatis 2023, FRA CVAE/CFE und ITA IRAP geschätzt). Daraus wird beim Spielstart ein Erhebungsfaktor so bestimmt, dass die echten Einnahmen herauskommen.",
+ "pareto_alpha": 1.5,
+ "inheritance_flow": 0.02,
+ "countries": {
+  "DEU": {
+   "wealth_ratio": 3.8,
+   "property_ratio": 2.2,
+   "revenue_pct": {
+    "trade": 1.8,
+    "wealth": 0.0,
+    "inheritance": 0.28,
+    "property": 0.4
+   }
+  },
+  "FRA": {
+   "wealth_ratio": 4.8,
+   "property_ratio": 2.6,
+   "revenue_pct": {
+    "trade": 0.5,
+    "wealth": 0.07,
+    "inheritance": 0.65,
+    "property": 1.4
+   }
+  },
+  "ITA": {
+   "wealth_ratio": 5.2,
+   "property_ratio": 2.6,
+   "revenue_pct": {
+    "trade": 1.2,
+    "wealth": 0.0,
+    "inheritance": 0.05,
+    "property": 1.0
+   }
+  },
+  "ESP": {
+   "wealth_ratio": 4.6,
+   "property_ratio": 2.4,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.1,
+    "inheritance": 0.2,
+    "property": 1.1
+   }
+  },
+  "NLD": {
+   "wealth_ratio": 3.9,
+   "property_ratio": 2.0,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.25,
+    "property": 0.9
+   }
+  },
+  "BEL": {
+   "wealth_ratio": 4.9,
+   "property_ratio": 2.3,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.75,
+    "property": 1.3
+   }
+  },
+  "AUT": {
+   "wealth_ratio": 3.9,
+   "property_ratio": 2.1,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.2
+   }
+  },
+  "DNK": {
+   "wealth_ratio": 3.4,
+   "property_ratio": 2.0,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.2,
+    "property": 1.3
+   }
+  },
+  "CHE": {
+   "wealth_ratio": 6.0,
+   "property_ratio": 2.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 1.1,
+    "inheritance": 0.2,
+    "property": 0.2
+   }
+  },
+  "GBR": {
+   "wealth_ratio": 5.4,
+   "property_ratio": 2.4,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.27,
+    "property": 3.1
+   }
+  },
+  "POL": {
+   "wealth_ratio": 2.6,
+   "property_ratio": 2.0,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.03,
+    "property": 1.2
+   }
+  },
+  "CZE": {
+   "wealth_ratio": 2.9,
+   "property_ratio": 2.0,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.2
+   }
+  },
+  "AFG": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "AGO": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "ALB": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "AND": {
+   "wealth_ratio": 3.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "ARE": {
+   "wealth_ratio": 3.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "ARG": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "ARM": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "ATG": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "AUS": {
+   "wealth_ratio": 3.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "AZE": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "BDI": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "BEN": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "BFA": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "BGD": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "BGR": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "BHR": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "BHS": {
+   "wealth_ratio": 3.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "BIH": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "BLR": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "BLZ": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "BOL": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "BRA": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "BRB": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "BRN": {
+   "wealth_ratio": 3.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "BTN": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "BWA": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "CAF": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "CAN": {
+   "wealth_ratio": 3.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "CHL": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "CHN": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "CIV": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "CMR": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "COD": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "COG": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "COL": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "COM": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "CPV": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "CRI": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "CUB": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "CYP": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "DJI": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "DMA": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "DOM": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "DZA": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "ECU": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "EGY": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "ERI": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "EST": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "ETH": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "FIN": {
+   "wealth_ratio": 3.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "FJI": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "FSM": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "GAB": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "GEO": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "GHA": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "GIN": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "GMB": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "GNB": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "GNQ": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "GRC": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "GRD": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "GTM": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "GUY": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "HND": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "HRV": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "HTI": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "HUN": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "IDN": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "IND": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "IRL": {
+   "wealth_ratio": 3.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "IRN": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "IRQ": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "ISL": {
+   "wealth_ratio": 3.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "ISR": {
+   "wealth_ratio": 3.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "JAM": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "JOR": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "JPN": {
+   "wealth_ratio": 3.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "KAZ": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "KEN": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "KGZ": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "KHM": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "KIR": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "KNA": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "KOR": {
+   "wealth_ratio": 3.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "KOS": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "KWT": {
+   "wealth_ratio": 3.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "LAO": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "LBN": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "LBR": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "LBY": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "LCA": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "LIE": {
+   "wealth_ratio": 3.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "LKA": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "LSO": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "LTU": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "LUX": {
+   "wealth_ratio": 3.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "LVA": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "MAR": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "MDA": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "MDG": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "MEX": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "MHL": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "MKD": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "MLI": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "MLT": {
+   "wealth_ratio": 3.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "MMR": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "MNE": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "MNG": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "MOZ": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "MRT": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "MUS": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "MWI": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "MYS": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "NAM": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "NER": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "NGA": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "NIC": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "NOR": {
+   "wealth_ratio": 3.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "NPL": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "NZL": {
+   "wealth_ratio": 3.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "OMN": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "PAK": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "PAN": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "PER": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "PHL": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "PLW": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "PNG": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "PRK": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "PRT": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "PRY": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "PSX": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "QAT": {
+   "wealth_ratio": 3.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "ROU": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "RUS": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "RWA": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "SAH": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "SAU": {
+   "wealth_ratio": 3.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "SDN": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "SDS": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "SEN": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "SGP": {
+   "wealth_ratio": 3.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "SLB": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "SLE": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "SLV": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "SOM": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "SRB": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "STP": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "SUR": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "SVK": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "SVN": {
+   "wealth_ratio": 3.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "SWE": {
+   "wealth_ratio": 3.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "SWZ": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "SYC": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "SYR": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "TCD": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "TGO": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "THA": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "TJK": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "TKM": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "TLS": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "TON": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "TTO": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "TUN": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "TUR": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "TWN": {
+   "wealth_ratio": 3.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "TZA": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "UGA": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "UKR": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "URY": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "USA": {
+   "wealth_ratio": 3.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "UZB": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "VCT": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "VEN": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "VNM": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "VUT": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "WSM": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "YEM": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "ZAF": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "ZMB": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
+  },
+  "ZWE": {
+   "wealth_ratio": 2.0,
+   "property_ratio": 1.5,
+   "revenue_pct": {
+    "trade": 0.0,
+    "wealth": 0.0,
+    "inheritance": 0.0,
+    "property": 0.5
+   }
   }
+ }
 }

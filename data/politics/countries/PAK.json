@@ -1,0 +1,76 @@
+{
+ "id": "PAK",
+ "government_type": "presidential",
+ "electoral_system": "majoritarian",
+ "threshold": 0.0,
+ "seat_power": 2.0,
+ "term_years": 5,
+ "next_election": [
+  2027,
+  6
+ ],
+ "names": "en",
+ "parties": [
+  {
+   "id": "KON",
+   "family": "conservative",
+   "name": "Konservative",
+   "seats": 155,
+   "poll": 52.1,
+   "econ": 0.42,
+   "social": 0.55,
+   "color": "2f6fd6",
+   "fragmented": false
+  },
+  {
+   "id": "SD",
+   "family": "socdem",
+   "name": "Sozialdemokraten",
+   "seats": 22,
+   "poll": 19.5,
+   "econ": -0.37,
+   "social": -0.27,
+   "color": "e3342f",
+   "fragmented": false
+  },
+  {
+   "id": "LIB",
+   "family": "liberal",
+   "name": "Liberale",
+   "seats": 8,
+   "poll": 12.2,
+   "econ": 0.67,
+   "social": -0.43,
+   "color": "f5d000",
+   "fragmented": false
+  },
+  {
+   "id": "REG",
+   "family": "regional",
+   "name": "Regionalparteien",
+   "seats": 15,
+   "poll": 16.2,
+   "econ": -0.15,
+   "social": -0.03,
+   "color": "c0a060",
+   "fragmented": true
+  }
+ ],
+ "government": [
+  "KON"
+ ],
+ "head_party": "KON",
+ "support": [],
+ "isolated": [],
+ "seat_method": "dhondt",
+ "turnout": 79.8,
+ "last_election_year": 2022,
+ "estimated": true,
+ "laws": {
+  "min_wage": 1,
+  "dismissal": 1,
+  "co2_price": 0,
+  "pension_tax": 0,
+  "term_length": 1
+ }
+}

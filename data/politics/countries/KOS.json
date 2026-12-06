@@ -1,0 +1,77 @@
+{
+ "id": "KOS",
+ "government_type": "presidential",
+ "electoral_system": "proportional",
+ "threshold": 5.0,
+ "seat_power": 1.0,
+ "term_years": 5,
+ "next_election": [
+  2026,
+  7
+ ],
+ "names": "en",
+ "parties": [
+  {
+   "id": "KON",
+   "family": "conservative",
+   "name": "Konservative",
+   "seats": 94,
+   "poll": 46.9,
+   "econ": 0.45,
+   "social": 0.5,
+   "color": "2f6fd6",
+   "fragmented": false
+  },
+  {
+   "id": "SD",
+   "family": "socdem",
+   "name": "Sozialdemokraten",
+   "seats": 52,
+   "poll": 26.0,
+   "econ": -0.35,
+   "social": -0.21,
+   "color": "e3342f",
+   "fragmented": false
+  },
+  {
+   "id": "LIB",
+   "family": "liberal",
+   "name": "Liberale",
+   "seats": 23,
+   "poll": 11.5,
+   "econ": 0.51,
+   "social": -0.37,
+   "color": "f5d000",
+   "fragmented": false
+  },
+  {
+   "id": "REG",
+   "family": "regional",
+   "name": "Regionalparteien",
+   "seats": 31,
+   "poll": 15.7,
+   "econ": -0.19,
+   "social": 0.02,
+   "color": "c0a060",
+   "fragmented": true
+  }
+ ],
+ "government": [
+  "KON",
+  "SD"
+ ],
+ "head_party": "KON",
+ "support": [],
+ "isolated": [],
+ "seat_method": "dhondt",
+ "turnout": 79.8,
+ "last_election_year": 2021,
+ "estimated": true,
+ "laws": {
+  "min_wage": 1,
+  "dismissal": 1,
+  "co2_price": 0,
+  "pension_tax": 0,
+  "term_length": 1
+ }
+}

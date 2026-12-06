@@ -106,6 +106,9 @@ func _init_country(c: CountryState) -> void:
 	k["y0"] = y0
 	k["pop0"] = c.population
 	k["trend_growth"] = float(src["trend_growth"])
+	k["infl0"] = float(src["inflation"]) + 1.0
+	k["debt0"] = float(src["debt_pct_gdp"]) / 100.0 + 0.05
+	k["deficit0"] = float(src["deficit_pct_gdp"]) + 1.0
 	k["maturity"] = float(defs.debt_maturity.get(c.id, 7.0))
 
 	# Zinsen: Durchschnittszins der Schulden so, dass die echte Zinslast herauskommt
@@ -113,8 +116,12 @@ func _init_country(c: CountryState) -> void:
 	c.avg_debt_rate = interest / c.debt * 100.0 if c.debt > 0.0 else 0.0
 	var start_rating := String(defs.social["countries"].get(c.id, {}).get("rating", "A"))
 	c.finance = {"score": FinanceSystem.score_of(start_rating)}
+	c.calib = k
+	var sp := FinanceSystem.spread(float(c.finance["score"]))
+	var room := c.avg_debt_rate + 2.0 - c.policy_rate - TERM_PREMIUM
+	k["spread_scale"] = clampf(room / sp, 0.15, 1.0) if sp > 0.01 else 1.0
 	c.bond_yield = finance.bond_yield(c, TERM_PREMIUM)
-	k["r_real0"] = c.bond_yield - 0.5 * FinanceSystem.spread(float(c.finance["score"])) - c.expected_inflation
+	k["r_real0"] = c.bond_yield - 0.5 * FinanceSystem.country_spread(c) - c.expected_inflation
 
 	# Angebotsseite: Kapital und Produktivität so, dass Potenzial = BIP
 	c.capital = CAPITAL_OUTPUT * y0
@@ -195,6 +202,9 @@ func _init_central_banks(state: GameState) -> void:
 		# neutraler Zins so, dass die Taylor-Regel zu Beginn den echten Leitzins liefert
 		var rate: float = agg["rate"]
 		var neutral: float = rate - agg["inflation"] - 0.5 * (agg["inflation"] - INFLATION_TARGET)
+		# Länder mit hoher Inflation (Argentinien, Türkei …) liegen weit unter der Regel. Ein daraus
+		# berechneter neutraler Zins von −40 % würde die Inflation endlos anheizen: auf übliche Werte begrenzen.
+		neutral = clampf(neutral, -1.5, 3.5)
 		banks[area] = {"rate": rate, "neutral": neutral}
 	state.world["central_banks"] = banks
 
@@ -213,23 +223,44 @@ func monthly(state: GameState) -> void:
 		frontier = maxf(frontier, fc.potential_real / maxf(0.001, _labor(fc)))
 	state.world["frontier"] = frontier
 	var p_world := _world_price(state)
+	var fx: Dictionary = state.world["fx"]
 	# Nachfrage der Handelspartner: tatsächliche Importe im Vergleich zu dem, was sie bei
 	# normaler Auslastung importieren würden. Eine Rezession beim Nachbarn senkt die eigenen Exporte.
+	# Beträge in Weltwährung (durch den Wechselkurs), sonst blähen Länder mit hoher Inflation die Summe auf.
 	var actual := 0.0
 	var normal := 0.0
 	var by_country := {}
 	for id in state.country_ids:
 		var c := state.country(id)
-		var n: float = _start_imports(c) * c.potential_real * c.price_level / float(c.calib["y0"])
-		by_country[id] = [c.imports, n]
-		actual += c.imports
+		var f := float(fx.get(_area_of(c), 1.0))
+		var n: float = _start_imports(c) * c.potential_real * c.price_level / float(c.calib["y0"]) / f
+		by_country[id] = [c.imports / f, n]
+		actual += c.imports / f
 		normal += n
 	for id in state.country_ids:
 		var c := state.country(id)
 		var others_actual: float = actual - by_country[id][0]
 		var others_normal: float = normal - by_country[id][1]
 		var partner_idx := others_actual / others_normal if others_normal > 0.0 else 1.0
-		_step_country(state, c, partner_idx, p_world)
+		# Weltmarktpreis in Landeswährung
+		_step_country(state, c, partner_idx, p_world * float(fx.get(_area_of(c), 1.0)))
+
+
+## Detailländer werden mit voller Genauigkeit gerechnet: das Spielerland, die ursprünglichen
+## Europa-Länder und die 40 größten Volkswirtschaften. Die Liste entsteht einmal je Spielstand.
+const DETAIL_LARGEST := 40
+
+static func is_detail(state: GameState, cid: String) -> bool:
+	if not state.world.has("detail_ids"):
+		var ids: Array = Array(state.country_ids)
+		ids.sort_custom(func(a, b): return state.country(a).gdp > state.country(b).gdp)
+		var d := {}
+		for cid2 in ids.slice(0, DETAIL_LARGEST):
+			d[cid2] = true
+		for cid2 in ["DEU", "FRA", "ITA", "ESP", "POL", "NLD", "BEL", "AUT", "CHE", "CZE", "DNK", "GBR"]:
+			d[cid2] = true
+		state.world["detail_ids"] = d
+	return state.is_player(cid) or (state.world["detail_ids"] as Dictionary).has(cid)
 
 
 func _start_imports(c: CountryState) -> float:
@@ -283,7 +314,7 @@ func _step_country(state: GameState, c: CountryState, partner_idx: float, p_worl
 		var renewed := clampf((c.debt / mat + maxf(0.0, c.deficit)) * DT / c.debt, 0.0, 0.2)
 		c.avg_debt_rate += (c.bond_yield - c.avg_debt_rate) * renewed
 	# Unternehmen und Haushalte zahlen nur einen Teil des staatlichen Risikoaufschlags mit
-	var real_rate := c.bond_yield - 0.5 * FinanceSystem.spread(float(c.finance.get("score", 60.0))) - c.expected_inflation
+	var real_rate := c.bond_yield - 0.5 * FinanceSystem.country_spread(c) - c.expected_inflation
 	var interest := c.avg_debt_rate / 100.0 * c.debt
 
 	# 4) Preise dieses Monats: zugrunde liegende Inflation plus Mehrwertsteuer-Effekt
@@ -308,10 +339,12 @@ func _step_country(state: GameState, c: CountryState, partner_idx: float, p_worl
 	var cons := 0.0
 	var inv := 0.0
 	var imp := 0.0
-	for i in 12:
+	var consume_mod := 1.0 + c.mod("consume") / 100.0
+	# Kleinere Länder: weniger Rechenschritte (Startwert ist das Vormonats-BIP, das Gleichgewicht ändert sich kaum)
+	for i in (12 if is_detail(state, c.id) else 5):
 		flows = _income_flows(c, y, parts)
 		var disp_q := HouseholdModel.disposable(flows, parts["social"] + parts["pensions"])
-		var cons_target: float = float(k["c_scale"]) * HouseholdModel.consumption(disp_q) * conf_c * rate_effect * (1.0 + c.mod("consume") / 100.0)
+		var cons_target: float = float(k["c_scale"]) * HouseholdModel.consumption(disp_q) * conf_c * rate_effect * consume_mod
 		cons = cons_prev + (cons_target - cons_prev) * CONSUMPTION_SMOOTHING
 		inv = c.investment_share * y
 		imp = float(k["m_share"]) * (cons + inv + parts["purchases"]) * pow(c.price_level / p_world, 0.3)
@@ -441,8 +474,12 @@ func _step_country(state: GameState, c: CountryState, partner_idx: float, p_worl
 	]
 
 	# 10) Vertrauen
-	var conf_target := 1.0 + 0.5 * gap - 0.02 * maxf(0.0, c.inflation - 4.0) - 0.3 * maxf(0.0, c.debt_ratio() - 1.3) \
-		- 0.012 * maxf(0.0, c.deficit_pct() - 4.0) \
+	# Schwellen: übliche Werte, bei Ländern mit schon hoher Inflation, Schuld oder Defizit der Startwert
+	# (Japan mit 240 % Schulden oder Nigeria mit 25 % Inflation starten nicht in einer Vertrauenskrise,
+	# erst eine Verschlechterung gegenüber dem Start kostet Vertrauen)
+	var conf_target := 1.0 + 0.5 * gap - 0.02 * maxf(0.0, c.inflation - maxf(4.0, float(k.get("infl0", 0.0)))) \
+		- 0.3 * maxf(0.0, c.debt_ratio() - maxf(1.3, float(k.get("debt0", 0.0)))) \
+		- 0.012 * maxf(0.0, c.deficit_pct() - maxf(4.0, float(k.get("deficit0", 0.0)))) \
 		+ c.mod("confidence")
 	c.confidence = clampf(c.confidence + (conf_target - c.confidence) * 0.1, 0.7, 1.2)
 
@@ -779,23 +816,60 @@ func _area_aggregate(state: GameState, area: String) -> Dictionary:
 
 func _update_central_banks(state: GameState) -> void:
 	var banks: Dictionary = state.world["central_banks"]
+	# ein Durchgang über alle Länder statt einer je Währungsgebiet (bei ~190 Ländern sonst n²)
+	var acc := {}
+	for id in state.country_ids:
+		var c := state.country(id)
+		var area := _area_of(c)
+		if not banks.has(area):
+			continue
+		if not acc.has(area):
+			acc[area] = [0.0, 0.0, 0.0]
+		var a: Array = acc[area]
+		a[0] += c.gdp
+		a[1] += c.inflation * c.gdp
+		a[2] += c.output_gap() * c.gdp
 	for area in banks:
-		var agg := _area_aggregate(state, area)
+		if not acc.has(area) or float(acc[area][0]) <= 0.0:
+			continue
+		var a: Array = acc[area]
+		var infl: float = a[1] / a[0]
+		var gap: float = a[2] / a[0]
 		var bank: Dictionary = banks[area]
-		var target: float = bank["neutral"] + agg["inflation"] + 0.5 * (agg["inflation"] - INFLATION_TARGET) \
-			+ 0.5 * agg["gap"] * 100.0
+		var target: float = bank["neutral"] + infl + 0.5 * (infl - INFLATION_TARGET) + 0.5 * gap * 100.0
 		target = maxf(-0.5, target)
 		bank["rate"] = bank["rate"] + (target - bank["rate"]) * 0.06
 
 
+## Weltmarktpreis in Weltwährung und Wechselkurse je Währung (state.world["fx"], Start 1).
+## Länder mit hoher Inflation werten ab: Der Wechselkurs folgt dem Preisniveau mit Verzögerung
+## (Kaufkraftparität, Halbwertszeit gut ein halbes Jahr). Innerhalb einer Währung (Euro) gibt es keinen
+## Ausgleich: Dort zählt die eigene Lohn- und Preisentwicklung voll für die Wettbewerbsfähigkeit.
+## Gewichte: BIP zum Start (feste Gewichte, damit Inflation keinem Land mehr Gewicht gibt).
+const FX_SPEED := 0.1
+
 func _world_price(state: GameState) -> float:
-	var w := 0.0
-	var p := 0.0
+	var fx: Dictionary = state.world.get_or_add("fx", {})
+	var area_p := {}
+	var area_w := {}
 	for id in state.country_ids:
 		var c := state.country(id)
-		w += c.gdp
-		p += c.price_level * c.gdp
-	return p / w
+		var a := _area_of(c)
+		var w := float(c.calib.get("y0", c.gdp))
+		area_p[a] = float(area_p.get(a, 0.0)) + c.price_level * w
+		area_w[a] = float(area_w.get(a, 0.0)) + w
+	var total := 0.0
+	var p := 0.0
+	for a in area_p:
+		area_p[a] = float(area_p[a]) / float(area_w[a])
+		if not fx.has(a):
+			fx[a] = 1.0
+		total += float(area_w[a])
+		p += float(area_p[a]) / float(fx[a]) * float(area_w[a])
+	var p_world := p / total if total > 0.0 else 1.0
+	for a in area_p:
+		fx[a] = float(fx[a]) + (float(area_p[a]) / p_world - float(fx[a])) * FX_SPEED
+	return p_world
 
 
 # ---------------------------------------------------------------------------
@@ -803,6 +877,11 @@ func _world_price(state: GameState) -> float:
 # ---------------------------------------------------------------------------
 
 func _check_warnings(state: GameState, c: CountryState) -> void:
+	_check_warning_flags(state, c)
+	c.flags["warn_seen"] = true
+
+
+func _check_warning_flags(state: GameState, c: CountryState) -> void:
 	_flag(state, c, "recession", c.growth < -0.5, c.growth > 0.5,
 		"%s rutscht in die Rezession." % c.name, "%s wächst wieder." % c.name, 2)
 	_flag(state, c, "inflation", c.inflation > 6.0, c.inflation < 4.0,
@@ -819,7 +898,9 @@ func _flag(state: GameState, c: CountryState, key: String, on: bool, off: bool, 
 	var active: bool = c.flags.get(key, false)
 	if not active and on:
 		c.flags[key] = true
-		state.add_event(c.id, text_on, level)
+		# Andere Länder, die schon so starten (Japans Schulden, Inflation in der Türkei): keine Meldung
+		if c.flags.get("warn_seen", false) or state.is_player(c.id):
+			state.add_event(c.id, text_on, level)
 	elif active and off:
 		c.flags[key] = false
 		state.add_event(c.id, text_off, 0)

@@ -109,6 +109,7 @@ func _ready() -> void:
 
 	country_select = CountrySelect.new()
 	country_select.confirmed.connect(_on_country_confirmed)
+	country_select.focus_requested.connect(_focus_country)
 	ui.add_child(country_select)
 
 	pause_menu = PauseMenu.new()
@@ -200,7 +201,14 @@ func _poll_news() -> void:
 
 func _focus_country(country_id: String) -> void:
 	var info: Dictionary = Game.defs.map["countries"][country_id]
-	camera.focus_on(Vector2(info["label"][0], info["label"][1]), 0.9)
+	# Zoom nach Landesgröße: das Land füllt etwa die halbe Bildschirmhöhe
+	var area := 0.0
+	for p in Game.defs.map["provinces"]:
+		if p["country"] == country_id:
+			area += float(p["area_km2"])
+	var extent := sqrt(maxf(area, 1000.0)) / float(Game.defs.map.get("km_per_pixel", 1.4))
+	var z := clampf(get_viewport().get_visible_rect().size.y * 0.3 / extent, 0.5, 6.0)
+	camera.focus_on(Vector2(info["label"][0], info["label"][1]), z)
 	map.set_zoom_level(camera.zoom.x)
 	military_layer.set_zoom_level(camera.zoom.x)
 

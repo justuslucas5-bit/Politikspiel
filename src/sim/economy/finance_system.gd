@@ -63,6 +63,13 @@ static func spread(score: float) -> float:
 	return maxf(0.0, 0.15 * (exp((90.0 - score) / 18.0) - 1.0))
 
 
+## Aufschlag für dieses Land. Ärmere Länder finanzieren sich zum Teil über günstige Kredite von
+## IWF, Weltbank und Partnern: Ihr Aufschlag wird beim Start so gedämpft, dass der Marktzins höchstens
+## 2 Prozentpunkte über dem echten Durchschnittszins ihrer Schulden liegt (calib["spread_scale"]).
+static func country_spread(c: CountryState) -> float:
+	return spread(float(c.finance.get("score", 60.0))) * float(c.calib.get("spread_scale", 1.0))
+
+
 static func access_open(c: CountryState) -> bool:
 	return String(c.finance.get("access", "open")) == "open"
 
@@ -91,7 +98,7 @@ func _fundamentals(c: CountryState, raw_deficit_pct: float) -> float:
 
 
 func bond_yield(c: CountryState, term_premium: float) -> float:
-	return c.policy_rate + term_premium + spread(float(c.finance.get("score", 60.0)))
+	return c.policy_rate + term_premium + country_spread(c)
 
 
 ## Nach der Haushaltsrechnung: Bonität, Marktzugang, Zwangskürzungen, Gelddrucken, Pleite.

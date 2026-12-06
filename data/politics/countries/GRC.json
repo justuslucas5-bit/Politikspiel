@@ -1,0 +1,117 @@
+{
+ "id": "GRC",
+ "government_type": "parliamentary",
+ "electoral_system": "proportional",
+ "threshold": 5.0,
+ "seat_power": 1.0,
+ "term_years": 4,
+ "next_election": [
+  2027,
+  9
+ ],
+ "names": "it",
+ "parties": [
+  {
+   "id": "SD",
+   "family": "socdem",
+   "name": "Sozialdemokraten",
+   "seats": 54,
+   "poll": 26.8,
+   "econ": -0.52,
+   "social": -0.13,
+   "color": "e3342f",
+   "fragmented": false
+  },
+  {
+   "id": "CD",
+   "family": "christdem",
+   "name": "Christdemokraten",
+   "seats": 54,
+   "poll": 27.0,
+   "econ": 0.21,
+   "social": 0.42,
+   "color": "8ea3b8",
+   "fragmented": false
+  },
+  {
+   "id": "LIB",
+   "family": "liberal",
+   "name": "Liberale",
+   "seats": 17,
+   "poll": 8.5,
+   "econ": 0.64,
+   "social": -0.29,
+   "color": "f5d000",
+   "fragmented": false
+  },
+  {
+   "id": "GR",
+   "family": "green",
+   "name": "Grüne",
+   "seats": 18,
+   "poll": 9.1,
+   "econ": -0.36,
+   "social": -0.76,
+   "color": "3fa34d",
+   "fragmented": false
+  },
+  {
+   "id": "RP",
+   "family": "right_pop",
+   "name": "Nationalpopulisten",
+   "seats": 24,
+   "poll": 12.0,
+   "econ": 0.16,
+   "social": 0.86,
+   "color": "3bb3e0",
+   "fragmented": false
+  },
+  {
+   "id": "LI",
+   "family": "left",
+   "name": "Linke",
+   "seats": 11,
+   "poll": 5.4,
+   "econ": -0.77,
+   "social": -0.57,
+   "color": "b5123b",
+   "fragmented": false
+  },
+  {
+   "id": "Z",
+   "family": "centre",
+   "name": "Zentrum",
+   "seats": 15,
+   "poll": 7.6,
+   "econ": 0.08,
+   "social": -0.15,
+   "color": "f08c00",
+   "fragmented": false
+  },
+  {
+   "id": "REG",
+   "family": "regional",
+   "name": "Regionalparteien",
+   "seats": 7,
+   "poll": 3.6,
+   "econ": -0.17,
+   "social": -0.07,
+   "color": "c0a060",
+   "fragmented": true
+  }
+ ],
+ "government": [
+  "SD",
+  "CD"
+ ],
+ "head_party": "SD",
+ "support": [],
+ "isolated": [
+  "RP"
+ ],
+ "seat_method": "dhondt",
+ "turnout": 59.7,
+ "last_election_year": 2023,
+ "estimated": true,
+ "laws": {}
+}

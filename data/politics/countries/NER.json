@@ -1,0 +1,77 @@
+{
+ "id": "NER",
+ "government_type": "presidential",
+ "electoral_system": "proportional",
+ "threshold": 5.0,
+ "seat_power": 1.0,
+ "term_years": 5,
+ "next_election": [
+  2026,
+  9
+ ],
+ "names": "fr",
+ "parties": [
+  {
+   "id": "KON",
+   "family": "conservative",
+   "name": "Konservative",
+   "seats": 91,
+   "poll": 45.6,
+   "econ": 0.53,
+   "social": 0.42,
+   "color": "2f6fd6",
+   "fragmented": false
+  },
+  {
+   "id": "SD",
+   "family": "socdem",
+   "name": "Sozialdemokraten",
+   "seats": 43,
+   "poll": 21.3,
+   "econ": -0.39,
+   "social": -0.21,
+   "color": "e3342f",
+   "fragmented": false
+  },
+  {
+   "id": "LIB",
+   "family": "liberal",
+   "name": "Liberale",
+   "seats": 24,
+   "poll": 12.1,
+   "econ": 0.61,
+   "social": -0.37,
+   "color": "f5d000",
+   "fragmented": false
+  },
+  {
+   "id": "REG",
+   "family": "regional",
+   "name": "Regionalparteien",
+   "seats": 42,
+   "poll": 21.0,
+   "econ": -0.15,
+   "social": 0.05,
+   "color": "c0a060",
+   "fragmented": true
+  }
+ ],
+ "government": [
+  "KON",
+  "SD"
+ ],
+ "head_party": "KON",
+ "support": [],
+ "isolated": [],
+ "seat_method": "dhondt",
+ "turnout": 76.3,
+ "last_election_year": 2021,
+ "estimated": true,
+ "laws": {
+  "min_wage": 1,
+  "dismissal": 1,
+  "co2_price": 0,
+  "pension_tax": 0,
+  "term_length": 1
+ }
+}

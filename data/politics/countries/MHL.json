@@ -1,0 +1,77 @@
+{
+ "id": "MHL",
+ "government_type": "presidential",
+ "electoral_system": "proportional",
+ "threshold": 5.0,
+ "seat_power": 1.0,
+ "term_years": 5,
+ "next_election": [
+  2028,
+  8
+ ],
+ "names": "en",
+ "parties": [
+  {
+   "id": "KON",
+   "family": "conservative",
+   "name": "Konservative",
+   "seats": 94,
+   "poll": 47.2,
+   "econ": 0.43,
+   "social": 0.41,
+   "color": "2f6fd6",
+   "fragmented": false
+  },
+  {
+   "id": "SD",
+   "family": "socdem",
+   "name": "Sozialdemokraten",
+   "seats": 44,
+   "poll": 21.8,
+   "econ": -0.52,
+   "social": -0.18,
+   "color": "e3342f",
+   "fragmented": false
+  },
+  {
+   "id": "LIB",
+   "family": "liberal",
+   "name": "Liberale",
+   "seats": 30,
+   "poll": 14.8,
+   "econ": 0.58,
+   "social": -0.3,
+   "color": "f5d000",
+   "fragmented": false
+  },
+  {
+   "id": "REG",
+   "family": "regional",
+   "name": "Regionalparteien",
+   "seats": 32,
+   "poll": 16.1,
+   "econ": -0.11,
+   "social": -0.02,
+   "color": "c0a060",
+   "fragmented": true
+  }
+ ],
+ "government": [
+  "KON",
+  "SD"
+ ],
+ "head_party": "KON",
+ "support": [],
+ "isolated": [],
+ "seat_method": "dhondt",
+ "turnout": 56.1,
+ "last_election_year": 2023,
+ "estimated": true,
+ "laws": {
+  "min_wage": 1,
+  "dismissal": 1,
+  "co2_price": 0,
+  "pension_tax": 0,
+  "term_length": 1
+ }
+}

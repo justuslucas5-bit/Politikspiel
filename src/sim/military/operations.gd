@@ -63,9 +63,8 @@ func monthly_peace_supply(state: GameState) -> void:
 		var st: Dictionary = c.military["stock"]
 		var f := 1.0 if use <= 0.0 else clampf(float(st.get("supplies", 0.0)) / use, 0.25, 1.0)
 		st["supplies"] = maxf(0.0, float(st.get("supplies", 0.0)) - use)
-		for u in state.units.values():
-			if u["country"] == cid:
-				u["supply"] = f
+		for u in mil.units_of(state, cid):
+			u["supply"] = f
 
 
 # ---------------------------------------------------------------------------

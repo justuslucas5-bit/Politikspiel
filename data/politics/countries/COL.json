@@ -1,0 +1,89 @@
+{
+ "id": "COL",
+ "government_type": "presidential",
+ "electoral_system": "proportional",
+ "threshold": 5.0,
+ "seat_power": 1.0,
+ "term_years": 5,
+ "next_election": [
+  2026,
+  8
+ ],
+ "names": "es",
+ "parties": [
+  {
+   "id": "SD",
+   "family": "socdem",
+   "name": "Sozialdemokraten",
+   "seats": 64,
+   "poll": 31.9,
+   "econ": -0.47,
+   "social": -0.29,
+   "color": "e3342f",
+   "fragmented": false
+  },
+  {
+   "id": "KON",
+   "family": "conservative",
+   "name": "Konservative",
+   "seats": 90,
+   "poll": 44.9,
+   "econ": 0.41,
+   "social": 0.58,
+   "color": "2f6fd6",
+   "fragmented": false
+  },
+  {
+   "id": "LIB",
+   "family": "liberal",
+   "name": "Liberale",
+   "seats": 18,
+   "poll": 9.1,
+   "econ": 0.54,
+   "social": -0.36,
+   "color": "f5d000",
+   "fragmented": false
+  },
+  {
+   "id": "RP",
+   "family": "right_pop",
+   "name": "Nationalpopulisten",
+   "seats": 13,
+   "poll": 6.6,
+   "econ": 0.13,
+   "social": 0.82,
+   "color": "3bb3e0",
+   "fragmented": false
+  },
+  {
+   "id": "LI",
+   "family": "left",
+   "name": "Linke",
+   "seats": 15,
+   "poll": 7.5,
+   "econ": -0.83,
+   "social": -0.58,
+   "color": "b5123b",
+   "fragmented": false
+  }
+ ],
+ "government": [
+  "KON",
+  "SD"
+ ],
+ "head_party": "KON",
+ "support": [],
+ "isolated": [],
+ "seat_method": "dhondt",
+ "turnout": 60.2,
+ "last_election_year": 2021,
+ "estimated": true,
+ "laws": {
+  "min_wage": 1,
+  "dismissal": 1,
+  "co2_price": 0,
+  "pension_tax": 0,
+  "electoral_threshold": 0,
+  "term_length": 1
+ }
+}

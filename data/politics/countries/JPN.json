@@ -1,0 +1,117 @@
+{
+ "id": "JPN",
+ "government_type": "parliamentary",
+ "electoral_system": "mixed",
+ "threshold": 0.0,
+ "seat_power": 1.0,
+ "term_years": 4,
+ "next_election": [
+  2026,
+  10
+ ],
+ "names": "en",
+ "parties": [
+  {
+   "id": "SD",
+   "family": "socdem",
+   "name": "Sozialdemokraten",
+   "seats": 63,
+   "poll": 31.6,
+   "econ": -0.38,
+   "social": -0.29,
+   "color": "e3342f",
+   "fragmented": false
+  },
+  {
+   "id": "CD",
+   "family": "christdem",
+   "name": "Christdemokraten",
+   "seats": 43,
+   "poll": 21.6,
+   "econ": 0.34,
+   "social": 0.34,
+   "color": "8ea3b8",
+   "fragmented": false
+  },
+  {
+   "id": "LIB",
+   "family": "liberal",
+   "name": "Liberale",
+   "seats": 17,
+   "poll": 8.6,
+   "econ": 0.63,
+   "social": -0.38,
+   "color": "f5d000",
+   "fragmented": false
+  },
+  {
+   "id": "GR",
+   "family": "green",
+   "name": "Grüne",
+   "seats": 17,
+   "poll": 8.4,
+   "econ": -0.41,
+   "social": -0.85,
+   "color": "3fa34d",
+   "fragmented": false
+  },
+  {
+   "id": "RP",
+   "family": "right_pop",
+   "name": "Nationalpopulisten",
+   "seats": 32,
+   "poll": 15.8,
+   "econ": 0.16,
+   "social": 0.91,
+   "color": "3bb3e0",
+   "fragmented": false
+  },
+  {
+   "id": "LI",
+   "family": "left",
+   "name": "Linke",
+   "seats": 11,
+   "poll": 5.7,
+   "econ": -0.8,
+   "social": -0.58,
+   "color": "b5123b",
+   "fragmented": false
+  },
+  {
+   "id": "Z",
+   "family": "centre",
+   "name": "Zentrum",
+   "seats": 12,
+   "poll": 5.9,
+   "econ": 0.17,
+   "social": -0.14,
+   "color": "f08c00",
+   "fragmented": false
+  },
+  {
+   "id": "REG",
+   "family": "regional",
+   "name": "Regionalparteien",
+   "seats": 5,
+   "poll": 2.4,
+   "econ": -0.11,
+   "social": -0.0,
+   "color": "c0a060",
+   "fragmented": true
+  }
+ ],
+ "government": [
+  "SD",
+  "CD"
+ ],
+ "head_party": "SD",
+ "support": [],
+ "isolated": [
+  "RP"
+ ],
+ "seat_method": "dhondt",
+ "turnout": 73.2,
+ "last_election_year": 2022,
+ "estimated": true,
+ "laws": {}
+}

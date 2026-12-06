@@ -8,6 +8,7 @@ var _was_paused := true
 var _auto: CheckBox
 var _pause_box: CheckBox
 var _news_box: CheckBox
+var _voice_box: CheckBox
 
 
 func _init() -> void:
@@ -50,6 +51,15 @@ func _init() -> void:
 	_news_box.tooltip_text = "Bei wichtigen Ereignissen meldet sich die Nachrichtensprecherin."
 	_news_box.toggled.connect(func(on): Settings.news_enabled = on; Settings.save())
 	col.add_child(_news_box)
+	_voice_box = CheckBox.new()
+	_voice_box.text = "Sprecherin liest vor"
+	_voice_box.tooltip_text = "Die Meldungen werden mit der deutschen Stimme deines Computers vorgelesen."
+	_voice_box.toggled.connect(func(on):
+		Settings.news_voice = on
+		Settings.save()
+		if not on:
+			NewsVoice.stop())
+	col.add_child(_voice_box)
 	var mrow := HBoxContainer.new()
 	mrow.add_theme_constant_override("separation", 8)
 	col.add_child(mrow)
@@ -106,6 +116,7 @@ func open() -> void:
 	_auto.set_pressed_no_signal(Settings.autosave_enabled)
 	_pause_box.set_pressed_no_signal(Settings.pause_on_warnings)
 	_news_box.set_pressed_no_signal(Settings.news_enabled)
+	_voice_box.set_pressed_no_signal(Settings.news_voice)
 	_box.show()
 	_dialog.hide()
 	show()

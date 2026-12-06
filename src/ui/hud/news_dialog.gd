@@ -98,6 +98,7 @@ func _show_next() -> void:
 	_text.visible_characters = 0
 	_reveal = 0.0
 	_studio.talking = true
+	NewsVoice.speak(String(_current["text"]))
 	_update_buttons()
 
 
@@ -120,10 +121,12 @@ func _process(delta: float) -> void:
 		_text.visible_characters = mini(total, int(_reveal))
 		if _text.visible_characters >= total:
 			_text.visible_characters = -1
-	_studio.talking = _text.visible_characters >= 0 and _text.visible_characters < total
+	# Mund bewegt sich, solange getippt wird oder die Stimme noch spricht
+	_studio.talking = (_text.visible_characters >= 0 and _text.visible_characters < total) or NewsVoice.speaking()
 
 
 func _finish() -> void:
+	NewsVoice.stop()
 	hide()
 	_studio.talking = false
 	Game.set_paused(_was_paused)

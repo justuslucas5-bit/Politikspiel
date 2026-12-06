@@ -1,0 +1,1519 @@
+{
+"_info": "Weltbank, World Development Indicators (über github.com/datasets, Lizenz ODC-PDDL / CC BY 4.0). BIP in Mrd. US-Dollar, Bevölkerung in Mio., Verbraucherpreise in %. Jeweils letztes Jahr bis 2024, Jahr in *_year.",
+"AFG": {
+"gdp_bn_usd": 17.78,
+"gdp_year": 2024,
+"pop_m": 42.647,
+"pop_year": 2024,
+"inflation": -6.6,
+"inflation_year": 2024
+},
+"AGO": {
+"gdp_bn_usd": 103.08,
+"gdp_year": 2024,
+"pop_m": 37.886,
+"pop_year": 2024,
+"inflation": 28.2,
+"inflation_year": 2024
+},
+"ALB": {
+"gdp_bn_usd": 27.04,
+"gdp_year": 2024,
+"pop_m": 2.377,
+"pop_year": 2024,
+"inflation": 2.2,
+"inflation_year": 2024
+},
+"AND": {
+"gdp_bn_usd": 4.04,
+"gdp_year": 2024,
+"pop_m": 0.082,
+"pop_year": 2024
+},
+"ARE": {
+"gdp_bn_usd": 552.32,
+"gdp_year": 2024,
+"pop_m": 10.986,
+"pop_year": 2024,
+"inflation": 1.7,
+"inflation_year": 2024
+},
+"ARG": {
+"gdp_bn_usd": 638.37,
+"gdp_year": 2024,
+"pop_m": 45.696,
+"pop_year": 2024,
+"inflation": 219.9,
+"inflation_year": 2024
+},
+"ARM": {
+"gdp_bn_usd": 25.96,
+"gdp_year": 2024,
+"pop_m": 3.034,
+"pop_year": 2024,
+"inflation": 0.3,
+"inflation_year": 2024
+},
+"ATG": {
+"gdp_bn_usd": 2.16,
+"gdp_year": 2024,
+"pop_m": 0.094,
+"pop_year": 2024,
+"inflation": 6.2,
+"inflation_year": 2024
+},
+"AUS": {
+"gdp_bn_usd": 1757.02,
+"gdp_year": 2024,
+"pop_m": 27.194,
+"pop_year": 2024,
+"inflation": 3.2,
+"inflation_year": 2024
+},
+"AUT": {
+"gdp_bn_usd": 534.79,
+"gdp_year": 2024,
+"pop_m": 9.178,
+"pop_year": 2024,
+"inflation": 2.9,
+"inflation_year": 2024
+},
+"AZE": {
+"gdp_bn_usd": 74.43,
+"gdp_year": 2024,
+"pop_m": 10.203,
+"pop_year": 2024,
+"inflation": 2.2,
+"inflation_year": 2024
+},
+"BDI": {
+"gdp_bn_usd": 3.04,
+"gdp_year": 2024,
+"pop_m": 14.048,
+"pop_year": 2024,
+"inflation": 20.2,
+"inflation_year": 2024
+},
+"BEL": {
+"gdp_bn_usd": 670.98,
+"gdp_year": 2024,
+"pop_m": 11.859,
+"pop_year": 2024,
+"inflation": 3.1,
+"inflation_year": 2024
+},
+"BEN": {
+"gdp_bn_usd": 21.48,
+"gdp_year": 2024,
+"pop_m": 14.463,
+"pop_year": 2024,
+"inflation": 1.2,
+"inflation_year": 2024
+},
+"BFA": {
+"gdp_bn_usd": 23.14,
+"gdp_year": 2024,
+"pop_m": 23.549,
+"pop_year": 2024,
+"inflation": 4.2,
+"inflation_year": 2024
+},
+"BGD": {
+"gdp_bn_usd": 450.12,
+"gdp_year": 2024,
+"pop_m": 173.562,
+"pop_year": 2024,
+"inflation": 10.5,
+"inflation_year": 2024
+},
+"BGR": {
+"gdp_bn_usd": 113.35,
+"gdp_year": 2024,
+"pop_m": 6.441,
+"pop_year": 2024,
+"inflation": 2.4,
+"inflation_year": 2024
+},
+"BHR": {
+"gdp_bn_usd": 47.21,
+"gdp_year": 2024,
+"pop_m": 1.589,
+"pop_year": 2024,
+"inflation": 0.9,
+"inflation_year": 2024
+},
+"BHS": {
+"gdp_bn_usd": 15.83,
+"gdp_year": 2024,
+"pop_m": 0.401,
+"pop_year": 2024,
+"inflation": 0.4,
+"inflation_year": 2024
+},
+"BIH": {
+"gdp_bn_usd": 29.74,
+"gdp_year": 2024,
+"pop_m": 3.164,
+"pop_year": 2024,
+"inflation": 1.7,
+"inflation_year": 2024
+},
+"BLR": {
+"gdp_bn_usd": 78.59,
+"gdp_year": 2024,
+"pop_m": 9.133,
+"pop_year": 2024,
+"inflation": 5.8,
+"inflation_year": 2024
+},
+"BLZ": {
+"gdp_bn_usd": 3.2,
+"gdp_year": 2024,
+"pop_m": 0.417,
+"pop_year": 2024,
+"inflation": 3.3,
+"inflation_year": 2024
+},
+"BOL": {
+"gdp_bn_usd": 54.88,
+"gdp_year": 2024,
+"pop_m": 12.413,
+"pop_year": 2024,
+"inflation": 5.1,
+"inflation_year": 2024
+},
+"BRA": {
+"gdp_bn_usd": 2185.82,
+"gdp_year": 2024,
+"pop_m": 211.999,
+"pop_year": 2024,
+"inflation": 4.4,
+"inflation_year": 2024
+},
+"BRB": {
+"gdp_bn_usd": 7.6,
+"gdp_year": 2024,
+"pop_m": 0.282,
+"pop_year": 2024,
+"inflation": 1.4,
+"inflation_year": 2024
+},
+"BRN": {
+"gdp_bn_usd": 15.34,
+"gdp_year": 2024,
+"pop_m": 0.463,
+"pop_year": 2024,
+"inflation": -0.4,
+"inflation_year": 2024
+},
+"BTN": {
+"gdp_bn_usd": 3.35,
+"gdp_year": 2024,
+"pop_m": 0.792,
+"pop_year": 2024,
+"inflation": 2.8,
+"inflation_year": 2024
+},
+"BWA": {
+"gdp_bn_usd": 19.29,
+"gdp_year": 2024,
+"pop_m": 2.521,
+"pop_year": 2024,
+"inflation": 2.8,
+"inflation_year": 2024
+},
+"CAF": {
+"gdp_bn_usd": 2.75,
+"gdp_year": 2024,
+"pop_m": 5.331,
+"pop_year": 2024,
+"inflation": 1.5,
+"inflation_year": 2024
+},
+"CAN": {
+"gdp_bn_usd": 2270.08,
+"gdp_year": 2024,
+"pop_m": 41.262,
+"pop_year": 2024,
+"inflation": 2.4,
+"inflation_year": 2024
+},
+"CHE": {
+"gdp_bn_usd": 969.92,
+"gdp_year": 2024,
+"pop_m": 9.006,
+"pop_year": 2024,
+"inflation": 1.1,
+"inflation_year": 2024
+},
+"CHL": {
+"gdp_bn_usd": 329.26,
+"gdp_year": 2024,
+"pop_m": 19.765,
+"pop_year": 2024,
+"inflation": 4.3,
+"inflation_year": 2024
+},
+"CHN": {
+"gdp_bn_usd": 18729.67,
+"gdp_year": 2024,
+"pop_m": 1408.975,
+"pop_year": 2024,
+"inflation": 0.2,
+"inflation_year": 2024
+},
+"CIV": {
+"gdp_bn_usd": 87.11,
+"gdp_year": 2024,
+"pop_m": 31.934,
+"pop_year": 2024,
+"inflation": 3.5,
+"inflation_year": 2024
+},
+"CMR": {
+"gdp_bn_usd": 53.3,
+"gdp_year": 2024,
+"pop_m": 29.124,
+"pop_year": 2024,
+"inflation": 4.5,
+"inflation_year": 2024
+},
+"COD": {
+"gdp_bn_usd": 75.72,
+"gdp_year": 2024,
+"pop_m": 109.276,
+"pop_year": 2024,
+"inflation": 2.9,
+"inflation_year": 2016
+},
+"COG": {
+"gdp_bn_usd": 15.72,
+"gdp_year": 2024,
+"pop_m": 6.333,
+"pop_year": 2024,
+"inflation": 3.1,
+"inflation_year": 2024
+},
+"COL": {
+"gdp_bn_usd": 420.5,
+"gdp_year": 2024,
+"pop_m": 52.886,
+"pop_year": 2024,
+"inflation": 6.6,
+"inflation_year": 2024
+},
+"COM": {
+"gdp_bn_usd": 1.61,
+"gdp_year": 2024,
+"pop_m": 0.867,
+"pop_year": 2024,
+"inflation": 5.1,
+"inflation_year": 2024
+},
+"CPV": {
+"gdp_bn_usd": 2.71,
+"gdp_year": 2024,
+"pop_m": 0.525,
+"pop_year": 2024,
+"inflation": 1.0,
+"inflation_year": 2024
+},
+"CRI": {
+"gdp_bn_usd": 96.72,
+"gdp_year": 2024,
+"pop_m": 5.13,
+"pop_year": 2024,
+"inflation": -0.4,
+"inflation_year": 2024
+},
+"CUB": {
+"gdp_bn_usd": 107.35,
+"gdp_year": 2020,
+"pop_m": 10.98,
+"pop_year": 2024
+},
+"CYP": {
+"gdp_bn_usd": 37.63,
+"gdp_year": 2024,
+"pop_m": 1.358,
+"pop_year": 2024,
+"inflation": 1.8,
+"inflation_year": 2024
+},
+"CZE": {
+"gdp_bn_usd": 347.08,
+"gdp_year": 2024,
+"pop_m": 10.905,
+"pop_year": 2024,
+"inflation": 2.4,
+"inflation_year": 2024
+},
+"DEU": {
+"gdp_bn_usd": 4685.59,
+"gdp_year": 2024,
+"pop_m": 83.517,
+"pop_year": 2024,
+"inflation": 2.3,
+"inflation_year": 2024
+},
+"DJI": {
+"gdp_bn_usd": 4.15,
+"gdp_year": 2024,
+"pop_m": 1.169,
+"pop_year": 2024,
+"inflation": 2.1,
+"inflation_year": 2024
+},
+"DMA": {
+"gdp_bn_usd": 0.69,
+"gdp_year": 2024,
+"pop_m": 0.066,
+"pop_year": 2024,
+"inflation": 2.7,
+"inflation_year": 2024
+},
+"DNK": {
+"gdp_bn_usd": 424.52,
+"gdp_year": 2024,
+"pop_m": 5.977,
+"pop_year": 2024,
+"inflation": 1.4,
+"inflation_year": 2024
+},
+"DOM": {
+"gdp_bn_usd": 124.28,
+"gdp_year": 2024,
+"pop_m": 11.428,
+"pop_year": 2024,
+"inflation": 3.3,
+"inflation_year": 2024
+},
+"DZA": {
+"gdp_bn_usd": 269.32,
+"gdp_year": 2024,
+"pop_m": 46.814,
+"pop_year": 2024,
+"inflation": 4.0,
+"inflation_year": 2024
+},
+"ECU": {
+"gdp_bn_usd": 123.8,
+"gdp_year": 2024,
+"pop_m": 18.135,
+"pop_year": 2024,
+"inflation": 1.5,
+"inflation_year": 2024
+},
+"EGY": {
+"gdp_bn_usd": 389.06,
+"gdp_year": 2024,
+"pop_m": 116.538,
+"pop_year": 2024,
+"inflation": 28.3,
+"inflation_year": 2024
+},
+"ERI": {
+"gdp_bn_usd": 2.07,
+"gdp_year": 2011,
+"pop_m": 3.536,
+"pop_year": 2024
+},
+"ESP": {
+"gdp_bn_usd": 1725.67,
+"gdp_year": 2024,
+"pop_m": 48.849,
+"pop_year": 2024,
+"inflation": 2.8,
+"inflation_year": 2024
+},
+"EST": {
+"gdp_bn_usd": 43.13,
+"gdp_year": 2024,
+"pop_m": 1.372,
+"pop_year": 2024,
+"inflation": 3.5,
+"inflation_year": 2024
+},
+"ETH": {
+"gdp_bn_usd": 149.74,
+"gdp_year": 2024,
+"pop_m": 132.06,
+"pop_year": 2024,
+"inflation": 21.0,
+"inflation_year": 2024
+},
+"FIN": {
+"gdp_bn_usd": 298.73,
+"gdp_year": 2024,
+"pop_m": 5.62,
+"pop_year": 2024,
+"inflation": 1.6,
+"inflation_year": 2024
+},
+"FJI": {
+"gdp_bn_usd": 5.97,
+"gdp_year": 2024,
+"pop_m": 0.929,
+"pop_year": 2024,
+"inflation": 3.9,
+"inflation_year": 2024
+},
+"FRA": {
+"gdp_bn_usd": 3160.44,
+"gdp_year": 2024,
+"pop_m": 68.552,
+"pop_year": 2024,
+"inflation": 2.0,
+"inflation_year": 2024
+},
+"FSM": {
+"gdp_bn_usd": 0.48,
+"gdp_year": 2024,
+"pop_m": 0.113,
+"pop_year": 2024,
+"inflation": 5.4,
+"inflation_year": 2022
+},
+"GAB": {
+"gdp_bn_usd": 20.9,
+"gdp_year": 2024,
+"pop_m": 2.539,
+"pop_year": 2024,
+"inflation": 1.2,
+"inflation_year": 2024
+},
+"GBR": {
+"gdp_bn_usd": 3695.54,
+"gdp_year": 2024,
+"pop_m": 69.281,
+"pop_year": 2024,
+"inflation": 3.3,
+"inflation_year": 2024
+},
+"GEO": {
+"gdp_bn_usd": 34.19,
+"gdp_year": 2024,
+"pop_m": 3.813,
+"pop_year": 2024,
+"inflation": 1.1,
+"inflation_year": 2024
+},
+"GHA": {
+"gdp_bn_usd": 83.29,
+"gdp_year": 2024,
+"pop_m": 34.427,
+"pop_year": 2024,
+"inflation": 22.8,
+"inflation_year": 2024
+},
+"GIN": {
+"gdp_bn_usd": 25.01,
+"gdp_year": 2024,
+"pop_m": 14.755,
+"pop_year": 2024,
+"inflation": 8.1,
+"inflation_year": 2024
+},
+"GMB": {
+"gdp_bn_usd": 2.4,
+"gdp_year": 2024,
+"pop_m": 2.76,
+"pop_year": 2024,
+"inflation": 11.6,
+"inflation_year": 2024
+},
+"GNB": {
+"gdp_bn_usd": 2.2,
+"gdp_year": 2024,
+"pop_m": 2.201,
+"pop_year": 2024,
+"inflation": 3.8,
+"inflation_year": 2024
+},
+"GNQ": {
+"gdp_bn_usd": 13.25,
+"gdp_year": 2024,
+"pop_m": 1.893,
+"pop_year": 2024,
+"inflation": 2.9,
+"inflation_year": 2024
+},
+"GRC": {
+"gdp_bn_usd": 256.24,
+"gdp_year": 2024,
+"pop_m": 10.405,
+"pop_year": 2024,
+"inflation": 2.7,
+"inflation_year": 2024
+},
+"GRD": {
+"gdp_bn_usd": 1.35,
+"gdp_year": 2024,
+"pop_m": 0.117,
+"pop_year": 2024,
+"inflation": 1.1,
+"inflation_year": 2024
+},
+"GTM": {
+"gdp_bn_usd": 113.22,
+"gdp_year": 2024,
+"pop_m": 18.406,
+"pop_year": 2024,
+"inflation": 2.9,
+"inflation_year": 2024
+},
+"GUY": {
+"gdp_bn_usd": 24.66,
+"gdp_year": 2024,
+"pop_m": 0.831,
+"pop_year": 2024,
+"inflation": 2.9,
+"inflation_year": 2024
+},
+"HND": {
+"gdp_bn_usd": 36.98,
+"gdp_year": 2024,
+"pop_m": 10.826,
+"pop_year": 2024,
+"inflation": 4.6,
+"inflation_year": 2024
+},
+"HRV": {
+"gdp_bn_usd": 92.98,
+"gdp_year": 2024,
+"pop_m": 3.866,
+"pop_year": 2024,
+"inflation": 3.0,
+"inflation_year": 2024
+},
+"HTI": {
+"gdp_bn_usd": 24.26,
+"gdp_year": 2024,
+"pop_m": 11.773,
+"pop_year": 2024,
+"inflation": 26.9,
+"inflation_year": 2024
+},
+"HUN": {
+"gdp_bn_usd": 222.85,
+"gdp_year": 2024,
+"pop_m": 9.562,
+"pop_year": 2024,
+"inflation": 3.7,
+"inflation_year": 2024
+},
+"IDN": {
+"gdp_bn_usd": 1396.3,
+"gdp_year": 2024,
+"pop_m": 283.488,
+"pop_year": 2024,
+"inflation": 2.2,
+"inflation_year": 2024
+},
+"IND": {
+"gdp_bn_usd": 3760.81,
+"gdp_year": 2024,
+"pop_m": 1450.936,
+"pop_year": 2024,
+"inflation": 5.0,
+"inflation_year": 2024
+},
+"IRL": {
+"gdp_bn_usd": 609.16,
+"gdp_year": 2024,
+"pop_m": 5.396,
+"pop_year": 2024,
+"inflation": 2.1,
+"inflation_year": 2024
+},
+"IRN": {
+"gdp_bn_usd": 475.25,
+"gdp_year": 2024,
+"pop_m": 91.568,
+"pop_year": 2024,
+"inflation": 32.5,
+"inflation_year": 2024
+},
+"IRQ": {
+"gdp_bn_usd": 279.64,
+"gdp_year": 2024,
+"pop_m": 46.042,
+"pop_year": 2024,
+"inflation": 2.6,
+"inflation_year": 2024
+},
+"ISL": {
+"gdp_bn_usd": 33.19,
+"gdp_year": 2024,
+"pop_m": 0.387,
+"pop_year": 2024,
+"inflation": 5.9,
+"inflation_year": 2024
+},
+"ISR": {
+"gdp_bn_usd": 542.28,
+"gdp_year": 2024,
+"pop_m": 10.002,
+"pop_year": 2024,
+"inflation": 3.1,
+"inflation_year": 2024
+},
+"ITA": {
+"gdp_bn_usd": 2383.44,
+"gdp_year": 2024,
+"pop_m": 58.953,
+"pop_year": 2024,
+"inflation": 1.0,
+"inflation_year": 2024
+},
+"JAM": {
+"gdp_bn_usd": 22.01,
+"gdp_year": 2024,
+"pop_m": 2.839,
+"pop_year": 2024,
+"inflation": 5.4,
+"inflation_year": 2024
+},
+"JOR": {
+"gdp_bn_usd": 58.62,
+"gdp_year": 2024,
+"pop_m": 11.553,
+"pop_year": 2024,
+"inflation": 1.6,
+"inflation_year": 2024
+},
+"JPN": {
+"gdp_bn_usd": 4190.01,
+"gdp_year": 2024,
+"pop_m": 123.975,
+"pop_year": 2024,
+"inflation": 2.7,
+"inflation_year": 2024
+},
+"KAZ": {
+"gdp_bn_usd": 291.48,
+"gdp_year": 2024,
+"pop_m": 20.593,
+"pop_year": 2024,
+"inflation": 8.7,
+"inflation_year": 2024
+},
+"KEN": {
+"gdp_bn_usd": 120.4,
+"gdp_year": 2024,
+"pop_m": 56.433,
+"pop_year": 2024,
+"inflation": 4.5,
+"inflation_year": 2024
+},
+"KGZ": {
+"gdp_bn_usd": 18.16,
+"gdp_year": 2024,
+"pop_m": 7.222,
+"pop_year": 2024,
+"inflation": 5.0,
+"inflation_year": 2024
+},
+"KHM": {
+"gdp_bn_usd": 46.35,
+"gdp_year": 2024,
+"pop_m": 17.639,
+"pop_year": 2024,
+"inflation": 0.8,
+"inflation_year": 2024
+},
+"KIR": {
+"gdp_bn_usd": 0.34,
+"gdp_year": 2024,
+"pop_m": 0.135,
+"pop_year": 2024,
+"inflation": 2.5,
+"inflation_year": 2024
+},
+"KNA": {
+"gdp_bn_usd": 1.12,
+"gdp_year": 2024,
+"pop_m": 0.047,
+"pop_year": 2024,
+"inflation": 3.6,
+"inflation_year": 2023
+},
+"KOR": {
+"gdp_bn_usd": 1875.39,
+"gdp_year": 2024,
+"pop_m": 51.751,
+"pop_year": 2024,
+"inflation": 2.3,
+"inflation_year": 2024
+},
+"KOS": {
+"gdp_bn_usd": 11.2,
+"gdp_year": 2024,
+"pop_m": 1.594,
+"pop_year": 2024,
+"inflation": 1.6,
+"inflation_year": 2024
+},
+"KWT": {
+"gdp_bn_usd": 160.9,
+"gdp_year": 2024,
+"pop_m": 4.897,
+"pop_year": 2024,
+"inflation": 2.9,
+"inflation_year": 2024
+},
+"LAO": {
+"gdp_bn_usd": 16.5,
+"gdp_year": 2024,
+"pop_m": 7.77,
+"pop_year": 2024,
+"inflation": 23.1,
+"inflation_year": 2024
+},
+"LBN": {
+"gdp_bn_usd": 25.97,
+"gdp_year": 2024,
+"pop_m": 5.806,
+"pop_year": 2024,
+"inflation": 45.2,
+"inflation_year": 2024
+},
+"LBR": {
+"gdp_bn_usd": 4.78,
+"gdp_year": 2024,
+"pop_m": 5.613,
+"pop_year": 2024,
+"inflation": 8.2,
+"inflation_year": 2024
+},
+"LBY": {
+"gdp_bn_usd": 48.49,
+"gdp_year": 2024,
+"pop_m": 7.381,
+"pop_year": 2024,
+"inflation": 2.1,
+"inflation_year": 2024
+},
+"LCA": {
+"gdp_bn_usd": 2.61,
+"gdp_year": 2024,
+"pop_m": 0.18,
+"pop_year": 2024,
+"inflation": -0.7,
+"inflation_year": 2024
+},
+"LIE": {
+"gdp_bn_usd": 8.91,
+"gdp_year": 2024,
+"pop_m": 0.04,
+"pop_year": 2024
+},
+"LKA": {
+"gdp_bn_usd": 99.62,
+"gdp_year": 2024,
+"pop_m": 21.916,
+"pop_year": 2024,
+"inflation": -0.4,
+"inflation_year": 2024
+},
+"LSO": {
+"gdp_bn_usd": 2.39,
+"gdp_year": 2024,
+"pop_m": 2.337,
+"pop_year": 2024,
+"inflation": 6.1,
+"inflation_year": 2024
+},
+"LTU": {
+"gdp_bn_usd": 85.5,
+"gdp_year": 2024,
+"pop_m": 2.888,
+"pop_year": 2024,
+"inflation": 0.7,
+"inflation_year": 2024
+},
+"LUX": {
+"gdp_bn_usd": 93.28,
+"gdp_year": 2024,
+"pop_m": 0.677,
+"pop_year": 2024,
+"inflation": 2.1,
+"inflation_year": 2024
+},
+"LVA": {
+"gdp_bn_usd": 44.0,
+"gdp_year": 2024,
+"pop_m": 1.866,
+"pop_year": 2024,
+"inflation": 1.3,
+"inflation_year": 2024
+},
+"MAR": {
+"gdp_bn_usd": 160.61,
+"gdp_year": 2024,
+"pop_m": 38.081,
+"pop_year": 2024,
+"inflation": 1.0,
+"inflation_year": 2024
+},
+"MDA": {
+"gdp_bn_usd": 18.21,
+"gdp_year": 2024,
+"pop_m": 2.402,
+"pop_year": 2024,
+"inflation": 4.7,
+"inflation_year": 2024
+},
+"MDG": {
+"gdp_bn_usd": 17.59,
+"gdp_year": 2024,
+"pop_m": 31.965,
+"pop_year": 2024,
+"inflation": 7.6,
+"inflation_year": 2024
+},
+"MEX": {
+"gdp_bn_usd": 1830.49,
+"gdp_year": 2024,
+"pop_m": 130.861,
+"pop_year": 2024,
+"inflation": 4.7,
+"inflation_year": 2024
+},
+"MHL": {
+"gdp_bn_usd": 0.28,
+"gdp_year": 2024,
+"pop_m": 0.038,
+"pop_year": 2024
+},
+"MKD": {
+"gdp_bn_usd": 16.95,
+"gdp_year": 2024,
+"pop_m": 1.824,
+"pop_year": 2024,
+"inflation": 3.5,
+"inflation_year": 2024
+},
+"MLI": {
+"gdp_bn_usd": 26.76,
+"gdp_year": 2024,
+"pop_m": 24.479,
+"pop_year": 2024,
+"inflation": 3.2,
+"inflation_year": 2024
+},
+"MLT": {
+"gdp_bn_usd": 25.04,
+"gdp_year": 2024,
+"pop_m": 0.569,
+"pop_year": 2024,
+"inflation": 1.7,
+"inflation_year": 2024
+},
+"MMR": {
+"gdp_bn_usd": 74.07,
+"gdp_year": 2024,
+"pop_m": 54.5,
+"pop_year": 2024,
+"inflation": 8.8,
+"inflation_year": 2019
+},
+"MNE": {
+"gdp_bn_usd": 8.27,
+"gdp_year": 2024,
+"pop_m": 0.624,
+"pop_year": 2024,
+"inflation": 3.3,
+"inflation_year": 2024
+},
+"MNG": {
+"gdp_bn_usd": 23.79,
+"gdp_year": 2024,
+"pop_m": 3.525,
+"pop_year": 2024,
+"inflation": 6.2,
+"inflation_year": 2024
+},
+"MOZ": {
+"gdp_bn_usd": 22.75,
+"gdp_year": 2024,
+"pop_m": 34.632,
+"pop_year": 2024,
+"inflation": 4.1,
+"inflation_year": 2024
+},
+"MRT": {
+"gdp_bn_usd": 10.88,
+"gdp_year": 2024,
+"pop_m": 5.169,
+"pop_year": 2024,
+"inflation": 2.5,
+"inflation_year": 2024
+},
+"MUS": {
+"gdp_bn_usd": 14.94,
+"gdp_year": 2024,
+"pop_m": 1.246,
+"pop_year": 2024,
+"inflation": 3.6,
+"inflation_year": 2024
+},
+"MWI": {
+"gdp_bn_usd": 11.31,
+"gdp_year": 2024,
+"pop_m": 21.655,
+"pop_year": 2024,
+"inflation": 32.2,
+"inflation_year": 2024
+},
+"MYS": {
+"gdp_bn_usd": 422.23,
+"gdp_year": 2024,
+"pop_m": 35.558,
+"pop_year": 2024,
+"inflation": 1.8,
+"inflation_year": 2024
+},
+"NAM": {
+"gdp_bn_usd": 13.64,
+"gdp_year": 2024,
+"pop_m": 3.03,
+"pop_year": 2024,
+"inflation": 4.2,
+"inflation_year": 2024
+},
+"NER": {
+"gdp_bn_usd": 19.73,
+"gdp_year": 2024,
+"pop_m": 27.032,
+"pop_year": 2024,
+"inflation": 9.1,
+"inflation_year": 2024
+},
+"NGA": {
+"gdp_bn_usd": 252.26,
+"gdp_year": 2024,
+"pop_m": 232.679,
+"pop_year": 2024,
+"inflation": 33.2,
+"inflation_year": 2024
+},
+"NIC": {
+"gdp_bn_usd": 19.7,
+"gdp_year": 2024,
+"pop_m": 6.916,
+"pop_year": 2024,
+"inflation": 4.6,
+"inflation_year": 2024
+},
+"NLD": {
+"gdp_bn_usd": 1213.94,
+"gdp_year": 2024,
+"pop_m": 17.993,
+"pop_year": 2024,
+"inflation": 3.3,
+"inflation_year": 2024
+},
+"NOR": {
+"gdp_bn_usd": 500.89,
+"gdp_year": 2024,
+"pop_m": 5.572,
+"pop_year": 2024,
+"inflation": 3.2,
+"inflation_year": 2024
+},
+"NPL": {
+"gdp_bn_usd": 43.3,
+"gdp_year": 2024,
+"pop_m": 29.651,
+"pop_year": 2024,
+"inflation": 4.7,
+"inflation_year": 2024
+},
+"NZL": {
+"gdp_bn_usd": 261.5,
+"gdp_year": 2024,
+"pop_m": 5.29,
+"pop_year": 2024,
+"inflation": 2.9,
+"inflation_year": 2024
+},
+"OMN": {
+"gdp_bn_usd": 107.14,
+"gdp_year": 2024,
+"pop_m": 5.282,
+"pop_year": 2024,
+"inflation": 0.6,
+"inflation_year": 2024
+},
+"PAK": {
+"gdp_bn_usd": 371.75,
+"gdp_year": 2024,
+"pop_m": 251.269,
+"pop_year": 2024,
+"inflation": 12.6,
+"inflation_year": 2024
+},
+"PAN": {
+"gdp_bn_usd": 86.52,
+"gdp_year": 2024,
+"pop_m": 4.516,
+"pop_year": 2024,
+"inflation": 0.7,
+"inflation_year": 2024
+},
+"PER": {
+"gdp_bn_usd": 291.75,
+"gdp_year": 2024,
+"pop_m": 34.218,
+"pop_year": 2024,
+"inflation": 2.0,
+"inflation_year": 2024
+},
+"PHL": {
+"gdp_bn_usd": 461.67,
+"gdp_year": 2024,
+"pop_m": 115.844,
+"pop_year": 2024,
+"inflation": 3.2,
+"inflation_year": 2024
+},
+"PLW": {
+"gdp_bn_usd": 0.32,
+"gdp_year": 2024,
+"pop_m": 0.018,
+"pop_year": 2024,
+"inflation": 2.2,
+"inflation_year": 2024
+},
+"PNG": {
+"gdp_bn_usd": 30.8,
+"gdp_year": 2024,
+"pop_m": 10.577,
+"pop_year": 2024,
+"inflation": 0.6,
+"inflation_year": 2024
+},
+"POL": {
+"gdp_bn_usd": 917.77,
+"gdp_year": 2024,
+"pop_m": 36.559,
+"pop_year": 2024,
+"inflation": 3.8,
+"inflation_year": 2024
+},
+"PRK": {
+"gdp_bn_usd": 28.0,
+"pop_m": 26.2,
+"inflation": 5.0,
+"note": "Schätzung (keine Weltbankdaten)"
+},
+"PRT": {
+"gdp_bn_usd": 313.66,
+"gdp_year": 2024,
+"pop_m": 10.695,
+"pop_year": 2024,
+"inflation": 2.4,
+"inflation_year": 2024
+},
+"PRY": {
+"gdp_bn_usd": 44.74,
+"gdp_year": 2024,
+"pop_m": 6.929,
+"pop_year": 2024,
+"inflation": 3.8,
+"inflation_year": 2024
+},
+"PSX": {
+"gdp_bn_usd": 16.02,
+"gdp_year": 2024,
+"pop_m": 5.289,
+"pop_year": 2024,
+"inflation": 53.7,
+"inflation_year": 2024
+},
+"QAT": {
+"gdp_bn_usd": 216.29,
+"gdp_year": 2024,
+"pop_m": 2.858,
+"pop_year": 2024,
+"inflation": 1.3,
+"inflation_year": 2024
+},
+"ROU": {
+"gdp_bn_usd": 382.56,
+"gdp_year": 2024,
+"pop_m": 19.052,
+"pop_year": 2024,
+"inflation": 5.7,
+"inflation_year": 2024
+},
+"RUS": {
+"gdp_bn_usd": 2186.46,
+"gdp_year": 2024,
+"pop_m": 143.67,
+"pop_year": 2024,
+"inflation": 8.4,
+"inflation_year": 2024
+},
+"RWA": {
+"gdp_bn_usd": 15.11,
+"gdp_year": 2024,
+"pop_m": 14.257,
+"pop_year": 2024,
+"inflation": 1.8,
+"inflation_year": 2024
+},
+"SAH": {
+"gdp_bn_usd": 0.9,
+"pop_m": 0.6,
+"inflation": 3.0,
+"note": "Schätzung"
+},
+"SAU": {
+"gdp_bn_usd": 1254.14,
+"gdp_year": 2024,
+"pop_m": 35.3,
+"pop_year": 2024,
+"inflation": 1.5,
+"inflation_year": 2024
+},
+"SDN": {
+"gdp_bn_usd": 49.67,
+"gdp_year": 2024,
+"pop_m": 50.449,
+"pop_year": 2024,
+"inflation": 138.8,
+"inflation_year": 2022
+},
+"SDS": {
+"gdp_bn_usd": 12.0,
+"gdp_year": 2015,
+"pop_m": 11.943,
+"pop_year": 2024,
+"inflation": 91.4,
+"inflation_year": 2024
+},
+"SEN": {
+"gdp_bn_usd": 32.17,
+"gdp_year": 2024,
+"pop_m": 18.502,
+"pop_year": 2024,
+"inflation": 0.8,
+"inflation_year": 2024
+},
+"SGP": {
+"gdp_bn_usd": 572.88,
+"gdp_year": 2024,
+"pop_m": 6.037,
+"pop_year": 2024,
+"inflation": 2.4,
+"inflation_year": 2024
+},
+"SLB": {
+"gdp_bn_usd": 1.58,
+"gdp_year": 2024,
+"pop_m": 0.819,
+"pop_year": 2024,
+"inflation": 4.3,
+"inflation_year": 2024
+},
+"SLE": {
+"gdp_bn_usd": 6.97,
+"gdp_year": 2024,
+"pop_m": 8.642,
+"pop_year": 2024,
+"inflation": 28.6,
+"inflation_year": 2024
+},
+"SLV": {
+"gdp_bn_usd": 34.88,
+"gdp_year": 2024,
+"pop_m": 6.338,
+"pop_year": 2024,
+"inflation": 0.9,
+"inflation_year": 2024
+},
+"SOM": {
+"gdp_bn_usd": 11.97,
+"gdp_year": 2024,
+"pop_m": 19.009,
+"pop_year": 2024
+},
+"SRB": {
+"gdp_bn_usd": 90.09,
+"gdp_year": 2024,
+"pop_m": 6.586,
+"pop_year": 2024,
+"inflation": 4.7,
+"inflation_year": 2024
+},
+"STP": {
+"gdp_bn_usd": 0.82,
+"gdp_year": 2024,
+"pop_m": 0.236,
+"pop_year": 2024,
+"inflation": 14.4,
+"inflation_year": 2024
+},
+"SUR": {
+"gdp_bn_usd": 4.42,
+"gdp_year": 2024,
+"pop_m": 0.634,
+"pop_year": 2024,
+"inflation": 16.2,
+"inflation_year": 2024
+},
+"SVK": {
+"gdp_bn_usd": 140.93,
+"gdp_year": 2024,
+"pop_m": 5.422,
+"pop_year": 2024,
+"inflation": 2.8,
+"inflation_year": 2024
+},
+"SVN": {
+"gdp_bn_usd": 72.97,
+"gdp_year": 2024,
+"pop_m": 2.127,
+"pop_year": 2024,
+"inflation": 2.0,
+"inflation_year": 2024
+},
+"SWE": {
+"gdp_bn_usd": 604.83,
+"gdp_year": 2024,
+"pop_m": 10.57,
+"pop_year": 2024,
+"inflation": 2.8,
+"inflation_year": 2024
+},
+"SWZ": {
+"gdp_bn_usd": 4.86,
+"gdp_year": 2024,
+"pop_m": 1.243,
+"pop_year": 2024,
+"inflation": 2.6,
+"inflation_year": 2019
+},
+"SYC": {
+"gdp_bn_usd": 2.23,
+"gdp_year": 2024,
+"pop_m": 0.121,
+"pop_year": 2024,
+"inflation": 0.3,
+"inflation_year": 2024
+},
+"SYR": {
+"gdp_bn_usd": 23.74,
+"gdp_year": 2022,
+"pop_m": 24.673,
+"pop_year": 2024,
+"inflation": 13.4,
+"inflation_year": 2019
+},
+"TCD": {
+"gdp_bn_usd": 19.91,
+"gdp_year": 2024,
+"pop_m": 20.299,
+"pop_year": 2024,
+"inflation": 8.9,
+"inflation_year": 2024
+},
+"TGO": {
+"gdp_bn_usd": 10.64,
+"gdp_year": 2024,
+"pop_m": 8.407,
+"pop_year": 2024,
+"inflation": 2.9,
+"inflation_year": 2024
+},
+"THA": {
+"gdp_bn_usd": 529.39,
+"gdp_year": 2024,
+"pop_m": 71.668,
+"pop_year": 2024,
+"inflation": 0.4,
+"inflation_year": 2024
+},
+"TJK": {
+"gdp_bn_usd": 14.43,
+"gdp_year": 2024,
+"pop_m": 10.591,
+"pop_year": 2024,
+"inflation": 3.5,
+"inflation_year": 2024
+},
+"TKM": {
+"gdp_bn_usd": 44.25,
+"gdp_year": 2024,
+"pop_m": 7.494,
+"pop_year": 2024
+},
+"TLS": {
+"gdp_bn_usd": 1.87,
+"gdp_year": 2024,
+"pop_m": 1.401,
+"pop_year": 2024,
+"inflation": 2.1,
+"inflation_year": 2024
+},
+"TON": {
+"gdp_bn_usd": 0.65,
+"gdp_year": 2024,
+"pop_m": 0.104,
+"pop_year": 2024,
+"inflation": 3.2,
+"inflation_year": 2024
+},
+"TTO": {
+"gdp_bn_usd": 25.63,
+"gdp_year": 2024,
+"pop_m": 1.368,
+"pop_year": 2024,
+"inflation": 0.5,
+"inflation_year": 2024
+},
+"TUN": {
+"gdp_bn_usd": 51.41,
+"gdp_year": 2024,
+"pop_m": 12.277,
+"pop_year": 2024,
+"inflation": 7.2,
+"inflation_year": 2024
+},
+"TUR": {
+"gdp_bn_usd": 1359.12,
+"gdp_year": 2024,
+"pop_m": 85.519,
+"pop_year": 2024,
+"inflation": 58.5,
+"inflation_year": 2024
+},
+"TWN": {
+"gdp_bn_usd": 775.0,
+"pop_m": 23.4,
+"inflation": 2.2,
+"note": "Taiwan: Statistikamt DGBAS 2024 (nicht in der Weltbank)"
+},
+"TZA": {
+"gdp_bn_usd": 79.24,
+"gdp_year": 2024,
+"pop_m": 68.56,
+"pop_year": 2024,
+"inflation": 3.1,
+"inflation_year": 2024
+},
+"UGA": {
+"gdp_bn_usd": 53.91,
+"gdp_year": 2024,
+"pop_m": 50.015,
+"pop_year": 2024,
+"inflation": 3.3,
+"inflation_year": 2024
+},
+"UKR": {
+"gdp_bn_usd": 190.83,
+"gdp_year": 2024,
+"pop_m": 37.86,
+"pop_year": 2024,
+"inflation": 6.5,
+"inflation_year": 2024
+},
+"URY": {
+"gdp_bn_usd": 82.32,
+"gdp_year": 2024,
+"pop_m": 3.387,
+"pop_year": 2024,
+"inflation": 4.8,
+"inflation_year": 2024
+},
+"USA": {
+"gdp_bn_usd": 29298.01,
+"gdp_year": 2024,
+"pop_m": 340.004,
+"pop_year": 2024,
+"inflation": 2.9,
+"inflation_year": 2024
+},
+"UZB": {
+"gdp_bn_usd": 121.36,
+"gdp_year": 2024,
+"pop_m": 36.362,
+"pop_year": 2024,
+"inflation": 9.6,
+"inflation_year": 2024
+},
+"VCT": {
+"gdp_bn_usd": 1.16,
+"gdp_year": 2024,
+"pop_m": 0.101,
+"pop_year": 2024,
+"inflation": 3.6,
+"inflation_year": 2024
+},
+"VEN": {
+"gdp_bn_usd": 120.57,
+"gdp_year": 2024,
+"pop_m": 28.406,
+"pop_year": 2024,
+"inflation": 254.9,
+"inflation_year": 2016
+},
+"VNM": {
+"gdp_bn_usd": 476.32,
+"gdp_year": 2024,
+"pop_m": 100.988,
+"pop_year": 2024,
+"inflation": 3.6,
+"inflation_year": 2024
+},
+"VUT": {
+"gdp_bn_usd": 1.3,
+"gdp_year": 2024,
+"pop_m": 0.328,
+"pop_year": 2024,
+"inflation": 1.1,
+"inflation_year": 2024
+},
+"WSM": {
+"gdp_bn_usd": 1.18,
+"gdp_year": 2024,
+"pop_m": 0.218,
+"pop_year": 2024,
+"inflation": 2.2,
+"inflation_year": 2024
+},
+"YEM": {
+"gdp_bn_usd": 21.61,
+"gdp_year": 2018,
+"pop_m": 40.583,
+"pop_year": 2024,
+"inflation": 8.1,
+"inflation_year": 2014
+},
+"ZAF": {
+"gdp_bn_usd": 401.14,
+"gdp_year": 2024,
+"pop_m": 64.007,
+"pop_year": 2024,
+"inflation": 4.4,
+"inflation_year": 2024
+},
+"ZMB": {
+"gdp_bn_usd": 25.3,
+"gdp_year": 2024,
+"pop_m": 21.315,
+"pop_year": 2024,
+"inflation": 15.0,
+"inflation_year": 2024
+},
+"ZWE": {
+"gdp_bn_usd": 41.52,
+"gdp_year": 2024,
+"pop_m": 16.634,
+"pop_year": 2024,
+"inflation": 104.7,
+"inflation_year": 2022
+}
+}

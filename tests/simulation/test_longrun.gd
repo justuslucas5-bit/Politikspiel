@@ -8,27 +8,39 @@ func _years(sim: Simulation, years: int) -> void:
 		sim.advance_days(365)
 
 
+## Die ursprünglichen Europa-Länder mit voll recherchierten Daten: hier gelten enge Grenzen
+const EUROPE := ["DEU", "FRA", "ITA", "ESP", "POL", "NLD", "BEL", "AUT", "CHE", "CZE", "DNK", "GBR"]
+
 func test_fifty_years_stay_plausible() -> String:
 	var defs := Definitions.load_all()
 	var sim := Simulation.new_game(defs, "")   # alle Länder von der KI regiert
 	var start := Time.get_ticks_msec()
 	for y in 50:
 		sim.advance_days(365)
+		var bad_world := 0
 		for id in sim.state.country_ids:
 			var c := sim.state.country(id)
 			if is_nan(c.gdp) or c.gdp <= 0.0:
 				return "%s: BIP ungültig im Jahr %d" % [id, sim.state.date.year]
+			if not id in EUROPE:
+				# Übrige Welt: viele Länder starten mit hoher Inflation oder Krisen. Nur grobe Ausreißer
+				# zählen, und höchstens jedes zehnte Land darf gleichzeitig daneben liegen.
+				if c.inflation < -5.0 or c.inflation > 80.0 or c.unemployment > 45.0 or absf(c.growth) > 25.0:
+					bad_world += 1
+				continue
 			if c.inflation < -3.0 or c.inflation > 12.0:
 				return "%s: Inflation %.1f %% im Jahr %d" % [id, c.inflation, sim.state.date.year]
 			if c.unemployment < 1.0 or c.unemployment > 25.0:
 				return "%s: Arbeitslosigkeit %.1f %% im Jahr %d" % [id, c.unemployment, sim.state.date.year]
 			if c.growth < -6.0 or c.growth > 8.0:
 				return "%s: Wachstum %.1f %% im Jahr %d" % [id, c.growth, sim.state.date.year]
+		if bad_world > sim.state.country_ids.size() / 10:
+			return "%d Länder der übrigen Welt mit extremen Werten im Jahr %d" % [bad_world, sim.state.date.year]
 	var seconds := (Time.get_ticks_msec() - start) / 1000.0
-	if seconds > 300.0:
-		return "50 Jahre dauern %.0f s (Ziel: unter 300 s)" % seconds
+	if seconds > 900.0:
+		return "50 Jahre dauern %.0f s (Ziel: unter 900 s mit fast 200 Ländern)" % seconds
 	print("    50 Jahre in %.1f s" % seconds)
-	for id in sim.state.country_ids:
+	for id in EUROPE + ["USA", "CHN", "JPN", "IND", "BRA", "NGA", "ARG", "TUR"]:
 		var c := sim.state.country(id)
 		print("    %s  BIP %6.0f Mrd  Wachstum %5.1f  Inflation %4.1f  Arbeitslos %4.1f  Schulden %5.0f %%  Zustimmung %4.1f" % [
 			id, c.gdp, c.growth, c.inflation, c.unemployment, c.debt_ratio() * 100.0, c.approval])

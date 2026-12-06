@@ -52,6 +52,7 @@ func _sample(c: CountryState) -> Dictionary:
 func _run(with_commands: bool) -> Array:
 	var st := GameState.from_dict(snapshot.duplicate(true))
 	st.world["skip_votes"] = true   # die Vorschau zeigt die Wirkung, falls die Reform durchkommt
+	st.country_ids = _preview_countries(st)
 	var sim := Simulation.new(defs, st)   # das eigene Land bleibt Spielerland: im Vorschaulauf entscheidet niemand dafür
 	if with_commands:
 		for cmd in commands:
@@ -75,6 +76,33 @@ func _run(with_commands: bool) -> Array:
 				sim.advance_day()
 			months += 1
 		out.append(_sample(st.country(country_id)))
+	return out
+
+
+## Für die Vorschau reicht ein Ausschnitt der Welt: das eigene Land, seine wichtigsten Handelspartner,
+## die größten Volkswirtschaften und alle Kriegsparteien. Die übrigen Länder bleiben eingefroren.
+## So bleibt die Vorschau auch mit fast 200 Ländern schnell.
+const PREVIEW_PARTNERS := 12
+const PREVIEW_LARGEST := 12
+
+func _preview_countries(st: GameState) -> PackedStringArray:
+	var keep := {country_id: true}
+	var shares: Dictionary = defs.diplomacy.get("trade_shares", {}).get(country_id, {})
+	var partners: Array = shares.keys()
+	partners.sort_custom(func(a, b): return float(shares[a]) > float(shares[b]))
+	for pid in partners.slice(0, PREVIEW_PARTNERS):
+		keep[pid] = true
+	var big: Array = Array(st.country_ids)
+	big.sort_custom(func(a, b): return st.country(a).gdp > st.country(b).gdp)
+	for cid in big.slice(0, PREVIEW_LARGEST):
+		keep[cid] = true
+	for w in st.wars:
+		for cid in w["attackers"] + w["defenders"]:
+			keep[cid] = true
+	var out := PackedStringArray()
+	for cid in st.country_ids:   # Reihenfolge wie im Spiel
+		if keep.has(cid):
+			out.append(cid)
 	return out
 
 

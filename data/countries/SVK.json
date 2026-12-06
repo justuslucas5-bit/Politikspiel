@@ -1,0 +1,57 @@
+{
+ "id": "SVK",
+ "name": "Slowakei",
+ "color": "#a87b50",
+ "currency": "EUR",
+ "note": "Startwerte 2025. Bevölkerung, BIP und Inflation 2024: Weltbank. Schulden, Defizit, Arbeitslosigkeit, Steuern: Näherungswerte nach IMF WEO Okt. 2024.",
+ "population_m": 5.42,
+ "population_growth": 0.2,
+ "gdp_bn_eur": 130.2,
+ "trend_growth": 2.5,
+ "unemployment": 5.4,
+ "inflation": 2.8,
+ "debt_pct_gdp": 59,
+ "deficit_pct_gdp": 5.3,
+ "interest_pct_gdp": 1.77,
+ "policy_rate": 3.15,
+ "exports_pct_gdp": 90,
+ "imports_pct_gdp": 88,
+ "start_approval": 35,
+ "taxes": {
+  "income": 0.19,
+  "social": 0.48,
+  "corporate": 0.21,
+  "vat": 0.2
+ },
+ "budget_pct_gdp": {
+  "education": 4.7,
+  "health": 5.25,
+  "social": 4.9,
+  "pensions": 5.2,
+  "police": 1.6,
+  "infrastructure": 3.45,
+  "research": 0.84,
+  "administration": 5.5,
+  "defense": 2.0,
+  "development_aid": 0.0
+ },
+ "sectors_pct_gdp": {
+  "agriculture": 5.0,
+  "mining": 3.0,
+  "energy": 2.5,
+  "industry": 20.0,
+  "construction": 6.0,
+  "defense_industry": 0.5,
+  "services": 63.0
+ },
+ "population_groups_pct": {
+  "workers": 40,
+  "entrepreneurs": 6,
+  "pensioners": 14,
+  "students": 8,
+  "farmers": 4.0,
+  "civil_servants": 6,
+  "wealthy": 3,
+  "low_income": 19.0
+ }
+}

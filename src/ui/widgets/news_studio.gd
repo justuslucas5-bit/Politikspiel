@@ -1,6 +1,7 @@
 class_name NewsStudio
 extends Control
-## Gezeichnetes Fernsehstudio mit Nachrichtensprecherin (eigene Grafik, nur Formen, keine Bilddateien).
+## Gezeichnetes Fernsehstudio mit Nachrichtensprecherin (eigene Grafik: gemaltes Porträt aus
+## tools/art/news_anchor.py, Studio aus Formen).
 ## talking = true bewegt den Mund; die Augen blinzeln ab und zu. Unten Bauchbinde und Laufband.
 
 var headline: String = ""
@@ -13,14 +14,6 @@ var _blink := 0.0
 var _next_blink := 2.5
 var _ticker_x := 0.0
 
-const SKIN := Color("e9b99a")
-const SKIN_SHADE := Color("d39f80")
-const HAIR := Color("3a2418")
-const HAIR_LIGHT := Color("54362a")
-const BLAZER := Color("1e3a5f")
-const BLAZER_DARK := Color("162c48")
-const BLOUSE := Color("f1f5f9")
-const LIPS := Color("b4505a")
 const DESK := Color("0f1b2d")
 const DESK_TOP := Color("27466e")
 const CHANNEL := "MANDAT 24"
@@ -28,6 +21,7 @@ const CHANNEL := "MANDAT 24"
 
 func _ready() -> void:
 	clip_contents = true
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	custom_minimum_size = Vector2(760, 428)
 
 
@@ -47,7 +41,7 @@ func _draw() -> void:
 	var h := size.y
 	_background(w, h)
 	_screen_wall(w, h)
-	_anchor(Vector2(w * 0.33, h * 0.18), h * 0.62)
+	_anchor(Vector2(w * 0.33, h * 0.10), h * 0.75)
 	_desk(w, h)
 	_lower_third(w, h)
 	_ticker(w, h)
@@ -101,74 +95,41 @@ func _screen_wall(w: float, h: float) -> void:
 	draw_rect(Rect2(r.position + Vector2(14, 38), Vector2(60, 3)), Color("ef4444"))
 
 
+## Gemaltes Porträt (tools/art/news_anchor.py): Grundbild, zwei Mundstellungen, Augen zu.
+const ANCHOR_FRAMES := ["anchor_base", "anchor_mouth1", "anchor_mouth2", "anchor_blink"]
+static var _frames: Array = []
+
+
+static func _load_frames() -> void:
+	if not _frames.is_empty():
+		return
+	for n in ANCHOR_FRAMES:
+		var tex: Texture2D = load("res://assets/images/news/%s.png" % n)
+		var img := tex.get_image()
+		if img.is_compressed():
+			img.decompress()
+		img.generate_mipmaps()   # sauber verkleinert, auch auf kleinen Fenstern
+		_frames.append(ImageTexture.create_from_image(img))
+
+
 func _anchor(top: Vector2, height: float) -> void:
-	var u := height / 100.0   # Einheit: 1 % der Figurenhöhe
-	var cx := top.x
-	var head_c := top + Vector2(0, 22 * u)
-	# Haare hinten (Bob bis zur Schulter)
-	_ellipse(head_c + Vector2(0, 8 * u), Vector2(17 * u, 24 * u), HAIR)
-	# Schultern und Blazer
-	var sh_y := top.y + 52 * u
-	var body := PackedVector2Array([
-		Vector2(cx - 12 * u, sh_y - 6 * u), Vector2(cx + 12 * u, sh_y - 6 * u),
-		Vector2(cx + 34 * u, sh_y + 4 * u), Vector2(cx + 40 * u, top.y + 100 * u),
-		Vector2(cx - 40 * u, top.y + 100 * u), Vector2(cx - 34 * u, sh_y + 4 * u)])
-	draw_colored_polygon(body, BLAZER)
-	# Bluse im Ausschnitt
-	draw_colored_polygon(PackedVector2Array([Vector2(cx - 9 * u, sh_y - 5 * u), Vector2(cx + 9 * u, sh_y - 5 * u),
-		Vector2(cx, sh_y + 16 * u)]), BLOUSE)
-	# Revers
-	draw_colored_polygon(PackedVector2Array([Vector2(cx - 12 * u, sh_y - 6 * u), Vector2(cx - 3 * u, sh_y + 18 * u),
-		Vector2(cx - 15 * u, sh_y + 8 * u)]), BLAZER_DARK)
-	draw_colored_polygon(PackedVector2Array([Vector2(cx + 12 * u, sh_y - 6 * u), Vector2(cx + 3 * u, sh_y + 18 * u),
-		Vector2(cx + 15 * u, sh_y + 8 * u)]), BLAZER_DARK)
-	# Anstecker in Landesfarbe
-	draw_circle(Vector2(cx - 22 * u, sh_y + 10 * u), 1.6 * u, country_color)
-	# Hals
-	draw_rect(Rect2(cx - 5 * u, head_c.y + 14 * u, 10 * u, 12 * u), SKIN_SHADE)
-	# Kopf
-	_ellipse(head_c, Vector2(12.5 * u, 16 * u), SKIN)
-	# Ohrringe
-	draw_circle(head_c + Vector2(-12.5 * u, 4 * u), 1.4 * u, Color("e3b341"))
-	draw_circle(head_c + Vector2(12.5 * u, 4 * u), 1.4 * u, Color("e3b341"))
-	# Pony und Scheitel
-	var fringe := PackedVector2Array()
-	for k in 21:
-		var a := PI + PI * k / 20.0
-		fringe.append(head_c + Vector2(cos(a) * 13.5 * u, sin(a) * 17 * u - 1 * u))
-	fringe.append(head_c + Vector2(13 * u, -2 * u))
-	fringe.append(head_c + Vector2(4 * u, -9 * u))
-	fringe.append(head_c + Vector2(-6 * u, -6 * u))
-	fringe.append(head_c + Vector2(-13 * u, 2 * u))
-	draw_colored_polygon(fringe, HAIR)
-	draw_line(head_c + Vector2(-2 * u, -16 * u), head_c + Vector2(6 * u, -9 * u), HAIR_LIGHT, 1.2 * u)
-	# Augenbrauen
-	draw_line(head_c + Vector2(-8 * u, -3.5 * u), head_c + Vector2(-3 * u, -4.2 * u), HAIR, 1.1 * u)
-	draw_line(head_c + Vector2(3 * u, -4.2 * u), head_c + Vector2(8 * u, -3.5 * u), HAIR, 1.1 * u)
-	# Augen (blinzeln)
-	var eye_h := 0.25 * u if _blink > 0.0 else 1.7 * u
-	_ellipse(head_c + Vector2(-5.5 * u, 0.5 * u), Vector2(2.4 * u, eye_h), Color.WHITE)
-	_ellipse(head_c + Vector2(5.5 * u, 0.5 * u), Vector2(2.4 * u, eye_h), Color.WHITE)
-	if _blink <= 0.0:
-		draw_circle(head_c + Vector2(-5.3 * u, 0.6 * u), 1.2 * u, Color("3b2a20"))
-		draw_circle(head_c + Vector2(5.7 * u, 0.6 * u), 1.2 * u, Color("3b2a20"))
-	# Nase
-	draw_line(head_c + Vector2(0, 2 * u), head_c + Vector2(-1 * u, 6.5 * u), SKIN_SHADE, 0.8 * u)
-	# Mund: bewegt sich beim Sprechen
-	var open := 0.4 * u
+	_load_frames()
+	var frame := 0
 	if talking:
-		open = (0.6 + 1.6 * absf(sin(_t * 11.0) * sin(_t * 4.3 + 1.0))) * u
-	_ellipse(head_c + Vector2(0, 10 * u), Vector2(3.6 * u, open), LIPS.darkened(0.35))
-	draw_line(head_c + Vector2(-3.6 * u, 10 * u - open), head_c + Vector2(3.6 * u, 10 * u - open), LIPS, 0.9 * u)
-	draw_line(head_c + Vector2(-3.2 * u, 10 * u + open), head_c + Vector2(3.2 * u, 10 * u + open), LIPS, 0.9 * u)
-	# Wangen
-	draw_circle(head_c + Vector2(-8 * u, 6 * u), 2.2 * u, Color(0.95, 0.55, 0.55, 0.18))
-	draw_circle(head_c + Vector2(8 * u, 6 * u), 2.2 * u, Color(0.95, 0.55, 0.55, 0.18))
-	# Hände mit Papier auf dem Pult
-	var desk_y := size.y * 0.78
-	draw_rect(Rect2(cx - 20 * u, desk_y - 4 * u, 26 * u, 5 * u), Color("f8fafc"))
-	_ellipse(Vector2(cx - 22 * u, desk_y - 2 * u), Vector2(4 * u, 2.5 * u), SKIN)
-	_ellipse(Vector2(cx + 8 * u, desk_y - 2 * u), Vector2(4 * u, 2.5 * u), SKIN)
+		var open := absf(sin(_t * 11.0) * sin(_t * 4.3 + 1.0))
+		frame = 2 if open > 0.55 else (1 if open > 0.18 else 0)
+	elif _blink > 0.0:
+		frame = 3
+	if _blink > 0.0 and frame == 0:
+		frame = 3
+	var tex: Texture2D = _frames[frame]
+	# Bildmaßstab: Haaransatz (y 110 im Bild) bei top, Figur so hoch wie height
+	var scale := height / 600.0
+	var sz := Vector2(tex.get_width(), tex.get_height()) * scale
+	# leichte Bewegung beim Sprechen
+	var sway := sin(_t * 0.9) * 1.2 if talking else 0.0
+	var pos := Vector2(top.x - sz.x / 2.0 + sway, top.y - 110.0 * scale)
+	draw_texture_rect(tex, Rect2(pos, sz), false)
 
 
 func _desk(w: float, h: float) -> void:

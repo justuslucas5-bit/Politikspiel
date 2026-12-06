@@ -1,0 +1,57 @@
+{
+ "id": "LTU",
+ "name": "Litauen",
+ "color": "#46c03f",
+ "currency": "EUR",
+ "note": "Startwerte 2025. Bevölkerung, BIP und Inflation 2024: Weltbank. Schulden, Defizit, Arbeitslosigkeit, Steuern: Näherungswerte nach IMF WEO Okt. 2024.",
+ "population_m": 2.89,
+ "population_growth": 0.2,
+ "gdp_bn_eur": 79.0,
+ "trend_growth": 2.5,
+ "unemployment": 6.9,
+ "inflation": 0.7,
+ "debt_pct_gdp": 38,
+ "deficit_pct_gdp": 1.3,
+ "interest_pct_gdp": 1.14,
+ "policy_rate": 3.15,
+ "exports_pct_gdp": 75,
+ "imports_pct_gdp": 73,
+ "start_approval": 35,
+ "taxes": {
+  "income": 0.2,
+  "social": 0.2,
+  "corporate": 0.15,
+  "vat": 0.21
+ },
+ "budget_pct_gdp": {
+  "education": 4.7,
+  "health": 5.25,
+  "social": 4.9,
+  "pensions": 5.2,
+  "police": 1.6,
+  "infrastructure": 3.45,
+  "research": 0.84,
+  "administration": 5.5,
+  "defense": 2.0,
+  "development_aid": 0.0
+ },
+ "sectors_pct_gdp": {
+  "agriculture": 5.0,
+  "mining": 3.0,
+  "energy": 2.5,
+  "industry": 20.0,
+  "construction": 6.0,
+  "defense_industry": 0.5,
+  "services": 63.0
+ },
+ "population_groups_pct": {
+  "workers": 40,
+  "entrepreneurs": 6,
+  "pensioners": 14,
+  "students": 8,
+  "farmers": 4.0,
+  "civil_servants": 6,
+  "wealthy": 3,
+  "low_income": 19.0
+ }
+}

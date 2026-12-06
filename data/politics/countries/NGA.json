@@ -1,0 +1,88 @@
+{
+ "id": "NGA",
+ "government_type": "presidential",
+ "electoral_system": "majoritarian",
+ "threshold": 0.0,
+ "seat_power": 2.0,
+ "term_years": 5,
+ "next_election": [
+  2027,
+  8
+ ],
+ "names": "en",
+ "parties": [
+  {
+   "id": "SD",
+   "family": "socdem",
+   "name": "Sozialdemokraten",
+   "seats": 77,
+   "poll": 36.2,
+   "econ": -0.46,
+   "social": -0.11,
+   "color": "e3342f",
+   "fragmented": false
+  },
+  {
+   "id": "KON",
+   "family": "conservative",
+   "name": "Konservative",
+   "seats": 116,
+   "poll": 44.5,
+   "econ": 0.57,
+   "social": 0.49,
+   "color": "2f6fd6",
+   "fragmented": false
+  },
+  {
+   "id": "LIB",
+   "family": "liberal",
+   "name": "Liberale",
+   "seats": 2,
+   "poll": 6.3,
+   "econ": 0.52,
+   "social": -0.36,
+   "color": "f5d000",
+   "fragmented": false
+  },
+  {
+   "id": "RP",
+   "family": "right_pop",
+   "name": "Nationalpopulisten",
+   "seats": 2,
+   "poll": 6.2,
+   "econ": 0.05,
+   "social": 0.9,
+   "color": "3bb3e0",
+   "fragmented": false
+  },
+  {
+   "id": "LI",
+   "family": "left",
+   "name": "Linke",
+   "seats": 3,
+   "poll": 6.9,
+   "econ": -0.72,
+   "social": -0.41,
+   "color": "b5123b",
+   "fragmented": false
+  }
+ ],
+ "government": [
+  "KON"
+ ],
+ "head_party": "KON",
+ "support": [],
+ "isolated": [],
+ "seat_method": "dhondt",
+ "turnout": 66.4,
+ "last_election_year": 2022,
+ "estimated": true,
+ "laws": {
+  "min_wage": 1,
+  "dismissal": 1,
+  "co2_price": 0,
+  "pension_tax": 0,
+  "electoral_threshold": 0,
+  "term_length": 1
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "id": "ARE",
+ "government_type": "autocracy",
+ "electoral_system": "majoritarian",
+ "threshold": 0.0,
+ "seat_power": 2.0,
+ "term_years": 5,
+ "next_election": [
+  2028,
+  11
+ ],
+ "names": "en",
+ "parties": [
+  {
+   "id": "KON",
+   "family": "conservative",
+   "name": "Staatspartei",
+   "seats": 97,
+   "poll": 79.5,
+   "econ": 0.55,
+   "social": 0.43,
+   "color": "2f6fd6",
+   "fragmented": false
+  },
+  {
+   "id": "LI",
+   "family": "left",
+   "name": "Linke",
+   "seats": 1,
+   "poll": 8.2,
+   "econ": -0.84,
+   "social": -0.58,
+   "color": "b5123b",
+   "fragmented": false
+  },
+  {
+   "id": "REG",
+   "family": "regional",
+   "name": "Regionalparteien",
+   "seats": 2,
+   "poll": 12.3,
+   "econ": -0.04,
+   "social": -0.04,
+   "color": "c0a060",
+   "fragmented": true
+  }
+ ],
+ "government": [
+  "KON"
+ ],
+ "head_party": "KON",
+ "support": [],
+ "isolated": [],
+ "seat_method": "dhondt",
+ "turnout": 90.0,
+ "last_election_year": 2023,
+ "estimated": true,
+ "laws": {
+  "press_freedom": 0,
+  "referendums": 0,
+  "same_sex_marriage": 0,
+  "parliament_rights": 0,
+  "compulsory_voting": 0,
+  "term_length": 1
+ }
+}

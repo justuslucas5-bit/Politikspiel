@@ -310,4 +310,20 @@ höhere Zinsen und eine Schuldenquote von über 180 % nach drei Jahren. Einkomme
 | Name und Anrede bei der Landauswahl; Amtsbezeichnung je Land (Bundeskanzler/in, Premierminister/in …) | fertig |
 | `News` (src/sim/news.gd): Meldungen bei Amtsantritt (Koalition, Erwartungen, Ausgangslage), Beschluss oder Scheitern von Vorlagen (mit Verbänden), direkten Steuer- und Sozialänderungen, Wahl, Krieg und Frieden, Ramschstatus, Staatspleite, Eröffnung großer Bauprojekte | fertig |
 | Nicht zu häufig: wichtige Meldungen immer, kleinere frühestens 45 Tage nach der letzten Sendung, höchstens 3 in der Warteschlange | fertig |
-| `NewsDialog`: TV-Fenster mit gezeichneter Sprecherin (`NewsStudio`, nur Formen), Bauchbinde, Laufband mit Kennzahlen, Text läuft mit, Spiel pausiert; Weiter, Alle schließen, Nachrichten ausschalten (auch im Spielmenü) | fertig |
+| Sprecherin als gemaltes Porträt (`tools/art/news_anchor.py`, eigene Grafik): glatte Kanten, Schattierung, Mund in drei Stellungen, Blinzeln | fertig |
+| Sprachausgabe (`NewsVoice`): liest jede Meldung mit der deutschen Systemstimme vor (bevorzugt weiblich, z. B. Anna/Petra auf dem Mac, Hedda/Katja unter Windows); Ein/Aus im Spielmenü. Ohne deutsche Stimme bleibt es still | fertig |
+| `NewsDialog`: TV-Fenster mit Sprecherin (`NewsStudio`), Bauchbinde, Laufband mit Kennzahlen, Text läuft mit, Spiel pausiert; Weiter, Alle schließen, Nachrichten ausschalten (auch im Spielmenü) | fertig |
+
+## Ganze Welt (Wunsch vom 6.12.2026)
+
+| Bereich | Stand |
+| --- | --- |
+| Weltkarte `data/map/provinces.json` + `provinces.png` (8192 × 3558, Equal-Earth-Projektion, 4,2 km je Pixel), 192 Länder, 1083 Provinzen aus Natural Earth 10m (Provinzen größerer Länder zusammengefasst; Kolonien und Außengebiete gehören zum Mutterland). Erzeugt mit `tools/build_world_map.py` | fertig |
+| Afrika auf der Karte und vereinfacht simuliert (gleiches Modell, Daten überwiegend Schätzung) | fertig |
+| Daten für alle Länder: `tools/data_gen/world.py`. Bevölkerung, BIP, Inflation 2024: Weltbank (`tools/data_gen/world_bank_2024.json`; Nordkorea, Westsahara geschätzt; Taiwan: DGBAS). Schulden, Defizit, Arbeitslosigkeit, Leitzins, Steuern: rund 65 große Länder Näherungswerte nach IMF WEO Okt. 2024, übrige Schätzung nach Einkommensgruppe (im Länderfeld `note` vermerkt). Zinslast und Erbschaftsteuer der neuen Länder: Schätzung. Exporte von Drehscheiben (Luxemburg, Singapur, Malta, Irland, VAE) als inländischer Anteil auf 90 % des BIP gedeckelt | fertig |
+| Parteien je Land nach Regierungsform (parlamentarisch, semipräsidentiell, Westminster, präsidentiell, autoritär), beschreibende Namen; Diplomatie-Persönlichkeit, Handelsanteile nach Schwerkraftmodell (Schätzung), EU- und NATO-Mitglieder, Streitkräfte, Hauptstädte | fertig |
+| Weltwirtschaft: Wechselkurse je Währung folgen dem Preisniveau (Kaufkraftparität, `EconomySystem.FX_SPEED`), Weltmarktpreis mit festen Startgewichten; neutraler Leitzins auf −1,5 … 3,5 % begrenzt; Vertrauen und Finanzmärkte messen Schulden, Inflation, Defizit am Startwert; Risikoaufschlag ärmerer Länder gedämpft (günstige Kredite von IWF/Weltbank) | fertig |
+| Tempo: Diplomatie nur aktive Länderpaare, Militär mit Einheiten-Index, Notenbanken in einem Durchgang, kleinere Länder mit weniger Rechenschritten; Vorschau rechnet nur eigenes Land, Partner, große Mächte und Kriegsparteien | fertig |
+| Karte: Zoom bis ganze Welt, Ländernamen nach Platz auf dem Bildschirm, Suche in Landauswahl, Außenpolitik und Kriegserklärung; Fenster zeigen zuerst wichtige Länder | fertig |
+| Meldungen anderer Länder nur aus großen Volkswirtschaften und Europa oder von Kriegsgegnern | fertig |
+| Parteien und Gesetzesstand der neuen Länder sind generisch; wichtige Länder (USA, China, Japan …) später von Hand verfeinern | offen |

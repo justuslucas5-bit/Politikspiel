@@ -19,8 +19,11 @@ func test_date_advance() -> String:
 
 func test_definitions_load() -> String:
 	var defs := Definitions.load_all()
-	if defs.countries.size() != 12:
-		return "Erwartet 12 Länder, gefunden %d" % defs.countries.size()
+	if defs.countries.size() < 180:
+		return "Erwartet die ganze Welt (mind. 180 Länder), gefunden %d" % defs.countries.size()
+	for id in ["DEU", "USA", "CHN", "BRA", "IND", "JPN", "NGA", "AUS"]:
+		if not defs.countries.has(id) or not defs.politics.has(id) or not defs.forces.has(id):
+			return "Land %s fehlt oder ist unvollständig" % id
 	if defs.province_count() < 100:
 		return "Zu wenige Provinzen: %d" % defs.province_count()
 	for p in defs.map["provinces"]:

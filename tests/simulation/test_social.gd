@@ -144,10 +144,19 @@ func test_baseline_stays_financed() -> String:
 	var sim := _sim()
 	sim.advance_days(365 * 5)
 	var out := []
+	var closed := []
 	for id in sim.state.country_ids:
 		var c := sim.state.country(id)
+		if not FinanceSystem.access_open(c):
+			closed.append(id)
+		if not id in ["DEU", "FRA", "ITA", "ESP", "POL", "NLD", "BEL", "AUT", "CHE", "CZE", "DNK", "GBR", "USA", "CHN", "JPN", "IND", "BRA", "CAN", "AUS", "KOR"]:
+			continue
 		out.append("%s %s" % [id, FinanceSystem.rating(c)])
 		if not FinanceSystem.access_open(c):
 			return "%s verliert ohne Eingriff den Marktzugang" % id
+	# Übrige Welt: einzelne fragile Länder (Bürgerkrieg, Sanktionen) dürfen in die Krise rutschen
+	print("    Ohne Marktzugang nach 5 Jahren: %s" % ", ".join(closed))
+	if closed.size() > sim.state.country_ids.size() / 10:
+		return "%d Länder verlieren den Marktzugang" % closed.size()
 	print("    Bonität nach 5 Jahren: " + ", ".join(out))
 	return ""

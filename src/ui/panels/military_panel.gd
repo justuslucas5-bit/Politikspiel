@@ -13,6 +13,7 @@ var _body: VBoxContainer
 var _design := {}                 ## Bataillon -> Anzahl (Vorlagen-Editor)
 var _design_name := "Neue Division"
 var _confirm_war := ""
+var _war_query := ""
 
 
 func _init() -> void:
@@ -445,8 +446,18 @@ func _build_war(c: CountryState) -> void:
 		_body.add_child(card)
 	_body.add_child(GameTheme.heading("Krieg erklären"))
 	_body.add_child(_wrap("Ein Angriffskrieg kostet %d politisches Kapital, Zustimmung im eigenen Land und mit jedem Monat mehr Kriegsmüdigkeit. Die Wirtschaft leidet unter Unsicherheit und besetzten Gebieten." % int(DeclareWarCommand.CAPITAL_COST), 12, GameTheme.MUTED))
-	for cid in st.country_ids:
-		if cid == c.id or st.at_war(c.id, cid):
+	var divs := {}
+	for u in st.units.values():
+		divs[u["country"]] = int(divs.get(u["country"], 0)) + 1
+	var box := CountryFilter.search_box(_war_query, func(t: String):
+		_war_query = t
+		refresh())
+	_body.add_child(box)
+	if _war_query != "":
+		box.grab_focus.call_deferred()
+		box.set_caret_column.call_deferred(_war_query.length())
+	for cid in CountryFilter.ids(st, Game.defs, c.id, _war_query):
+		if st.at_war(c.id, cid):
 			continue
 		var row := HBoxContainer.new()
 		var oc := st.country(cid)
@@ -455,10 +466,7 @@ func _build_war(c: CountryState) -> void:
 		dot.custom_minimum_size = Vector2(10, 10)
 		dot.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		row.add_child(dot)
-		var n := 0
-		for u in st.units.values():
-			if u["country"] == cid:
-				n += 1
+		var n: int = divs.get(cid, 0)
 		var l := GameTheme.label("%s · %d Divisionen · %d Kampfflugzeuge" % [oc.name, n, int(oc.military["stock"].get("fighters", 0.0))], 13)
 		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(l)

@@ -118,6 +118,9 @@ func _on_sim_event(country_id: String, text: String, level: int) -> void:
 	# Andere Länder nur bei Warnungen melden, sonst wird es zu viel
 	if not is_player and level < 2:
 		return
+	# Bei fast 200 Ländern: Warnungen nur aus wichtigen Ländern (große Volkswirtschaften, Europa) und von Kriegsgegnern
+	if not is_player and not EconomySystem.is_detail(sim.state, country_id) and not sim.state.at_war(sim.state.player_country, country_id):
+		return
 	EventBus.notification.emit(country_id, text, level)
 	if is_player and level >= 2 and Settings.pause_on_warnings:
 		set_paused(true)

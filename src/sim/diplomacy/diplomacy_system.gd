@@ -129,9 +129,10 @@ func trade_block(state: GameState, a: String, b: String) -> float:
 ## Veränderung der Exporte durch Krieg, Sanktionen und Abkommen (Anteil, -0.1 = 10 % weniger)
 func trade_effect(state: GameState, cid: String) -> float:
 	var v := 0.0
-	for other in state.country_ids:
-		if other != cid:
-			v -= trade_share(cid, other) / 100.0 * trade_block(state, cid, other)
+	var shares: Dictionary = defs.diplomacy.get("trade_shares", {}).get(cid, {})
+	for other in shares:
+		if other != cid and state.country(other) != null:
+			v -= float(shares[other]) / 100.0 * trade_block(state, cid, other)
 	return v
 
 
@@ -163,6 +164,16 @@ static func refugees_total(c: CountryState) -> float:
 func monthly(state: GameState) -> void:
 	if not state.world.has("diplomacy"):
 		initialize(state)
+	# Für diesen Monat: Weltwirtschaftsleistung und Länder im Krieg (einmal statt je Land)
+	var total := 0.0
+	for id in state.country_ids:
+		total += state.country(id).gdp
+	state.world["_total_gdp"] = total
+	var fighting := []
+	for id in state.country_ids:
+		if not state.enemies_of(id).is_empty():
+			fighting.append(id)
+	state.world["_fighting"] = fighting
 	_relations(state)
 	_energy(state)
 	_refugee_flows(state)
@@ -178,40 +189,78 @@ func _relations(state: GameState) -> void:
 		bonus[k] = float(bonus[k]) * 0.96
 		if absf(float(bonus[k])) < 0.5:
 			bonus.erase(k)
+	# Nur Paare rechnen, bei denen sich etwas tut (bei 190 Ländern gäbe es sonst 18.000 Paare je Monat):
+	# Staatsbesuche, Sanktionen, neue Verträge, Kriege und Angreifer. Die übrigen stehen auf ihrem Grundwert.
+	var active: Dictionary = d.get_or_add("active_pairs", {})
+	for k in bonus:
+		active[k] = true
+	for k in d["sanctions"]:
+		var ab := String(k).split(">")
+		active[pair(ab[0], ab[1])] = true
 	var aggr := aggressors(state)
-	for a in state.country_ids:
-		for b in state.country_ids:
-			if a >= b:
-				continue
-			var k := pair(a, b)
-			var target := baseline(state, a, b) + float(bonus.get(k, 0.0))
-			if state.at_war(a, b):
-				target -= 70.0
-			elif state.co_belligerent(a, b):
-				target += 15.0
-			target -= 12.0 * maxi(sanction(state, a, b), sanction(state, b, a))
-			# Angriffskriege kosten Ansehen bei allen, die nicht mitkämpfen
-			for x in [a, b]:
-				var y: String = b if x == a else a
-				if x in aggr and not state.co_belligerent(x, y):
-					target -= 20.0 * (0.5 + float(personality(y)["intervention"]))
-			target = clampf(target, -100.0, 100.0)
-			rel[k] = float(rel.get(k, target)) + (target - float(rel.get(k, target))) * 0.08
+	var hot := {}
+	for w in state.wars:
+		for x in w["attackers"] + w["defenders"]:
+			hot[x] = true
+	for x in hot:
+		for y in state.country_ids:
+			if x != y:
+				active[pair(x, y)] = true
+	for k in active.keys():
+		var ab := String(k).split("|")
+		var a := ab[0]
+		var b := ab[1]
+		if state.country(a) == null or state.country(b) == null:
+			active.erase(k)
+			continue
+		var target := baseline(state, a, b) + float(bonus.get(k, 0.0))
+		if state.at_war(a, b):
+			target -= 70.0
+		elif state.co_belligerent(a, b):
+			target += 15.0
+		target -= 12.0 * maxi(sanction(state, a, b), sanction(state, b, a))
+		# Angriffskriege kosten Ansehen bei allen, die nicht mitkämpfen
+		for x in [a, b]:
+			var y: String = b if x == a else a
+			if x in aggr and not state.co_belligerent(x, y):
+				target -= 20.0 * (0.5 + float(personality(y)["intervention"]))
+		target = clampf(target, -100.0, 100.0)
+		var cur := float(rel.get(k, target))
+		rel[k] = cur + (target - cur) * 0.08
+		if absf(float(rel[k]) - target) < 0.3 and not hot.has(a) and not hot.has(b) and not bonus.has(k):
+			active.erase(k)
 
 
-## Krieg in Europa verteuert Energie (Unsicherheit, zerstörte Leitungen, Lieferstopps)
+## Paar neu bewerten lassen (z. B. nach einem neuen Vertrag)
+static func touch(state: GameState, a: String, b: String) -> void:
+	data(state).get_or_add("active_pairs", {})[pair(a, b)] = true
+
+
+## Ungefährer Anteil an den weltweiten Öl- und Gasexporten (Schätzung nach Energy Institute,
+## Statistical Review of World Energy 2024, gerundet). Kriege dieser Länder treiben die Energiepreise besonders.
+const ENERGY_EXPORT_SHARE := {
+	"RUS": 0.12, "SAU": 0.10, "USA": 0.08, "CAN": 0.06, "QAT": 0.05, "NOR": 0.05, "IRQ": 0.05, "ARE": 0.05,
+	"IRN": 0.04, "AUS": 0.04, "KWT": 0.03, "DZA": 0.02, "NGA": 0.02, "KAZ": 0.02, "LBY": 0.01, "VEN": 0.01,
+	"AZE": 0.01, "OMN": 0.01, "TKM": 0.01, "AGO": 0.01,
+}
+
+## Kriege verteuern Energie (Unsicherheit, zerstörte Leitungen, Lieferstopps). Gewicht: Wirtschaftskraft
+## der Kriegsparteien (Wurzel, damit auch regionale Kriege spürbar sind) und ihr Anteil an Energieexporten.
 func _energy(state: GameState) -> void:
 	if state.wars.is_empty():
 		return
 	var total := 0.0
 	var fighting := 0.0
+	var energy := 0.0
 	for id in state.country_ids:
 		var c := state.country(id)
 		total += c.gdp
 		if not state.enemies_of(id).is_empty():
 			fighting += c.gdp
+			energy += float(ENERGY_EXPORT_SHARE.get(id, 0.0))
 	var share := fighting / maxf(1.0, total)
-	state.world["energy_shock"] = maxf(float(state.world.get("energy_shock", 0.0)), 0.8 * share)
+	var shock := 0.8 * minf(1.0, 0.9 * sqrt(share) + 1.5 * energy)
+	state.world["energy_shock"] = maxf(float(state.world.get("energy_shock", 0.0)), shock)
 
 
 func _economy(state: GameState, c: CountryState) -> void:
@@ -242,10 +291,8 @@ func _economy(state: GameState, c: CountryState) -> void:
 				sector[String(s["id"]) + "_cap"] = fast * float(s["import_share"]) * 0.6
 	# --- Waffenkäufe befreundeter Länder im Krieg ---
 	var arms := 0.0
-	var total_gdp := 0.0
-	for id in state.country_ids:
-		total_gdp += state.country(id).gdp
-	for id in state.country_ids:
+	var total_gdp := float(state.world.get("_total_gdp", 1.0))
+	for id in (state.world.get("_fighting", []) if not state.wars.is_empty() else []):
 		if id == c.id or state.enemies_of(id).is_empty() or state.at_war(id, c.id):
 			continue
 		if relation(state, c.id, id) >= 30.0 or state.co_belligerent(c.id, id):
@@ -360,11 +407,21 @@ func ai_commands(state: GameState) -> Array:
 	var d := data(state)
 	var aggr := aggressors(state)
 	var now := state.date.month_index()
+	# Mögliche Ziele: Angreifer, wer selbst sanktioniert oder sanktioniert wird (sonst gibt es keinen Anlass)
+	var cand := {}
+	for a in aggr:
+		cand[a] = true
+	for k in d["sanctions"]:
+		var ab := String(k).split(">")
+		cand[ab[0]] = true
+		cand[ab[1]] = true
+	if cand.is_empty():
+		return cmds
 	for x in state.country_ids:
 		if state.is_player(x):
 			continue
 		var pers := personality(x)
-		for y in state.country_ids:
+		for y in cand:
 			if y == x or state.at_war(x, y) or state.co_belligerent(x, y):
 				continue
 			var cur := sanction(state, x, y)

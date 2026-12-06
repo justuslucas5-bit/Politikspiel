@@ -72,6 +72,7 @@ func execute(state: GameState, defs: Definitions) -> void:
 	if state.is_player(country_id) and not c.politics.is_empty():
 		c.politics["capital"] = float(c.politics["capital"]) - CAPITAL_COST
 	d["treaties"].append({"type": type, "a": country_id, "b": partner, "since": state.date.month_index()})
+	DiplomacySystem.touch(state, country_id, partner)
 	state.add_event(country_id, "%s und %s schließen einen Vertrag: %s." % [c.name, state.country(partner).name, name], 1)
 	if not state.is_player(country_id):
 		state.add_event(partner, "%s und %s schließen einen Vertrag: %s." % [c.name, state.country(partner).name, name], 1)

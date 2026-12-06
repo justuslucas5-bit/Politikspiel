@@ -1,0 +1,123 @@
+{
+ "id": "ZAF",
+ "government_type": "parliamentary",
+ "electoral_system": "proportional",
+ "threshold": 5.0,
+ "seat_power": 1.0,
+ "term_years": 4,
+ "next_election": [
+  2026,
+  10
+ ],
+ "names": "en",
+ "parties": [
+  {
+   "id": "SD",
+   "family": "socdem",
+   "name": "Sozialdemokraten",
+   "seats": 51,
+   "poll": 25.6,
+   "econ": -0.47,
+   "social": -0.26,
+   "color": "e3342f",
+   "fragmented": false
+  },
+  {
+   "id": "CD",
+   "family": "christdem",
+   "name": "Christdemokraten",
+   "seats": 44,
+   "poll": 22.2,
+   "econ": 0.23,
+   "social": 0.25,
+   "color": "8ea3b8",
+   "fragmented": false
+  },
+  {
+   "id": "LIB",
+   "family": "liberal",
+   "name": "Liberale",
+   "seats": 26,
+   "poll": 13.0,
+   "econ": 0.62,
+   "social": -0.38,
+   "color": "f5d000",
+   "fragmented": false
+  },
+  {
+   "id": "GR",
+   "family": "green",
+   "name": "Grüne",
+   "seats": 23,
+   "poll": 11.6,
+   "econ": -0.48,
+   "social": -0.73,
+   "color": "3fa34d",
+   "fragmented": false
+  },
+  {
+   "id": "RP",
+   "family": "right_pop",
+   "name": "Nationalpopulisten",
+   "seats": 23,
+   "poll": 11.7,
+   "econ": 0.08,
+   "social": 0.9,
+   "color": "3bb3e0",
+   "fragmented": false
+  },
+  {
+   "id": "LI",
+   "family": "left",
+   "name": "Linke",
+   "seats": 12,
+   "poll": 6.0,
+   "econ": -0.82,
+   "social": -0.51,
+   "color": "b5123b",
+   "fragmented": false
+  },
+  {
+   "id": "Z",
+   "family": "centre",
+   "name": "Zentrum",
+   "seats": 12,
+   "poll": 6.1,
+   "econ": 0.12,
+   "social": -0.01,
+   "color": "f08c00",
+   "fragmented": false
+  },
+  {
+   "id": "REG",
+   "family": "regional",
+   "name": "Regionalparteien",
+   "seats": 8,
+   "poll": 3.9,
+   "econ": -0.1,
+   "social": 0.08,
+   "color": "c0a060",
+   "fragmented": true
+  }
+ ],
+ "government": [
+  "SD",
+  "CD",
+  "GR"
+ ],
+ "head_party": "SD",
+ "support": [],
+ "isolated": [
+  "RP"
+ ],
+ "seat_method": "dhondt",
+ "turnout": 70.4,
+ "last_election_year": 2022,
+ "estimated": true,
+ "laws": {
+  "min_wage": 1,
+  "dismissal": 1,
+  "co2_price": 0,
+  "pension_tax": 0
+ }
+}

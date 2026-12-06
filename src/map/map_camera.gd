@@ -5,8 +5,8 @@ extends Camera2D
 
 signal zoom_changed(zoom_level: float)
 
-const MIN_ZOOM := 0.3
-const MAX_ZOOM := 6.0
+const MIN_ZOOM := 0.12   # ganze Welt (8192 Pixel breit) passt auf den Bildschirm
+const MAX_ZOOM := 20.0
 const KEY_SPEED := 900.0
 const ZOOM_STEP := 1.15
 

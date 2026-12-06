@@ -10,7 +10,7 @@
    "fighters": 140,
    "warships": 17,
    "transport_aircraft": 50,
-   "capital": 55,
+   "capital": 259,
    "reserve_factor": 0.25
   },
   "FRA": {
@@ -23,7 +23,7 @@
    "fighters": 220,
    "warships": 20,
    "transport_aircraft": 60,
-   "capital": 102,
+   "capital": 373,
    "reserve_factor": 0.25
   },
   "GBR": {
@@ -36,7 +36,7 @@
    "fighters": 140,
    "warships": 17,
    "transport_aircraft": 45,
-   "capital": 105,
+   "capital": 389,
    "reserve_factor": 0.25
   },
   "ITA": {
@@ -49,7 +49,7 @@
    "fighters": 190,
    "warships": 18,
    "transport_aircraft": 35,
-   "capital": 127,
+   "capital": 530,
    "reserve_factor": 0.25
   },
   "ESP": {
@@ -61,7 +61,7 @@
    "fighters": 150,
    "warships": 12,
    "transport_aircraft": 30,
-   "capital": 86,
+   "capital": 320,
    "reserve_factor": 0.25
   },
   "POL": {
@@ -73,7 +73,7 @@
    "fighters": 90,
    "warships": 3,
    "transport_aircraft": 20,
-   "capital": 159,
+   "capital": 797,
    "reserve_factor": 0.25
   },
   "NLD": {
@@ -84,7 +84,7 @@
    "fighters": 40,
    "warships": 6,
    "transport_aircraft": 10,
-   "capital": 146,
+   "capital": 716,
    "reserve_factor": 0.25
   },
   "BEL": {
@@ -95,7 +95,7 @@
    "fighters": 40,
    "warships": 2,
    "transport_aircraft": 10,
-   "capital": 10,
+   "capital": 53,
    "reserve_factor": 0.25
   },
   "CHE": {
@@ -106,7 +106,7 @@
    "fighters": 30,
    "warships": 0,
    "transport_aircraft": 5,
-   "capital": 18,
+   "capital": 144,
    "reserve_factor": 0.25
   },
   "AUT": {
@@ -117,7 +117,7 @@
    "fighters": 15,
    "warships": 0,
    "transport_aircraft": 5,
-   "capital": 9,
+   "capital": 49,
    "reserve_factor": 0.25
   },
   "CZE": {
@@ -128,7 +128,7 @@
    "fighters": 14,
    "warships": 0,
    "transport_aircraft": 5,
-   "capital": 47,
+   "capital": 251,
    "reserve_factor": 0.25
   },
   "DNK": {
@@ -139,7 +139,2167 @@
    "fighters": 30,
    "warships": 6,
    "transport_aircraft": 5,
+   "capital": 276,
+   "reserve_factor": 0.25
+  },
+  "AFG": {
+   "divisions": {
+    "infantry_div": 2,
+    "mech_div": 1,
+    "armor_div": 1
+   },
+   "fighters": 1,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 6,
+   "reserve_factor": 0.25
+  },
+  "AGO": {
+   "divisions": {
+    "infantry_div": 2,
+    "mech_div": 1,
+    "armor_div": 1
+   },
+   "fighters": 4,
+   "warships": 1,
+   "transport_aircraft": 2,
+   "capital": 7,
+   "reserve_factor": 0.25
+  },
+  "ALB": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 1,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 12,
+   "reserve_factor": 0.25
+  },
+  "AND": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 0,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 13,
+   "reserve_factor": 0.25
+  },
+  "ARE": {
+   "divisions": {
+    "infantry_div": 2,
+    "mech_div": 2,
+    "armor_div": 1
+   },
+   "fighters": 150,
+   "warships": 40,
+   "transport_aircraft": 30,
+   "capital": 14,
+   "reserve_factor": 0.25
+  },
+  "ARG": {
+   "divisions": {
+    "infantry_div": 3,
+    "mech_div": 2,
+    "armor_div": 1
+   },
+   "fighters": 30,
+   "warships": 20,
+   "transport_aircraft": 6,
+   "capital": 15,
+   "reserve_factor": 0.25
+  },
+  "ARM": {
+   "divisions": {
+    "infantry_div": 2,
+    "mech_div": 1,
+    "armor_div": 1
+   },
+   "fighters": 10,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 29,
+   "reserve_factor": 0.25
+  },
+  "ATG": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 0,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 30,
+   "reserve_factor": 0.25
+  },
+  "AUS": {
+   "divisions": {
+    "infantry_div": 2,
+    "mech_div": 1,
+    "armor_div": 1
+   },
+   "fighters": 100,
+   "warships": 45,
+   "transport_aircraft": 20,
+   "capital": 34,
+   "reserve_factor": 0.25
+  },
+  "AZE": {
+   "divisions": {
+    "infantry_div": 4,
+    "mech_div": 2,
+    "armor_div": 2
+   },
+   "fighters": 30,
+   "warships": 5,
+   "transport_aircraft": 6,
+   "capital": 50,
+   "reserve_factor": 0.25
+  },
+  "BDI": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 0,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 52,
+   "reserve_factor": 0.25
+  },
+  "BEN": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 1,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 56,
+   "reserve_factor": 0.25
+  },
+  "BFA": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 1,
+    "armor_div": 0
+   },
+   "fighters": 1,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 58,
+   "reserve_factor": 0.25
+  },
+  "BGD": {
+   "divisions": {
+    "infantry_div": 5,
+    "mech_div": 3,
+    "armor_div": 2
+   },
+   "fighters": 40,
+   "warships": 30,
+   "transport_aircraft": 8,
+   "capital": 61,
+   "reserve_factor": 0.25
+  },
+  "BGR": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 1,
+    "armor_div": 0
+   },
+   "fighters": 15,
+   "warships": 5,
+   "transport_aircraft": 3,
+   "capital": 64,
+   "reserve_factor": 0.25
+  },
+  "BHR": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 2,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 68,
+   "reserve_factor": 0.25
+  },
+  "BHS": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 1,
+   "warships": 0,
+   "transport_aircraft": 2,
    "capital": 69,
+   "reserve_factor": 0.25
+  },
+  "BIH": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 1,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 70,
+   "reserve_factor": 0.25
+  },
+  "BLR": {
+   "divisions": {
+    "infantry_div": 3,
+    "mech_div": 2,
+    "armor_div": 1
+   },
+   "fighters": 40,
+   "warships": 0,
+   "transport_aircraft": 8,
+   "capital": 76,
+   "reserve_factor": 0.25
+  },
+  "BLZ": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 0,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 77,
+   "reserve_factor": 0.25
+  },
+  "BOL": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 2,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 79,
+   "reserve_factor": 0.25
+  },
+  "BRA": {
+   "divisions": {
+    "infantry_div": 7,
+    "mech_div": 4,
+    "armor_div": 3
+   },
+   "fighters": 110,
+   "warships": 40,
+   "transport_aircraft": 22,
+   "capital": 89,
+   "reserve_factor": 0.25
+  },
+  "BRB": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 0,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 111,
+   "reserve_factor": 0.25
+  },
+  "BRN": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 1,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 112,
+   "reserve_factor": 0.25
+  },
+  "BTN": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 0,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 113,
+   "reserve_factor": 0.25
+  },
+  "BWA": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 1,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 119,
+   "reserve_factor": 0.25
+  },
+  "CAF": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 0,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 126,
+   "reserve_factor": 0.25
+  },
+  "CAN": {
+   "divisions": {
+    "infantry_div": 2,
+    "mech_div": 1,
+    "armor_div": 1
+   },
+   "fighters": 85,
+   "warships": 30,
+   "transport_aircraft": 17,
+   "capital": 134,
+   "reserve_factor": 0.25
+  },
+  "CHL": {
+   "divisions": {
+    "infantry_div": 2,
+    "mech_div": 1,
+    "armor_div": 1
+   },
+   "fighters": 45,
+   "warships": 25,
+   "transport_aircraft": 9,
+   "capital": 169,
+   "reserve_factor": 0.25
+  },
+  "CHN": {
+   "divisions": {
+    "infantry_div": 40,
+    "mech_div": 24,
+    "armor_div": 16
+   },
+   "fighters": 1900,
+   "warships": 350,
+   "transport_aircraft": 380,
+   "capital": 196,
+   "reserve_factor": 0.25
+  },
+  "CIV": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 1,
+    "armor_div": 0
+   },
+   "fighters": 3,
+   "warships": 1,
+   "transport_aircraft": 2,
+   "capital": 207,
+   "reserve_factor": 0.25
+  },
+  "CMR": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 1,
+    "armor_div": 0
+   },
+   "fighters": 2,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 211,
+   "reserve_factor": 0.25
+  },
+  "COD": {
+   "divisions": {
+    "infantry_div": 4,
+    "mech_div": 2,
+    "armor_div": 1
+   },
+   "fighters": 3,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 219,
+   "reserve_factor": 0.25
+  },
+  "COG": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 1,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 227,
+   "reserve_factor": 0.25
+  },
+  "COL": {
+   "divisions": {
+    "infantry_div": 4,
+    "mech_div": 2,
+    "armor_div": 2
+   },
+   "fighters": 20,
+   "warships": 30,
+   "transport_aircraft": 4,
+   "capital": 231,
+   "reserve_factor": 0.25
+  },
+  "COM": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 0,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 237,
+   "reserve_factor": 0.25
+  },
+  "CPV": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 0,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 238,
+   "reserve_factor": 0.25
+  },
+  "CRI": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 4,
+   "warships": 1,
+   "transport_aircraft": 2,
+   "capital": 239,
+   "reserve_factor": 0.25
+  },
+  "CUB": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 4,
+   "warships": 1,
+   "transport_aircraft": 2,
+   "capital": 240,
+   "reserve_factor": 0.25
+  },
+  "CYP": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 0,
+   "warships": 2,
+   "transport_aircraft": 2,
+   "capital": 242,
+   "reserve_factor": 0.25
+  },
+  "DJI": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 0,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 273,
+   "reserve_factor": 0.25
+  },
+  "DMA": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 0,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 274,
+   "reserve_factor": 0.25
+  },
+  "DOM": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 5,
+   "warships": 1,
+   "transport_aircraft": 2,
+   "capital": 287,
+   "reserve_factor": 0.25
+  },
+  "DZA": {
+   "divisions": {
+    "infantry_div": 10,
+    "mech_div": 6,
+    "armor_div": 4
+   },
+   "fighters": 120,
+   "warships": 50,
+   "transport_aircraft": 24,
+   "capital": 288,
+   "reserve_factor": 0.25
+  },
+  "ECU": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 5,
+   "warships": 1,
+   "transport_aircraft": 2,
+   "capital": 298,
+   "reserve_factor": 0.25
+  },
+  "EGY": {
+   "divisions": {
+    "infantry_div": 20,
+    "mech_div": 12,
+    "armor_div": 8
+   },
+   "fighters": 500,
+   "warships": 120,
+   "transport_aircraft": 100,
+   "capital": 302,
+   "reserve_factor": 0.25
+  },
+  "ERI": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 0,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 305,
+   "reserve_factor": 0.25
+  },
+  "EST": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 0,
+   "warships": 3,
+   "transport_aircraft": 2,
+   "capital": 327,
+   "reserve_factor": 0.25
+  },
+  "ETH": {
+   "divisions": {
+    "infantry_div": 10,
+    "mech_div": 6,
+    "armor_div": 4
+   },
+   "fighters": 20,
+   "warships": 0,
+   "transport_aircraft": 4,
+   "capital": 331,
+   "reserve_factor": 0.25
+  },
+  "FIN": {
+   "divisions": {
+    "infantry_div": 2,
+    "mech_div": 1,
+    "armor_div": 1
+   },
+   "fighters": 60,
+   "warships": 15,
+   "transport_aircraft": 12,
+   "capital": 338,
+   "reserve_factor": 0.25
+  },
+  "FJI": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 0,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 341,
+   "reserve_factor": 0.25
+  },
+  "FSM": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 0,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 375,
+   "reserve_factor": 0.25
+  },
+  "GAB": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 1,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 376,
+   "reserve_factor": 0.25
+  },
+  "GEO": {
+   "divisions": {
+    "infantry_div": 2,
+    "mech_div": 1,
+    "armor_div": 1
+   },
+   "fighters": 0,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 415,
+   "reserve_factor": 0.25
+  },
+  "GHA": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 1,
+    "armor_div": 0
+   },
+   "fighters": 3,
+   "warships": 1,
+   "transport_aircraft": 2,
+   "capital": 417,
+   "reserve_factor": 0.25
+  },
+  "GIN": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 1,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 421,
+   "reserve_factor": 0.25
+  },
+  "GMB": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 0,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 422,
+   "reserve_factor": 0.25
+  },
+  "GNB": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 0,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 423,
+   "reserve_factor": 0.25
+  },
+  "GNQ": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 0,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 424,
+   "reserve_factor": 0.25
+  },
+  "GRC": {
+   "divisions": {
+    "infantry_div": 4,
+    "mech_div": 2,
+    "armor_div": 2
+   },
+   "fighters": 190,
+   "warships": 40,
+   "transport_aircraft": 38,
+   "capital": 426,
+   "reserve_factor": 0.25
+  },
+  "GRD": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 0,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 432,
+   "reserve_factor": 0.25
+  },
+  "GTM": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 4,
+   "warships": 1,
+   "transport_aircraft": 2,
+   "capital": 433,
+   "reserve_factor": 0.25
+  },
+  "GUY": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 1,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 435,
+   "reserve_factor": 0.25
+  },
+  "HND": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 1,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 436,
+   "reserve_factor": 0.25
+  },
+  "HRV": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 1,
+    "armor_div": 0
+   },
+   "fighters": 12,
+   "warships": 5,
+   "transport_aircraft": 2,
+   "capital": 439,
+   "reserve_factor": 0.25
+  },
+  "HTI": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 1,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 440,
+   "reserve_factor": 0.25
+  },
+  "HUN": {
+   "divisions": {
+    "infantry_div": 2,
+    "mech_div": 1,
+    "armor_div": 1
+   },
+   "fighters": 14,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 447,
+   "reserve_factor": 0.25
+  },
+  "IDN": {
+   "divisions": {
+    "infantry_div": 10,
+    "mech_div": 6,
+    "armor_div": 4
+   },
+   "fighters": 100,
+   "warships": 100,
+   "transport_aircraft": 20,
+   "capital": 451,
+   "reserve_factor": 0.25
+  },
+  "IND": {
+   "divisions": {
+    "infantry_div": 30,
+    "mech_div": 18,
+    "armor_div": 12
+   },
+   "fighters": 600,
+   "warships": 150,
+   "transport_aircraft": 120,
+   "capital": 475,
+   "reserve_factor": 0.25
+  },
+  "IRL": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 0,
+   "warships": 8,
+   "transport_aircraft": 2,
+   "capital": 498,
+   "reserve_factor": 0.25
+  },
+  "IRN": {
+   "divisions": {
+    "infantry_div": 20,
+    "mech_div": 12,
+    "armor_div": 8
+   },
+   "fighters": 200,
+   "warships": 70,
+   "transport_aircraft": 40,
+   "capital": 512,
+   "reserve_factor": 0.25
+  },
+  "IRQ": {
+   "divisions": {
+    "infantry_div": 7,
+    "mech_div": 4,
+    "armor_div": 3
+   },
+   "fighters": 30,
+   "warships": 10,
+   "transport_aircraft": 6,
+   "capital": 514,
+   "reserve_factor": 0.25
+  },
+  "ISL": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 0,
+   "warships": 2,
+   "transport_aircraft": 2,
+   "capital": 520,
+   "reserve_factor": 0.25
+  },
+  "ISR": {
+   "divisions": {
+    "infantry_div": 7,
+    "mech_div": 4,
+    "armor_div": 3
+   },
+   "fighters": 240,
+   "warships": 60,
+   "transport_aircraft": 48,
+   "capital": 521,
+   "reserve_factor": 0.25
+  },
+  "JAM": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 1,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 542,
+   "reserve_factor": 0.25
+  },
+  "JOR": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 2,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 543,
+   "reserve_factor": 0.25
+  },
+  "JPN": {
+   "divisions": {
+    "infantry_div": 6,
+    "mech_div": 4,
+    "armor_div": 2
+   },
+   "fighters": 330,
+   "warships": 150,
+   "transport_aircraft": 66,
+   "capital": 547,
+   "reserve_factor": 0.25
+  },
+  "KAZ": {
+   "divisions": {
+    "infantry_div": 3,
+    "mech_div": 2,
+    "armor_div": 1
+   },
+   "fighters": 100,
+   "warships": 5,
+   "transport_aircraft": 20,
+   "capital": 560,
+   "reserve_factor": 0.25
+  },
+  "KEN": {
+   "divisions": {
+    "infantry_div": 2,
+    "mech_div": 2,
+    "armor_div": 1
+   },
+   "fighters": 20,
+   "warships": 5,
+   "transport_aircraft": 4,
+   "capital": 565,
+   "reserve_factor": 0.25
+  },
+  "KGZ": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 1,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 569,
+   "reserve_factor": 0.25
+  },
+  "KHM": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 2,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 571,
+   "reserve_factor": 0.25
+  },
+  "KIR": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 0,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 573,
+   "reserve_factor": 0.25
+  },
+  "KNA": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 0,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 574,
+   "reserve_factor": 0.25
+  },
+  "KOR": {
+   "divisions": {
+    "infantry_div": 15,
+    "mech_div": 9,
+    "armor_div": 6
+   },
+   "fighters": 400,
+   "warships": 150,
+   "transport_aircraft": 80,
+   "capital": 577,
+   "reserve_factor": 0.25
+  },
+  "KOS": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 0,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 583,
+   "reserve_factor": 0.25
+  },
+  "KWT": {
+   "divisions": {
+    "infantry_div": 2,
+    "mech_div": 1,
+    "armor_div": 1
+   },
+   "fighters": 60,
+   "warships": 10,
+   "transport_aircraft": 12,
+   "capital": 584,
+   "reserve_factor": 0.25
+  },
+  "LAO": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 1,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 585,
+   "reserve_factor": 0.25
+  },
+  "LBN": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 1,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 588,
+   "reserve_factor": 0.25
+  },
+  "LBR": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 0,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 589,
+   "reserve_factor": 0.25
+  },
+  "LBY": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 2,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 592,
+   "reserve_factor": 0.25
+  },
+  "LCA": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 0,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 594,
+   "reserve_factor": 0.25
+  },
+  "LIE": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 0,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 595,
+   "reserve_factor": 0.25
+  },
+  "LKA": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 4,
+   "warships": 1,
+   "transport_aircraft": 2,
+   "capital": 596,
+   "reserve_factor": 0.25
+  },
+  "LSO": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 0,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 597,
+   "reserve_factor": 0.25
+  },
+  "LTU": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 1,
+    "armor_div": 0
+   },
+   "fighters": 0,
+   "warships": 4,
+   "transport_aircraft": 2,
+   "capital": 599,
+   "reserve_factor": 0.25
+  },
+  "LUX": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 0,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 600,
+   "reserve_factor": 0.25
+  },
+  "LVA": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 0,
+   "warships": 4,
+   "transport_aircraft": 2,
+   "capital": 601,
+   "reserve_factor": 0.25
+  },
+  "MAR": {
+   "divisions": {
+    "infantry_div": 6,
+    "mech_div": 4,
+    "armor_div": 2
+   },
+   "fighters": 80,
+   "warships": 20,
+   "transport_aircraft": 16,
+   "capital": 608,
+   "reserve_factor": 0.25
+  },
+  "MDA": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 1,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 609,
+   "reserve_factor": 0.25
+  },
+  "MDG": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 1,
+    "armor_div": 0
+   },
+   "fighters": 1,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 614,
+   "reserve_factor": 0.25
+  },
+  "MEX": {
+   "divisions": {
+    "infantry_div": 5,
+    "mech_div": 3,
+    "armor_div": 2
+   },
+   "fighters": 60,
+   "warships": 40,
+   "transport_aircraft": 12,
+   "capital": 624,
+   "reserve_factor": 0.25
+  },
+  "MHL": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 0,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 637,
+   "reserve_factor": 0.25
+  },
+  "MKD": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 1,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 638,
+   "reserve_factor": 0.25
+  },
+  "MLI": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 1,
+    "armor_div": 0
+   },
+   "fighters": 1,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 640,
+   "reserve_factor": 0.25
+  },
+  "MLT": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 0,
+   "warships": 2,
+   "transport_aircraft": 2,
+   "capital": 643,
+   "reserve_factor": 0.25
+  },
+  "MMR": {
+   "divisions": {
+    "infantry_div": 2,
+    "mech_div": 1,
+    "armor_div": 1
+   },
+   "fighters": 3,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 647,
+   "reserve_factor": 0.25
+  },
+  "MNE": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 0,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 650,
+   "reserve_factor": 0.25
+  },
+  "MNG": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 1,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 654,
+   "reserve_factor": 0.25
+  },
+  "MOZ": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 1,
+    "armor_div": 0
+   },
+   "fighters": 1,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 657,
+   "reserve_factor": 0.25
+  },
+  "MRT": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 0,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 673,
+   "reserve_factor": 0.25
+  },
+  "MUS": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 1,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 674,
+   "reserve_factor": 0.25
+  },
+  "MWI": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 0,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 675,
+   "reserve_factor": 0.25
+  },
+  "MYS": {
+   "divisions": {
+    "infantry_div": 3,
+    "mech_div": 2,
+    "armor_div": 1
+   },
+   "fighters": 50,
+   "warships": 40,
+   "transport_aircraft": 10,
+   "capital": 676,
+   "reserve_factor": 0.25
+  },
+  "NAM": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 1,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 682,
+   "reserve_factor": 0.25
+  },
+  "NER": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 1,
+    "armor_div": 0
+   },
+   "fighters": 1,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 693,
+   "reserve_factor": 0.25
+  },
+  "NGA": {
+   "divisions": {
+    "infantry_div": 7,
+    "mech_div": 4,
+    "armor_div": 3
+   },
+   "fighters": 30,
+   "warships": 25,
+   "transport_aircraft": 6,
+   "capital": 701,
+   "reserve_factor": 0.25
+  },
+  "NIC": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 1,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 705,
+   "reserve_factor": 0.25
+  },
+  "NOR": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 1,
+    "armor_div": 0
+   },
+   "fighters": 50,
+   "warships": 20,
+   "transport_aircraft": 10,
+   "capital": 725,
+   "reserve_factor": 0.25
+  },
+  "NPL": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 1,
+    "armor_div": 0
+   },
+   "fighters": 2,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 733,
+   "reserve_factor": 0.25
+  },
+  "NZL": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 0,
+   "warships": 10,
+   "transport_aircraft": 2,
+   "capital": 741,
+   "reserve_factor": 0.25
+  },
+  "OMN": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 4,
+   "warships": 1,
+   "transport_aircraft": 2,
+   "capital": 746,
+   "reserve_factor": 0.25
+  },
+  "PAK": {
+   "divisions": {
+    "infantry_div": 20,
+    "mech_div": 12,
+    "armor_div": 8
+   },
+   "fighters": 400,
+   "warships": 30,
+   "transport_aircraft": 80,
+   "capital": 751,
+   "reserve_factor": 0.25
+  },
+  "PAN": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 3,
+   "warships": 1,
+   "transport_aircraft": 2,
+   "capital": 755,
+   "reserve_factor": 0.25
+  },
+  "PER": {
+   "divisions": {
+    "infantry_div": 2,
+    "mech_div": 2,
+    "armor_div": 1
+   },
+   "fighters": 25,
+   "warships": 20,
+   "transport_aircraft": 5,
+   "capital": 758,
+   "reserve_factor": 0.25
+  },
+  "PHL": {
+   "divisions": {
+    "infantry_div": 5,
+    "mech_div": 3,
+    "armor_div": 2
+   },
+   "fighters": 20,
+   "warships": 30,
+   "transport_aircraft": 4,
+   "capital": 767,
+   "reserve_factor": 0.25
+  },
+  "PLW": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 0,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 783,
+   "reserve_factor": 0.25
+  },
+  "PNG": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 1,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 787,
+   "reserve_factor": 0.25
+  },
+  "PRK": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 1,
+    "armor_div": 0
+   },
+   "fighters": 1,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 805,
+   "reserve_factor": 0.25
+  },
+  "PRT": {
+   "divisions": {
+    "infantry_div": 2,
+    "mech_div": 1,
+    "armor_div": 1
+   },
+   "fighters": 25,
+   "warships": 15,
+   "transport_aircraft": 5,
+   "capital": 809,
+   "reserve_factor": 0.25
+  },
+  "PRY": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 2,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 814,
+   "reserve_factor": 0.25
+  },
+  "PSX": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 1,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 815,
+   "reserve_factor": 0.25
+  },
+  "QAT": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 1,
+    "armor_div": 0
+   },
+   "fighters": 100,
+   "warships": 20,
+   "transport_aircraft": 20,
+   "capital": 816,
+   "reserve_factor": 0.25
+  },
+  "ROU": {
+   "divisions": {
+    "infantry_div": 2,
+    "mech_div": 2,
+    "armor_div": 1
+   },
+   "fighters": 30,
+   "warships": 10,
+   "transport_aircraft": 6,
+   "capital": 823,
+   "reserve_factor": 0.25
+  },
+  "RUS": {
+   "divisions": {
+    "infantry_div": 45,
+    "mech_div": 27,
+    "armor_div": 18
+   },
+   "fighters": 1200,
+   "warships": 220,
+   "transport_aircraft": 240,
+   "capital": 864,
+   "reserve_factor": 0.25
+  },
+  "RWA": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 1,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 865,
+   "reserve_factor": 0.25
+  },
+  "SAH": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 0,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 866,
+   "reserve_factor": 0.25
+  },
+  "SAU": {
+   "divisions": {
+    "infantry_div": 6,
+    "mech_div": 4,
+    "armor_div": 2
+   },
+   "fighters": 400,
+   "warships": 60,
+   "transport_aircraft": 80,
+   "capital": 871,
+   "reserve_factor": 0.25
+  },
+  "SDN": {
+   "divisions": {
+    "infantry_div": 2,
+    "mech_div": 1,
+    "armor_div": 1
+   },
+   "fighters": 2,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 878,
+   "reserve_factor": 0.25
+  },
+  "SDS": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 0,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 881,
+   "reserve_factor": 0.25
+  },
+  "SEN": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 1,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 888,
+   "reserve_factor": 0.25
+  },
+  "SGP": {
+   "divisions": {
+    "infantry_div": 2,
+    "mech_div": 1,
+    "armor_div": 1
+   },
+   "fighters": 100,
+   "warships": 30,
+   "transport_aircraft": 20,
+   "capital": 890,
+   "reserve_factor": 0.25
+  },
+  "SLB": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 0,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 891,
+   "reserve_factor": 0.25
+  },
+  "SLE": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 0,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 892,
+   "reserve_factor": 0.25
+  },
+  "SLV": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 1,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 893,
+   "reserve_factor": 0.25
+  },
+  "SOM": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 0,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 896,
+   "reserve_factor": 0.25
+  },
+  "SRB": {
+   "divisions": {
+    "infantry_div": 2,
+    "mech_div": 1,
+    "armor_div": 1
+   },
+   "fighters": 25,
+   "warships": 0,
+   "transport_aircraft": 5,
+   "capital": 902,
+   "reserve_factor": 0.25
+  },
+  "STP": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 0,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 903,
+   "reserve_factor": 0.25
+  },
+  "SUR": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 0,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 904,
+   "reserve_factor": 0.25
+  },
+  "SVK": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 1,
+    "armor_div": 0
+   },
+   "fighters": 10,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 908,
+   "reserve_factor": 0.25
+  },
+  "SVN": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 0,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 910,
+   "reserve_factor": 0.25
+  },
+  "SWE": {
+   "divisions": {
+    "infantry_div": 2,
+    "mech_div": 1,
+    "armor_div": 1
+   },
+   "fighters": 90,
+   "warships": 25,
+   "transport_aircraft": 18,
+   "capital": 911,
+   "reserve_factor": 0.25
+  },
+  "SWZ": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 0,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 919,
+   "reserve_factor": 0.25
+  },
+  "SYC": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 0,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 920,
+   "reserve_factor": 0.25
+  },
+  "SYR": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 1,
+    "armor_div": 0
+   },
+   "fighters": 1,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 924,
+   "reserve_factor": 0.25
+  },
+  "TCD": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 1,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 925,
+   "reserve_factor": 0.25
+  },
+  "TGO": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 0,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 929,
+   "reserve_factor": 0.25
+  },
+  "THA": {
+   "divisions": {
+    "infantry_div": 6,
+    "mech_div": 4,
+    "armor_div": 2
+   },
+   "fighters": 100,
+   "warships": 50,
+   "transport_aircraft": 20,
+   "capital": 930,
+   "reserve_factor": 0.25
+  },
+  "TJK": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 1,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 939,
+   "reserve_factor": 0.25
+  },
+  "TKM": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 2,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 940,
+   "reserve_factor": 0.25
+  },
+  "TLS": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 0,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 943,
+   "reserve_factor": 0.25
+  },
+  "TON": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 0,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 944,
+   "reserve_factor": 0.25
+  },
+  "TTO": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 1,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 945,
+   "reserve_factor": 0.25
+  },
+  "TUN": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 2,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 947,
+   "reserve_factor": 0.25
+  },
+  "TUR": {
+   "divisions": {
+    "infantry_div": 18,
+    "mech_div": 10,
+    "armor_div": 7
+   },
+   "fighters": 280,
+   "warships": 120,
+   "transport_aircraft": 56,
+   "capital": 948,
+   "reserve_factor": 0.25
+  },
+  "TWN": {
+   "divisions": {
+    "infantry_div": 6,
+    "mech_div": 4,
+    "armor_div": 2
+   },
+   "fighters": 280,
+   "warships": 60,
+   "transport_aircraft": 56,
+   "capital": 960,
+   "reserve_factor": 0.25
+  },
+  "TZA": {
+   "divisions": {
+    "infantry_div": 2,
+    "mech_div": 2,
+    "armor_div": 1
+   },
+   "fighters": 3,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 963,
+   "reserve_factor": 0.25
+  },
+  "UGA": {
+   "divisions": {
+    "infantry_div": 2,
+    "mech_div": 1,
+    "armor_div": 1
+   },
+   "fighters": 2,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 968,
+   "reserve_factor": 0.25
+  },
+  "UKR": {
+   "divisions": {
+    "infantry_div": 35,
+    "mech_div": 21,
+    "armor_div": 14
+   },
+   "fighters": 60,
+   "warships": 10,
+   "transport_aircraft": 12,
+   "capital": 974,
+   "reserve_factor": 0.25
+  },
+  "URY": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 3,
+   "warships": 1,
+   "transport_aircraft": 2,
+   "capital": 981,
+   "reserve_factor": 0.25
+  },
+  "USA": {
+   "divisions": {
+    "infantry_div": 20,
+    "mech_div": 12,
+    "armor_div": 8
+   },
+   "fighters": 1800,
+   "warships": 220,
+   "transport_aircraft": 360,
+   "capital": 1005,
+   "reserve_factor": 0.25
+  },
+  "UZB": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 1,
+    "armor_div": 0
+   },
+   "fighters": 4,
+   "warships": 1,
+   "transport_aircraft": 2,
+   "capital": 1040,
+   "reserve_factor": 0.25
+  },
+  "VCT": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 0,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 1041,
+   "reserve_factor": 0.25
+  },
+  "VEN": {
+   "divisions": {
+    "infantry_div": 3,
+    "mech_div": 2,
+    "armor_div": 1
+   },
+   "fighters": 40,
+   "warships": 20,
+   "transport_aircraft": 8,
+   "capital": 1043,
+   "reserve_factor": 0.25
+  },
+  "VNM": {
+   "divisions": {
+    "infantry_div": 10,
+    "mech_div": 6,
+    "armor_div": 4
+   },
+   "fighters": 70,
+   "warships": 60,
+   "transport_aircraft": 14,
+   "capital": 1055,
+   "reserve_factor": 0.25
+  },
+  "VUT": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 0,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 1056,
+   "reserve_factor": 0.25
+  },
+  "WSM": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 0,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 1057,
+   "reserve_factor": 0.25
+  },
+  "YEM": {
+   "divisions": {
+    "infantry_div": 2,
+    "mech_div": 1,
+    "armor_div": 1
+   },
+   "fighters": 1,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 1062,
+   "reserve_factor": 0.25
+  },
+  "ZAF": {
+   "divisions": {
+    "infantry_div": 3,
+    "mech_div": 2,
+    "armor_div": 1
+   },
+   "fighters": 25,
+   "warships": 20,
+   "transport_aircraft": 5,
+   "capital": 1063,
+   "reserve_factor": 0.25
+  },
+  "ZMB": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 1,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 1076,
+   "reserve_factor": 0.25
+  },
+  "ZWE": {
+   "divisions": {
+    "infantry_div": 1,
+    "mech_div": 0,
+    "armor_div": 0
+   },
+   "fighters": 2,
+   "warships": 0,
+   "transport_aircraft": 2,
+   "capital": 1080,
    "reserve_factor": 0.25
   }
  }

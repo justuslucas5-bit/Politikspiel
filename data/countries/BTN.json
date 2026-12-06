@@ -1,0 +1,57 @@
+{
+ "id": "BTN",
+ "name": "Bhutan",
+ "color": "#6983b9",
+ "currency": "BTD",
+ "note": "Startwerte 2025. Bevölkerung, BIP und Inflation 2024: Weltbank. Schulden, Defizit, Arbeitslosigkeit, Steuern: Schätzung nach Einkommensgruppe und Region.",
+ "population_m": 0.79,
+ "population_growth": 1.4,
+ "gdp_bn_eur": 3.1,
+ "trend_growth": 4.0,
+ "unemployment": 10.4,
+ "inflation": 2.8,
+ "debt_pct_gdp": 59.0,
+ "deficit_pct_gdp": 3.4,
+ "interest_pct_gdp": 3.78,
+ "policy_rate": 8.0,
+ "exports_pct_gdp": 53,
+ "imports_pct_gdp": 52,
+ "start_approval": 40,
+ "taxes": {
+  "income": 0.08,
+  "social": 0.08,
+  "corporate": 0.27,
+  "vat": 0.14
+ },
+ "budget_pct_gdp": {
+  "education": 4.5,
+  "health": 3.75,
+  "social": 3.5,
+  "pensions": 2.75,
+  "police": 1.6,
+  "infrastructure": 3.75,
+  "research": 0.6,
+  "administration": 5.5,
+  "defense": 2.0,
+  "development_aid": 0.0
+ },
+ "sectors_pct_gdp": {
+  "agriculture": 14.0,
+  "mining": 3.0,
+  "energy": 2.5,
+  "industry": 20.0,
+  "construction": 6.0,
+  "defense_industry": 0.5,
+  "services": 54.0
+ },
+ "population_groups_pct": {
+  "workers": 40,
+  "entrepreneurs": 6,
+  "pensioners": 9,
+  "students": 8,
+  "farmers": 11.200000000000001,
+  "civil_servants": 6,
+  "wealthy": 3,
+  "low_income": 16.8
+ }
+}

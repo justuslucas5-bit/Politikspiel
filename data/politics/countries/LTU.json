@@ -1,0 +1,95 @@
+{
+ "id": "LTU",
+ "government_type": "semi_presidential",
+ "electoral_system": "mixed",
+ "threshold": 0.0,
+ "seat_power": 1.0,
+ "term_years": 4,
+ "next_election": [
+  2028,
+  8
+ ],
+ "names": "pl",
+ "parties": [
+  {
+   "id": "Z",
+   "family": "centre",
+   "name": "Zentrum",
+   "seats": 61,
+   "poll": 30.5,
+   "econ": 0.17,
+   "social": -0.16,
+   "color": "f08c00",
+   "fragmented": false
+  },
+  {
+   "id": "SD",
+   "family": "socdem",
+   "name": "Sozialdemokraten",
+   "seats": 30,
+   "poll": 15.2,
+   "econ": -0.41,
+   "social": -0.21,
+   "color": "e3342f",
+   "fragmented": false
+  },
+  {
+   "id": "KON",
+   "family": "conservative",
+   "name": "Konservative",
+   "seats": 45,
+   "poll": 22.5,
+   "econ": 0.46,
+   "social": 0.56,
+   "color": "2f6fd6",
+   "fragmented": false
+  },
+  {
+   "id": "RP",
+   "family": "right_pop",
+   "name": "Nationalpopulisten",
+   "seats": 33,
+   "poll": 16.3,
+   "econ": 0.17,
+   "social": 0.8,
+   "color": "3bb3e0",
+   "fragmented": false
+  },
+  {
+   "id": "LI",
+   "family": "left",
+   "name": "Linke",
+   "seats": 21,
+   "poll": 10.5,
+   "econ": -0.76,
+   "social": -0.5,
+   "color": "b5123b",
+   "fragmented": false
+  },
+  {
+   "id": "GR",
+   "family": "green",
+   "name": "Grüne",
+   "seats": 10,
+   "poll": 5.1,
+   "econ": -0.36,
+   "social": -0.72,
+   "color": "3fa34d",
+   "fragmented": false
+  }
+ ],
+ "government": [
+  "Z",
+  "KON"
+ ],
+ "head_party": "Z",
+ "support": [],
+ "isolated": [
+  "RP"
+ ],
+ "seat_method": "dhondt",
+ "turnout": 66.0,
+ "last_election_year": 2024,
+ "estimated": true,
+ "laws": {}
+}

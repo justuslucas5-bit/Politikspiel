@@ -9,6 +9,7 @@ var _tab_buttons := {}
 var _body: VBoxContainer
 var _sel := ""
 var _sanction_plan := -1
+var _query := ""
 var _preview: PreviewBox
 
 
@@ -162,9 +163,17 @@ func _build_countries(c: CountryState) -> void:
 				break
 	_build_detail(c, st.country(_sel))
 	_body.add_child(_space())
-	_body.add_child(GameTheme.heading("Alle Länder"))
-	var ids := Array(st.country_ids)
-	ids.erase(c.id)
+	_body.add_child(GameTheme.heading("Länder" if _query != "" else "Wichtige Länder (Nachbarn, Partner, Bündnisse, große Mächte)"))
+	var box := CountryFilter.search_box(_query, func(t: String):
+		_query = t
+		refresh())
+	_body.add_child(box)
+	if _query != "":
+		box.grab_focus.call_deferred()
+		box.set_caret_column.call_deferred(_query.length())
+	var ids := CountryFilter.ids(st, Game.defs, c.id, _query)
+	if ids.is_empty():
+		_body.add_child(GameTheme.label("Kein Land gefunden.", 13, GameTheme.MUTED))
 	ids.sort_custom(func(a, b): return DiplomacySystem.relation(st, c.id, a) > DiplomacySystem.relation(st, c.id, b))
 	for id in ids:
 		_body.add_child(_country_row(c, st.country(id)))

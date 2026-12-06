@@ -12,6 +12,7 @@ var music_muted: bool = false
 var scroll_sensitivity: float = 0.5
 ## Fernsehnachrichten bei wichtigen Ereignissen
 var news_enabled: bool = true
+var news_voice: bool = true   ## Sprecherin liest die Meldungen vor (Sprachausgabe des Systems)
 ## zuletzt eingegebener Name und Anrede (Vorschlag für das nächste Spiel)
 var player_name: String = ""
 var player_gender: String = "m"
@@ -27,6 +28,7 @@ func _ready() -> void:
 		music_muted = cfg.get_value("audio", "music_muted", music_muted)
 		scroll_sensitivity = cfg.get_value("input", "scroll_sensitivity", scroll_sensitivity)
 		news_enabled = cfg.get_value("game", "news", news_enabled)
+		news_voice = cfg.get_value("game", "news_voice", news_voice)
 		player_name = cfg.get_value("player", "name", player_name)
 		player_gender = cfg.get_value("player", "gender", player_gender)
 
@@ -40,6 +42,7 @@ func save() -> void:
 	cfg.set_value("audio", "music_muted", music_muted)
 	cfg.set_value("input", "scroll_sensitivity", scroll_sensitivity)
 	cfg.set_value("game", "news", news_enabled)
+	cfg.set_value("game", "news_voice", news_voice)
 	cfg.set_value("player", "name", player_name)
 	cfg.set_value("player", "gender", player_gender)
 	cfg.save(PATH)

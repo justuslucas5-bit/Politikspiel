@@ -8,15 +8,13 @@ by_name = {(p["country"], p["name"]): p["id"] for p in prov["provinces"]}
 def pid(c, n): return by_name[(c, n)]
 
 # Küstenprovinzen (Pixel grenzt ans Meer) = mögliche Häfen
-im = Image.open("data/map/provinces.png").convert("RGB"); W, H = im.size; px = im.load()
+import numpy as np
+arr = np.asarray(Image.open("data/map/provinces.png").convert("RGB")).astype(np.int32)
+ids = arr[:, :, 0] + 256 * arr[:, :, 1]
 coast = set()
-for y in range(1, H - 1):
-    for x in range(1, W - 1):
-        r, g, _ = px[x, y]; i = r + 256 * g
-        if i == 0 or i not in P or i in coast: continue
-        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-            r2, g2, _ = px[x + dx, y + dy]
-            if r2 + 256 * g2 == 0: coast.add(i); break
+for a, b in ((ids[:, :-1], ids[:, 1:]), (ids[:, 1:], ids[:, :-1]), (ids[:-1, :], ids[1:, :]), (ids[1:, :], ids[:-1, :])):
+    m = (a > 0) & (b == 0)
+    coast |= {int(v) for v in np.unique(a[m]) if int(v) in P}
 
 equipment = [
  {"id": "small_arms", "name": "Handwaffen und Ausrüstung", "cost_m": 0.012, "unit": "Sätze"},
@@ -72,7 +70,8 @@ for spec, t in [(m, "mountain") for m in mountain] + [(u, "urban") for u in urba
         for p in prov["provinces"]:
             if p["country"] == c and p["name"] not in ("Basel-Stadt", "Genf"): terrain[str(p["id"])] = t
     else:
-        terrain[str(pid(c, n))] = t
+        if (c, n) in by_name:
+            terrain[str(pid(c, n))] = t
 
 links = [
  ["DNK", "Sjælland", "DNK", "Syddanmark", "strait"],
@@ -104,7 +103,8 @@ forces = {
  "CZE": {"divisions": {"mech_div": 1, "infantry_div": 1}, "fighters": 14, "warships": 0, "transport_aircraft": 5},
  "DNK": {"divisions": {"mech_div": 1, "infantry_div": 1}, "fighters": 30, "warships": 6, "transport_aircraft": 5},
 }
-countries = {}
+# Übrige Länder der Welt (tools/data_gen/world.py) behalten ihre Einträge
+countries = json.load(open("data/military/forces.json"))["countries"]
 for c, f in forces.items():
     countries[c] = dict(f, capital=pid(c, caps[c]), reserve_factor=0.25)
 

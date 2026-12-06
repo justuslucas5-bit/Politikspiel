@@ -28,6 +28,20 @@
    "decree": false,
    "early_election": false,
    "desc": "Alle großen Parteien regieren gemeinsam. Wahlen ändern die Regierung kaum, Reformen brauchen Geduld."
+  },
+  "presidential": {
+   "name": "Präsidialsystem",
+   "capital_rate": 1.15,
+   "decree": true,
+   "early_election": false,
+   "desc": "Ein direkt gewählter Präsident führt die Regierung. Er braucht für Gesetze das Parlament, kann aber viel per Erlass regeln."
+  },
+  "autocracy": {
+   "name": "Autoritäres System",
+   "capital_rate": 1.4,
+   "decree": true,
+   "early_election": false,
+   "desc": "Die Regierungspartei beherrscht Parlament, Medien und Justiz. Wahlen ändern wenig, aber Unzufriedenheit kann in Unruhen umschlagen."
   }
  }
 }

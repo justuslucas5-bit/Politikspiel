@@ -54,7 +54,8 @@ func execute(state: GameState, defs: Definitions) -> void:
 	d.get_or_add("sanction_month", {})[k] = state.date.month_index()
 	var rel: Dictionary = d["relations"]
 	var pk := DiplomacySystem.pair(country_id, target)
-	rel[pk] = float(rel.get(pk, 0.0)) - 6.0 * (level - old)
+	rel[pk] = DiplomacySystem.relation(state, country_id, target) - 6.0 * (level - old)
+	DiplomacySystem.touch(state, country_id, target)
 	var name: String = defs.diplomacy["sanction_levels"][level]["name"]
 	var t := state.country(target)
 	if level == 0:

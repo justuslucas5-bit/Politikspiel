@@ -3,6 +3,7 @@ extends Control
 ## Landauswahl zu Beginn: Klick auf ein Land, Kennzahlen ansehen, bestätigen.
 
 signal confirmed(country_id: String)
+signal focus_requested(country_id: String)
 
 var _card: PanelContainer
 var _title: Label
@@ -14,6 +15,22 @@ var _name_edit: LineEdit
 var _gender := "m"
 var _g_m: Button
 var _g_f: Button
+var _hits: HBoxContainer
+
+
+func _on_search(t: String) -> void:
+	for ch in _hits.get_children():
+		ch.queue_free()
+	if t.strip_edges().length() < 2:
+		return
+	var ids := CountryFilter.ids(Game.state, Game.defs, "", t)
+	for id in ids.slice(0, 6):
+		_hits.add_child(GameTheme.button(Game.state.country(id).name, _pick.bind(id), "FlatButton"))
+
+
+func _pick(id: String) -> void:
+	choose(id)
+	focus_requested.emit(id)
 
 
 func _init() -> void:
@@ -32,6 +49,25 @@ func _init() -> void:
 	var s := GameTheme.label("Klicke auf ein Land der Karte. Mausrad zoomt, rechte Maustaste verschiebt.", 14, GameTheme.MUTED)
 	s.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	bcol.add_child(s)
+	# Suche: kleine Länder sind auf der Weltkarte schwer zu treffen
+	var srow := HBoxContainer.new()
+	srow.alignment = BoxContainer.ALIGNMENT_CENTER
+	srow.add_theme_constant_override("separation", 6)
+	bcol.add_child(srow)
+	var search := LineEdit.new()
+	search.placeholder_text = "oder Land suchen, z. B. Japan"
+	search.custom_minimum_size = Vector2(320, 34)
+	search.clear_button_enabled = true
+	srow.add_child(search)
+	_hits = HBoxContainer.new()
+	_hits.alignment = BoxContainer.ALIGNMENT_CENTER
+	_hits.add_theme_constant_override("separation", 4)
+	bcol.add_child(_hits)
+	search.text_changed.connect(_on_search)
+	search.text_submitted.connect(func(t: String):
+		var ids := CountryFilter.ids(Game.state, Game.defs, "", t)
+		if not ids.is_empty():
+			_pick(ids[0]))
 
 	_card = PanelContainer.new()
 	_card.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)

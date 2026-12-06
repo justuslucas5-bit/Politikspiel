@@ -1,323 +1,3792 @@
 {
-  "_info": "Außenpolitik. organizations: Mitglieder zu Spielbeginn (Stand 2025). kind trade = gemeinsamer Markt, alliance = Beistandspflicht. associates = Länder mit Handelsabkommen zum Block. personality: aggression (0 friedlich bis 1 kriegsbereit), trade (Gewicht auf Handel), intervention (Bereitschaft zu Bündnissen, Hilfe und Sanktionen). trade_shares: Anteil der Warenexporte (in %) eines Landes an jedes andere Spielland, gerundete Schätzung nach Eurostat Comext / UN Comtrade, Bezugsjahr 2023. Der Rest geht an Länder außerhalb des Spiels.",
-  "organizations": {
-    "EU": {
-      "name": "Europäische Union",
-      "short": "EU",
-      "kind": "trade",
-      "members": [
-        "AUT",
-        "BEL",
-        "CZE",
-        "DEU",
-        "DNK",
-        "ESP",
-        "FRA",
-        "ITA",
-        "NLD",
-        "POL"
-      ],
-      "associates": [
-        "CHE",
-        "GBR"
-      ]
-    },
-    "NATO": {
-      "name": "Nordatlantisches Bündnis",
-      "short": "NATO",
-      "kind": "alliance",
-      "members": [
-        "BEL",
-        "CZE",
-        "DEU",
-        "DNK",
-        "ESP",
-        "FRA",
-        "GBR",
-        "ITA",
-        "NLD",
-        "POL"
-      ],
-      "associates": []
-    }
+ "_info": "Außenpolitik. organizations: Mitglieder zu Spielbeginn (Stand 2025). kind trade = gemeinsamer Markt, alliance = Beistandspflicht. associates = Länder mit Handelsabkommen zum Block. personality: aggression (0 friedlich bis 1 kriegsbereit), trade (Gewicht auf Handel), intervention (Bereitschaft zu Bündnissen, Hilfe und Sanktionen). trade_shares: Anteil der Warenexporte (in %) eines Landes an jedes andere Spielland, gerundete Schätzung nach Eurostat Comext / UN Comtrade, Bezugsjahr 2023. Der Rest geht an Länder außerhalb des Spiels.",
+ "organizations": {
+  "EU": {
+   "name": "Europäische Union",
+   "short": "EU",
+   "kind": "trade",
+   "members": [
+    "AUT",
+    "BEL",
+    "BGR",
+    "CYP",
+    "CZE",
+    "DEU",
+    "DNK",
+    "ESP",
+    "EST",
+    "FIN",
+    "FRA",
+    "GRC",
+    "HRV",
+    "HUN",
+    "IRL",
+    "ITA",
+    "LTU",
+    "LUX",
+    "LVA",
+    "MLT",
+    "NLD",
+    "POL",
+    "PRT",
+    "ROU",
+    "SVK",
+    "SVN",
+    "SWE"
+   ],
+   "associates": [
+    "ALB",
+    "BIH",
+    "CHE",
+    "GBR",
+    "GEO",
+    "ISL",
+    "MDA",
+    "MKD",
+    "MNE",
+    "NOR",
+    "SRB",
+    "UKR"
+   ]
   },
-  "personality": {
-    "AUT": {
-      "aggression": 0.05,
-      "trade": 0.7,
-      "intervention": 0.2
-    },
-    "BEL": {
-      "aggression": 0.05,
-      "trade": 0.8,
-      "intervention": 0.35
-    },
-    "CHE": {
-      "aggression": 0.0,
-      "trade": 0.9,
-      "intervention": 0.05
-    },
-    "CZE": {
-      "aggression": 0.05,
-      "trade": 0.7,
-      "intervention": 0.35
-    },
-    "DEU": {
-      "aggression": 0.05,
-      "trade": 0.9,
-      "intervention": 0.4
-    },
-    "DNK": {
-      "aggression": 0.05,
-      "trade": 0.8,
-      "intervention": 0.5
-    },
-    "ESP": {
-      "aggression": 0.1,
-      "trade": 0.6,
-      "intervention": 0.35
-    },
-    "FRA": {
-      "aggression": 0.15,
-      "trade": 0.6,
-      "intervention": 0.75
-    },
-    "GBR": {
-      "aggression": 0.15,
-      "trade": 0.7,
-      "intervention": 0.75
-    },
-    "ITA": {
-      "aggression": 0.1,
-      "trade": 0.6,
-      "intervention": 0.35
-    },
-    "NLD": {
-      "aggression": 0.05,
-      "trade": 0.9,
-      "intervention": 0.5
-    },
-    "POL": {
-      "aggression": 0.2,
-      "trade": 0.5,
-      "intervention": 0.6
-    }
-  },
-  "treaties": [
-    {
-      "type": "coop",
-      "a": "FRA",
-      "b": "GBR"
-    },
-    {
-      "type": "coop",
-      "a": "BEL",
-      "b": "NLD"
-    },
-    {
-      "type": "coop",
-      "a": "DEU",
-      "b": "NLD"
-    }
-  ],
-  "trade_shares": {
-    "DEU": {
-      "FRA": 7.5,
-      "NLD": 6.8,
-      "POL": 5.6,
-      "ITA": 5.3,
-      "AUT": 5.0,
-      "GBR": 5.0,
-      "CHE": 5.0,
-      "BEL": 3.6,
-      "CZE": 3.5,
-      "ESP": 3.2,
-      "DNK": 1.6
-    },
-    "FRA": {
-      "DEU": 13.5,
-      "ITA": 8.0,
-      "BEL": 7.5,
-      "ESP": 7.5,
-      "GBR": 5.5,
-      "NLD": 4.5,
-      "CHE": 3.5,
-      "POL": 2.2,
-      "AUT": 1.0,
-      "CZE": 1.0,
-      "DNK": 0.8
-    },
-    "GBR": {
-      "NLD": 8.0,
-      "DEU": 8.0,
-      "FRA": 5.5,
-      "CHE": 4.0,
-      "BEL": 4.0,
-      "ESP": 2.5,
-      "ITA": 2.2,
-      "POL": 1.5,
-      "DNK": 0.8,
-      "CZE": 0.6,
-      "AUT": 0.5
-    },
-    "ITA": {
-      "DEU": 12.0,
-      "FRA": 10.0,
-      "ESP": 5.0,
-      "CHE": 4.5,
-      "GBR": 4.5,
-      "POL": 3.3,
-      "BEL": 3.3,
-      "NLD": 2.8,
-      "AUT": 2.6,
-      "CZE": 1.3,
-      "DNK": 0.6
-    },
-    "ESP": {
-      "FRA": 15.0,
-      "DEU": 10.0,
-      "ITA": 8.0,
-      "GBR": 6.0,
-      "NLD": 4.0,
-      "BEL": 3.5,
-      "POL": 2.3,
-      "CHE": 1.5,
-      "CZE": 1.0,
-      "AUT": 0.8,
-      "DNK": 0.7
-    },
-    "NLD": {
-      "DEU": 23.0,
-      "BEL": 11.0,
-      "FRA": 8.0,
-      "GBR": 5.0,
-      "ITA": 4.0,
-      "POL": 3.0,
-      "ESP": 3.0,
-      "CZE": 1.5,
-      "DNK": 1.3,
-      "AUT": 1.0,
-      "CHE": 0.8
-    },
-    "BEL": {
-      "DEU": 16.0,
-      "FRA": 14.0,
-      "NLD": 11.0,
-      "ITA": 5.0,
-      "GBR": 5.0,
-      "ESP": 3.0,
-      "POL": 2.5,
-      "CHE": 2.0,
-      "AUT": 1.0,
-      "CZE": 1.0,
-      "DNK": 0.8
-    },
-    "POL": {
-      "DEU": 28.0,
-      "CZE": 6.0,
-      "FRA": 5.8,
-      "GBR": 5.0,
-      "ITA": 4.6,
-      "NLD": 4.5,
-      "ESP": 2.6,
-      "BEL": 2.0,
-      "AUT": 1.8,
-      "DNK": 1.4,
-      "CHE": 1.0
-    },
-    "AUT": {
-      "DEU": 30.0,
-      "ITA": 6.5,
-      "CHE": 5.0,
-      "FRA": 4.0,
-      "POL": 3.8,
-      "CZE": 3.8,
-      "GBR": 2.5,
-      "NLD": 2.2,
-      "ESP": 2.0,
-      "BEL": 1.5,
-      "DNK": 0.7
-    },
-    "CZE": {
-      "DEU": 32.0,
-      "POL": 6.5,
-      "FRA": 5.0,
-      "AUT": 4.3,
-      "ITA": 3.6,
-      "GBR": 3.5,
-      "NLD": 3.5,
-      "ESP": 2.5,
-      "BEL": 2.2,
-      "CHE": 1.2,
-      "DNK": 0.8
-    },
-    "DNK": {
-      "DEU": 13.0,
-      "NLD": 5.0,
-      "GBR": 5.0,
-      "FRA": 3.5,
-      "POL": 3.0,
-      "ITA": 2.5,
-      "ESP": 2.0,
-      "BEL": 2.0,
-      "CHE": 1.2,
-      "AUT": 1.0,
-      "CZE": 0.8
-    },
-    "CHE": {
-      "DEU": 15.0,
-      "ITA": 6.0,
-      "FRA": 5.0,
-      "GBR": 4.0,
-      "ESP": 3.0,
-      "AUT": 3.0,
-      "NLD": 2.5,
-      "BEL": 2.0,
-      "POL": 1.3,
-      "CZE": 0.8,
-      "DNK": 0.5
-    }
-  },
-  "sanction_levels": [
-    {
-      "name": "Keine",
-      "block": 0.0
-    },
-    {
-      "name": "Gezielte Sanktionen",
-      "block": 0.25,
-      "desc": "Einreiseverbote, eingefrorene Konten, Exportverbot für Rüstungs- und Hochtechnologiegüter."
-    },
-    {
-      "name": "Umfassende Sanktionen",
-      "block": 0.6,
-      "desc": "Verbote für Finanzgeschäfte, Energie und große Teile des Warenhandels."
-    },
-    {
-      "name": "Embargo",
-      "block": 0.95,
-      "desc": "Fast kein Handel mehr. Kostet auch die eigene Wirtschaft viel."
-    }
-  ],
-  "treaty_types": {
-    "trade": {
-      "name": "Handelsabkommen",
-      "min_relation": 25,
-      "relation": 10,
-      "bonus": 0.08,
-      "desc": "Senkt Zölle und Hürden: etwa 8 % mehr Handel mit diesem Land. Zwischen EU-Ländern unnötig (Binnenmarkt)."
-    },
-    "coop": {
-      "name": "Militärkooperation",
-      "min_relation": 40,
-      "relation": 12,
-      "desc": "Gemeinsame Übungen und Durchmarschrecht."
-    },
-    "alliance": {
-      "name": "Beistandspakt",
-      "min_relation": 60,
-      "relation": 18,
-      "desc": "Wird einer angegriffen, tritt der andere in den Krieg ein."
-    }
+  "NATO": {
+   "name": "Nordatlantisches Bündnis",
+   "short": "NATO",
+   "kind": "alliance",
+   "members": [
+    "ALB",
+    "BEL",
+    "BGR",
+    "CAN",
+    "CZE",
+    "DEU",
+    "DNK",
+    "ESP",
+    "EST",
+    "FIN",
+    "FRA",
+    "GBR",
+    "GRC",
+    "HRV",
+    "HUN",
+    "ISL",
+    "ITA",
+    "LTU",
+    "LUX",
+    "LVA",
+    "MKD",
+    "MNE",
+    "NLD",
+    "NOR",
+    "POL",
+    "PRT",
+    "ROU",
+    "SVK",
+    "SVN",
+    "SWE",
+    "TUR",
+    "USA"
+   ],
+   "associates": []
   }
+ },
+ "personality": {
+  "AUT": {
+   "aggression": 0.05,
+   "trade": 0.7,
+   "intervention": 0.2
+  },
+  "BEL": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.35
+  },
+  "CHE": {
+   "aggression": 0.0,
+   "trade": 0.9,
+   "intervention": 0.05
+  },
+  "CZE": {
+   "aggression": 0.05,
+   "trade": 0.7,
+   "intervention": 0.35
+  },
+  "DEU": {
+   "aggression": 0.05,
+   "trade": 0.9,
+   "intervention": 0.4
+  },
+  "DNK": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.5
+  },
+  "ESP": {
+   "aggression": 0.1,
+   "trade": 0.6,
+   "intervention": 0.35
+  },
+  "FRA": {
+   "aggression": 0.15,
+   "trade": 0.6,
+   "intervention": 0.75
+  },
+  "GBR": {
+   "aggression": 0.15,
+   "trade": 0.7,
+   "intervention": 0.75
+  },
+  "ITA": {
+   "aggression": 0.1,
+   "trade": 0.6,
+   "intervention": 0.35
+  },
+  "NLD": {
+   "aggression": 0.05,
+   "trade": 0.9,
+   "intervention": 0.5
+  },
+  "POL": {
+   "aggression": 0.2,
+   "trade": 0.5,
+   "intervention": 0.6
+  },
+  "AFG": {
+   "aggression": 0.15,
+   "trade": 0.5,
+   "intervention": 0.2
+  },
+  "AGO": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "ALB": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "AND": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "ARE": {
+   "aggression": 0.15,
+   "trade": 0.5,
+   "intervention": 0.2
+  },
+  "ARG": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "ARM": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "ATG": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "AUS": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "AZE": {
+   "aggression": 0.3,
+   "trade": 0.5,
+   "intervention": 0.2
+  },
+  "BDI": {
+   "aggression": 0.15,
+   "trade": 0.5,
+   "intervention": 0.2
+  },
+  "BEN": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "BFA": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "BGD": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "BGR": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "BHR": {
+   "aggression": 0.15,
+   "trade": 0.5,
+   "intervention": 0.2
+  },
+  "BHS": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "BIH": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "BLR": {
+   "aggression": 0.2,
+   "trade": 0.5,
+   "intervention": 0.2
+  },
+  "BLZ": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "BOL": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "BRA": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "BRB": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "BRN": {
+   "aggression": 0.15,
+   "trade": 0.5,
+   "intervention": 0.2
+  },
+  "BTN": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "BWA": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "CAF": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "CAN": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "CHL": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "CHN": {
+   "aggression": 0.3,
+   "trade": 0.5,
+   "intervention": 0.2
+  },
+  "CIV": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "CMR": {
+   "aggression": 0.15,
+   "trade": 0.5,
+   "intervention": 0.2
+  },
+  "COD": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "COG": {
+   "aggression": 0.15,
+   "trade": 0.5,
+   "intervention": 0.2
+  },
+  "COL": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "COM": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "CPV": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "CRI": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "CUB": {
+   "aggression": 0.15,
+   "trade": 0.5,
+   "intervention": 0.2
+  },
+  "CYP": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "DJI": {
+   "aggression": 0.15,
+   "trade": 0.5,
+   "intervention": 0.2
+  },
+  "DMA": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "DOM": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "DZA": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "ECU": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "EGY": {
+   "aggression": 0.15,
+   "trade": 0.5,
+   "intervention": 0.2
+  },
+  "ERI": {
+   "aggression": 0.3,
+   "trade": 0.5,
+   "intervention": 0.2
+  },
+  "EST": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "ETH": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "FIN": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "FJI": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "FSM": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "GAB": {
+   "aggression": 0.15,
+   "trade": 0.5,
+   "intervention": 0.2
+  },
+  "GEO": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "GHA": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "GIN": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "GMB": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "GNB": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "GNQ": {
+   "aggression": 0.15,
+   "trade": 0.5,
+   "intervention": 0.2
+  },
+  "GRC": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "GRD": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "GTM": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "GUY": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "HND": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "HRV": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "HTI": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "HUN": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "IDN": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "IND": {
+   "aggression": 0.15,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "IRL": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "IRN": {
+   "aggression": 0.35,
+   "trade": 0.5,
+   "intervention": 0.2
+  },
+  "IRQ": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "ISL": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "ISR": {
+   "aggression": 0.3,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "JAM": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "JOR": {
+   "aggression": 0.15,
+   "trade": 0.5,
+   "intervention": 0.2
+  },
+  "JPN": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "KAZ": {
+   "aggression": 0.15,
+   "trade": 0.5,
+   "intervention": 0.2
+  },
+  "KEN": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "KGZ": {
+   "aggression": 0.15,
+   "trade": 0.5,
+   "intervention": 0.2
+  },
+  "KHM": {
+   "aggression": 0.15,
+   "trade": 0.5,
+   "intervention": 0.2
+  },
+  "KIR": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "KNA": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "KOR": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "KOS": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "KWT": {
+   "aggression": 0.15,
+   "trade": 0.5,
+   "intervention": 0.2
+  },
+  "LAO": {
+   "aggression": 0.15,
+   "trade": 0.5,
+   "intervention": 0.2
+  },
+  "LBN": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "LBR": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "LBY": {
+   "aggression": 0.15,
+   "trade": 0.5,
+   "intervention": 0.2
+  },
+  "LCA": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "LIE": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "LKA": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "LSO": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "LTU": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "LUX": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "LVA": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "MAR": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "MDA": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "MDG": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "MEX": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "MHL": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "MKD": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "MLI": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "MLT": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "MMR": {
+   "aggression": 0.15,
+   "trade": 0.5,
+   "intervention": 0.2
+  },
+  "MNE": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "MNG": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "MOZ": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "MRT": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "MUS": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "MWI": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "MYS": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "NAM": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "NER": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "NGA": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "NIC": {
+   "aggression": 0.15,
+   "trade": 0.5,
+   "intervention": 0.2
+  },
+  "NOR": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "NPL": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "NZL": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "OMN": {
+   "aggression": 0.15,
+   "trade": 0.5,
+   "intervention": 0.2
+  },
+  "PAK": {
+   "aggression": 0.2,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "PAN": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "PER": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "PHL": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "PLW": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "PNG": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "PRK": {
+   "aggression": 0.5,
+   "trade": 0.5,
+   "intervention": 0.2
+  },
+  "PRT": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "PRY": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "PSX": {
+   "aggression": 0.15,
+   "trade": 0.5,
+   "intervention": 0.2
+  },
+  "QAT": {
+   "aggression": 0.15,
+   "trade": 0.5,
+   "intervention": 0.2
+  },
+  "ROU": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "RUS": {
+   "aggression": 0.6,
+   "trade": 0.5,
+   "intervention": 0.2
+  },
+  "RWA": {
+   "aggression": 0.15,
+   "trade": 0.5,
+   "intervention": 0.2
+  },
+  "SAH": {
+   "aggression": 0.15,
+   "trade": 0.5,
+   "intervention": 0.2
+  },
+  "SAU": {
+   "aggression": 0.2,
+   "trade": 0.5,
+   "intervention": 0.2
+  },
+  "SDN": {
+   "aggression": 0.15,
+   "trade": 0.5,
+   "intervention": 0.2
+  },
+  "SDS": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "SEN": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "SGP": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "SLB": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "SLE": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "SLV": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "SOM": {
+   "aggression": 0.15,
+   "trade": 0.5,
+   "intervention": 0.2
+  },
+  "SRB": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "STP": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "SUR": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "SVK": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "SVN": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "SWE": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "SWZ": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "SYC": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "SYR": {
+   "aggression": 0.15,
+   "trade": 0.5,
+   "intervention": 0.2
+  },
+  "TCD": {
+   "aggression": 0.15,
+   "trade": 0.5,
+   "intervention": 0.2
+  },
+  "TGO": {
+   "aggression": 0.15,
+   "trade": 0.5,
+   "intervention": 0.2
+  },
+  "THA": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "TJK": {
+   "aggression": 0.15,
+   "trade": 0.5,
+   "intervention": 0.2
+  },
+  "TKM": {
+   "aggression": 0.15,
+   "trade": 0.5,
+   "intervention": 0.2
+  },
+  "TLS": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "TON": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "TTO": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "TUN": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "TUR": {
+   "aggression": 0.2,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "TWN": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "TZA": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "UGA": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "UKR": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "URY": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "USA": {
+   "aggression": 0.2,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "UZB": {
+   "aggression": 0.15,
+   "trade": 0.5,
+   "intervention": 0.2
+  },
+  "VCT": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "VEN": {
+   "aggression": 0.15,
+   "trade": 0.5,
+   "intervention": 0.2
+  },
+  "VNM": {
+   "aggression": 0.15,
+   "trade": 0.5,
+   "intervention": 0.2
+  },
+  "VUT": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "WSM": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "YEM": {
+   "aggression": 0.15,
+   "trade": 0.5,
+   "intervention": 0.2
+  },
+  "ZAF": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "ZMB": {
+   "aggression": 0.05,
+   "trade": 0.8,
+   "intervention": 0.2
+  },
+  "ZWE": {
+   "aggression": 0.15,
+   "trade": 0.5,
+   "intervention": 0.2
+  }
+ },
+ "treaties": [
+  {
+   "type": "coop",
+   "a": "FRA",
+   "b": "GBR"
+  },
+  {
+   "type": "coop",
+   "a": "BEL",
+   "b": "NLD"
+  },
+  {
+   "type": "coop",
+   "a": "DEU",
+   "b": "NLD"
+  }
+ ],
+ "trade_shares": {
+  "DEU": {
+   "FRA": 7.5,
+   "NLD": 6.8,
+   "POL": 5.6,
+   "ITA": 5.3,
+   "AUT": 5.0,
+   "GBR": 5.0,
+   "CHE": 5.0,
+   "BEL": 3.6,
+   "CZE": 3.5,
+   "ESP": 3.2,
+   "DNK": 1.6
+  },
+  "FRA": {
+   "DEU": 13.5,
+   "ITA": 8.0,
+   "BEL": 7.5,
+   "ESP": 7.5,
+   "GBR": 5.5,
+   "NLD": 4.5,
+   "CHE": 3.5,
+   "POL": 2.2,
+   "AUT": 1.0,
+   "CZE": 1.0,
+   "DNK": 0.8
+  },
+  "GBR": {
+   "NLD": 8.0,
+   "DEU": 8.0,
+   "FRA": 5.5,
+   "CHE": 4.0,
+   "BEL": 4.0,
+   "ESP": 2.5,
+   "ITA": 2.2,
+   "POL": 1.5,
+   "DNK": 0.8,
+   "CZE": 0.6,
+   "AUT": 0.5
+  },
+  "ITA": {
+   "DEU": 12.0,
+   "FRA": 10.0,
+   "ESP": 5.0,
+   "CHE": 4.5,
+   "GBR": 4.5,
+   "POL": 3.3,
+   "BEL": 3.3,
+   "NLD": 2.8,
+   "AUT": 2.6,
+   "CZE": 1.3,
+   "DNK": 0.6
+  },
+  "ESP": {
+   "FRA": 15.0,
+   "DEU": 10.0,
+   "ITA": 8.0,
+   "GBR": 6.0,
+   "NLD": 4.0,
+   "BEL": 3.5,
+   "POL": 2.3,
+   "CHE": 1.5,
+   "CZE": 1.0,
+   "AUT": 0.8,
+   "DNK": 0.7
+  },
+  "NLD": {
+   "DEU": 23.0,
+   "BEL": 11.0,
+   "FRA": 8.0,
+   "GBR": 5.0,
+   "ITA": 4.0,
+   "POL": 3.0,
+   "ESP": 3.0,
+   "CZE": 1.5,
+   "DNK": 1.3,
+   "AUT": 1.0,
+   "CHE": 0.8
+  },
+  "BEL": {
+   "DEU": 16.0,
+   "FRA": 14.0,
+   "NLD": 11.0,
+   "ITA": 5.0,
+   "GBR": 5.0,
+   "ESP": 3.0,
+   "POL": 2.5,
+   "CHE": 2.0,
+   "AUT": 1.0,
+   "CZE": 1.0,
+   "DNK": 0.8
+  },
+  "POL": {
+   "DEU": 28.0,
+   "CZE": 6.0,
+   "FRA": 5.8,
+   "GBR": 5.0,
+   "ITA": 4.6,
+   "NLD": 4.5,
+   "ESP": 2.6,
+   "BEL": 2.0,
+   "AUT": 1.8,
+   "DNK": 1.4,
+   "CHE": 1.0
+  },
+  "AUT": {
+   "DEU": 30.0,
+   "ITA": 6.5,
+   "CHE": 5.0,
+   "FRA": 4.0,
+   "POL": 3.8,
+   "CZE": 3.8,
+   "GBR": 2.5,
+   "NLD": 2.2,
+   "ESP": 2.0,
+   "BEL": 1.5,
+   "DNK": 0.7
+  },
+  "CZE": {
+   "DEU": 32.0,
+   "POL": 6.5,
+   "FRA": 5.0,
+   "AUT": 4.3,
+   "ITA": 3.6,
+   "GBR": 3.5,
+   "NLD": 3.5,
+   "ESP": 2.5,
+   "BEL": 2.2,
+   "CHE": 1.2,
+   "DNK": 0.8
+  },
+  "DNK": {
+   "DEU": 13.0,
+   "NLD": 5.0,
+   "GBR": 5.0,
+   "FRA": 3.5,
+   "POL": 3.0,
+   "ITA": 2.5,
+   "ESP": 2.0,
+   "BEL": 2.0,
+   "CHE": 1.2,
+   "AUT": 1.0,
+   "CZE": 0.8
+  },
+  "CHE": {
+   "DEU": 15.0,
+   "ITA": 6.0,
+   "FRA": 5.0,
+   "GBR": 4.0,
+   "ESP": 3.0,
+   "AUT": 3.0,
+   "NLD": 2.5,
+   "BEL": 2.0,
+   "POL": 1.3,
+   "CZE": 0.8,
+   "DNK": 0.5
+  },
+  "AFG": {
+   "CHN": 31.6,
+   "IND": 10.4,
+   "USA": 8.0,
+   "DEU": 4.5,
+   "RUS": 4.1,
+   "PAK": 3.8,
+   "JPN": 3.4,
+   "SAU": 3.4,
+   "GBR": 2.9,
+   "IRN": 2.9,
+   "TUR": 2.6,
+   "ITA": 2.5
+  },
+  "AGO": {
+   "CHN": 20.6,
+   "USA": 19.4,
+   "DEU": 6.5,
+   "IND": 5.6,
+   "FRA": 4.8,
+   "GBR": 4.8,
+   "ITA": 3.8,
+   "BRA": 3.5,
+   "JPN": 3.5,
+   "ESP": 2.7,
+   "SAU": 2.7,
+   "RUS": 2.3
+  },
+  "ALB": {
+   "ITA": 16.3,
+   "DEU": 14.8,
+   "CHN": 9.3,
+   "USA": 8.1,
+   "GBR": 6.5,
+   "TUR": 4.4,
+   "GRC": 4.1,
+   "ESP": 3.6,
+   "CHE": 3.5,
+   "POL": 3.5,
+   "NLD": 3.0,
+   "ROU": 2.9
+  },
+  "AND": {
+   "DEU": 15.0,
+   "ESP": 13.6,
+   "GBR": 10.7,
+   "ITA": 9.5,
+   "USA": 7.7,
+   "CHN": 6.1,
+   "CHE": 5.2,
+   "NLD": 4.2,
+   "BEL": 2.8,
+   "POL": 1.9,
+   "AUT": 1.7,
+   "IRL": 1.6
+  },
+  "ARE": {
+   "CHN": 24.8,
+   "IND": 9.6,
+   "SAU": 9.2,
+   "USA": 8.9,
+   "DEU": 5.0,
+   "QAT": 4.4,
+   "GBR": 3.2,
+   "JPN": 3.1,
+   "TUR": 3.0,
+   "IRN": 3.0,
+   "ITA": 2.9,
+   "RUS": 2.9
+  },
+  "ARG": {
+   "USA": 24.5,
+   "CHN": 11.1,
+   "CHL": 9.3,
+   "BRA": 8.8,
+   "FRA": 7.6,
+   "DEU": 4.0,
+   "GBR": 3.2,
+   "IND": 2.6,
+   "MEX": 2.4,
+   "CAN": 2.2,
+   "ITA": 2.2,
+   "JPN": 2.1
+  },
+  "ARM": {
+   "CHN": 20.0,
+   "TUR": 11.0,
+   "USA": 10.0,
+   "DEU": 8.5,
+   "IND": 5.2,
+   "ITA": 5.0,
+   "GBR": 4.9,
+   "SAU": 4.0,
+   "RUS": 3.5,
+   "ISR": 2.8,
+   "JPN": 2.8,
+   "ESP": 2.4
+  },
+  "ATG": {
+   "USA": 30.0,
+   "FRA": 14.0,
+   "CHN": 8.2,
+   "BRA": 4.6,
+   "DEU": 4.3,
+   "MEX": 3.7,
+   "GBR": 3.7,
+   "CAN": 3.5,
+   "ITA": 2.2,
+   "ESP": 2.0,
+   "IND": 1.9,
+   "COL": 1.6
+  },
+  "AUS": {
+   "CHN": 28.8,
+   "USA": 13.4,
+   "IDN": 7.1,
+   "JPN": 6.3,
+   "IND": 6.2,
+   "DEU": 3.8,
+   "KOR": 3.1,
+   "GBR": 2.8,
+   "RUS": 2.4,
+   "FRA": 2.1,
+   "ITA": 2.1,
+   "SGP": 1.9
+  },
+  "AZE": {
+   "CHN": 21.7,
+   "USA": 10.2,
+   "TUR": 8.6,
+   "DEU": 8.1,
+   "IND": 5.7,
+   "GBR": 4.8,
+   "ITA": 4.8,
+   "SAU": 4.1,
+   "RUS": 3.9,
+   "JPN": 2.9,
+   "IRN": 2.6,
+   "ISR": 2.5
+  },
+  "BDI": {
+   "CHN": 22.7,
+   "USA": 16.8,
+   "IND": 6.6,
+   "DEU": 6.6,
+   "GBR": 4.7,
+   "ITA": 3.9,
+   "FRA": 3.7,
+   "JPN": 3.6,
+   "SAU": 3.5,
+   "ESP": 2.7,
+   "BRA": 2.6,
+   "TUR": 2.6
+  },
+  "BEN": {
+   "USA": 18.4,
+   "CHN": 16.0,
+   "DEU": 8.1,
+   "GBR": 6.0,
+   "ITA": 5.1,
+   "FRA": 5.0,
+   "NGA": 4.9,
+   "IND": 4.2,
+   "ESP": 4.0,
+   "BRA": 3.1,
+   "JPN": 2.6,
+   "TUR": 2.6
+  },
+  "BFA": {
+   "USA": 19.3,
+   "CHN": 15.5,
+   "DEU": 8.6,
+   "GBR": 6.5,
+   "ITA": 5.4,
+   "FRA": 5.3,
+   "ESP": 4.5,
+   "IND": 4.0,
+   "BRA": 3.2,
+   "JPN": 2.6,
+   "TUR": 2.6,
+   "NGA": 2.5
+  },
+  "BGD": {
+   "CHN": 45.3,
+   "IND": 15.3,
+   "USA": 4.5,
+   "JPN": 3.4,
+   "KOR": 2.1,
+   "DEU": 1.9,
+   "RUS": 1.8,
+   "GBR": 1.3,
+   "THA": 1.2,
+   "SAU": 1.0,
+   "ITA": 1.0,
+   "TWN": 1.0
+  },
+  "BGR": {
+   "DEU": 14.1,
+   "CHN": 10.9,
+   "ITA": 10.9,
+   "USA": 8.7,
+   "TUR": 6.7,
+   "GBR": 6.4,
+   "ROU": 6.2,
+   "POL": 3.9,
+   "GRC": 3.3,
+   "ESP": 3.2,
+   "CHE": 3.0,
+   "NLD": 2.9
+  },
+  "BHR": {
+   "CHN": 20.1,
+   "SAU": 13.0,
+   "USA": 8.0,
+   "ARE": 7.4,
+   "IND": 7.0,
+   "DEU": 4.8,
+   "QAT": 4.6,
+   "IRN": 3.5,
+   "TUR": 3.2,
+   "GBR": 3.1,
+   "ITA": 2.9,
+   "JPN": 2.6
+  },
+  "BHS": {
+   "USA": 37.5,
+   "CHN": 7.3,
+   "FRA": 7.3,
+   "MEX": 5.8,
+   "CAN": 4.5,
+   "DEU": 3.7,
+   "GBR": 3.3,
+   "BRA": 3.2,
+   "CUB": 2.2,
+   "ITA": 1.9,
+   "ESP": 1.7,
+   "IND": 1.7
+  },
+  "BIH": {
+   "ITA": 19.8,
+   "DEU": 16.8,
+   "CHN": 7.0,
+   "USA": 6.5,
+   "GBR": 6.2,
+   "AUT": 4.0,
+   "CHE": 4.0,
+   "POL": 4.0,
+   "ESP": 3.1,
+   "NLD": 3.1,
+   "TUR": 2.8,
+   "HUN": 2.6
+  },
+  "BLR": {
+   "DEU": 17.6,
+   "CHN": 11.5,
+   "USA": 9.4,
+   "ITA": 7.7,
+   "POL": 7.7,
+   "GBR": 7.6,
+   "TUR": 3.9,
+   "NLD": 3.5,
+   "CHE": 3.0,
+   "ESP": 2.9,
+   "IND": 2.7,
+   "ROU": 2.6
+  },
+  "BLZ": {
+   "USA": 36.5,
+   "MEX": 10.6,
+   "CHN": 6.5,
+   "FRA": 6.2,
+   "GTM": 3.5,
+   "CAN": 3.3,
+   "BRA": 3.1,
+   "DEU": 3.0,
+   "GBR": 2.6,
+   "ITA": 1.6,
+   "IND": 1.5,
+   "COL": 1.5
+  },
+  "BOL": {
+   "USA": 23.3,
+   "BRA": 17.0,
+   "FRA": 10.6,
+   "CHN": 9.0,
+   "DEU": 3.6,
+   "GBR": 2.9,
+   "ARG": 2.8,
+   "MEX": 2.6,
+   "CAN": 2.1,
+   "PER": 2.1,
+   "IND": 2.1,
+   "ITA": 1.9
+  },
+  "BRA": {
+   "USA": 26.1,
+   "FRA": 18.4,
+   "CHN": 10.8,
+   "DEU": 4.5,
+   "GBR": 3.7,
+   "MEX": 2.8,
+   "IND": 2.5,
+   "CAN": 2.5,
+   "ITA": 2.4,
+   "ARG": 2.2,
+   "ESP": 2.0,
+   "JPN": 2.0
+  },
+  "BRB": {
+   "USA": 26.4,
+   "FRA": 19.3,
+   "CHN": 7.8,
+   "BRA": 5.2,
+   "DEU": 4.0,
+   "GBR": 3.4,
+   "MEX": 3.3,
+   "CAN": 3.0,
+   "ITA": 2.1,
+   "ESP": 1.9,
+   "IND": 1.8,
+   "COL": 1.8
+  },
+  "BRN": {
+   "CHN": 28.3,
+   "MYS": 12.1,
+   "USA": 7.3,
+   "IND": 5.7,
+   "JPN": 5.7,
+   "IDN": 4.0,
+   "SGP": 3.9,
+   "KOR": 3.2,
+   "AUS": 2.9,
+   "DEU": 2.4,
+   "PHL": 2.2,
+   "TWN": 2.2
+  },
+  "BTN": {
+   "CHN": 48.8,
+   "IND": 12.0,
+   "USA": 3.8,
+   "BGD": 3.6,
+   "JPN": 3.0,
+   "KOR": 1.8,
+   "RUS": 1.7,
+   "DEU": 1.6,
+   "GBR": 1.1,
+   "ITA": 0.9,
+   "SAU": 0.9,
+   "THA": 0.8
+  },
+  "BWA": {
+   "CHN": 20.4,
+   "USA": 18.6,
+   "ZAF": 6.7,
+   "DEU": 5.7,
+   "IND": 5.4,
+   "FRA": 4.3,
+   "GBR": 4.2,
+   "JPN": 3.5,
+   "BRA": 3.3,
+   "ITA": 3.2,
+   "ESP": 2.3,
+   "SAU": 2.3
+  },
+  "CAF": {
+   "CHN": 20.1,
+   "USA": 16.7,
+   "DEU": 7.7,
+   "IND": 5.7,
+   "GBR": 5.4,
+   "ITA": 4.8,
+   "FRA": 3.8,
+   "SAU": 3.8,
+   "ESP": 3.3,
+   "JPN": 3.2,
+   "TUR": 3.0,
+   "BRA": 2.6
+  },
+  "CAN": {
+   "USA": 53.4,
+   "CHN": 6.3,
+   "DEU": 3.5,
+   "GBR": 3.2,
+   "FRA": 2.9,
+   "MEX": 2.6,
+   "ITA": 1.7,
+   "BRA": 1.5,
+   "ESP": 1.5,
+   "IND": 1.4,
+   "JPN": 1.2,
+   "NLD": 0.9
+  },
+  "CHL": {
+   "USA": 22.7,
+   "ARG": 16.7,
+   "CHN": 10.0,
+   "BRA": 7.2,
+   "FRA": 6.6,
+   "DEU": 3.6,
+   "GBR": 2.9,
+   "IND": 2.3,
+   "MEX": 2.3,
+   "CAN": 2.0,
+   "ITA": 1.9,
+   "JPN": 1.9
+  },
+  "CHN": {
+   "IND": 16.8,
+   "JPN": 13.9,
+   "USA": 12.2,
+   "KOR": 9.1,
+   "RUS": 6.5,
+   "DEU": 5.0,
+   "GBR": 3.5,
+   "TWN": 3.0,
+   "BGD": 3.0,
+   "ITA": 2.7,
+   "SAU": 2.3,
+   "TUR": 2.1
+  },
+  "CIV": {
+   "USA": 20.5,
+   "CHN": 15.5,
+   "DEU": 7.9,
+   "FRA": 6.2,
+   "GBR": 6.1,
+   "ITA": 4.8,
+   "IND": 4.0,
+   "ESP": 4.0,
+   "BRA": 3.9,
+   "JPN": 2.6,
+   "TUR": 2.3,
+   "GHA": 2.3
+  },
+  "CMR": {
+   "CHN": 18.4,
+   "USA": 17.6,
+   "DEU": 7.7,
+   "GBR": 5.6,
+   "IND": 5.0,
+   "ITA": 4.8,
+   "FRA": 4.4,
+   "NGA": 4.1,
+   "ESP": 3.5,
+   "SAU": 3.1,
+   "JPN": 3.0,
+   "BRA": 2.9
+  },
+  "COD": {
+   "CHN": 21.4,
+   "USA": 17.5,
+   "DEU": 6.8,
+   "IND": 6.1,
+   "GBR": 4.9,
+   "ITA": 4.1,
+   "FRA": 4.1,
+   "JPN": 3.5,
+   "SAU": 3.3,
+   "ESP": 2.9,
+   "BRA": 2.8,
+   "TUR": 2.6
+  },
+  "COG": {
+   "CHN": 19.7,
+   "USA": 18.4,
+   "DEU": 7.2,
+   "IND": 5.4,
+   "GBR": 5.2,
+   "FRA": 4.6,
+   "ITA": 4.3,
+   "JPN": 3.2,
+   "BRA": 3.1,
+   "ESP": 3.1,
+   "SAU": 3.1,
+   "TUR": 2.6
+  },
+  "COL": {
+   "USA": 29.5,
+   "FRA": 14.7,
+   "CHN": 8.1,
+   "BRA": 6.9,
+   "MEX": 4.4,
+   "DEU": 3.6,
+   "GBR": 3.1,
+   "CAN": 2.8,
+   "ITA": 1.9,
+   "IND": 1.9,
+   "ESP": 1.6,
+   "PER": 1.6
+  },
+  "COM": {
+   "CHN": 25.2,
+   "USA": 16.4,
+   "IND": 7.4,
+   "DEU": 5.8,
+   "GBR": 4.2,
+   "JPN": 4.1,
+   "FRA": 3.4,
+   "ITA": 3.3,
+   "SAU": 3.0,
+   "RUS": 2.5,
+   "BRA": 2.4,
+   "ESP": 2.3
+  },
+  "CPV": {
+   "USA": 23.0,
+   "CHN": 12.2,
+   "FRA": 8.3,
+   "DEU": 7.6,
+   "GBR": 6.4,
+   "ITA": 4.3,
+   "ESP": 4.2,
+   "BRA": 4.1,
+   "IND": 3.0,
+   "CAN": 2.7,
+   "JPN": 2.1,
+   "NLD": 2.0
+  },
+  "CRI": {
+   "USA": 34.6,
+   "FRA": 8.6,
+   "CHN": 7.5,
+   "MEX": 7.0,
+   "BRA": 4.4,
+   "DEU": 3.4,
+   "CAN": 3.2,
+   "COL": 2.9,
+   "GBR": 2.9,
+   "PAN": 2.1,
+   "ITA": 1.8,
+   "IND": 1.7
+  },
+  "CUB": {
+   "USA": 37.6,
+   "FRA": 7.5,
+   "CHN": 7.3,
+   "MEX": 6.8,
+   "CAN": 4.1,
+   "DEU": 3.6,
+   "BRA": 3.4,
+   "GBR": 3.2,
+   "ITA": 1.8,
+   "IND": 1.6,
+   "ESP": 1.6,
+   "COL": 1.4
+  },
+  "CYP": {
+   "TUR": 17.2,
+   "CHN": 14.0,
+   "USA": 8.9,
+   "DEU": 8.5,
+   "ISR": 6.6,
+   "ITA": 5.9,
+   "GBR": 4.8,
+   "IND": 3.8,
+   "SAU": 3.6,
+   "ESP": 2.6,
+   "RUS": 2.2,
+   "JPN": 2.0
+  },
+  "DJI": {
+   "CHN": 24.0,
+   "USA": 12.4,
+   "IND": 8.1,
+   "SAU": 6.9,
+   "DEU": 6.2,
+   "GBR": 4.2,
+   "ITA": 3.7,
+   "JPN": 3.4,
+   "TUR": 3.0,
+   "ETH": 2.9,
+   "RUS": 2.6,
+   "ARE": 2.5
+  },
+  "DMA": {
+   "USA": 28.8,
+   "FRA": 15.8,
+   "CHN": 8.1,
+   "BRA": 4.8,
+   "DEU": 4.2,
+   "GBR": 3.6,
+   "MEX": 3.6,
+   "CAN": 3.3,
+   "ITA": 2.2,
+   "ESP": 2.0,
+   "IND": 1.9,
+   "COL": 1.8
+  },
+  "DOM": {
+   "USA": 33.9,
+   "FRA": 10.4,
+   "CHN": 7.9,
+   "MEX": 5.0,
+   "BRA": 4.1,
+   "DEU": 4.0,
+   "CAN": 3.9,
+   "GBR": 3.5,
+   "ITA": 2.1,
+   "ESP": 1.8,
+   "IND": 1.8,
+   "COL": 1.8
+  },
+  "DZA": {
+   "USA": 14.5,
+   "CHN": 12.4,
+   "DEU": 11.6,
+   "ITA": 8.5,
+   "GBR": 8.3,
+   "ESP": 7.7,
+   "IND": 3.1,
+   "FRA": 3.1,
+   "CHE": 3.0,
+   "NLD": 2.9,
+   "TUR": 2.9,
+   "SAU": 2.0
+  },
+  "ECU": {
+   "USA": 29.2,
+   "FRA": 11.2,
+   "CHN": 8.1,
+   "BRA": 7.1,
+   "COL": 4.8,
+   "MEX": 4.2,
+   "DEU": 3.5,
+   "GBR": 2.9,
+   "PER": 2.6,
+   "CAN": 2.6,
+   "IND": 1.9,
+   "ITA": 1.8
+  },
+  "EGY": {
+   "CHN": 17.4,
+   "USA": 11.5,
+   "DEU": 8.8,
+   "TUR": 6.1,
+   "SAU": 6.1,
+   "ITA": 6.1,
+   "ISR": 5.6,
+   "GBR": 5.4,
+   "IND": 4.9,
+   "ESP": 3.2,
+   "JPN": 2.5,
+   "RUS": 2.4
+  },
+  "ERI": {
+   "CHN": 22.3,
+   "USA": 12.3,
+   "SAU": 8.8,
+   "IND": 7.3,
+   "DEU": 6.6,
+   "GBR": 4.4,
+   "ITA": 4.1,
+   "TUR": 3.5,
+   "JPN": 3.2,
+   "RUS": 2.6,
+   "ARE": 2.6,
+   "ESP": 2.5
+  },
+  "EST": {
+   "DEU": 18.3,
+   "CHN": 10.6,
+   "USA": 9.5,
+   "GBR": 8.3,
+   "POL": 6.8,
+   "ITA": 6.5,
+   "SWE": 4.1,
+   "NLD": 3.8,
+   "FIN": 3.6,
+   "CHE": 2.8,
+   "TUR": 2.8,
+   "ESP": 2.8
+  },
+  "ETH": {
+   "CHN": 23.9,
+   "USA": 13.6,
+   "IND": 7.8,
+   "DEU": 6.4,
+   "SAU": 5.7,
+   "GBR": 4.4,
+   "ITA": 3.9,
+   "JPN": 3.5,
+   "TUR": 3.0,
+   "FRA": 2.7,
+   "RUS": 2.6,
+   "ESP": 2.5
+  },
+  "FIN": {
+   "DEU": 17.0,
+   "CHN": 11.6,
+   "USA": 10.8,
+   "GBR": 9.1,
+   "ITA": 5.9,
+   "SWE": 5.5,
+   "POL": 4.8,
+   "NLD": 3.9,
+   "NOR": 3.2,
+   "ESP": 2.9,
+   "CHE": 2.7,
+   "TUR": 2.6
+  },
+  "FJI": {
+   "CHN": 24.6,
+   "USA": 10.9,
+   "AUS": 10.9,
+   "IDN": 9.2,
+   "JPN": 5.9,
+   "IND": 4.9,
+   "DEU": 3.1,
+   "KOR": 2.8,
+   "GBR": 2.3,
+   "RUS": 2.0,
+   "FRA": 1.7,
+   "ITA": 1.7
+  },
+  "FSM": {
+   "CHN": 29.2,
+   "USA": 10.1,
+   "JPN": 8.6,
+   "IDN": 8.0,
+   "IND": 5.1,
+   "KOR": 4.0,
+   "AUS": 3.9,
+   "DEU": 3.0,
+   "GBR": 2.2,
+   "RUS": 2.2,
+   "TWN": 2.1,
+   "ITA": 1.6
+  },
+  "GAB": {
+   "CHN": 19.1,
+   "USA": 18.8,
+   "DEU": 7.3,
+   "GBR": 5.3,
+   "IND": 5.2,
+   "FRA": 4.8,
+   "ITA": 4.4,
+   "BRA": 3.3,
+   "ESP": 3.2,
+   "JPN": 3.1,
+   "SAU": 2.9,
+   "TUR": 2.5
+  },
+  "GEO": {
+   "CHN": 18.9,
+   "TUR": 12.3,
+   "USA": 10.0,
+   "DEU": 9.0,
+   "ITA": 5.3,
+   "GBR": 5.1,
+   "IND": 4.8,
+   "SAU": 3.4,
+   "RUS": 3.4,
+   "JPN": 2.7,
+   "ISR": 2.5,
+   "ESP": 2.4
+  },
+  "GHA": {
+   "USA": 19.6,
+   "CHN": 16.0,
+   "DEU": 8.0,
+   "GBR": 6.1,
+   "FRA": 5.6,
+   "ITA": 4.9,
+   "IND": 4.2,
+   "ESP": 4.0,
+   "BRA": 3.5,
+   "NGA": 2.9,
+   "JPN": 2.7,
+   "TUR": 2.5
+  },
+  "GIN": {
+   "USA": 21.0,
+   "CHN": 14.4,
+   "DEU": 8.0,
+   "FRA": 6.8,
+   "GBR": 6.3,
+   "ITA": 4.8,
+   "ESP": 4.2,
+   "BRA": 4.0,
+   "IND": 3.6,
+   "JPN": 2.4,
+   "CAN": 2.3,
+   "TUR": 2.2
+  },
+  "GMB": {
+   "USA": 21.5,
+   "CHN": 13.5,
+   "DEU": 8.0,
+   "FRA": 7.1,
+   "GBR": 6.5,
+   "ITA": 4.7,
+   "ESP": 4.4,
+   "BRA": 3.9,
+   "IND": 3.4,
+   "CAN": 2.4,
+   "JPN": 2.3,
+   "NLD": 2.1
+  },
+  "GNB": {
+   "USA": 21.6,
+   "CHN": 13.7,
+   "DEU": 7.9,
+   "FRA": 7.3,
+   "GBR": 6.3,
+   "ITA": 4.6,
+   "ESP": 4.2,
+   "BRA": 4.1,
+   "IND": 3.4,
+   "CAN": 2.4,
+   "JPN": 2.3,
+   "TUR": 2.1
+  },
+  "GNQ": {
+   "USA": 18.7,
+   "CHN": 18.6,
+   "DEU": 7.5,
+   "GBR": 5.5,
+   "IND": 5.1,
+   "FRA": 4.8,
+   "ITA": 4.5,
+   "ESP": 3.4,
+   "BRA": 3.3,
+   "JPN": 3.0,
+   "SAU": 2.9,
+   "NGA": 2.7
+  },
+  "GRC": {
+   "DEU": 13.9,
+   "ITA": 13.0,
+   "CHN": 11.4,
+   "USA": 9.4,
+   "GBR": 6.7,
+   "TUR": 6.6,
+   "ESP": 3.7,
+   "POL": 3.3,
+   "CHE": 3.3,
+   "NLD": 2.9,
+   "IND": 2.9,
+   "ROU": 2.9
+  },
+  "GRD": {
+   "USA": 26.5,
+   "FRA": 19.4,
+   "CHN": 7.7,
+   "BRA": 5.3,
+   "DEU": 3.8,
+   "MEX": 3.4,
+   "GBR": 3.3,
+   "CAN": 2.9,
+   "COL": 2.1,
+   "ITA": 2.0,
+   "ESP": 1.8,
+   "IND": 1.8
+  },
+  "GTM": {
+   "USA": 37.4,
+   "MEX": 11.2,
+   "CHN": 6.8,
+   "FRA": 6.3,
+   "CAN": 3.3,
+   "BRA": 3.3,
+   "DEU": 3.1,
+   "GBR": 2.7,
+   "ITA": 1.6,
+   "COL": 1.6,
+   "IND": 1.5,
+   "ESP": 1.4
+  },
+  "GUY": {
+   "FRA": 36.3,
+   "USA": 17.3,
+   "BRA": 6.0,
+   "CHN": 5.7,
+   "DEU": 2.7,
+   "GBR": 2.3,
+   "MEX": 2.1,
+   "COL": 1.8,
+   "CAN": 1.8,
+   "ITA": 1.4,
+   "IND": 1.3,
+   "ESP": 1.2
+  },
+  "HND": {
+   "USA": 36.0,
+   "MEX": 9.0,
+   "FRA": 7.1,
+   "CHN": 6.9,
+   "BRA": 3.6,
+   "CAN": 3.3,
+   "DEU": 3.2,
+   "GTM": 3.0,
+   "GBR": 2.8,
+   "COL": 1.9,
+   "ITA": 1.7,
+   "IND": 1.6
+  },
+  "HRV": {
+   "ITA": 20.7,
+   "DEU": 17.7,
+   "CHN": 6.0,
+   "GBR": 5.9,
+   "USA": 5.7,
+   "AUT": 5.3,
+   "CHE": 4.3,
+   "POL": 3.8,
+   "NLD": 3.1,
+   "ESP": 2.9,
+   "HUN": 2.4,
+   "CZE": 2.2
+  },
+  "HTI": {
+   "USA": 33.7,
+   "FRA": 9.5,
+   "CHN": 7.5,
+   "MEX": 5.2,
+   "DOM": 3.9,
+   "BRA": 3.9,
+   "CAN": 3.8,
+   "DEU": 3.8,
+   "GBR": 3.3,
+   "ITA": 2.0,
+   "COL": 1.7,
+   "IND": 1.7
+  },
+  "HUN": {
+   "DEU": 19.7,
+   "ITA": 12.5,
+   "CHN": 7.2,
+   "POL": 6.9,
+   "USA": 6.6,
+   "GBR": 6.4,
+   "AUT": 4.7,
+   "CHE": 3.8,
+   "NLD": 3.4,
+   "CZE": 3.0,
+   "ROU": 2.9,
+   "ESP": 2.8
+  },
+  "IDN": {
+   "CHN": 30.7,
+   "USA": 10.9,
+   "JPN": 7.5,
+   "AUS": 7.2,
+   "IND": 5.9,
+   "KOR": 3.7,
+   "DEU": 3.3,
+   "GBR": 2.4,
+   "RUS": 2.3,
+   "TWN": 2.1,
+   "MYS": 2.1,
+   "SGP": 2.0
+  },
+  "IND": {
+   "CHN": 47.3,
+   "USA": 7.4,
+   "JPN": 4.3,
+   "DEU": 3.3,
+   "RUS": 2.9,
+   "BGD": 2.9,
+   "KOR": 2.5,
+   "GBR": 2.3,
+   "SAU": 2.2,
+   "ITA": 1.8,
+   "PAK": 1.6,
+   "TUR": 1.5
+  },
+  "IRL": {
+   "GBR": 33.4,
+   "DEU": 11.3,
+   "USA": 8.5,
+   "CHN": 5.5,
+   "ESP": 4.4,
+   "NLD": 4.1,
+   "ITA": 4.1,
+   "BEL": 2.4,
+   "CHE": 2.3,
+   "POL": 1.4,
+   "FRA": 1.3,
+   "IND": 1.3
+  },
+  "IRN": {
+   "CHN": 25.9,
+   "USA": 9.4,
+   "IND": 8.2,
+   "SAU": 6.6,
+   "DEU": 6.0,
+   "TUR": 4.3,
+   "GBR": 3.7,
+   "RUS": 3.7,
+   "ARE": 3.5,
+   "ITA": 3.5,
+   "JPN": 3.2,
+   "ISR": 2.0
+  },
+  "IRQ": {
+   "CHN": 19.9,
+   "USA": 9.7,
+   "TUR": 7.8,
+   "DEU": 7.3,
+   "SAU": 7.2,
+   "IND": 5.8,
+   "ISR": 4.6,
+   "ITA": 4.5,
+   "GBR": 4.4,
+   "IRN": 3.2,
+   "RUS": 3.0,
+   "JPN": 2.7
+  },
+  "ISL": {
+   "USA": 17.1,
+   "GBR": 16.8,
+   "DEU": 12.0,
+   "CHN": 9.4,
+   "ITA": 4.6,
+   "ESP": 4.1,
+   "NLD": 3.7,
+   "IRL": 3.3,
+   "CHE": 2.3,
+   "FRA": 2.2,
+   "CAN": 2.2,
+   "IND": 2.1
+  },
+  "ISR": {
+   "CHN": 17.5,
+   "USA": 10.5,
+   "TUR": 10.0,
+   "DEU": 8.6,
+   "SAU": 6.1,
+   "ITA": 5.8,
+   "GBR": 5.1,
+   "IND": 4.9,
+   "EGY": 3.7,
+   "ESP": 2.8,
+   "RUS": 2.6,
+   "JPN": 2.5
+  },
+  "JAM": {
+   "USA": 35.5,
+   "FRA": 8.7,
+   "CHN": 7.4,
+   "MEX": 6.4,
+   "BRA": 3.8,
+   "CAN": 3.8,
+   "DEU": 3.6,
+   "GBR": 3.2,
+   "CUB": 2.2,
+   "ITA": 1.9,
+   "COL": 1.9,
+   "IND": 1.7
+  },
+  "JOR": {
+   "CHN": 15.9,
+   "ISR": 11.8,
+   "USA": 9.1,
+   "TUR": 8.4,
+   "DEU": 7.3,
+   "SAU": 6.0,
+   "ITA": 4.8,
+   "IND": 4.5,
+   "GBR": 4.3,
+   "EGY": 2.9,
+   "IRQ": 2.7,
+   "ESP": 2.3
+  },
+  "JPN": {
+   "CHN": 41.6,
+   "KOR": 12.7,
+   "USA": 7.1,
+   "IND": 4.6,
+   "RUS": 2.6,
+   "DEU": 2.5,
+   "TWN": 2.2,
+   "GBR": 1.8,
+   "IDN": 1.5,
+   "ITA": 1.3,
+   "AUS": 1.2,
+   "FRA": 1.0
+  },
+  "KAZ": {
+   "CHN": 29.7,
+   "USA": 9.6,
+   "RUS": 7.9,
+   "IND": 6.6,
+   "DEU": 6.0,
+   "GBR": 3.8,
+   "JPN": 3.7,
+   "TUR": 3.3,
+   "ITA": 3.2,
+   "SAU": 2.6,
+   "KOR": 1.9,
+   "ESP": 1.7
+  },
+  "KEN": {
+   "CHN": 24.2,
+   "USA": 15.2,
+   "IND": 7.5,
+   "DEU": 6.3,
+   "GBR": 4.4,
+   "SAU": 4.0,
+   "ITA": 3.8,
+   "JPN": 3.7,
+   "FRA": 3.2,
+   "TUR": 2.6,
+   "RUS": 2.6,
+   "ESP": 2.5
+  },
+  "KGZ": {
+   "CHN": 36.4,
+   "IND": 8.4,
+   "USA": 7.8,
+   "RUS": 6.4,
+   "DEU": 4.2,
+   "JPN": 3.8,
+   "GBR": 2.8,
+   "ITA": 2.3,
+   "SAU": 2.2,
+   "TUR": 2.2,
+   "KOR": 2.0,
+   "PAK": 1.6
+  },
+  "KHM": {
+   "CHN": 34.4,
+   "IND": 7.1,
+   "THA": 6.7,
+   "USA": 6.2,
+   "VNM": 6.1,
+   "JPN": 5.4,
+   "KOR": 3.3,
+   "TWN": 2.4,
+   "SGP": 2.3,
+   "DEU": 2.2,
+   "IDN": 1.9,
+   "RUS": 1.8
+  },
+  "KIR": {
+   "CHN": 19.9,
+   "USA": 18.1,
+   "DEU": 7.2,
+   "IND": 5.5,
+   "GBR": 5.3,
+   "FRA": 4.5,
+   "ITA": 4.4,
+   "JPN": 3.2,
+   "SAU": 3.1,
+   "ESP": 3.1,
+   "BRA": 3.1,
+   "TUR": 2.6
+  },
+  "KNA": {
+   "USA": 30.4,
+   "FRA": 13.7,
+   "CHN": 8.2,
+   "BRA": 4.5,
+   "DEU": 4.3,
+   "MEX": 3.8,
+   "GBR": 3.7,
+   "CAN": 3.6,
+   "ITA": 2.2,
+   "ESP": 2.0,
+   "IND": 1.9,
+   "COL": 1.7
+  },
+  "KOR": {
+   "CHN": 40.9,
+   "JPN": 19.1,
+   "USA": 4.9,
+   "IND": 4.0,
+   "TWN": 2.5,
+   "RUS": 1.9,
+   "DEU": 1.8,
+   "GBR": 1.3,
+   "IDN": 1.1,
+   "ITA": 0.9,
+   "AUS": 0.9,
+   "PHL": 0.8
+  },
+  "KOS": {
+   "DEU": 15.5,
+   "ITA": 15.4,
+   "CHN": 9.2,
+   "USA": 8.0,
+   "GBR": 6.5,
+   "TUR": 4.4,
+   "POL": 3.9,
+   "ROU": 3.9,
+   "CHE": 3.6,
+   "ESP": 3.4,
+   "GRC": 3.1,
+   "NLD": 3.1
+  },
+  "KWT": {
+   "CHN": 20.7,
+   "SAU": 11.9,
+   "USA": 9.0,
+   "IND": 6.5,
+   "DEU": 5.9,
+   "IRN": 4.7,
+   "TUR": 4.7,
+   "GBR": 3.7,
+   "ITA": 3.6,
+   "ARE": 3.5,
+   "IRQ": 3.0,
+   "RUS": 2.8
+  },
+  "LAO": {
+   "CHN": 38.6,
+   "IND": 7.0,
+   "VNM": 6.6,
+   "THA": 5.9,
+   "USA": 5.1,
+   "JPN": 5.0,
+   "KOR": 3.3,
+   "TWN": 2.3,
+   "DEU": 1.9,
+   "RUS": 1.7,
+   "BGD": 1.4,
+   "GBR": 1.3
+  },
+  "LBN": {
+   "CHN": 14.8,
+   "TUR": 13.0,
+   "ISR": 11.0,
+   "USA": 8.8,
+   "DEU": 7.7,
+   "ITA": 5.1,
+   "GBR": 4.4,
+   "SAU": 4.4,
+   "IND": 4.1,
+   "ESP": 2.4,
+   "RUS": 2.3,
+   "IRQ": 2.2
+  },
+  "LBR": {
+   "USA": 21.0,
+   "CHN": 14.9,
+   "DEU": 7.6,
+   "FRA": 6.9,
+   "GBR": 5.9,
+   "ITA": 4.5,
+   "BRA": 4.2,
+   "IND": 3.8,
+   "ESP": 3.8,
+   "CIV": 2.6,
+   "JPN": 2.5,
+   "CAN": 2.3
+  },
+  "LBY": {
+   "CHN": 15.3,
+   "USA": 13.2,
+   "DEU": 11.1,
+   "ITA": 8.6,
+   "GBR": 6.9,
+   "TUR": 4.8,
+   "ESP": 4.7,
+   "IND": 4.1,
+   "SAU": 3.4,
+   "CHE": 2.7,
+   "EGY": 2.6,
+   "NLD": 2.6
+  },
+  "LCA": {
+   "USA": 27.6,
+   "FRA": 17.6,
+   "CHN": 7.9,
+   "BRA": 5.0,
+   "DEU": 4.0,
+   "GBR": 3.5,
+   "MEX": 3.5,
+   "CAN": 3.1,
+   "ITA": 2.1,
+   "ESP": 1.9,
+   "COL": 1.9,
+   "IND": 1.8
+  },
+  "LIE": {
+   "DEU": 28.3,
+   "ITA": 10.5,
+   "CHE": 8.1,
+   "GBR": 6.7,
+   "NLD": 4.6,
+   "USA": 4.5,
+   "CHN": 4.1,
+   "AUT": 3.6,
+   "BEL": 2.9,
+   "ESP": 2.9,
+   "POL": 2.3,
+   "CZE": 1.6
+  },
+  "LKA": {
+   "CHN": 34.4,
+   "IND": 14.1,
+   "USA": 8.7,
+   "JPN": 4.5,
+   "DEU": 3.4,
+   "KOR": 2.5,
+   "GBR": 2.4,
+   "RUS": 2.4,
+   "SAU": 2.0,
+   "ITA": 1.9,
+   "THA": 1.9,
+   "AUS": 1.8
+  },
+  "LSO": {
+   "ZAF": 18.5,
+   "CHN": 17.5,
+   "USA": 15.8,
+   "IND": 4.6,
+   "DEU": 4.6,
+   "FRA": 3.6,
+   "GBR": 3.4,
+   "JPN": 3.1,
+   "BRA": 2.7,
+   "ITA": 2.6,
+   "ESP": 1.9,
+   "RUS": 1.8
+  },
+  "LTU": {
+   "DEU": 19.5,
+   "POL": 10.5,
+   "CHN": 9.3,
+   "USA": 8.3,
+   "GBR": 7.7,
+   "ITA": 7.0,
+   "NLD": 3.8,
+   "SWE": 3.1,
+   "CHE": 3.0,
+   "TUR": 2.7,
+   "ESP": 2.7,
+   "AUT": 2.4
+  },
+  "LUX": {
+   "DEU": 29.9,
+   "GBR": 9.5,
+   "NLD": 9.2,
+   "CHE": 6.1,
+   "ITA": 5.3,
+   "BEL": 5.1,
+   "USA": 4.2,
+   "CHN": 3.5,
+   "ESP": 2.7,
+   "POL": 1.8,
+   "AUT": 1.6,
+   "IRL": 1.0
+  },
+  "LVA": {
+   "DEU": 19.1,
+   "CHN": 10.1,
+   "USA": 9.0,
+   "POL": 8.4,
+   "GBR": 8.1,
+   "ITA": 6.8,
+   "NLD": 3.8,
+   "SWE": 3.6,
+   "CHE": 2.9,
+   "TUR": 2.9,
+   "ESP": 2.8,
+   "FIN": 2.5
+  },
+  "MAR": {
+   "USA": 16.4,
+   "CHN": 11.2,
+   "DEU": 10.9,
+   "ESP": 9.3,
+   "GBR": 9.1,
+   "ITA": 6.8,
+   "FRA": 3.6,
+   "NLD": 2.9,
+   "IND": 2.8,
+   "CHE": 2.7,
+   "TUR": 2.2,
+   "BRA": 2.0
+  },
+  "MDA": {
+   "DEU": 14.5,
+   "CHN": 11.4,
+   "USA": 8.7,
+   "ITA": 8.6,
+   "ROU": 7.2,
+   "GBR": 6.5,
+   "TUR": 5.9,
+   "POL": 5.0,
+   "UKR": 3.6,
+   "NLD": 2.9,
+   "ESP": 2.9,
+   "CHE": 2.8
+  },
+  "MDG": {
+   "CHN": 25.2,
+   "USA": 17.0,
+   "IND": 7.1,
+   "DEU": 5.6,
+   "JPN": 4.2,
+   "GBR": 4.1,
+   "FRA": 3.5,
+   "ITA": 3.2,
+   "SAU": 2.7,
+   "BRA": 2.5,
+   "AUS": 2.5,
+   "RUS": 2.5
+  },
+  "MEX": {
+   "USA": 50.3,
+   "CHN": 6.6,
+   "FRA": 4.7,
+   "CAN": 3.9,
+   "DEU": 3.0,
+   "GBR": 2.6,
+   "BRA": 2.6,
+   "ITA": 1.5,
+   "IND": 1.5,
+   "ESP": 1.3,
+   "JPN": 1.2,
+   "COL": 0.9
+  },
+  "MHL": {
+   "CHN": 29.2,
+   "USA": 11.7,
+   "JPN": 8.8,
+   "IDN": 5.6,
+   "IND": 5.1,
+   "AUS": 4.0,
+   "KOR": 3.9,
+   "DEU": 3.3,
+   "GBR": 2.5,
+   "RUS": 2.4,
+   "TWN": 1.8,
+   "ITA": 1.8
+  },
+  "MKD": {
+   "DEU": 14.6,
+   "ITA": 14.1,
+   "CHN": 9.8,
+   "USA": 8.3,
+   "GBR": 6.5,
+   "TUR": 5.0,
+   "GRC": 4.4,
+   "ROU": 3.7,
+   "POL": 3.7,
+   "ESP": 3.5,
+   "CHE": 3.4,
+   "NLD": 3.0
+  },
+  "MLI": {
+   "USA": 18.8,
+   "CHN": 14.5,
+   "DEU": 9.4,
+   "GBR": 7.1,
+   "ITA": 5.9,
+   "ESP": 5.3,
+   "FRA": 4.9,
+   "IND": 3.7,
+   "BRA": 2.9,
+   "TUR": 2.6,
+   "JPN": 2.4,
+   "NLD": 2.4
+  },
+  "MLT": {
+   "ITA": 16.0,
+   "DEU": 13.7,
+   "CHN": 10.3,
+   "USA": 9.8,
+   "GBR": 7.3,
+   "ESP": 5.2,
+   "TUR": 3.7,
+   "CHE": 3.7,
+   "NLD": 3.1,
+   "IND": 2.6,
+   "POL": 2.6,
+   "AUT": 2.1
+  },
+  "MMR": {
+   "CHN": 44.8,
+   "IND": 9.8,
+   "USA": 4.9,
+   "JPN": 4.2,
+   "BGD": 2.9,
+   "KOR": 2.7,
+   "THA": 2.5,
+   "DEU": 1.9,
+   "RUS": 1.8,
+   "VNM": 1.8,
+   "TWN": 1.5,
+   "GBR": 1.3
+  },
+  "MNE": {
+   "ITA": 18.0,
+   "DEU": 15.8,
+   "CHN": 8.3,
+   "USA": 7.5,
+   "GBR": 6.4,
+   "POL": 3.8,
+   "CHE": 3.8,
+   "TUR": 3.6,
+   "ESP": 3.4,
+   "AUT": 3.2,
+   "NLD": 3.1,
+   "ROU": 3.0
+  },
+  "MNG": {
+   "CHN": 53.6,
+   "USA": 4.6,
+   "IND": 4.5,
+   "JPN": 4.2,
+   "RUS": 4.0,
+   "KOR": 2.3,
+   "DEU": 2.0,
+   "GBR": 1.4,
+   "ITA": 1.1,
+   "SAU": 0.8,
+   "TUR": 0.8,
+   "TWN": 0.7
+  },
+  "MOZ": {
+   "CHN": 23.4,
+   "USA": 17.8,
+   "IND": 6.6,
+   "DEU": 5.9,
+   "GBR": 4.3,
+   "JPN": 3.9,
+   "FRA": 3.9,
+   "ITA": 3.4,
+   "ZAF": 2.8,
+   "BRA": 2.8,
+   "SAU": 2.7,
+   "RUS": 2.4
+  },
+  "MRT": {
+   "USA": 19.7,
+   "CHN": 13.3,
+   "DEU": 9.4,
+   "GBR": 7.5,
+   "ESP": 5.7,
+   "ITA": 5.7,
+   "FRA": 5.3,
+   "IND": 3.3,
+   "BRA": 3.0,
+   "NLD": 2.5,
+   "TUR": 2.3,
+   "CAN": 2.3
+  },
+  "MUS": {
+   "CHN": 26.6,
+   "USA": 16.1,
+   "IND": 7.5,
+   "DEU": 5.2,
+   "JPN": 4.5,
+   "GBR": 3.8,
+   "FRA": 3.1,
+   "ITA": 3.0,
+   "AUS": 2.9,
+   "SAU": 2.5,
+   "RUS": 2.5,
+   "KOR": 2.3
+  },
+  "MWI": {
+   "CHN": 23.5,
+   "USA": 17.6,
+   "IND": 6.7,
+   "DEU": 6.1,
+   "GBR": 4.4,
+   "JPN": 3.9,
+   "FRA": 3.8,
+   "ITA": 3.5,
+   "SAU": 2.9,
+   "BRA": 2.8,
+   "RUS": 2.4,
+   "ESP": 2.4
+  },
+  "MYS": {
+   "CHN": 32.2,
+   "USA": 8.4,
+   "IND": 6.6,
+   "JPN": 6.5,
+   "IDN": 4.8,
+   "SGP": 4.7,
+   "KOR": 3.6,
+   "AUS": 3.5,
+   "DEU": 2.8,
+   "TWN": 2.5,
+   "PHL": 2.4,
+   "THA": 2.1
+  },
+  "NAM": {
+   "CHN": 19.9,
+   "USA": 19.6,
+   "DEU": 5.8,
+   "IND": 5.2,
+   "ZAF": 5.1,
+   "FRA": 4.8,
+   "GBR": 4.4,
+   "BRA": 3.7,
+   "JPN": 3.4,
+   "ITA": 3.3,
+   "ESP": 2.4,
+   "SAU": 2.3
+  },
+  "NER": {
+   "USA": 16.6,
+   "CHN": 16.4,
+   "DEU": 9.6,
+   "GBR": 6.7,
+   "ITA": 6.4,
+   "ESP": 4.7,
+   "IND": 4.4,
+   "FRA": 3.9,
+   "TUR": 3.3,
+   "SAU": 3.0,
+   "JPN": 2.6,
+   "NLD": 2.4
+  },
+  "NGA": {
+   "USA": 18.1,
+   "CHN": 17.4,
+   "DEU": 8.4,
+   "GBR": 6.1,
+   "ITA": 5.3,
+   "IND": 4.7,
+   "FRA": 4.6,
+   "ESP": 4.0,
+   "SAU": 3.0,
+   "BRA": 2.9,
+   "TUR": 2.8,
+   "JPN": 2.8
+  },
+  "NIC": {
+   "USA": 35.3,
+   "MEX": 7.9,
+   "FRA": 7.9,
+   "CHN": 7.2,
+   "BRA": 3.9,
+   "DEU": 3.3,
+   "CAN": 3.3,
+   "GBR": 2.8,
+   "CRI": 2.6,
+   "COL": 2.3,
+   "GTM": 1.8,
+   "ITA": 1.7
+  },
+  "NOR": {
+   "DEU": 18.1,
+   "GBR": 11.6,
+   "SWE": 10.4,
+   "USA": 9.2,
+   "CHN": 8.1,
+   "ITA": 5.0,
+   "NLD": 4.8,
+   "POL": 3.4,
+   "ESP": 2.8,
+   "CHE": 2.6,
+   "BEL": 2.3,
+   "IND": 1.8
+  },
+  "NPL": {
+   "CHN": 40.4,
+   "IND": 19.9,
+   "USA": 4.4,
+   "JPN": 2.9,
+   "RUS": 2.1,
+   "DEU": 2.0,
+   "BGD": 1.9,
+   "KOR": 1.7,
+   "GBR": 1.4,
+   "SAU": 1.2,
+   "ITA": 1.1,
+   "PAK": 1.0
+  },
+  "NZL": {
+   "CHN": 24.8,
+   "USA": 14.1,
+   "AUS": 10.3,
+   "JPN": 5.6,
+   "IND": 5.2,
+   "IDN": 4.5,
+   "DEU": 3.7,
+   "GBR": 2.8,
+   "KOR": 2.7,
+   "RUS": 2.2,
+   "FRA": 2.2,
+   "ITA": 2.0
+  },
+  "OMN": {
+   "CHN": 25.2,
+   "IND": 10.6,
+   "USA": 8.8,
+   "ARE": 8.2,
+   "SAU": 6.7,
+   "DEU": 4.6,
+   "JPN": 3.1,
+   "GBR": 3.0,
+   "ITA": 2.7,
+   "RUS": 2.7,
+   "TUR": 2.5,
+   "IRN": 2.0
+  },
+  "PAK": {
+   "CHN": 33.7,
+   "IND": 14.6,
+   "USA": 7.4,
+   "DEU": 3.8,
+   "RUS": 3.4,
+   "JPN": 3.4,
+   "SAU": 3.0,
+   "GBR": 2.5,
+   "ARE": 2.2,
+   "ITA": 2.1,
+   "TUR": 2.0,
+   "KOR": 1.8
+  },
+  "PAN": {
+   "USA": 32.3,
+   "FRA": 10.0,
+   "CHN": 7.5,
+   "MEX": 5.8,
+   "BRA": 4.9,
+   "COL": 4.4,
+   "DEU": 3.4,
+   "CAN": 3.0,
+   "GBR": 2.9,
+   "CRI": 2.3,
+   "ITA": 1.8,
+   "IND": 1.7
+  },
+  "PER": {
+   "USA": 27.7,
+   "FRA": 11.8,
+   "BRA": 10.6,
+   "CHN": 8.9,
+   "DEU": 3.7,
+   "MEX": 3.5,
+   "GBR": 3.1,
+   "COL": 2.6,
+   "CAN": 2.5,
+   "IND": 2.0,
+   "ITA": 1.9,
+   "ARG": 1.8
+  },
+  "PHL": {
+   "CHN": 35.1,
+   "JPN": 8.2,
+   "USA": 6.9,
+   "IND": 5.7,
+   "TWN": 5.5,
+   "KOR": 5.0,
+   "IDN": 3.0,
+   "VNM": 2.4,
+   "DEU": 2.4,
+   "AUS": 2.1,
+   "RUS": 2.0,
+   "THA": 1.9
+  },
+  "PLW": {
+   "CHN": 29.7,
+   "IDN": 9.2,
+   "USA": 8.6,
+   "JPN": 7.8,
+   "IND": 5.3,
+   "KOR": 4.0,
+   "AUS": 3.6,
+   "DEU": 2.7,
+   "TWN": 2.5,
+   "PHL": 2.4,
+   "MYS": 2.1,
+   "RUS": 2.0
+  },
+  "PNG": {
+   "CHN": 22.8,
+   "IDN": 20.5,
+   "USA": 8.8,
+   "AUS": 6.0,
+   "JPN": 5.7,
+   "IND": 4.4,
+   "KOR": 2.8,
+   "DEU": 2.6,
+   "GBR": 1.9,
+   "RUS": 1.8,
+   "TWN": 1.5,
+   "ITA": 1.4
+  },
+  "PRK": {
+   "CHN": 36.0,
+   "KOR": 14.9,
+   "JPN": 14.4,
+   "USA": 3.9,
+   "IND": 3.1,
+   "RUS": 1.6,
+   "TWN": 1.4,
+   "DEU": 1.4,
+   "GBR": 1.0,
+   "IDN": 0.8,
+   "ITA": 0.8,
+   "AUS": 0.7
+  },
+  "PRT": {
+   "ESP": 22.5,
+   "USA": 10.5,
+   "DEU": 10.5,
+   "GBR": 10.3,
+   "CHN": 7.1,
+   "ITA": 5.9,
+   "NLD": 3.0,
+   "CHE": 2.7,
+   "FRA": 1.9,
+   "IRL": 1.9,
+   "BEL": 1.9,
+   "IND": 1.7
+  },
+  "PRY": {
+   "USA": 23.0,
+   "BRA": 14.5,
+   "CHN": 10.0,
+   "FRA": 9.2,
+   "ARG": 5.2,
+   "DEU": 3.9,
+   "GBR": 3.1,
+   "MEX": 2.4,
+   "IND": 2.4,
+   "CAN": 2.1,
+   "ITA": 2.1,
+   "CHL": 2.1
+  },
+  "PSX": {
+   "CHN": 15.3,
+   "ISR": 11.7,
+   "TUR": 9.5,
+   "USA": 9.2,
+   "DEU": 7.6,
+   "ITA": 5.1,
+   "SAU": 5.1,
+   "GBR": 4.5,
+   "IND": 4.3,
+   "EGY": 3.0,
+   "ESP": 2.4,
+   "RUS": 2.3
+  },
+  "QAT": {
+   "CHN": 20.5,
+   "SAU": 12.4,
+   "ARE": 9.9,
+   "USA": 8.0,
+   "IND": 7.3,
+   "DEU": 4.7,
+   "IRN": 3.2,
+   "TUR": 3.1,
+   "GBR": 3.0,
+   "ITA": 2.8,
+   "JPN": 2.6,
+   "RUS": 2.5
+  },
+  "ROU": {
+   "DEU": 16.5,
+   "ITA": 11.0,
+   "CHN": 10.7,
+   "USA": 8.7,
+   "GBR": 6.9,
+   "POL": 5.5,
+   "TUR": 5.4,
+   "CHE": 3.3,
+   "NLD": 3.2,
+   "ESP": 3.2,
+   "AUT": 2.8,
+   "IND": 2.6
+  },
+  "RUS": {
+   "CHN": 38.9,
+   "USA": 9.8,
+   "IND": 6.2,
+   "JPN": 5.2,
+   "DEU": 5.0,
+   "GBR": 3.3,
+   "ITA": 2.6,
+   "KOR": 2.5,
+   "TUR": 2.1,
+   "SAU": 1.7,
+   "ESP": 1.5,
+   "FRA": 1.4
+  },
+  "RWA": {
+   "CHN": 22.7,
+   "USA": 16.6,
+   "IND": 6.7,
+   "DEU": 6.6,
+   "GBR": 4.7,
+   "ITA": 4.0,
+   "FRA": 3.7,
+   "SAU": 3.6,
+   "JPN": 3.6,
+   "ESP": 2.7,
+   "TUR": 2.6,
+   "BRA": 2.6
+  },
+  "SAH": {
+   "USA": 19.2,
+   "CHN": 12.4,
+   "DEU": 9.8,
+   "GBR": 8.1,
+   "ESP": 6.7,
+   "ITA": 6.0,
+   "FRA": 4.9,
+   "IND": 3.1,
+   "BRA": 2.7,
+   "NLD": 2.6,
+   "CHE": 2.3,
+   "CAN": 2.3
+  },
+  "SAU": {
+   "CHN": 23.9,
+   "USA": 11.2,
+   "IND": 7.9,
+   "DEU": 6.9,
+   "ARE": 4.8,
+   "TUR": 4.6,
+   "GBR": 4.4,
+   "ITA": 4.2,
+   "JPN": 3.2,
+   "ISR": 3.1,
+   "RUS": 3.0,
+   "IRN": 2.9
+  },
+  "SDN": {
+   "CHN": 20.5,
+   "USA": 13.7,
+   "DEU": 7.8,
+   "SAU": 6.4,
+   "IND": 6.2,
+   "GBR": 5.2,
+   "ITA": 5.0,
+   "TUR": 3.9,
+   "ESP": 3.1,
+   "JPN": 3.0,
+   "FRA": 2.8,
+   "EGY": 2.5
+  },
+  "SDS": {
+   "CHN": 22.0,
+   "USA": 15.1,
+   "DEU": 7.1,
+   "IND": 6.7,
+   "GBR": 4.9,
+   "SAU": 4.7,
+   "ITA": 4.4,
+   "JPN": 3.4,
+   "FRA": 3.2,
+   "TUR": 3.1,
+   "ESP": 2.9,
+   "RUS": 2.5
+  },
+  "SEN": {
+   "USA": 21.3,
+   "CHN": 13.6,
+   "DEU": 8.2,
+   "FRA": 6.8,
+   "GBR": 6.6,
+   "ITA": 4.9,
+   "ESP": 4.5,
+   "BRA": 3.8,
+   "IND": 3.4,
+   "CAN": 2.4,
+   "JPN": 2.3,
+   "NLD": 2.2
+  },
+  "SGP": {
+   "CHN": 33.5,
+   "USA": 9.0,
+   "IND": 8.0,
+   "JPN": 5.9,
+   "MYS": 3.5,
+   "IDN": 3.5,
+   "AUS": 3.4,
+   "KOR": 3.3,
+   "DEU": 3.1,
+   "THA": 2.5,
+   "GBR": 2.2,
+   "RUS": 2.2
+  },
+  "SLB": {
+   "CHN": 26.8,
+   "USA": 11.5,
+   "IDN": 8.8,
+   "JPN": 7.0,
+   "AUS": 6.4,
+   "IND": 5.1,
+   "KOR": 3.3,
+   "DEU": 3.3,
+   "GBR": 2.4,
+   "RUS": 2.2,
+   "ITA": 1.7,
+   "FRA": 1.7
+  },
+  "SLE": {
+   "USA": 21.3,
+   "CHN": 14.5,
+   "DEU": 7.7,
+   "FRA": 7.1,
+   "GBR": 6.1,
+   "ITA": 4.6,
+   "BRA": 4.2,
+   "ESP": 4.0,
+   "IND": 3.7,
+   "JPN": 2.5,
+   "CAN": 2.3,
+   "TUR": 2.1
+  },
+  "SLV": {
+   "USA": 35.9,
+   "MEX": 9.4,
+   "CHN": 6.9,
+   "FRA": 6.8,
+   "GTM": 3.6,
+   "BRA": 3.5,
+   "CAN": 3.2,
+   "DEU": 3.1,
+   "GBR": 2.7,
+   "COL": 1.8,
+   "ITA": 1.6,
+   "IND": 1.6
+  },
+  "SOM": {
+   "CHN": 25.8,
+   "USA": 13.2,
+   "IND": 8.9,
+   "DEU": 5.9,
+   "SAU": 4.9,
+   "GBR": 4.0,
+   "JPN": 3.7,
+   "ITA": 3.5,
+   "TUR": 2.7,
+   "RUS": 2.7,
+   "FRA": 2.6,
+   "ESP": 2.2
+  },
+  "SRB": {
+   "DEU": 16.4,
+   "ITA": 14.6,
+   "CHN": 8.6,
+   "USA": 7.5,
+   "GBR": 6.5,
+   "ROU": 4.7,
+   "POL": 4.6,
+   "TUR": 3.8,
+   "CHE": 3.6,
+   "AUT": 3.3,
+   "ESP": 3.2,
+   "NLD": 3.1
+  },
+  "STP": {
+   "USA": 19.4,
+   "CHN": 18.1,
+   "DEU": 7.4,
+   "GBR": 5.5,
+   "FRA": 5.3,
+   "IND": 4.8,
+   "ITA": 4.4,
+   "BRA": 3.6,
+   "ESP": 3.4,
+   "JPN": 3.0,
+   "SAU": 2.7,
+   "TUR": 2.5
+  },
+  "SUR": {
+   "FRA": 49.7,
+   "USA": 11.7,
+   "BRA": 4.5,
+   "CHN": 4.0,
+   "DEU": 1.9,
+   "GBR": 1.6,
+   "MEX": 1.4,
+   "CAN": 1.2,
+   "COL": 1.0,
+   "ITA": 1.0,
+   "IND": 0.9,
+   "ESP": 0.9
+  },
+  "SVK": {
+   "DEU": 20.4,
+   "POL": 10.0,
+   "ITA": 10.0,
+   "CHN": 6.8,
+   "GBR": 6.3,
+   "USA": 6.2,
+   "AUT": 4.4,
+   "CHE": 3.6,
+   "CZE": 3.6,
+   "NLD": 3.4,
+   "HUN": 2.8,
+   "ESP": 2.6
+  },
+  "SVN": {
+   "DEU": 20.5,
+   "ITA": 18.2,
+   "GBR": 5.9,
+   "AUT": 5.4,
+   "CHN": 5.2,
+   "USA": 5.2,
+   "CHE": 5.1,
+   "POL": 3.8,
+   "NLD": 3.3,
+   "CZE": 2.8,
+   "ESP": 2.7,
+   "BEL": 1.9
+  },
+  "SWE": {
+   "DEU": 19.7,
+   "GBR": 10.4,
+   "USA": 8.9,
+   "NOR": 8.5,
+   "CHN": 8.3,
+   "ITA": 5.4,
+   "NLD": 4.7,
+   "POL": 4.3,
+   "CHE": 2.8,
+   "ESP": 2.7,
+   "BEL": 2.2,
+   "FIN": 2.1
+  },
+  "SWZ": {
+   "CHN": 20.7,
+   "USA": 17.8,
+   "ZAF": 8.7,
+   "IND": 5.5,
+   "DEU": 5.3,
+   "FRA": 4.0,
+   "GBR": 4.0,
+   "JPN": 3.6,
+   "ITA": 3.0,
+   "BRA": 3.0,
+   "SAU": 2.2,
+   "RUS": 2.2
+  },
+  "SYC": {
+   "CHN": 27.2,
+   "USA": 14.6,
+   "IND": 8.6,
+   "DEU": 5.4,
+   "JPN": 4.2,
+   "GBR": 3.9,
+   "SAU": 3.1,
+   "ITA": 3.1,
+   "FRA": 2.9,
+   "RUS": 2.6,
+   "AUS": 2.2,
+   "TUR": 2.2
+  },
+  "SYR": {
+   "CHN": 16.1,
+   "TUR": 14.0,
+   "USA": 9.0,
+   "DEU": 7.7,
+   "ISR": 6.7,
+   "ITA": 5.0,
+   "SAU": 4.6,
+   "GBR": 4.5,
+   "IND": 4.4,
+   "IRQ": 3.1,
+   "RUS": 2.5,
+   "ESP": 2.3
+  },
+  "TCD": {
+   "CHN": 18.5,
+   "USA": 15.6,
+   "DEU": 8.8,
+   "GBR": 6.0,
+   "ITA": 5.8,
+   "IND": 5.2,
+   "SAU": 4.1,
+   "ESP": 3.8,
+   "TUR": 3.6,
+   "FRA": 3.4,
+   "JPN": 2.9,
+   "RUS": 2.3
+  },
+  "TGO": {
+   "USA": 18.8,
+   "CHN": 16.0,
+   "DEU": 8.0,
+   "GBR": 6.0,
+   "FRA": 5.2,
+   "ITA": 4.9,
+   "IND": 4.2,
+   "ESP": 3.9,
+   "NGA": 3.8,
+   "BRA": 3.3,
+   "GHA": 3.2,
+   "JPN": 2.6
+  },
+  "THA": {
+   "CHN": 39.4,
+   "IND": 8.6,
+   "USA": 6.2,
+   "VNM": 5.6,
+   "JPN": 5.3,
+   "KOR": 3.3,
+   "DEU": 2.3,
+   "TWN": 2.2,
+   "RUS": 1.9,
+   "SGP": 1.8,
+   "IDN": 1.6,
+   "GBR": 1.6
+  },
+  "TJK": {
+   "CHN": 35.0,
+   "IND": 9.3,
+   "USA": 7.9,
+   "RUS": 5.3,
+   "DEU": 4.4,
+   "JPN": 3.7,
+   "GBR": 2.8,
+   "SAU": 2.6,
+   "ITA": 2.4,
+   "TUR": 2.4,
+   "PAK": 2.2,
+   "KOR": 1.9
+  },
+  "TKM": {
+   "CHN": 27.6,
+   "USA": 9.3,
+   "IND": 7.5,
+   "DEU": 6.0,
+   "RUS": 4.8,
+   "TUR": 4.1,
+   "IRN": 4.0,
+   "SAU": 3.8,
+   "GBR": 3.8,
+   "ITA": 3.4,
+   "JPN": 3.4,
+   "UZB": 2.3
+  },
+  "TLS": {
+   "CHN": 25.9,
+   "IDN": 11.0,
+   "USA": 9.3,
+   "AUS": 8.3,
+   "JPN": 5.7,
+   "IND": 5.4,
+   "KOR": 2.9,
+   "DEU": 2.9,
+   "SGP": 2.3,
+   "MYS": 2.2,
+   "GBR": 2.1,
+   "RUS": 1.9
+  },
+  "TON": {
+   "USA": 41.4,
+   "CHN": 10.5,
+   "FRA": 4.3,
+   "DEU": 3.7,
+   "MEX": 3.4,
+   "BRA": 3.1,
+   "GBR": 3.1,
+   "CAN": 2.7,
+   "IND": 2.3,
+   "JPN": 2.1,
+   "ITA": 1.9,
+   "ESP": 1.5
+  },
+  "TTO": {
+   "USA": 24.8,
+   "FRA": 22.1,
+   "CHN": 7.4,
+   "BRA": 5.5,
+   "DEU": 3.6,
+   "MEX": 3.2,
+   "GBR": 3.1,
+   "CAN": 2.7,
+   "COL": 2.2,
+   "ITA": 1.9,
+   "IND": 1.7,
+   "ESP": 1.7
+  },
+  "TUN": {
+   "DEU": 13.4,
+   "ITA": 13.3,
+   "USA": 10.9,
+   "CHN": 10.4,
+   "GBR": 8.0,
+   "ESP": 7.0,
+   "CHE": 3.7,
+   "NLD": 3.2,
+   "TUR": 3.1,
+   "IND": 2.6,
+   "POL": 2.3,
+   "FRA": 2.1
+  },
+  "TUR": {
+   "CHN": 18.2,
+   "DEU": 11.7,
+   "USA": 11.4,
+   "ITA": 7.7,
+   "GBR": 6.3,
+   "IND": 4.7,
+   "ISR": 4.3,
+   "SAU": 3.9,
+   "ESP": 3.2,
+   "RUS": 3.0,
+   "POL": 2.9,
+   "JPN": 2.6
+  },
+  "TWN": {
+   "CHN": 39.2,
+   "JPN": 9.5,
+   "KOR": 7.1,
+   "USA": 5.8,
+   "IND": 5.1,
+   "PHL": 2.7,
+   "DEU": 2.0,
+   "VNM": 1.9,
+   "RUS": 1.9,
+   "IDN": 1.8,
+   "THA": 1.5,
+   "GBR": 1.4
+  },
+  "TZA": {
+   "CHN": 23.7,
+   "USA": 16.6,
+   "IND": 7.0,
+   "DEU": 6.3,
+   "GBR": 4.5,
+   "JPN": 3.8,
+   "ITA": 3.7,
+   "FRA": 3.6,
+   "SAU": 3.3,
+   "BRA": 2.5,
+   "ESP": 2.5,
+   "RUS": 2.5
+  },
+  "UGA": {
+   "CHN": 23.0,
+   "USA": 15.8,
+   "IND": 6.9,
+   "DEU": 6.7,
+   "GBR": 4.7,
+   "SAU": 4.0,
+   "ITA": 4.0,
+   "JPN": 3.6,
+   "FRA": 3.4,
+   "TUR": 2.7,
+   "ESP": 2.7,
+   "KEN": 2.6
+  },
+  "UKR": {
+   "DEU": 14.8,
+   "CHN": 13.2,
+   "USA": 9.8,
+   "ITA": 8.0,
+   "GBR": 6.9,
+   "TUR": 6.3,
+   "POL": 5.0,
+   "ROU": 4.0,
+   "IND": 3.1,
+   "NLD": 3.1,
+   "ESP": 3.0,
+   "CHE": 2.8
+  },
+  "URY": {
+   "USA": 22.5,
+   "ARG": 11.2,
+   "CHN": 10.8,
+   "BRA": 8.9,
+   "FRA": 7.4,
+   "DEU": 3.9,
+   "CHL": 3.3,
+   "GBR": 3.1,
+   "IND": 2.5,
+   "MEX": 2.2,
+   "ITA": 2.1,
+   "JPN": 2.0
+  },
+  "USA": {
+   "CHN": 16.7,
+   "CAN": 13.6,
+   "MEX": 8.6,
+   "DEU": 7.6,
+   "FRA": 7.0,
+   "GBR": 6.7,
+   "BRA": 4.0,
+   "ITA": 3.7,
+   "IND": 3.6,
+   "JPN": 3.2,
+   "ESP": 3.1,
+   "RUS": 2.2
+  },
+  "UZB": {
+   "CHN": 29.2,
+   "USA": 9.2,
+   "IND": 7.4,
+   "DEU": 5.8,
+   "RUS": 5.7,
+   "GBR": 3.6,
+   "TUR": 3.5,
+   "JPN": 3.5,
+   "ITA": 3.2,
+   "SAU": 3.2,
+   "KAZ": 3.0,
+   "IRN": 2.6
+  },
+  "VCT": {
+   "USA": 27.1,
+   "FRA": 18.5,
+   "CHN": 7.8,
+   "BRA": 5.2,
+   "DEU": 3.9,
+   "MEX": 3.4,
+   "GBR": 3.4,
+   "CAN": 3.0,
+   "ITA": 2.1,
+   "COL": 2.0,
+   "ESP": 1.8,
+   "IND": 1.8
+  },
+  "VEN": {
+   "USA": 25.4,
+   "FRA": 19.3,
+   "CHN": 7.3,
+   "BRA": 6.2,
+   "COL": 4.4,
+   "MEX": 3.5,
+   "DEU": 3.4,
+   "GBR": 2.9,
+   "CAN": 2.6,
+   "ITA": 1.8,
+   "IND": 1.7,
+   "ESP": 1.6
+  },
+  "VNM": {
+   "CHN": 39.1,
+   "IND": 7.1,
+   "THA": 6.1,
+   "USA": 5.9,
+   "JPN": 5.8,
+   "KOR": 3.8,
+   "TWN": 3.1,
+   "DEU": 2.2,
+   "RUS": 1.8,
+   "PHL": 1.8,
+   "IDN": 1.7,
+   "SGP": 1.6
+  },
+  "VUT": {
+   "CHN": 26.6,
+   "USA": 12.6,
+   "AUS": 7.0,
+   "IDN": 6.8,
+   "JPN": 6.8,
+   "IND": 5.1,
+   "DEU": 3.5,
+   "KOR": 3.2,
+   "GBR": 2.6,
+   "RUS": 2.2,
+   "FRA": 1.9,
+   "ITA": 1.8
+  },
+  "WSM": {
+   "USA": 42.4,
+   "CHN": 10.1,
+   "FRA": 4.2,
+   "DEU": 3.6,
+   "MEX": 3.4,
+   "GBR": 3.0,
+   "BRA": 3.0,
+   "CAN": 2.7,
+   "IND": 2.2,
+   "JPN": 2.0,
+   "ITA": 1.9,
+   "ESP": 1.5
+  },
+  "YEM": {
+   "CHN": 24.1,
+   "USA": 10.8,
+   "SAU": 8.9,
+   "IND": 8.8,
+   "DEU": 5.6,
+   "ARE": 3.8,
+   "GBR": 3.7,
+   "ITA": 3.4,
+   "JPN": 3.3,
+   "TUR": 3.0,
+   "RUS": 2.6,
+   "FRA": 2.0
+  },
+  "ZAF": {
+   "CHN": 21.7,
+   "USA": 20.2,
+   "DEU": 5.8,
+   "IND": 5.7,
+   "FRA": 4.6,
+   "GBR": 4.4,
+   "JPN": 3.8,
+   "BRA": 3.6,
+   "ITA": 3.3,
+   "ESP": 2.4,
+   "SAU": 2.3,
+   "RUS": 2.3
+  },
+  "ZMB": {
+   "CHN": 22.3,
+   "USA": 18.3,
+   "IND": 6.2,
+   "DEU": 6.2,
+   "GBR": 4.6,
+   "FRA": 4.2,
+   "JPN": 3.7,
+   "ITA": 3.6,
+   "BRA": 3.0,
+   "SAU": 2.8,
+   "ESP": 2.5,
+   "ZAF": 2.5
+  },
+  "ZWE": {
+   "CHN": 22.1,
+   "USA": 18.3,
+   "IND": 6.1,
+   "DEU": 5.9,
+   "GBR": 4.3,
+   "FRA": 4.1,
+   "ZAF": 4.0,
+   "JPN": 3.7,
+   "ITA": 3.4,
+   "BRA": 3.1,
+   "SAU": 2.6,
+   "ESP": 2.4
+  }
+ },
+ "sanction_levels": [
+  {
+   "name": "Keine",
+   "block": 0.0
+  },
+  {
+   "name": "Gezielte Sanktionen",
+   "block": 0.25,
+   "desc": "Einreiseverbote, eingefrorene Konten, Exportverbot für Rüstungs- und Hochtechnologiegüter."
+  },
+  {
+   "name": "Umfassende Sanktionen",
+   "block": 0.6,
+   "desc": "Verbote für Finanzgeschäfte, Energie und große Teile des Warenhandels."
+  },
+  {
+   "name": "Embargo",
+   "block": 0.95,
+   "desc": "Fast kein Handel mehr. Kostet auch die eigene Wirtschaft viel."
+  }
+ ],
+ "treaty_types": {
+  "trade": {
+   "name": "Handelsabkommen",
+   "min_relation": 25,
+   "relation": 10,
+   "bonus": 0.08,
+   "desc": "Senkt Zölle und Hürden: etwa 8 % mehr Handel mit diesem Land. Zwischen EU-Ländern unnötig (Binnenmarkt)."
+  },
+  "coop": {
+   "name": "Militärkooperation",
+   "min_relation": 40,
+   "relation": 12,
+   "desc": "Gemeinsame Übungen und Durchmarschrecht."
+  },
+  "alliance": {
+   "name": "Beistandspakt",
+   "min_relation": 60,
+   "relation": 18,
+   "desc": "Wird einer angegriffen, tritt der andere in den Krieg ein."
+  }
+ }
 }

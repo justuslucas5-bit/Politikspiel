@@ -9,6 +9,10 @@ config/description="Grand-Strategy- und Politiksimulation"
 run/main_scene="res://src/main/main_menu.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 
+[audio]
+
+general/text_to_speech=true
+
 [autoload]
 
 EventBus="*res://src/core/event_bus.gd"

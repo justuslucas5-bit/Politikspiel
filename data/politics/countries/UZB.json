@@ -1,0 +1,70 @@
+{
+ "id": "UZB",
+ "government_type": "autocracy",
+ "electoral_system": "majoritarian",
+ "threshold": 0.0,
+ "seat_power": 2.0,
+ "term_years": 5,
+ "next_election": [
+  2029,
+  3
+ ],
+ "names": "en",
+ "parties": [
+  {
+   "id": "KON",
+   "family": "conservative",
+   "name": "Staatspartei",
+   "seats": 96,
+   "poll": 77.2,
+   "econ": 0.46,
+   "social": 0.59,
+   "color": "2f6fd6",
+   "fragmented": false
+  },
+  {
+   "id": "LI",
+   "family": "left",
+   "name": "Linke",
+   "seats": 1,
+   "poll": 8.3,
+   "econ": -0.85,
+   "social": -0.56,
+   "color": "b5123b",
+   "fragmented": false
+  },
+  {
+   "id": "REG",
+   "family": "regional",
+   "name": "Regionalparteien",
+   "seats": 3,
+   "poll": 14.5,
+   "econ": -0.16,
+   "social": 0.02,
+   "color": "c0a060",
+   "fragmented": true
+  }
+ ],
+ "government": [
+  "KON"
+ ],
+ "head_party": "KON",
+ "support": [],
+ "isolated": [],
+ "seat_method": "dhondt",
+ "turnout": 90.0,
+ "last_election_year": 2024,
+ "estimated": true,
+ "laws": {
+  "press_freedom": 0,
+  "referendums": 0,
+  "same_sex_marriage": 0,
+  "parliament_rights": 0,
+  "compulsory_voting": 0,
+  "min_wage": 1,
+  "dismissal": 1,
+  "co2_price": 0,
+  "pension_tax": 0,
+  "term_length": 1
+ }
+}

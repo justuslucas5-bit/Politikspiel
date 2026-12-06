@@ -138,7 +138,7 @@ func refresh() -> void:
 	_set_kpi("rating", "%s (%d/100)" % [rating, roundi(score)],
 		GameTheme.GOOD if score >= 75.0 else (GameTheme.TEXT if score >= 45.0 else (GameTheme.WARN if score >= 20.0 else GameTheme.BAD)),
 		"Bonität %s\nDefizit, mit dem Ratingagenturen rechnen: %s des BIP (strukturell %s)\nRisikoaufschlag: %s\n\nHerabstufungen kommen schnell, Heraufstufungen brauchen Jahre." % [
-			rating, Fmt.pct(float(f.get("raw_deficit", 0.0))), Fmt.pct(float(f.get("struct_deficit", 0.0))), Fmt.pct(FinanceSystem.spread(score), 2)])
+			rating, Fmt.pct(float(f.get("raw_deficit", 0.0))), Fmt.pct(float(f.get("struct_deficit", 0.0))), Fmt.pct(FinanceSystem.country_spread(c), 2)])
 	var access := "Offen"
 	var acc_col := GameTheme.GOOD
 	var acc_tip := "Der Staat kann neue Anleihen verkaufen."

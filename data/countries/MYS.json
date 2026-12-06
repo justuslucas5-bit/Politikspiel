@@ -1,0 +1,57 @@
+{
+ "id": "MYS",
+ "name": "Malaysia",
+ "color": "#604a9c",
+ "currency": "MYR",
+ "note": "Startwerte 2025. Bevölkerung, BIP und Inflation 2024: Weltbank. Schulden, Defizit, Arbeitslosigkeit, Steuern: Näherungswerte nach IMF WEO Okt. 2024.",
+ "population_m": 35.56,
+ "population_growth": 0.7,
+ "gdp_bn_eur": 390.1,
+ "trend_growth": 2.8,
+ "unemployment": 3.3,
+ "inflation": 1.8,
+ "debt_pct_gdp": 68,
+ "deficit_pct_gdp": 4.3,
+ "interest_pct_gdp": 1.97,
+ "policy_rate": 3.0,
+ "exports_pct_gdp": 70,
+ "imports_pct_gdp": 68,
+ "start_approval": 45,
+ "taxes": {
+  "income": 0.12,
+  "social": 0.11,
+  "corporate": 0.24,
+  "vat": 0.08
+ },
+ "budget_pct_gdp": {
+  "education": 4.7,
+  "health": 5.25,
+  "social": 4.9,
+  "pensions": 5.2,
+  "police": 1.6,
+  "infrastructure": 3.45,
+  "research": 0.84,
+  "administration": 5.5,
+  "defense": 2.0,
+  "development_aid": 0.0
+ },
+ "sectors_pct_gdp": {
+  "agriculture": 5.0,
+  "mining": 3.0,
+  "energy": 2.5,
+  "industry": 20.0,
+  "construction": 6.0,
+  "defense_industry": 0.5,
+  "services": 63.0
+ },
+ "population_groups_pct": {
+  "workers": 40,
+  "entrepreneurs": 6,
+  "pensioners": 14,
+  "students": 8,
+  "farmers": 4.0,
+  "civil_servants": 6,
+  "wealthy": 3,
+  "low_income": 19.0
+ }
+}

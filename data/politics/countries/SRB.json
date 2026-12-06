@@ -1,0 +1,72 @@
+{
+ "id": "SRB",
+ "government_type": "presidential",
+ "electoral_system": "proportional",
+ "threshold": 5.0,
+ "seat_power": 1.0,
+ "term_years": 5,
+ "next_election": [
+  2028,
+  4
+ ],
+ "names": "cs",
+ "parties": [
+  {
+   "id": "KON",
+   "family": "conservative",
+   "name": "Konservative",
+   "seats": 103,
+   "poll": 51.5,
+   "econ": 0.6,
+   "social": 0.46,
+   "color": "2f6fd6",
+   "fragmented": false
+  },
+  {
+   "id": "SD",
+   "family": "socdem",
+   "name": "Sozialdemokraten",
+   "seats": 47,
+   "poll": 23.3,
+   "econ": -0.44,
+   "social": -0.11,
+   "color": "e3342f",
+   "fragmented": false
+  },
+  {
+   "id": "LIB",
+   "family": "liberal",
+   "name": "Liberale",
+   "seats": 19,
+   "poll": 9.6,
+   "econ": 0.52,
+   "social": -0.42,
+   "color": "f5d000",
+   "fragmented": false
+  },
+  {
+   "id": "REG",
+   "family": "regional",
+   "name": "Regionalparteien",
+   "seats": 31,
+   "poll": 15.6,
+   "econ": -0.1,
+   "social": 0.0,
+   "color": "c0a060",
+   "fragmented": true
+  }
+ ],
+ "government": [
+  "KON"
+ ],
+ "head_party": "KON",
+ "support": [],
+ "isolated": [],
+ "seat_method": "dhondt",
+ "turnout": 77.4,
+ "last_election_year": 2023,
+ "estimated": true,
+ "laws": {
+  "term_length": 1
+ }
+}

@@ -28,6 +28,8 @@ const DEFAULT_LINES := {"small_arms": 2.0, "trucks": 1.0, "ifv": 1.5, "tanks": 1
 
 var defs: Definitions
 var ops: Operations
+var _unit_index := {}   ## nur während des Monatslaufs: Land -> Divisionen
+var _terr_index := {}   ## nur während des Monatslaufs: Land -> Gebietswerte
 var _stats_cache := {}   ## Zusammensetzung -> Kampfwerte (wird oft gebraucht, ändert sich selten)
 
 
@@ -121,8 +123,8 @@ func create_division(state: GameState, c: CountryState, template_id: String, pro
 	var id := state.next_unit_id
 	state.next_unit_id += 1
 	var count := 1
-	for u in state.units.values():
-		if u["country"] == c.id and u["template"] == template_id:
+	for u in units_of(state, c.id):
+		if u["template"] == template_id:
 			count += 1
 	var u := {
 		"id": id, "country": c.id, "template": template_id, "name": "%d. %s" % [count, t["name"]],
@@ -131,6 +133,10 @@ func create_division(state: GameState, c: CountryState, template_id: String, pro
 		"target": -1, "army": "", "training": TRAINING_DAYS, "supply": 1.0, "combat": false,
 	}
 	state.units[id] = u
+	if not _unit_index.is_empty():
+		if not _unit_index.has(c.id):
+			_unit_index[c.id] = []
+		_unit_index[c.id].append(u)
 	return u
 
 
@@ -189,9 +195,7 @@ func equipment_need(u_or_template: Dictionary) -> Dictionary:
 
 func equipment_need_all(state: GameState, cid: String) -> Dictionary:
 	var need := {}
-	for u in state.units.values():
-		if u["country"] != cid:
-			continue
+	for u in units_of(state, cid):
 		var n := equipment_need(u)
 		for e in n:
 			need[e] = float(need.get(e, 0.0)) + n[e]
@@ -200,17 +204,16 @@ func equipment_need_all(state: GameState, cid: String) -> Dictionary:
 
 func daily_supply_use(state: GameState, cid: String, war: bool) -> float:
 	var s := 0.0
-	for u in state.units.values():
-		if u["country"] == cid and int(u["training"]) == 0:
+	for u in units_of(state, cid):
+		if int(u["training"]) == 0:
 			s += float(division_stats(u)["supply"]) * float(u["strength"])
 	return s * (1.0 if war else PEACE_SUPPLY_USE)
 
 
 func men_in_service(state: GameState, cid: String) -> int:
 	var men := 0
-	for u in state.units.values():
-		if u["country"] == cid:
-			men += int(division_stats(u)["men"] * float(u["strength"]))
+	for u in units_of(state, cid):
+		men += int(division_stats(u)["men"] * float(u["strength"]))
 	return men
 
 
@@ -269,15 +272,64 @@ func daily(state: GameState) -> void:
 
 
 func monthly(state: GameState) -> void:
+	# Einheiten nach Land einmal vorsortieren (bei ~190 Ländern sonst Länder × Einheiten Schleifen)
+	_build_unit_index(state)
 	ops.monthly_peace_supply(state)
 	for id in state.country_ids:
 		var c := state.country(id)
 		_production(state, c)
 		_supplies_and_reinforcement_budget(state, c)
 	_capitulations(state)
+	_build_unit_index(state)   # Kapitulationen lösen Divisionen auf
+	_terr_index = _territory_stats(state)
 	for id in state.country_ids:
 		_ai_war_effort(state, state.country(id))
 		_update_mods(state, state.country(id))
+	_unit_index = {}
+	_terr_index = {}
+
+
+func _build_unit_index(state: GameState) -> void:
+	_unit_index = {"": []}   # nie leer, solange der Monatslauf aktiv ist
+	for u in state.units.values():
+		var cid: String = u["country"]
+		if not _unit_index.has(cid):
+			_unit_index[cid] = []
+		_unit_index[cid].append(u)
+
+
+## Divisionen eines Landes (im Monatslauf aus dem Index, sonst durch Suchen).
+func units_of(state: GameState, cid: String) -> Array:
+	if not _unit_index.is_empty():
+		return _unit_index.get(cid, [])
+	var out: Array = []
+	for u in state.units.values():
+		if u["country"] == cid:
+			out.append(u)
+	return out
+
+
+## Ein Durchgang über alle Provinzen: [Gebiet gesamt, besetzt, Startgebiet, heutiges Gebiet] je Land.
+func _territory_stats(state: GameState) -> Dictionary:
+	var weights: Dictionary = state.world.get("province_weight", {})
+	var out := {}
+	for p in defs.map["provinces"]:
+		var i := int(p["id"])
+		var w := float(weights.get(str(i), 1.0))
+		var w0 := float(weights.get(str(p["id"]), 0.0))   # wie territory_factor (Schlüssel aus JSON-Zahl)
+		var owner := state.province_owner[i]
+		var orig: String = p["country"]
+		if not out.has(owner):
+			out[owner] = [0.0, 0.0, 0.0, 0.0]
+		if not out.has(orig):
+			out[orig] = [0.0, 0.0, 0.0, 0.0]
+		var o: Array = out[owner]
+		o[0] += w
+		if state.province_controller[i] != owner:
+			o[1] += w
+		o[3] += w0
+		out[orig][2] += w0
+	return out
 
 
 func _production(_state: GameState, c: CountryState) -> void:
@@ -466,8 +518,13 @@ func _update_mods(state: GameState, c: CountryState) -> void:
 			caps[sid + "_cap"] = -minf(0.35, float(DRAFT_WEIGHT[sid]) * drafted * 2.0)
 		mods["sector"] = caps
 	# Besetzte und verlorene Gebiete
-	mods["occupied"] = occupied_share(state, c.id)
-	mods["territory"] = territory_factor(state, c.id) - 1.0
+	if _terr_index.has(c.id):
+		var t: Array = _terr_index[c.id]
+		mods["occupied"] = t[1] / t[0] if t[0] > 0.0 else 0.0
+		mods["territory"] = (t[3] / t[2] if t[2] > 0.0 else 1.0) - 1.0
+	else:
+		mods["occupied"] = occupied_share(state, c.id)
+		mods["territory"] = territory_factor(state, c.id) - 1.0
 	if at_war:
 		mods["confidence"] = -0.06 - 0.1 * float(mods["occupied"])
 		mods["invest"] = -4.0
@@ -484,11 +541,7 @@ func _update_mods(state: GameState, c: CountryState) -> void:
 
 
 func _count_divisions(state: GameState, cid: String) -> int:
-	var n := 0
-	for u in state.units.values():
-		if u["country"] == cid:
-			n += 1
-	return n
+	return units_of(state, cid).size()
 
 
 ## Luftüberlegenheit von a gegenüber b: -1 (Gegner beherrscht den Luftraum) bis +1.

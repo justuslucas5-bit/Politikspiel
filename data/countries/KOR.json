@@ -1,0 +1,57 @@
+{
+ "id": "KOR",
+ "name": "Südkorea",
+ "color": "#bc9d2a",
+ "currency": "KRW",
+ "note": "Startwerte 2025. Bevölkerung, BIP und Inflation 2024: Weltbank. Schulden, Defizit, Arbeitslosigkeit, Steuern: Näherungswerte nach IMF WEO Okt. 2024.",
+ "population_m": 51.75,
+ "population_growth": 0.3,
+ "gdp_bn_eur": 1732.9,
+ "trend_growth": 1.5,
+ "unemployment": 2.8,
+ "inflation": 2.3,
+ "debt_pct_gdp": 53,
+ "deficit_pct_gdp": 1.0,
+ "interest_pct_gdp": 1.54,
+ "policy_rate": 3.0,
+ "exports_pct_gdp": 44,
+ "imports_pct_gdp": 44,
+ "start_approval": 30,
+ "taxes": {
+  "income": 0.15,
+  "social": 0.15,
+  "corporate": 0.24,
+  "vat": 0.1
+ },
+ "budget_pct_gdp": {
+  "education": 5.0,
+  "health": 7.5,
+  "social": 7.0,
+  "pensions": 11.5,
+  "police": 1.6,
+  "infrastructure": 3.0,
+  "research": 1.2,
+  "administration": 5.5,
+  "defense": 2.0,
+  "development_aid": 0.5
+ },
+ "sectors_pct_gdp": {
+  "agriculture": 1.5,
+  "mining": 3.0,
+  "energy": 2.5,
+  "industry": 20.0,
+  "construction": 6.0,
+  "defense_industry": 0.5,
+  "services": 66.5
+ },
+ "population_groups_pct": {
+  "workers": 40,
+  "entrepreneurs": 6,
+  "pensioners": 23,
+  "students": 8,
+  "farmers": 1.2000000000000002,
+  "civil_servants": 6,
+  "wealthy": 3,
+  "low_income": 12.8
+ }
+}
