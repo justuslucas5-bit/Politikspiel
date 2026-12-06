@@ -159,7 +159,9 @@
   "debt_brake": 3,
   "joint_taxation": 0,
   "return_aid": 1,
-  "parental_leave": 2
+  "parental_leave": 2,
+  "electoral_threshold": 1,
+  "term_length": 0
  },
  "seat_method": "hare",
  "turnout": 84.2,

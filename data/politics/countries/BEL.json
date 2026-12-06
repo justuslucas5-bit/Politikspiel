@@ -161,7 +161,10 @@
   "sugar_tax": 1,
   "organ_donation": 1,
   "assisted_suicide": 2,
-  "min_wage": 3
+  "min_wage": 3,
+  "electoral_threshold": 4,
+  "term_length": 1,
+  "compulsory_voting": 1
  },
  "seat_method": "dhondt",
  "turnout": 88.5,

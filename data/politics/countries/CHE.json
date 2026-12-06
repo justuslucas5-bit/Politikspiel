@@ -118,7 +118,9 @@
   "health_system": 1,
   "shop_hours": 0,
   "assisted_suicide": 2,
-  "co2_price": 5
+  "co2_price": 5,
+  "electoral_threshold": 0,
+  "term_length": 0
  },
  "seat_method": "dhondt",
  "turnout": 46.6,

@@ -1,5 +1,5 @@
 {
- "_info": "Gesetze. Jede Stufe hat eine Position (pos) auf der Achse econ oder social und Wirkungen. Wirkungen zählen immer relativ zur Startstufe des Landes, damit der Spielstart den echten Zahlen entspricht. Schlüssel: nat_unemp (Prozentpunkte strukturelle Arbeitslosigkeit), tfp (Prozentpunkte Produktivitätswachstum pro Jahr), invest/consume/labor/trade (% Änderung), inflation (Prozentpunkte), price_level (% einmalig), spend/revenue (% des BIP), risk (Prozentpunkte Anleihezins), confidence, okun (Anteil), pop_growth (Prozentpunkte), strike/unrest/scandal/capital (Faktoren), approval (Punkte), groups (Zufriedenheitspunkte je Gruppe), issues (Themenbewertung). sector (Zuschlag auf die Nachfrage nach Exporten einer Branche als Anteil; Schlüssel mit _cap begrenzt die Produktionskapazität). ministry: zuständiges Ressort (Abschnitt im Gesetzesfenster). cond: lageabhängige Wirkung je Schlüssel (slack: zusätzliche Arbeitskräfte wirken weniger, wenn Jobs fehlen; health: Gesundheit der Älteren; margin: dünne Gewinnmargen verstärken Jobverluste; confidence: Investitionen reagieren stärker bei gutem Wirtschaftsklima).",
+ "_info": "Gesetze. Jede Stufe hat eine Position (pos) auf der Achse econ oder social und Wirkungen. Wirkungen zählen immer relativ zur Startstufe des Landes, damit der Spielstart den echten Zahlen entspricht. Schlüssel: nat_unemp (Prozentpunkte strukturelle Arbeitslosigkeit), tfp (Prozentpunkte Produktivitätswachstum pro Jahr), invest/consume/labor/trade (% Änderung), inflation (Prozentpunkte), price_level (% einmalig), spend/revenue (% des BIP), risk (Prozentpunkte Anleihezins), confidence, okun (Anteil), pop_growth (Prozentpunkte), strike/unrest/scandal/capital (Faktoren), approval (Punkte), groups (Zufriedenheitspunkte je Gruppe), issues (Themenbewertung). sector (Zuschlag auf die Nachfrage nach Exporten einer Branche als Anteil; Schlüssel mit _cap begrenzt die Produktionskapazität). ministry: zuständiges Ressort (Abschnitt im Gesetzesfenster). cond: lageabhängige Wirkung je Schlüssel (slack: zusätzliche Arbeitskräfte wirken weniger, wenn Jobs fehlen; health: Gesundheit der Älteren; margin: dünne Gewinnmargen verstärken Jobverluste; confidence: Investitionen reagieren stärker bei gutem Wirtschaftsklima). politics_set (je Stufe): setzt beim Beschluss Werte der Politik (threshold, term, compulsory), wirksam ab der nächsten Wahl.",
  "laws": [
   {
    "id": "min_wage",
@@ -415,7 +415,7 @@
   {
    "id": "housing",
    "name": "Wohnungspolitik",
-   "category": "Soziales",
+   "category": "Wohnen",
    "axis": "econ",
    "cost": 10,
    "default": 1,
@@ -490,7 +490,7 @@
      }
     }
    ],
-   "ministry": "labor"
+   "ministry": "transport"
   },
   {
    "id": "private_pension",
@@ -625,6 +625,22 @@
       "groups": {
        "pensioners": 7,
        "workers": -1
+      }
+     }
+    },
+    {
+     "name": "Pflegevollversicherung",
+     "pos": -0.8,
+     "effects": {
+      "spend": 1.2,
+      "issues": {
+       "health": 0.15
+      },
+      "groups": {
+       "pensioners": 10,
+       "workers": 2,
+       "low_income": 3,
+       "wealthy": -3
       }
      }
     }
@@ -5275,6 +5291,1341 @@
        "workers": 4,
        "entrepreneurs": 2
       }
+     }
+    }
+   ]
+  },
+  {
+   "id": "preschool_year",
+   "name": "Verpflichtendes Vorschuljahr",
+   "category": "Bildung",
+   "axis": "social",
+   "cost": 10,
+   "default": 0,
+   "desc": "Ein Pflichtjahr vor der Einschulung mit Sprachförderung. Kostet Personal, verbessert Chancen und langfristig die Produktivität.",
+   "ministry": "education",
+   "levels": [
+    {
+     "name": "Nein",
+     "pos": 0.2,
+     "effects": {}
+    },
+    {
+     "name": "Ja",
+     "pos": -0.2,
+     "effects": {
+      "spend": 0.08,
+      "tfp": 0.01,
+      "labor": 0.05,
+      "issues": {
+       "education": 0.03
+      },
+      "groups": {
+       "workers": 1,
+       "low_income": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "school_meals",
+   "name": "Kostenloses Schulessen",
+   "category": "Bildung",
+   "axis": "econ",
+   "cost": 10,
+   "default": 0,
+   "desc": "Warmes Mittagessen für alle Schulkinder ohne Gebühr.",
+   "ministry": "education",
+   "levels": [
+    {
+     "name": "Nein",
+     "pos": 0.3,
+     "effects": {}
+    },
+    {
+     "name": "Für Bedürftige",
+     "pos": 0.0,
+     "effects": {
+      "spend": 0.03,
+      "issues": {
+       "health": 0.005
+      },
+      "groups": {
+       "low_income": 2
+      }
+     }
+    },
+    {
+     "name": "Für alle",
+     "pos": -0.4,
+     "effects": {
+      "spend": 0.12,
+      "consume": 0.05,
+      "issues": {
+       "health": 0.01,
+       "education": 0.01
+      },
+      "groups": {
+       "low_income": 4,
+       "workers": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "teacher_pay",
+   "name": "Lehrerbesoldung",
+   "category": "Bildung",
+   "axis": "econ",
+   "cost": 10,
+   "default": 1,
+   "desc": "Gehälter der Lehrkräfte. Höhere Gehälter gewinnen mehr und bessere Lehrer, kosten aber dauerhaft.",
+   "ministry": "education",
+   "levels": [
+    {
+     "name": "Abgesenkt",
+     "pos": 0.5,
+     "effects": {
+      "spend": -0.1,
+      "tfp": -0.015,
+      "issues": {
+       "education": -0.04
+      },
+      "groups": {
+       "civil_servants": -8
+      }
+     }
+    },
+    {
+     "name": "Normal",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Deutlich erhöht",
+     "pos": -0.4,
+     "effects": {
+      "spend": 0.15,
+      "tfp": 0.015,
+      "issues": {
+       "education": 0.04
+      },
+      "groups": {
+       "civil_servants": 6,
+       "students": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ai_support",
+   "name": "KI-Förderung",
+   "category": "Bildung",
+   "axis": "econ",
+   "cost": 10,
+   "default": 0,
+   "desc": "Rechenzentren, Forschungsprogramme und Gründerhilfen für künstliche Intelligenz.",
+   "ministry": "education",
+   "levels": [
+    {
+     "name": "Keine",
+     "pos": 0.2,
+     "effects": {}
+    },
+    {
+     "name": "Programm",
+     "pos": -0.1,
+     "effects": {
+      "spend": 0.06,
+      "tfp": 0.015,
+      "invest": 0.4,
+      "sector": {
+       "it": 0.02
+      }
+     }
+    },
+    {
+     "name": "Großoffensive",
+     "pos": -0.3,
+     "effects": {
+      "spend": 0.18,
+      "tfp": 0.03,
+      "invest": 1.0,
+      "sector": {
+       "it": 0.05
+      },
+      "groups": {
+       "students": 2,
+       "workers": -1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "vocational",
+   "name": "Berufliche Ausbildung",
+   "category": "Bildung",
+   "axis": "econ",
+   "cost": 10,
+   "default": 1,
+   "desc": "Förderung der dualen Ausbildung in Betrieb und Berufsschule.",
+   "ministry": "education",
+   "levels": [
+    {
+     "name": "Wenig Förderung",
+     "pos": 0.4,
+     "effects": {
+      "spend": -0.04,
+      "nat_unemp": 0.15,
+      "tfp": -0.01,
+      "groups": {
+       "entrepreneurs": -2,
+       "students": -2
+      }
+     }
+    },
+    {
+     "name": "Standard",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Ausbildungsgarantie",
+     "pos": -0.4,
+     "effects": {
+      "spend": 0.1,
+      "nat_unemp": -0.2,
+      "tfp": 0.01,
+      "groups": {
+       "students": 3,
+       "entrepreneurs": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "e_government",
+   "name": "Digitale Verwaltung",
+   "category": "Staat",
+   "axis": "econ",
+   "cost": 10,
+   "default": 0,
+   "desc": "Wie weit Behörden digital arbeiten. Spart Zeit für Bürger und Firmen, braucht aber Investitionen.",
+   "ministry": "interior",
+   "levels": [
+    {
+     "name": "Papier und Termine",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Teilweise digital",
+     "pos": 0.0,
+     "effects": {
+      "spend": 0.03,
+      "tfp": 0.01,
+      "groups": {
+       "entrepreneurs": 1
+      }
+     }
+    },
+    {
+     "name": "Alles online",
+     "pos": 0.0,
+     "effects": {
+      "spend": 0.08,
+      "tfp": 0.03,
+      "invest": 0.3,
+      "groups": {
+       "entrepreneurs": 3,
+       "students": 2,
+       "civil_servants": -2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "citizen_insurance",
+   "name": "Bürgerversicherung",
+   "category": "Gesundheit",
+   "axis": "econ",
+   "cost": 10,
+   "default": 1,
+   "desc": "Ob alle (auch Beamte und Gutverdiener) in eine gemeinsame Krankenversicherung zahlen.",
+   "ministry": "health",
+   "levels": [
+    {
+     "name": "Getrennte private Versicherung",
+     "pos": 0.5,
+     "effects": {
+      "revenue": -0.1,
+      "groups": {
+       "wealthy": 3,
+       "civil_servants": 2,
+       "low_income": -1
+      }
+     }
+    },
+    {
+     "name": "Gemischt",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Bürgerversicherung für alle",
+     "pos": -0.6,
+     "effects": {
+      "revenue": 0.3,
+      "labor_cost": 0.2,
+      "issues": {
+       "health": 0.02
+      },
+      "groups": {
+       "wealthy": -6,
+       "civil_servants": -5,
+       "low_income": 3,
+       "workers": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "care_wages",
+   "name": "Löhne in Pflege und Medizin",
+   "category": "Gesundheit",
+   "axis": "econ",
+   "cost": 10,
+   "default": 1,
+   "desc": "Tarifliche Mindestlöhne für Pflegekräfte und Krankenhauspersonal.",
+   "ministry": "health",
+   "levels": [
+    {
+     "name": "Markt",
+     "pos": 0.5,
+     "effects": {
+      "spend": -0.05,
+      "issues": {
+       "health": -0.03
+      },
+      "groups": {
+       "workers": -2
+      }
+     }
+    },
+    {
+     "name": "Pflegemindestlohn",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Deutlich höher",
+     "pos": -0.5,
+     "effects": {
+      "spend": 0.2,
+      "labor_cost": 0.15,
+      "issues": {
+       "health": 0.04
+      },
+      "groups": {
+       "workers": 3,
+       "pensioners": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "telemedicine",
+   "name": "Telemedizin",
+   "category": "Gesundheit",
+   "axis": "econ",
+   "cost": 10,
+   "default": 0,
+   "desc": "Ärztliche Behandlung per Video und digitale Rezepte.",
+   "ministry": "health",
+   "levels": [
+    {
+     "name": "Kaum erlaubt",
+     "pos": 0.2,
+     "effects": {}
+    },
+    {
+     "name": "Erlaubt und erstattet",
+     "pos": -0.1,
+     "effects": {
+      "spend": -0.03,
+      "tfp": 0.005,
+      "issues": {
+       "health": 0.01
+      },
+      "groups": {
+       "pensioners": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "private_care_homes",
+   "name": "Private Pflegeheime",
+   "category": "Gesundheit",
+   "axis": "econ",
+   "cost": 10,
+   "default": 1,
+   "desc": "Wie stark private Betreiber Pflegeheime führen dürfen und gefördert werden.",
+   "ministry": "health",
+   "levels": [
+    {
+     "name": "Nur gemeinnützig",
+     "pos": -0.5,
+     "effects": {
+      "spend": 0.1,
+      "invest": -0.3,
+      "issues": {
+       "health": 0.01
+      },
+      "groups": {
+       "entrepreneurs": -2,
+       "pensioners": 1
+      }
+     }
+    },
+    {
+     "name": "Gemischt",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Gefördert",
+     "pos": 0.5,
+     "effects": {
+      "spend": -0.05,
+      "invest": 0.4,
+      "issues": {
+       "health": -0.01
+      },
+      "groups": {
+       "entrepreneurs": 2,
+       "pensioners": -1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "land_transfer_tax",
+   "name": "Grunderwerbsteuer",
+   "category": "Wohnen",
+   "axis": "econ",
+   "cost": 10,
+   "default": 1,
+   "desc": "Steuer beim Kauf von Immobilien. Senkt sie, wird Eigentum billiger, den Ländern fehlt Geld.",
+   "ministry": "transport",
+   "levels": [
+    {
+     "name": "Abgeschafft für Erstkauf",
+     "pos": 0.5,
+     "effects": {
+      "revenue": -0.1,
+      "invest": 0.4,
+      "rent": -0.3,
+      "groups": {
+       "workers": 3,
+       "wealthy": 1
+      }
+     }
+    },
+    {
+     "name": "Normal (3,5 bis 6,5 %)",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Erhöht",
+     "pos": -0.4,
+     "effects": {
+      "revenue": 0.08,
+      "invest": -0.4,
+      "rent": 0.3,
+      "groups": {
+       "workers": -2,
+       "wealthy": -1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "building_permits",
+   "name": "Baugenehmigungen",
+   "category": "Wohnen",
+   "axis": "econ",
+   "cost": 10,
+   "default": 1,
+   "desc": "Wie schnell Bauvorhaben genehmigt werden. Schnellere Verfahren bringen mehr Wohnungen, Anwohner haben weniger Einspruchsrechte.",
+   "ministry": "transport",
+   "levels": [
+    {
+     "name": "Streng und langsam",
+     "pos": -0.3,
+     "effects": {
+      "invest": -1.0,
+      "rent": 1.5,
+      "issues": {
+       "environment": 0.01
+      },
+      "groups": {
+       "entrepreneurs": -2,
+       "students": -2
+      }
+     }
+    },
+    {
+     "name": "Normal",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Beschleunigt (Genehmigungsfiktion)",
+     "pos": 0.4,
+     "effects": {
+      "invest": 1.2,
+      "rent": -1.5,
+      "tfp": 0.005,
+      "issues": {
+       "environment": -0.01
+      },
+      "groups": {
+       "entrepreneurs": 3,
+       "students": 2,
+       "low_income": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "vacancy_tax",
+   "name": "Leerstandsabgabe",
+   "category": "Wohnen",
+   "axis": "econ",
+   "cost": 10,
+   "default": 0,
+   "desc": "Abgabe auf länger leer stehende Wohnungen.",
+   "ministry": "transport",
+   "levels": [
+    {
+     "name": "Keine",
+     "pos": 0.3,
+     "effects": {}
+    },
+    {
+     "name": "Eingeführt",
+     "pos": -0.4,
+     "effects": {
+      "revenue": 0.02,
+      "rent": -0.4,
+      "groups": {
+       "wealthy": -3,
+       "students": 2,
+       "low_income": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "home_bonus",
+   "name": "Baukindergeld",
+   "category": "Wohnen",
+   "axis": "social",
+   "cost": 10,
+   "default": 0,
+   "desc": "Zuschuss für Familien, die ein Haus bauen oder kaufen.",
+   "ministry": "transport",
+   "levels": [
+    {
+     "name": "Keins",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "1.200 € je Kind und Jahr",
+     "pos": 0.3,
+     "effects": {
+      "spend": 0.06,
+      "invest": 0.3,
+      "pop_growth": 0.005,
+      "groups": {
+       "workers": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "housing_construction_aid",
+   "name": "Förderung privaten Wohnungsbaus",
+   "category": "Wohnen",
+   "axis": "econ",
+   "cost": 10,
+   "default": 1,
+   "desc": "Zinsgünstige Kredite und Abschreibungen für neue Mietwohnungen.",
+   "ministry": "transport",
+   "levels": [
+    {
+     "name": "Keine",
+     "pos": 0.4,
+     "effects": {
+      "spend": -0.04,
+      "invest": -0.6,
+      "rent": 0.6
+     }
+    },
+    {
+     "name": "Normal",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Groß",
+     "pos": -0.2,
+     "effects": {
+      "spend": 0.12,
+      "invest": 1.2,
+      "rent": -1.0,
+      "sector": {
+       "construction": 0.02
+      },
+      "groups": {
+       "entrepreneurs": 2,
+       "students": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "solar_roofs",
+   "name": "Förderung privater Solaranlagen",
+   "category": "Umwelt",
+   "axis": "econ",
+   "cost": 10,
+   "default": 1,
+   "desc": "Zuschüsse und Einspeisevergütung für Solaranlagen auf Dächern.",
+   "ministry": "environment",
+   "levels": [
+    {
+     "name": "Keine",
+     "pos": 0.4,
+     "effects": {
+      "spend": -0.04,
+      "issues": {
+       "environment": -0.02
+      }
+     }
+    },
+    {
+     "name": "Normal",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Solarpflicht für Neubauten mit Zuschuss",
+     "pos": -0.4,
+     "effects": {
+      "spend": 0.08,
+      "invest": 0.4,
+      "price_level": -0.05,
+      "issues": {
+       "environment": 0.03
+      },
+      "groups": {
+       "wealthy": -1,
+       "students": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "env_regulation",
+   "name": "Umweltauflagen für Unternehmen",
+   "category": "Umwelt",
+   "axis": "econ",
+   "cost": 10,
+   "default": 1,
+   "desc": "Grenzwerte für Abgase, Abwasser und Lärm.",
+   "ministry": "environment",
+   "levels": [
+    {
+     "name": "Gelockert",
+     "pos": 0.6,
+     "effects": {
+      "tfp": 0.01,
+      "invest": 0.6,
+      "issues": {
+       "environment": -0.06,
+       "health": -0.01
+      },
+      "groups": {
+       "entrepreneurs": 4,
+       "students": -4
+      }
+     }
+    },
+    {
+     "name": "Normal",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Verschärft",
+     "pos": -0.6,
+     "effects": {
+      "tfp": -0.015,
+      "invest": -0.6,
+      "price_level": 0.1,
+      "issues": {
+       "environment": 0.06,
+       "health": 0.01
+      },
+      "groups": {
+       "entrepreneurs": -4,
+       "students": 4
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "climate_fund",
+   "name": "Klimafonds",
+   "category": "Umwelt",
+   "axis": "econ",
+   "cost": 10,
+   "default": 0,
+   "desc": "Sondervermögen für Gebäudesanierung, Netze und klimafreundliche Industrie.",
+   "ministry": "environment",
+   "levels": [
+    {
+     "name": "Keiner",
+     "pos": 0.4,
+     "effects": {}
+    },
+    {
+     "name": "60 Mrd. € über 10 Jahre",
+     "pos": -0.2,
+     "effects": {
+      "spend": 0.15,
+      "invest": 0.8,
+      "issues": {
+       "environment": 0.04
+      },
+      "risk": 0.02
+     }
+    },
+    {
+     "name": "200 Mrd. € über 10 Jahre",
+     "pos": -0.5,
+     "effects": {
+      "spend": 0.45,
+      "invest": 2.0,
+      "issues": {
+       "environment": 0.08
+      },
+      "risk": 0.06,
+      "groups": {
+       "students": 3,
+       "wealthy": -1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "hydrogen",
+   "name": "Wasserstoffwirtschaft",
+   "category": "Umwelt",
+   "axis": "econ",
+   "cost": 10,
+   "default": 0,
+   "desc": "Förderung von Elektrolyseuren, Leitungen und grünem Stahl.",
+   "ministry": "environment",
+   "levels": [
+    {
+     "name": "Keine",
+     "pos": 0.3,
+     "effects": {}
+    },
+    {
+     "name": "Förderprogramm",
+     "pos": -0.2,
+     "effects": {
+      "spend": 0.08,
+      "invest": 0.4,
+      "sector": {
+       "steel": 0.01,
+       "chemicals": 0.01
+      },
+      "issues": {
+       "environment": 0.02
+      }
+     }
+    },
+    {
+     "name": "Großes Programm",
+     "pos": -0.4,
+     "effects": {
+      "spend": 0.2,
+      "invest": 1.0,
+      "sector": {
+       "steel": 0.02,
+       "chemicals": 0.02,
+       "energy": 0.02
+      },
+      "issues": {
+       "environment": 0.04
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "family_reunion",
+   "name": "Familiennachzug",
+   "category": "Migration",
+   "axis": "social",
+   "cost": 10,
+   "default": 1,
+   "desc": "Ob anerkannte Flüchtlinge ihre Familien nachholen dürfen.",
+   "ministry": "interior",
+   "levels": [
+    {
+     "name": "Ausgesetzt",
+     "pos": 0.6,
+     "effects": {
+      "pop_growth": -0.03,
+      "spend": -0.03,
+      "issues": {
+       "security": 0.01
+      },
+      "groups": {
+       "students": -3,
+       "pensioners": 2
+      }
+     }
+    },
+    {
+     "name": "Begrenzt",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Großzügig",
+     "pos": -0.5,
+     "effects": {
+      "pop_growth": 0.04,
+      "spend": 0.04,
+      "rent": 0.3,
+      "groups": {
+       "students": 2,
+       "pensioners": -2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "asylum_speed",
+   "name": "Asylverfahren",
+   "category": "Migration",
+   "axis": "social",
+   "cost": 10,
+   "default": 1,
+   "desc": "Dauer der Asylverfahren. Schnelle Verfahren brauchen mehr Personal, schaffen aber schneller Klarheit und Arbeitsaufnahme.",
+   "ministry": "interior",
+   "levels": [
+    {
+     "name": "Langsam",
+     "pos": 0.0,
+     "effects": {
+      "spend": -0.02,
+      "labor": -0.05,
+      "issues": {
+       "security": -0.01
+      }
+     }
+    },
+    {
+     "name": "Normal",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Beschleunigt",
+     "pos": 0.2,
+     "effects": {
+      "spend": 0.04,
+      "labor": 0.05,
+      "issues": {
+       "security": 0.02
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "language_courses",
+   "name": "Sprachförderung",
+   "category": "Migration",
+   "axis": "social",
+   "cost": 10,
+   "default": 1,
+   "desc": "Kostenlose Deutschkurse für Zugewanderte.",
+   "ministry": "interior",
+   "levels": [
+    {
+     "name": "Kaum",
+     "pos": 0.4,
+     "effects": {
+      "spend": -0.03,
+      "nat_unemp": 0.08,
+      "labor": -0.05
+     }
+    },
+    {
+     "name": "Standard",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Umfassend mit Pflicht",
+     "pos": 0.0,
+     "effects": {
+      "spend": 0.06,
+      "nat_unemp": -0.1,
+      "labor": 0.1,
+      "tfp": 0.003
+     }
+    }
+   ]
+  },
+  {
+   "id": "refugee_work",
+   "name": "Arbeitserlaubnis für Geflüchtete",
+   "category": "Migration",
+   "axis": "social",
+   "cost": 10,
+   "default": 1,
+   "desc": "Ab wann Asylbewerber arbeiten dürfen.",
+   "ministry": "interior",
+   "levels": [
+    {
+     "name": "Erst nach Anerkennung",
+     "pos": 0.5,
+     "effects": {
+      "labor": -0.1,
+      "spend": 0.03,
+      "groups": {
+       "workers": 1
+      }
+     }
+    },
+    {
+     "name": "Nach 6 Monaten",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Sofort",
+     "pos": -0.4,
+     "effects": {
+      "labor": 0.15,
+      "spend": -0.03,
+      "nat_unemp": -0.03,
+      "groups": {
+       "entrepreneurs": 2,
+       "workers": -1
+      }
+     }
+    }
+   ],
+   "cond": {
+    "labor": "slack"
+   }
+  },
+  {
+   "id": "data_protection",
+   "name": "Datenschutz",
+   "category": "Sicherheit",
+   "axis": "social",
+   "cost": 10,
+   "default": 1,
+   "desc": "Wie streng persönliche Daten geschützt sind.",
+   "ministry": "interior",
+   "levels": [
+    {
+     "name": "Locker",
+     "pos": 0.4,
+     "effects": {
+      "tfp": 0.01,
+      "issues": {
+       "security": 0.01
+      },
+      "groups": {
+       "entrepreneurs": 2,
+       "students": -3
+      }
+     }
+    },
+    {
+     "name": "EU-Standard",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Sehr streng",
+     "pos": -0.4,
+     "effects": {
+      "tfp": -0.01,
+      "sector": {
+       "it": -0.01
+      },
+      "groups": {
+       "entrepreneurs": -2,
+       "students": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "court_speed",
+   "name": "Justiz und Gerichtsverfahren",
+   "category": "Sicherheit",
+   "axis": "social",
+   "cost": 10,
+   "default": 1,
+   "desc": "Personal und Digitalisierung der Gerichte. Schnellere Verfahren helfen Bürgern und Firmen.",
+   "ministry": "interior",
+   "levels": [
+    {
+     "name": "Überlastet",
+     "pos": 0.2,
+     "effects": {
+      "spend": -0.03,
+      "tfp": -0.01,
+      "issues": {
+       "security": -0.03
+      }
+     }
+    },
+    {
+     "name": "Normal",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Ausgebaut",
+     "pos": 0.0,
+     "effects": {
+      "spend": 0.06,
+      "tfp": 0.01,
+      "issues": {
+       "security": 0.03
+      },
+      "groups": {
+       "entrepreneurs": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "crime_prevention",
+   "name": "Kriminalprävention",
+   "category": "Sicherheit",
+   "axis": "social",
+   "cost": 10,
+   "default": 1,
+   "desc": "Sozialarbeit, Jugendprojekte und Straßenbeleuchtung statt nur Strafe.",
+   "ministry": "interior",
+   "levels": [
+    {
+     "name": "Kaum",
+     "pos": 0.4,
+     "effects": {
+      "spend": -0.02,
+      "issues": {
+       "security": -0.02
+      }
+     }
+    },
+    {
+     "name": "Standard",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Ausgebaut",
+     "pos": -0.4,
+     "effects": {
+      "spend": 0.05,
+      "issues": {
+       "security": 0.03
+      },
+      "groups": {
+       "low_income": 1,
+       "students": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "white_collar",
+   "name": "Wirtschaftskriminalität",
+   "category": "Sicherheit",
+   "axis": "econ",
+   "cost": 10,
+   "default": 1,
+   "desc": "Wie hart Steuerhinterziehung, Betrug und Geldwäsche verfolgt werden.",
+   "ministry": "interior",
+   "levels": [
+    {
+     "name": "Lax",
+     "pos": 0.6,
+     "effects": {
+      "revenue": -0.1,
+      "scandal": 0.2,
+      "groups": {
+       "wealthy": 2,
+       "workers": -1
+      }
+     }
+    },
+    {
+     "name": "Normal",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Streng (Schwerpunktstaatsanwaltschaften)",
+     "pos": -0.5,
+     "effects": {
+      "revenue": 0.12,
+      "spend": 0.02,
+      "scandal": -0.1,
+      "groups": {
+       "wealthy": -3,
+       "workers": 2,
+       "low_income": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "electoral_threshold",
+   "name": "Sperrklausel",
+   "category": "Staat",
+   "axis": "social",
+   "cost": 10,
+   "default": 4,
+   "desc": "Mindestanteil der Stimmen für den Einzug ins Parlament (bei Verhältniswahl). Gilt ab der nächsten Wahl. Niedrige Hürde: mehr kleine Parteien, schwierigere Koalitionen.",
+   "ministry": "interior",
+   "levels": [
+    {
+     "name": "Keine",
+     "pos": -0.3,
+     "effects": {
+      "approval": 0.5
+     },
+     "politics_set": {
+      "threshold": 0.0
+     }
+    },
+    {
+     "name": "2 %",
+     "pos": -0.2,
+     "effects": {
+      "approval": 0.3
+     },
+     "politics_set": {
+      "threshold": 2.0
+     }
+    },
+    {
+     "name": "3 %",
+     "pos": -0.1,
+     "effects": {},
+     "politics_set": {
+      "threshold": 3.0
+     }
+    },
+    {
+     "name": "4 %",
+     "pos": 0.0,
+     "effects": {},
+     "politics_set": {
+      "threshold": 4.0
+     }
+    },
+    {
+     "name": "5 %",
+     "pos": 0.1,
+     "effects": {},
+     "politics_set": {
+      "threshold": 5.0
+     }
+    },
+    {
+     "name": "7 %",
+     "pos": 0.4,
+     "effects": {
+      "approval": -0.8
+     },
+     "politics_set": {
+      "threshold": 7.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "term_length",
+   "name": "Legislaturperiode",
+   "category": "Staat",
+   "axis": "social",
+   "cost": 10,
+   "default": 0,
+   "desc": "Wie lange ein Parlament gewählt ist. Gilt ab der nächsten Wahl.",
+   "ministry": "interior",
+   "levels": [
+    {
+     "name": "4 Jahre",
+     "pos": 0.0,
+     "effects": {},
+     "politics_set": {
+      "term": 4
+     }
+    },
+    {
+     "name": "5 Jahre",
+     "pos": 0.2,
+     "effects": {
+      "approval": -0.3
+     },
+     "politics_set": {
+      "term": 5
+     }
+    }
+   ]
+  },
+  {
+   "id": "compulsory_voting",
+   "name": "Wahlpflicht",
+   "category": "Staat",
+   "axis": "social",
+   "cost": 10,
+   "default": 0,
+   "desc": "Pflicht zur Teilnahme an Wahlen. Hohe Beteiligung gibt der Regierung mehr Rückhalt.",
+   "ministry": "interior",
+   "levels": [
+    {
+     "name": "Nein",
+     "pos": -0.1,
+     "effects": {},
+     "politics_set": {
+      "compulsory": false
+     }
+    },
+    {
+     "name": "Ja (Bußgeld)",
+     "pos": 0.3,
+     "effects": {
+      "approval": -0.5
+     },
+     "politics_set": {
+      "compulsory": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "audit_court",
+   "name": "Unabhängiger Rechnungshof",
+   "category": "Staat",
+   "axis": "social",
+   "cost": 10,
+   "default": 1,
+   "desc": "Kontrolle der Staatsausgaben durch eine unabhängige Behörde.",
+   "ministry": "finance",
+   "levels": [
+    {
+     "name": "Schwach",
+     "pos": 0.3,
+     "effects": {
+      "scandal": 0.2,
+      "spend": 0.03
+     }
+    },
+    {
+     "name": "Normal",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Stark mit Sanktionsrechten",
+     "pos": -0.2,
+     "effects": {
+      "scandal": -0.15,
+      "spend": -0.05,
+      "tfp": 0.005,
+      "capital": -0.03
+     }
+    }
+   ]
+  },
+  {
+   "id": "parliament_rights",
+   "name": "Kontrollrechte des Parlaments",
+   "category": "Staat",
+   "axis": "social",
+   "cost": 10,
+   "default": 1,
+   "desc": "Untersuchungsausschüsse, Akteneinsicht und Fragerechte der Opposition.",
+   "ministry": "interior",
+   "levels": [
+    {
+     "name": "Eingeschränkt",
+     "pos": 0.5,
+     "effects": {
+      "capital": 0.1,
+      "scandal": -0.2,
+      "unrest": 2,
+      "approval": -0.5
+     }
+    },
+    {
+     "name": "Normal",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Gestärkt",
+     "pos": -0.3,
+     "effects": {
+      "capital": -0.05,
+      "scandal": 0.15,
+      "approval": 0.5
      }
     }
    ]

@@ -280,11 +280,13 @@ höhere Zinsen und eine Schuldenquote von über 180 % nach drei Jahren. Einkomme
 | --- | --- |
 | Absturz im Politikfenster (Haushaltsbeschlüsse unter „Letzte Abstimmungen“) behoben; Klicktest `tools/ui_check/panel_fuzz.tscn` | fertig |
 | Fenster „Ministerien“: jedes der 10 Ressorts als eigener Abschnitt mit Minister, Unterthemen und Gesetzen | fertig |
-| 116 Gesetze, viele mit mehr Stufen (Mindestlohn 7 Stufen in % vom Medianlohn, mit Betrag in €; Arbeitszeit, Kündigungsschutz, Wohnen, CO₂-Preis, Schuldenbremse, Wehrdienst …) | fertig |
+| 148 Gesetze, viele mit mehr Stufen (Mindestlohn 7 Stufen in % vom Medianlohn, mit Betrag in €; Arbeitszeit, Kündigungsschutz, Wohnen, CO₂-Preis, Schuldenbremse, Wehrdienst …) | fertig |
 | Gesetzesvorlage (`Legislation`): gilt heute/neu, betroffene Gruppen, Wirkungskette, Prognose kurz/mittel/lang (Haushalt, BIP, Beliebtheit), Verbände, erwartete Abstimmung | fertig |
 | Parlament: Beratung bis zum Folgemonat (Pakete mit mehr als zwei Gesetzen zwei Monate), Zurückziehen, Zugeständnisse an Parteien, Reformpakete (15 % weniger Kapital) | fertig |
 | 12 Verbände (`data/politics/interest_groups.json`): Reaktion aus den Wirkungen, Einfluss auf nahestehende Parteien, Proteste und Streiks nach dem Beschluss | fertig |
 | Lageabhängige Wirkung (`cond` in laws.json, `PoliticsSystem.condition`): mehr Arbeitskräfte wirken weniger bei hoher Arbeitslosigkeit, Rentenalter hängt an Gesundheit, Mindestlohn kostet bei dünnen Margen mehr Jobs, Investitionsanreize hängen am Wirtschaftsklima | fertig |
 | Neue Gesetze Arbeit/Rente/Soziales/Steuern/Wirtschaft: Überstunden, Teilzeit, Tarifbindung, Gründungsförderung, Mindestrente, Kopplung an Lebenserwartung, Rentenbesteuerung, Rentenfonds, Erwerbsminderungsrente, Vermittlung, Weiterbildungsbudget, Kinderbonus, Erwerbstätigenzuschuss, Progression, Investitionsprämie, Digitalsteuer, Branchenförderung (Auto, Maschinenbau, Chips, Pharma), Investitionsfonds, Exportförderung, Krisenhilfen | fertig |
-| Steuersätze und Sozialleistungen (Rentenalter, Rentenniveau, Bürgergeld, Arbeitslosengeld, Kindergeld) bleiben in Haushalts- und Sozialfenster; große Änderungen gehen dort schon durchs Parlament | vorhanden |
-| Nächster Schritt: Steuern und Sozialleistungen ebenfalls als Vorlagen mit Karte und Paket; übrige Bereiche (Gesundheit, Wohnen, Energie, Migration, Justiz, Staat) weiter ausbauen | offen |
+| Steuersätze und Sozialleistungen als Vorlagen: Knöpfe „Als Vorlage ins Parlament“ und „Zum Reformpaket“ im Steuer- und Sozialfenster | fertig |
+| Weitere Bereiche: Bildung (Vorschuljahr, Schulessen, Lehrerbesoldung, KI, Ausbildungsgarantie), Gesundheit (Bürgerversicherung, Pflegelöhne, Telemedizin, private Heime, Pflegevollversicherung), Wohnen im Ressort Verkehr (Grunderwerbsteuer, Baugenehmigungen, Leerstandsabgabe, Baukindergeld, Wohnungsbauförderung), Energie/Umwelt (Solardächer, Umweltauflagen, Klimafonds, Wasserstoff), Migration (Familiennachzug, Asylverfahren, Sprachkurse, Arbeitserlaubnis), Justiz (Datenschutz, Gerichte, Prävention, Wirtschaftskriminalität), Staat (digitale Verwaltung, Sperrklausel, Wahlperiode, Wahlpflicht, Rechnungshof, Kontrollrechte) | fertig |
+| Wahlrechtsgesetze (`politics_set` in laws.json) gelten ab der nächsten Wahl | fertig |
+| Nächster Schritt: Bausystem für konkrete Projekte (Windparks, Kraftwerke, Wohnungen …) | offen |

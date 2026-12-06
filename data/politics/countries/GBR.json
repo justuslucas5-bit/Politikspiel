@@ -118,7 +118,9 @@
   "sugar_tax": 1,
   "organ_donation": 1,
   "min_wage": 5,
-  "co2_price": 3
+  "co2_price": 3,
+  "electoral_threshold": 0,
+  "term_length": 1
  },
  "seat_method": "majoritarian",
  "turnout": 59.7,

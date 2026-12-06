@@ -106,7 +106,9 @@
   "organ_donation": 1,
   "assisted_suicide": 0,
   "min_wage": 4,
-  "co2_price": 1
+  "co2_price": 1,
+  "electoral_threshold": 4,
+  "term_length": 0
  },
  "seat_method": "dhondt",
  "turnout": 74.4,

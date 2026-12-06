@@ -121,7 +121,9 @@
   "early_retirement": 2,
   "public_transport_ticket": 1,
   "shop_hours": 0,
-  "supply_chain": 1
+  "supply_chain": 1,
+  "electoral_threshold": 4,
+  "term_length": 0
  },
  "seat_method": "sainte_lague",
  "turnout": 76.4,

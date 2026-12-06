@@ -10,7 +10,7 @@ extends RefCounted
 const MINISTRIES := {
 	"finance": "Finanzen", "economy": "Wirtschaft", "interior": "Inneres", "foreign": "Äußeres",
 	"defense": "Verteidigung", "labor": "Arbeit und Soziales", "health": "Gesundheit und Pflege",
-	"education": "Bildung und Forschung", "transport": "Verkehr", "environment": "Umwelt und Klima",
+	"education": "Bildung und Forschung", "transport": "Verkehr und Wohnen", "environment": "Umwelt und Klima",
 }
 ## Wie wichtig ein Ressort ist (für die gerechte Verteilung in der Koalition)
 const MINISTRY_WEIGHT := {
@@ -61,6 +61,7 @@ func init_country(state: GameState, c: CountryState) -> void:
 	p["system"] = src["electoral_system"]
 	p["method"] = String(src.get("seat_method", "dhondt"))
 	p["turnout"] = float(src.get("turnout", 70.0))
+	p["compulsory"] = int(src.get("laws", {}).get("compulsory_voting", 0)) == 1
 	if src.has("seats_next"):
 		p["seats_next"] = int(src["seats_next"])
 	p["threshold"] = float(src["threshold"])
@@ -245,7 +246,18 @@ func hold_election(state: GameState, c: CountryState) -> void:
 	if p.has("seats_next"):
 		p["seats_total"] = int(p["seats_next"])
 		p.erase("seats_next")
+	# Beschlossene Wahlrechtsänderungen (Sperrklausel, Wahlperiode, Wahlpflicht) treten jetzt in Kraft
+	var rules: Dictionary = p.get("pending_rules", {})
+	if rules.has("threshold"):
+		p["threshold"] = float(rules["threshold"])
+	if rules.has("term"):
+		p["term"] = int(rules["term"])
+	if rules.has("compulsory"):
+		p["compulsory"] = bool(rules["compulsory"])
+	p["pending_rules"] = {}
 	p["turnout"] = clampf(float(p.get("turnout", 70.0)) + rng.randfn(0.0, 1.5) + (c.approval - 40.0) * 0.03, 35.0, 95.0)
+	if bool(p.get("compulsory", false)):
+		p["turnout"] = maxf(float(p["turnout"]), 88.0)
 	var seats := allocate_seats(p, votes)
 	for pid in parties:
 		parties[pid]["seats"] = seats[pid]
@@ -502,6 +514,11 @@ func apply_law(state: GameState, c: CountryState, law_id: String, level: int) ->
 	var dp := float(law["levels"][level]["effects"].get("price_level", 0.0)) \
 		- float(law["levels"][old]["effects"].get("price_level", 0.0))
 	c.vat_shock_pending += dp / 100.0
+	# Regeln der Politik (Sperrklausel, Wahlperiode, Wahlpflicht) gelten ab der nächsten Wahl
+	var ps: Dictionary = law["levels"][level].get("politics_set", {})
+	for k in ps:
+		p["pending_rules"] = p.get("pending_rules", {})
+		p["pending_rules"][k] = ps[k]
 
 
 func record_vote(state: GameState, c: CountryState, law_id: String, from_level: int, to_level: int, result: Dictionary, how: String) -> void:

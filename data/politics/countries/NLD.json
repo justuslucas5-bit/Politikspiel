@@ -137,7 +137,9 @@
   "civil_service": 0,
   "joint_taxation": 0,
   "organ_donation": 1,
-  "assisted_suicide": 2
+  "assisted_suicide": 2,
+  "electoral_threshold": 0,
+  "term_length": 0
  },
  "seat_method": "dhondt",
  "turnout": 77.8,

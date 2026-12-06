@@ -102,7 +102,9 @@
   "public_transport_ticket": 1,
   "voting_age": 1,
   "shop_hours": 0,
-  "organ_donation": 1
+  "organ_donation": 1,
+  "electoral_threshold": 3,
+  "term_length": 1
  },
  "seat_method": "dhondt",
  "turnout": 77.7,

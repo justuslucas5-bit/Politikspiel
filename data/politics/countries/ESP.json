@@ -92,7 +92,9 @@
   "sick_pay": 1,
   "organ_donation": 1,
   "assisted_suicide": 2,
-  "min_wage": 5
+  "min_wage": 5,
+  "electoral_threshold": 2,
+  "term_length": 0
  },
  "seat_method": "dhondt",
  "turnout": 66.6,

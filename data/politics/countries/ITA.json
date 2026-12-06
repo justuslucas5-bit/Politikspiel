@@ -125,7 +125,9 @@
   "joint_taxation": 0,
   "sick_pay": 1,
   "early_retirement": 2,
-  "organ_donation": 1
+  "organ_donation": 1,
+  "electoral_threshold": 2,
+  "term_length": 1
  },
  "seat_method": "dhondt",
  "turnout": 63.9,
