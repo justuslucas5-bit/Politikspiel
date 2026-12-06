@@ -21,7 +21,7 @@ const METRICS := {
 }
 ## Grundunsicherheit je Horizont (Anteil des Effekts) und Zuschläge je Maßnahmenart
 const BASE_UNCERTAINTY := [0.15, 0.3, 0.5]
-const KIND_UNCERTAINTY := {"tax": 1.0, "wealth": 1.8, "allowance": 1.0, "budget": 1.2, "social": 1.1, "law": 1.5}
+const KIND_UNCERTAINTY := {"tax": 1.0, "wealth": 1.8, "allowance": 1.0, "budget": 1.2, "social": 1.1, "law": 1.5, "sanction": 1.6}
 
 var defs: Definitions
 var snapshot: Dictionary

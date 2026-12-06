@@ -52,13 +52,15 @@ func _ready() -> void:
 
 	side_nav = SideNav.new([["economy", "Wirtschaft", "economy", "F1"], ["budget", "Haushalt", "budget", "F2"],
 			["population", "Volk", "population", "F3"], ["politics", "Politik", "politics", "F4"],
-			["military", "Militär", "military", "F5"], ["social", "Sozial", "social", "F6"]])
+			["military", "Militär", "military", "F5"], ["social", "Sozial", "social", "F6"],
+			["diplomacy", "Welt", "diplomacy", "F7"]])
 	side_nav.position = Vector2(12, 76)
 	side_nav.selected.connect(_toggle_panel)
 	ui.add_child(side_nav)
 	_hud.append(side_nav)
 	for entry in [["economy", EconomyPanel], ["budget", BudgetPanel], ["population", PopulationPanel],
-			["politics", PoliticsPanel], ["military", MilitaryPanel], ["social", SocialPanel]]:
+			["politics", PoliticsPanel], ["military", MilitaryPanel], ["social", SocialPanel],
+			["diplomacy", DiplomacyPanel]]:
 		var panel: SidePanel = entry[1].new()
 		panel.position = Vector2(112, 76)
 		panel.size = Vector2(panel.custom_minimum_size.x, 0)
@@ -233,6 +235,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		_toggle_panel("military")
 	elif k == KEY_F6:
 		_toggle_panel("social")
+	elif k == KEY_F7:
+		_toggle_panel("diplomacy")
 	else:
 		return
 	get_viewport().set_input_as_handled()

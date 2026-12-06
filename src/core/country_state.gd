@@ -88,6 +88,7 @@ var politics: Dictionary = {}      ## Parteien, Regierung, Gesetze, Kabinett, Ka
 var mods: Dictionary = {}          ## Wirkungen von Gesetzen, Ministern und Unruhe auf Wirtschaft und Gruppen
 
 # --- Militär ---
+var diplomacy: Dictionary = {}     ## Außenpolitik: Wirkungen ("mods"), Flüchtlinge, Kriegsschäden (DiplomacySystem)
 var military: Dictionary = {}      ## Vorlagen, Lager, Produktion, Armeen, Mobilisierung (siehe MilitarySystem)
 
 ## Erklärungen für Tooltips: Kennzahl -> Array von [Ursache, Beitrag]. Wird nicht gespeichert.
@@ -103,7 +104,7 @@ const SAVE_FIELDS: PackedStringArray = [
 	"profits", "disposable_income",
 	"taxes", "allowances", "budget", "budget_eff", "programs", "prog_mods", "revenue", "spending", "total_revenue", "total_spending", "deficit", "stocks", "social", "soc_mods", "finance",
 	"sectors", "prices", "shocks", "indicators", "groups", "approval", "gini", "calib", "history", "recent_real_gdp", "recent_prices",
-	"flags", "politics", "mods", "military",
+	"flags", "politics", "mods", "military", "diplomacy",
 ]
 
 
@@ -127,7 +128,8 @@ func output_gap() -> float:
 ## Wirkung aus Politik und Militär (0, wenn nicht gesetzt)
 func mod(key: String) -> float:
 	return float(mods.get(key, 0.0)) + float(military.get("mods", {}).get(key, 0.0)) + float(prog_mods.get(key, 0.0)) \
-		+ float(soc_mods.get(key, 0.0)) + float(finance.get("mods", {}).get(key, 0.0))
+		+ float(soc_mods.get(key, 0.0)) + float(finance.get("mods", {}).get(key, 0.0)) \
+		+ float(diplomacy.get("mods", {}).get(key, 0.0))
 
 
 func push_history(key: String, value: float, max_len: int = 1200) -> void:

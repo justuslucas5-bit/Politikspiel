@@ -85,5 +85,18 @@ func _draw() -> void:
 			draw_circle(p.call(0.62, 0.3), s * 0.13, color)
 			draw_colored_polygon(PackedVector2Array([p.call(0.26, 0.36), p.call(0.74, 0.36), p.call(0.5, 0.62)]), color)
 			draw_polyline(PackedVector2Array([p.call(0.1, 0.62), p.call(0.3, 0.78), p.call(0.7, 0.78), p.call(0.9, 0.62)]), color, w, true)
+		"diplomacy":
+			# Globus mit Längen- und Breitengraden
+			var c0: Vector2 = p.call(0.5, 0.5)
+			draw_arc(c0, s * 0.38, 0.0, TAU, 32, color, w, true)
+			draw_line(p.call(0.12, 0.5), p.call(0.88, 0.5), color, w * 0.8)
+			draw_line(p.call(0.18, 0.32), p.call(0.82, 0.32), Color(color, 0.7), w * 0.7)
+			draw_line(p.call(0.18, 0.68), p.call(0.82, 0.68), Color(color, 0.7), w * 0.7)
+			var pts := PackedVector2Array()
+			for i in 17:
+				var a := -PI / 2.0 + PI * i / 16.0
+				pts.append(c0 + Vector2(cos(a) * 0.17, sin(a) * 0.38) * s)
+			draw_polyline(pts, color, w * 0.8, true)
+			draw_line(p.call(0.5, 0.12), p.call(0.5, 0.88), color, w * 0.8)
 		_:
 			draw_circle(size / 2.0, s * 0.3, color)

@@ -92,3 +92,22 @@ Elastizitäten in den Formeln sind die Balancing-Hebel. Nach jeder Änderung `te
 - **Grundfreibetrag:** Jeder Euro mehr kostet 20 % je Steuerpflichtigem (Erwerbstätige und Rentner). Die Entlastung verteilt sich gleichmäßiger als die Steuer selbst.
 - **Kalibrierung:** Ein Erhebungsfaktor je Steuer und Land sorgt dafür, dass die echten Einnahmen 2023 herauskommen. Diese Einnahmen steckten vorher in den sonstigen Einnahmen.
 - **Refinanzierung:** Pro Monat wird der Anteil (Schulden / Laufzeit + Neuverschuldung) / Schulden zum aktuellen Anleihezins neu finanziert. Die Laufzeit je Land steht in budget.json (debt_maturity).
+
+## Außenhandel, Sanktionen und Krieg (Schritt 5, `src/sim/diplomacy/diplomacy_system.gd`)
+
+- **Handel:** Jedes Land exportiert einen festen Anteil an jedes andere Spielland (`data/diplomacy/diplomacy.json`, `trade_shares`).
+  - Ausfall = Summe über Partner (Anteil × Sperre). Die Sperre ist 1 bei Krieg, 0,25 / 0,6 / 0,95 je Sanktionsstufe, −0,08 bei einem Handelsabkommen.
+  - Mit der Zeit finden bis zu 40 % des Ausfalls neue Abnehmer.
+  - Der Ausfall senkt die Exporte (Mod `trade`) und die Lieferfähigkeit importabhängiger Branchen.
+  - Der Unterschied zwischen schnellem und langsamem Ausfall treibt kurzzeitig die Inflation (Lieferengpässe).
+- **Krieg:**
+  - Einsatzkosten 0,6 / 2 / 5 % des Potenzial-BIP je Mobilmachungsstufe. Sie gehen in die Nachfrage der Rüstungsbranche.
+  - Monatlich werden 0,08 % des Kapitals zerstört, dazu 0,8 % × besetzter Anteil.
+  - Kriege treiben den Energie-Weltmarktpreis, abhängig vom BIP-Anteil der kriegführenden Länder.
+- **Wiederaufbau:** 2,5 % der Schäden pro Monat (im Krieg 40 % davon). Der Staat zahlt 40 % (Posten `rebuild`, Nachfrage vor allem Bau), den Rest tragen die Unternehmensinvestitionen.
+- **Flüchtlinge:**
+  - Abfluss 0,03 % der Bevölkerung pro Monat im Krieg plus 1,5 % × besetzter Anteil.
+  - 55 % bleiben in Spielländern, verteilt nach Bevölkerung, Handelsnähe und EU.
+  - Kosten 14.000 € pro Kopf und Jahr. Die Mieten steigen um 1,5 % je 1 % der Bevölkerung.
+  - 3 % pro Monat finden Arbeit; nach dem Krieg kehren 2,5 % pro Monat zurück.
+- **Mobilmachung:** Reservisten = Wehrpflicht-Anteil × (Stufenfaktor − 1) × 35 %. Sie fehlen am Arbeitsmarkt, Bau, Logistik, Bergbau und Industrie überdurchschnittlich (`DRAFT_WEIGHT`).

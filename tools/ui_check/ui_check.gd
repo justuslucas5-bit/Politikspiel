@@ -119,6 +119,20 @@ func _run() -> void:
 	game.gov_dialog.open("Regierungswechsel: Die neue Regierung wird von Christliche Union geführt (Christliche Union, Sozialdemokraten).")
 	await _shot("07e_regierungswechsel")
 	game.gov_dialog.hide()
+	game._toggle_panel("diplomacy")
+	var dp: DiplomacyPanel = game.panels["diplomacy"]
+	dp._set_tab("overview")
+	await _shot("14a_aussenpolitik_lage")
+	dp.select_country("GBR")
+	dp._plan_sanction(3)
+	await _shot("14b_aussenpolitik_land_sanktion")
+	var dsc := dp.find_children("*", "ScrollContainer", true, false)
+	if not dsc.is_empty():
+		(dsc[0] as ScrollContainer).scroll_vertical = 420
+	await _shot("14c_aussenpolitik_laender")
+	if not dsc.is_empty():
+		(dsc[0] as ScrollContainer).scroll_vertical = 0
+	game._toggle_panel("diplomacy")
 	await _military(game)
 	EventBus.map_mode_changed.emit("unemployment")
 	game.mode_bar._select("unemployment")
@@ -196,6 +210,10 @@ func _military(game: Node) -> void:
 	game.gov_dialog.hide()
 	game.military_layer.select_units([])
 	await _shot("13_militaer_front_nach_3_monaten")
+	game._toggle_panel("diplomacy")
+	(game.panels["diplomacy"] as DiplomacyPanel)._set_tab("overview")
+	await _shot("14d_aussenpolitik_im_krieg")
+	game._toggle_panel("diplomacy")
 	EventBus.map_mode_changed.emit("political")
 	game.mode_bar._select("political")
 	game.camera.fit_map()

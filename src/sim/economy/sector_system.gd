@@ -260,7 +260,8 @@ static func employed_total(c: CountryState) -> float:
 ## Sonderwirkung auf eine Branche (Krieg, Sanktionen, Subventionen); 0 = keine
 static func sector_mod(c: CountryState, key: String) -> float:
 	return float(c.shocks.get(key, 0.0)) + float(c.mods.get("sector", {}).get(key, 0.0)) \
-		+ float(c.military.get("mods", {}).get("sector", {}).get(key, 0.0))
+		+ float(c.military.get("mods", {}).get("sector", {}).get(key, 0.0)) \
+		+ float(c.diplomacy.get("mods", {}).get("sector", {}).get(key, 0.0))
 
 
 func _raw_domestic(comps: Dictionary) -> Array:

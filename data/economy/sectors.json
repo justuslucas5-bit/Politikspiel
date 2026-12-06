@@ -41,6 +41,14 @@
    "machinery": 0.05,
    "logistics": 0.05,
    "trade_services": 0.15
+  },
+  "rebuild": {
+   "construction": 0.62,
+   "machinery": 0.1,
+   "steel": 0.05,
+   "electronics": 0.05,
+   "logistics": 0.05,
+   "trade_services": 0.13
   }
  },
  "intermediate_import_share": 0.3,

@@ -489,6 +489,12 @@ func _spending_parts(c: CountryState, ypot_n: float) -> Dictionary:
 	var law_cost := c.mod("spend") / 100.0 * ypot_n
 	items["laws"] = law_cost
 	purchases += law_cost
+	# Krieg und Außenpolitik (DiplomacySystem): Einsatzkosten, Wiederaufbau, Versorgung von Flüchtlingen
+	for key in ["war", "rebuild", "refugees"]:
+		var v := c.mod(key + "_cost") / 100.0 * ypot_n
+		if v > 0.0:
+			items[key] = v
+			purchases += v
 	# Ohne Zugang zu den Finanzmärkten muss der Staat zwangsweise kürzen (alle Posten gleichmäßig)
 	var keep := 1.0 - float(c.finance.get("cut", 0.0))
 	var cut_amount := (purchases + social_spend + pensions + aid) * (1.0 - keep)
@@ -669,8 +675,12 @@ func _potential_growth(c: CountryState) -> float:
 
 ## Endnachfrage für die Branchen: Konsum, Investitionen, Staat (ohne Verteidigung), Verteidigung
 func _final_demand(cons: float, inv: float, parts: Dictionary) -> Dictionary:
-	var defense := float(parts["items"].get("defense", 0.0))
-	return {"consumption": cons, "investment": inv, "government": float(parts["purchases"]) - defense, "defense": defense}
+	var it: Dictionary = parts["items"]
+	# Kriegskosten gehen an die Rüstungsbranche, Wiederaufbau vor allem an den Bau
+	var defense := float(it.get("defense", 0.0)) + float(it.get("war", 0.0))
+	var rebuild := float(it.get("rebuild", 0.0))
+	return {"consumption": cons, "investment": inv, "government": float(parts["purchases"]) - defense - rebuild,
+		"defense": defense, "rebuild": rebuild}
 
 
 func _push_recent(arr: Array, v: float) -> void:

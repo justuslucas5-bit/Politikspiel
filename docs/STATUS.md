@@ -157,7 +157,7 @@ höhere Zinsen und eine Schuldenquote von über 180 % nach drei Jahren. Einkomme
 - Kartengrenzen sind beim starken Hineinzoomen pixelig (Kartenauflösung etwa 1,4 km pro Pixel).
 - Kanaren, Ceuta, Melilla und Überseegebiete fehlen auf der Karte.
 - Militär: Luftwaffe und Marine wirken als Gesamtstärke (Luftüberlegenheit, Seetransport), ohne einzelne Geschwader oder Flotten.
-- Noch keine Bündnisse: Kriege sind immer zwischen zwei Ländern (kommt mit Phase 5).
+- Bündnisse und Beistand gibt es (Schritt 5); Friedensverhandlungen sind noch einfach (weißer Frieden oder Kapitulation).
 - KI ist eine einfache Regel-KI (Phase 5: Nutzen-KI mit Persönlichkeiten).
 - Parteien tragen beschreibende Namen statt echter Parteinamen; Positionen sind vereinfacht (zwei Achsen).
 - Frankreich: Präsident und Parlament werden noch gemeinsam behandelt (keine eigene Präsidentschaftswahl).
@@ -225,3 +225,21 @@ höhere Zinsen und eine Schuldenquote von über 180 % nach drei Jahren. Einkomme
 | Große Reformen (neue Steuer, große Steuersprünge, Nachtragshaushalt ab 0,25 % des BIP, Rentengesetze) brauchen eine Mehrheit; Opposition kann zustimmen; kleine Schritte wirken direkt | fertig |
 | 10 Ressorts, nach Sitzen fair verteilt; Spieler ernennt Minister aus allen Koalitionsparteien; zu wenige Ressorts kosten Klima | fertig |
 | Tests: Bundestag 2025 exakt nach Sainte-Laguë, freie Startlage, weicher Koalitionsstreit, Reformabstimmungen, Ressortverteilung (60 Tests) | fertig |
+
+## Spezifikation – Schritt 5: Außenhandel, Diplomatie, Krieg
+
+| Bereich | Stand |
+| --- | --- |
+| DiplomacySystem: Beziehungen (-100 bis +100) aus EU, NATO, Verträgen, Handel, Staatsbesuchen, Sanktionen und Kriegen | fertig |
+| Handelsverflechtung: Exportanteile jedes Landes an jedes andere (gerundete Schätzung nach Eurostat Comext / UN Comtrade 2023) | fertig |
+| Sanktionen in 3 Stufen (gezielt, umfassend, Embargo); in der EU nur gezielte. Beide Seiten verlieren Exporte, kurzer Preisschub, bis zu 40 % des Handels findet neue Wege | fertig |
+| Verträge: Handelsabkommen (+8 % Handel), Militärkooperation, Beistandspakt; Zustimmung hängt von Beziehung und Außenpolitik des Partners ab | fertig |
+| Beistand: Beistandspakte und NATO (gegen Angreifer von außen) ziehen Verbündete in den Krieg; Spieler kann jedem Angegriffenen beistehen | fertig |
+| KI: sanktioniert Angreifer, Gegensanktionen, gemeinsame EU-Handelspolitik, hebt Sanktionen nach Kriegsende wieder auf | fertig |
+| Krieg in der Wirtschaft: Einsatzkosten je Mobilmachungsstufe, Zerstörung von Kapital, teurere Energie, Handel mit dem Gegner bricht ab | fertig |
+| Wiederaufbau: 2,5 % der Schäden pro Monat, 40 % zahlt der Staat; Bau bekommt Aufträge (eigene Nachfrageart) | fertig |
+| Flüchtlinge: fliehen aus Kriegsländern, kosten Versorgung (14.000 € pro Kopf und Jahr), verteuern Mieten, finden nach und nach Arbeit, kehren nach dem Krieg zurück | fertig |
+| Rüstungsbranche: Kriegskosten gehen an die Rüstung, befreundete Länder im Krieg kaufen Waffen | fertig |
+| Mobilmachung ruft Reservisten ein; Bau, Logistik, Bergbau und Industrie verlieren überdurchschnittlich viele Arbeitskräfte | fertig |
+| Fenster Außenpolitik (F7): Lage, Kriege, Bündnisse, Länderliste, Verträge, Sanktionen mit Folgenabschätzung | fertig |
+| Tests: Embargo, Kriegswirtschaft, Flüchtlinge, Mobilmachung, Wiederaufbau, Verträge, Beistandspakt, Speichern (69 Tests) | fertig |

@@ -17,6 +17,9 @@ const MOBILIZATION := [
 ]
 ## Anteil der Bevölkerung, der ohne Mobilmachung für das Militär verfügbar ist, je Stufe des Wehrpflicht-Gesetzes
 const MANPOWER_SHARE := [0.004, 0.007, 0.02]
+## Wie stark eine Branche unter Einberufungen leidet (1 = Durchschnitt), siehe _update_mods
+const DRAFT_WEIGHT := {"construction": 1.6, "logistics": 1.3, "mining": 1.4, "agriculture": 1.0, "steel": 1.2,
+	"automotive": 1.1, "machinery": 1.1, "energy": 0.9, "it": 0.7, "trade_services": 0.6, "tourism": 0.8}
 const PROCUREMENT_SHARE := 0.28     ## Anteil des Verteidigungshaushalts für Beschaffung (Rest: Personal, Betrieb)
 const TRAINING_DAYS := 90
 const PEACE_SUPPLY_USE := 0.12      ## im Frieden verbrauchen Übungen nur einen Teil der Kriegsversorgung
@@ -443,7 +446,20 @@ func _update_mods(state: GameState, c: CountryState) -> void:
 	var base_men := float(m.get("base_men", men))
 	if not m.has("base_men"):
 		m["base_men"] = men
-	mods["labor"] = -maxf(0.0, men - base_men) / labor_force * 100.0
+	# Mobilmachung ruft Reservisten ein, auch bevor neue Divisionen aufgestellt sind
+	var mob_now: Dictionary = MOBILIZATION[int(m["mobilization"])]
+	var law := int(c.politics.get("laws", {}).get("conscription", 1)) if not c.politics.is_empty() else 1
+	var reservists: float = c.population * 1e6 * MANPOWER_SHARE[clampi(law, 0, 2)] * (float(mob_now["manpower"]) - 1.0) * 0.35
+	var drafted := maxf(maxf(0.0, men - base_men), reservists) / labor_force
+	m["drafted"] = drafted * labor_force
+	mods["labor"] = -drafted * 100.0
+	# Eingezogen werden vor allem junge Männer: Bau, Logistik, Industrie und Landwirtschaft verlieren
+	# überdurchschnittlich viele Fachkräfte und können weniger liefern
+	if drafted > 0.0005:
+		var caps := {}
+		for sid in DRAFT_WEIGHT:
+			caps[sid + "_cap"] = -minf(0.35, float(DRAFT_WEIGHT[sid]) * drafted * 2.0)
+		mods["sector"] = caps
 	# Besetzte und verlorene Gebiete
 	mods["occupied"] = occupied_share(state, c.id)
 	mods["territory"] = territory_factor(state, c.id) - 1.0
