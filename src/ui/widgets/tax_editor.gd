@@ -204,9 +204,12 @@ func _update() -> void:
 		delta += _estimate(c, key, v)
 		if key.begins_with("t:"):
 			cost += FiscalRules.tax_cost(c, id, v, Game.defs)
-			var b := Coalition.check_tax(c, id, v)
-			if b != "":
-				blocks.append(Game.defs.tax_name(id) + ": " + b)
+			var ct := Coalition.conflict_text(c, Coalition.tax_conflicts(c, id, v))
+			if ct != "":
+				blocks.append(Game.defs.tax_name(id) + ": " + ct)
+			var vt := Parliament.tax_forecast(Game.defs, c, id, v)
+			if vt != "":
+				blocks.append(Game.defs.tax_name(id) + ": " + vt)
 			var up := v > float(c.taxes[id])
 			match id:
 				"corporate", "trade":
@@ -228,8 +231,8 @@ func _update() -> void:
 		"+" if delta >= 0.0 else "−", Fmt.bn(absf(delta)), " ".join(notes), ceili(cost), int(cap)]
 	if not blocks.is_empty():
 		_effect.text += "\n" + "\n".join(blocks)
-	_effect.add_theme_color_override("font_color", GameTheme.BAD if not blocks.is_empty() or cost > cap else GameTheme.MUTED)
-	_apply_btn.disabled = not blocks.is_empty() or cost > cap
+	_effect.add_theme_color_override("font_color", GameTheme.BAD if cost > cap else (GameTheme.GOLD if not blocks.is_empty() else GameTheme.MUTED))
+	_apply_btn.disabled = cost > cap
 
 
 ## Geplante Änderungen als Befehle (für die Vorschau)

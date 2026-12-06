@@ -30,19 +30,23 @@ func validate(state: GameState, defs: Definitions) -> String:
 	var wait := FiscalRules.cooldown_left(state, c, "budget_" + item_id)
 	if wait > 0:
 		return "%s wurde gerade erst geändert. Nächste Änderung in %d Monat%s möglich." % [defs.budget_name(item_id), wait, "" if wait == 1 else "en"]
-	var block := Coalition.check_budget(c, item_id, pct)
-	if block != "":
-		return block
 	var cost := FiscalRules.budget_cost(c, item_id, pct)
 	if cost > FiscalRules.capital(c) + 0.001:
 		return "Zu wenig politisches Kapital für %s (%d nötig)" % [defs.budget_name(item_id), ceili(cost)]
 	return ""
 
 
-func execute(state: GameState, _defs: Definitions) -> void:
+func execute(state: GameState, defs: Definitions) -> void:
 	var c := state.country(country_id)
-	FiscalRules.pay(c, FiscalRules.budget_cost(c, item_id, pct))
 	FiscalRules.mark_changed(state, c, "budget_" + item_id)
+	# Große Umschichtung: braucht eine Mehrheit im Parlament (Nachtragshaushalt)
+	if Parliament.is_major_budget(c, item_id, pct) and Coalition.BUDGET_AXIS.has(item_id):
+		var axis: String = Coalition.BUDGET_AXIS[item_id][0]
+		var what := "Nachtragshaushalt %s %s auf %s %% des BIP" % [defs.budget_name(item_id), "erhöhen" if pct > float(c.budget[item_id]) else "senken", Fmt.number(pct, 2)]
+		if not Parliament.vote(state, c, what, axis, Coalition.budget_position(c, item_id, float(c.budget[item_id])), Coalition.budget_position(c, item_id, pct)):
+			return
+	FiscalRules.pay(c, FiscalRules.budget_cost(c, item_id, pct))
+	Coalition.apply_conflicts(state, c, Coalition.budget_conflicts(c, item_id, pct), defs.budget_name(item_id))
 	c.budget[item_id] = pct
 
 

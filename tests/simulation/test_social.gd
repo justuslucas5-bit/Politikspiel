@@ -14,6 +14,7 @@ func test_retirement_age() -> String:
 	var ca := a.state.country("DEU")
 	var cb := b.state.country("DEU")
 	var delta := a.economy.social.cost_delta(ca, "retirement_age", 68.2)
+	a.state.world["skip_votes"] = true   # Modelltest: ohne Abstimmung im Parlament
 	SetSocialCommand.new("DEU", "retirement_age", 68.2).execute(a.state, defs)
 	a.advance_days(365 * 5)
 	b.advance_days(365 * 5)
@@ -71,8 +72,8 @@ func test_social_budget_locked() -> String:
 	return ""
 
 
-## Eine rein linke Regierung blockiert die Rente mit 68.
-func test_coalition_blocks_social_cuts() -> String:
+## Eine rein linke Regierung blockiert die Rente mit 68 nicht mehr, aber sie kostet Koalitionsklima.
+func test_social_cuts_cost_coalition_mood() -> String:
 	var sim := _sim()
 	var c := sim.state.country("DEU")
 	var p := c.politics
@@ -86,10 +87,10 @@ func test_coalition_blocks_social_cuts() -> String:
 	p["head"] = left
 	p["support"] = []
 	var age := float(c.social["law"]["retirement_age"])
-	var block := Coalition.check_social(c, sim.economy.social, "retirement_age", age + 2.0)
-	if block == "":
-		return "Linke Regierung trägt Rente mit 68 mit"
-	print("    " + block)
+	var conf := Coalition.social_conflicts(c, sim.economy.social, "retirement_age", age + 2.0)
+	if conf.is_empty():
+		return "Rente mit 68 kostet bei linker Regierung kein Koalitionsklima"
+	print("    " + Coalition.conflict_text(c, conf))
 	return ""
 
 

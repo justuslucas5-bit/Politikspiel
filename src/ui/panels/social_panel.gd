@@ -169,12 +169,14 @@ func _update_lever(id: String) -> void:
 	var effect := _effect_hint(id, old, v)
 	if effect != "":
 		txt += "\n" + effect
-	var block := Coalition.check_social(c, _social, id, v)
+	var block := Coalition.conflict_text(c, Coalition.social_conflicts(c, _social, id, v))
 	if block != "":
 		txt += "\n" + block
+	if Parliament.is_major_social(id):
+		txt += "\n" + Parliament.forecast_text(c, "econ", _social.econ_position(c, id, old), _social.econ_position(c, id, v))
 	prev.text = txt
-	var bad := block != "" or cost > FiscalRules.capital(c)
-	prev.add_theme_color_override("font_color", GameTheme.BAD if bad else GameTheme.MUTED)
+	var bad := cost > FiscalRules.capital(c)
+	prev.add_theme_color_override("font_color", GameTheme.BAD if bad else (GameTheme.GOLD if block != "" else GameTheme.MUTED))
 	btn.disabled = bad
 
 

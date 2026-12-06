@@ -1,8 +1,9 @@
 class_name FormGovernmentCommand
 extends Command
 ## Regierungsbildung durch den Spieler: zu Spielbeginn und nach jeder Wahl im eigenen Land.
-## Die größte Partei der Koalition stellt den Regierungschef. Minderheitsregierungen sind erlaubt,
-## haben es aber schwer (Gesetze, doppelte Kosten im Haushalt, Misstrauensvoten).
+## Die größte Partei der Koalition stellt den Regierungschef. Jede Kombination ist erlaubt:
+## ungewöhnliche Bündnisse starten mit schlechtem Koalitionsklima, Minderheitsregierungen haben es
+## schwer (Abstimmungen, höhere Kosten, Misstrauensvoten).
 
 var parties: Array
 
@@ -37,6 +38,8 @@ func execute(state: GameState, defs: Definitions) -> void:
 	c.flags["formation_until"] = -1
 	if changed:
 		p["cabinet"] = PoliticsSystem.new(defs).new_cabinet(state, c)
+	p["mood"] = Coalition.start_mood(c, ranked)
+	p["exit_months"] = {}
 	state.add_event(country_id, "Neue Regierung: %s. %s." % [PoliticsSystem.coalition_text(c), Coalition.profile_text(Coalition.profile(c))], 1)
 
 

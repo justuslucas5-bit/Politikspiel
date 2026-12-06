@@ -111,5 +111,8 @@
   "abortion": 2,
   "gun_law": 0,
   "debt_brake": 0
- }
+ },
+ "seat_method": "majoritarian",
+ "turnout": 66.6,
+ "last_election_year": 2024
 }

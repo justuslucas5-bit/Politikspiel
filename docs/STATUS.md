@@ -1,6 +1,6 @@
 # Entwicklungsstand
 
-Stand: 6. Dezember 2026 · aktuelle Phase: **Spezifikation Schritt 3 fertig (Vorschau auf Maßnahmen); als Nächstes Schritt 4 (Parteien, Regierung, Minister)**
+Stand: 6. Dezember 2026 · aktuelle Phase: **Spezifikation Schritt 4 fertig (Politik); als Nächstes Schritt 5 (Handel, Diplomatie, Krieg)**
 
 ## Meilenstein 1 – „Die Welt läuft“
 
@@ -213,3 +213,15 @@ höhere Zinsen und eine Schuldenquote von über 180 % nach drei Jahren. Einkomme
 | Unsicherheit (±) wächst mit dem Horizont und hängt von der Art der Maßnahme ab (Verhaltensreaktionen unsicherer als Ausgaben) | fertig |
 | Knopf „Folgen abschätzen“ bei Steuern, Haushalt, Sozialgesetzen und Gesetzen | fertig |
 | Tests: Vorschau stimmt mit dem tatsächlichen Verlauf überein, verändert den Spielstand nicht (55 Tests) | fertig |
+
+## Spezifikation – Schritt 4: Politik
+
+| Bereich | Stand |
+| --- | --- |
+| Sitzverteilung je Land: Sainte-Laguë (Deutschland), Hare (Dänemark), D'Hondt (übrige Verhältniswahl), Mehrheitswahl (Frankreich, Großbritannien); Bundestag ab 2025 mit 630 Sitzen | fertig |
+| Wahlbeteiligung je Land (letzte Wahl vor 2025), wirkt auf das politische Kapital | fertig |
+| Freie Startkonfiguration: Stimmenanteile und Wahlbeteiligung einstellen, Sitze live berechnet, Regierung frei bilden (auch isolierte Parteien, mit schlechterem Klima) | fertig |
+| Koalitionspartner blockieren nicht mehr: Konflikte kosten Koalitionsklima (höchstens 18 Punkte je Entscheidung), Zustimmung und Stabilität; Ausstieg erst nach 6 Monaten unter 15 | fertig |
+| Große Reformen (neue Steuer, große Steuersprünge, Nachtragshaushalt ab 0,25 % des BIP, Rentengesetze) brauchen eine Mehrheit; Opposition kann zustimmen; kleine Schritte wirken direkt | fertig |
+| 10 Ressorts, nach Sitzen fair verteilt; Spieler ernennt Minister aus allen Koalitionsparteien; zu wenige Ressorts kosten Klima | fertig |
+| Tests: Bundestag 2025 exakt nach Sainte-Laguë, freie Startlage, weicher Koalitionsstreit, Reformabstimmungen, Ressortverteilung (60 Tests) | fertig |

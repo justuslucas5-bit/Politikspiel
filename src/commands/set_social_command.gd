@@ -35,9 +35,6 @@ func validate(state: GameState, defs: Definitions) -> String:
 	var wait := FiscalRules.cooldown_left(state, c, "social_" + key)
 	if wait > 0:
 		return "%s wurde gerade erst geändert. Nächste Änderung in %d Monat%s möglich." % [name, wait, "" if wait == 1 else "en"]
-	var block := Coalition.check_social(c, social, key, value)
-	if block != "":
-		return block
 	var cost := FiscalRules.social_cost(c, key, social.cost_delta(c, key, value), value)
 	if cost > FiscalRules.capital(c) + 0.001:
 		return "Zu wenig politisches Kapital für %s (%d nötig)" % [name, ceili(cost)]
@@ -47,8 +44,15 @@ func validate(state: GameState, defs: Definitions) -> String:
 func execute(state: GameState, defs: Definitions) -> void:
 	var c := state.country(country_id)
 	var social := SocialSystem.new(defs)
-	FiscalRules.pay(c, FiscalRules.social_cost(c, key, social.cost_delta(c, key, value), value))
 	FiscalRules.mark_changed(state, c, "social_" + key)
+	var old := float(c.social["law"][key])
+	# Rentengesetze und Grundsicherungsregeln sind große Reformen: Abstimmung im Parlament
+	if Parliament.is_major_social(key):
+		var what := "%s auf %s" % [defs.social_lever_index[key]["name"], social.format_value(key, value)]
+		if not Parliament.vote(state, c, what, "econ", social.econ_position(c, key, old), social.econ_position(c, key, value)):
+			return
+	FiscalRules.pay(c, FiscalRules.social_cost(c, key, social.cost_delta(c, key, value), value))
+	Coalition.apply_conflicts(state, c, Coalition.social_conflicts(c, social, key, value), defs.social_lever_index[key]["name"])
 	c.social["law"][key] = value
 
 

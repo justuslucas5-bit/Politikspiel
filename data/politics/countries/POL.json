@@ -101,5 +101,8 @@
   "asylum": 0,
   "civil_service": 1,
   "speed_limit": 0
- }
+ },
+ "seat_method": "dhondt",
+ "turnout": 74.4,
+ "last_election_year": 2023
 }

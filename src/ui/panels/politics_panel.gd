@@ -101,6 +101,30 @@ func _build_gov(c: CountryState) -> void:
 	_body.add_child(_meter("Sitze der Regierung", float(gov_seats) / total, "%d von %d (%s)" % [gov_seats, total,
 		"Mehrheit" if maj else "Minderheitsregierung"], GameTheme.GOOD if maj else GameTheme.WARN, 0.5))
 
+	# Koalitionsklima und Stabilität
+	_body.add_child(_gap(4))
+	_body.add_child(GameTheme.heading("Koalitionsklima und Stabilität"))
+	var mood: Dictionary = p.get("mood", {})
+	var fair := PoliticsSystem.portfolio_fairness(c)
+	var exits: Dictionary = p.get("exit_months", {})
+	for pid in (p["government"] as Array) + (p["support"] as Array):
+		var mv := float(mood.get(pid, 65.0))
+		var col := GameTheme.GOOD if mv >= 60.0 else (GameTheme.WARN if mv >= Coalition.MOOD_EXIT_HINT else GameTheme.BAD)
+		var info := "%d / 100" % roundi(mv)
+		if fair.has(pid):
+			info += " · Ressorts %s" % ("gerecht" if absf(float(fair[pid]) - 1.0) < 0.25 else ("zu wenige" if float(fair[pid]) < 1.0 else "viele"))
+		if int(exits.get(pid, 0)) > 0:
+			info += " · droht mit Ausstieg"
+		var mm := _meter(PoliticsSystem.party_name(c, pid), mv / 100.0, info, col)
+		mm.tooltip_text = "Sinkt bei Entscheidungen gegen das Programm der Partei und bei zu wenigen Ressorts; erholt sich langsam.\nBleibt es %d Monate unter %d, verlässt die Partei die Koalition. Eine einzelne Entscheidung kostet höchstens %d Punkte." % [
+			PoliticsSystem.MOOD_EXIT_MONTHS, int(PoliticsSystem.MOOD_EXIT), int(Coalition.MAX_HIT)]
+		_body.add_child(mm)
+	var stab := Coalition.stability(c)
+	var sm := _meter("Stabilität der Regierung", stab / 100.0, "%d / 100" % roundi(stab), GameTheme.GOOD if stab >= 60.0 else (GameTheme.WARN if stab >= 35.0 else GameTheme.BAD))
+	sm.tooltip_text = "Koalitionsklima (nach Sitzen gewichtet), eigene Mehrheit und Zustimmung. Instabile Regierungen bringen große Reformen schwerer durchs Parlament."
+	_body.add_child(sm)
+	_body.add_child(_wrap("Wahlbeteiligung bei der letzten Wahl: %s" % Fmt.pct(float(p.get("turnout", 70.0))), 12, GameTheme.MUTED))
+
 	_body.add_child(_gap(4))
 	_body.add_child(GameTheme.heading("Politisches Kapital"))
 	var cap := float(p["capital"])
@@ -123,7 +147,7 @@ func _build_gov(c: CountryState) -> void:
 
 	_body.add_child(_gap(4))
 	_body.add_child(GameTheme.heading("Kabinett"))
-	_body.add_child(_wrap("Kompetente Minister verbessern ihr Ressort (z. B. Finanzen senken die Zinsen). Wenig loyale Minister streiten öffentlich, manche neigen zu Skandalen.", 12, GameTheme.MUTED))
+	_body.add_child(_wrap("Du verteilst die Ressorts auf die Koalitionsparteien und ernennst die Minister. Kompetente Minister verbessern ihr Ressort (z. B. Finanzen senken die Zinsen). Wenig loyale Minister streiten öffentlich, manche neigen zu Skandalen. Wer ein Ressort verliert oder insgesamt zu wenige hat, wird unzufrieden.", 12, GameTheme.MUTED))
 	for mid in PoliticsSystem.MINISTRIES:
 		_body.add_child(_minister_row(c, mid))
 		if _open_ministry == mid:

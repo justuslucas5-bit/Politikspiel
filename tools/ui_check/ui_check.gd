@@ -36,7 +36,15 @@ func _run() -> void:
 	game.country_select.choose("DEU")
 	await _shot("03_land_gewaehlt")
 	game._on_country_confirmed("DEU")
-	game.coalition_dialog._selected = ["CD", "LIB", "SD"]
+	var cdlg: CoalitionDialog = game.coalition_dialog
+	cdlg._start_btn.button_pressed = true
+	cdlg._toggle_start()
+	await get_tree().process_frame
+	cdlg._vote_sliders["GR"].value = 27.0
+	cdlg._vote_sliders["SD"].value = 12.0
+	await _shot("03a_startlage")
+	cdlg._apply_start()
+	game.coalition_dialog._selected = ["GR", "CD"]
 	game.coalition_dialog._rebuild()
 	await _shot("03b_regierungsbildung")
 	game.coalition_dialog._confirm()

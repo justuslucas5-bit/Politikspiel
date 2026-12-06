@@ -236,16 +236,19 @@ func _update_preview() -> void:
 		var blocks := []
 		for id in changed:
 			cost += FiscalRules.budget_cost(c, id, changed[id])
-			var b := Coalition.check_budget(c, id, changed[id])
-			if b != "":
-				blocks.append(Game.defs.budget_name(id) + ": " + b)
+			var ct := Coalition.conflict_text(c, Coalition.budget_conflicts(c, id, changed[id]))
+			if ct != "":
+				blocks.append(Game.defs.budget_name(id) + ": " + ct)
+			var vt := Parliament.budget_forecast(c, id, changed[id])
+			if vt != "":
+				blocks.append(Game.defs.budget_name(id) + ": " + vt)
 		var cap := FiscalRules.capital(c)
 		_preview.text = "Geplante Änderung: %s %s pro Jahr. Defizit danach etwa %s des BIP (ohne Folgewirkungen). Kosten: %d politisches Kapital (vorhanden: %d)." % [
 			"Mehrausgaben" if delta >= 0.0 else "Einsparungen", Fmt.bn(absf(delta)), Fmt.pct(new_deficit), ceili(cost), int(cap)]
 		if not blocks.is_empty():
 			_preview.text += "\n" + "\n".join(blocks)
-		_preview.add_theme_color_override("font_color", GameTheme.BAD if not blocks.is_empty() or cost > cap else GameTheme.MUTED)
-		_apply_btn.disabled = not blocks.is_empty() or cost > cap
+		_preview.add_theme_color_override("font_color", GameTheme.BAD if cost > cap else (GameTheme.GOLD if not blocks.is_empty() else GameTheme.MUTED))
+		_apply_btn.disabled = cost > cap
 
 
 func _planned() -> Array:

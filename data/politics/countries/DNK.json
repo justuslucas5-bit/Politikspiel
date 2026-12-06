@@ -157,5 +157,8 @@
   "asylum": 0,
   "civil_service": 1,
   "debt_brake": 2
- }
+ },
+ "seat_method": "hare",
+ "turnout": 84.2,
+ "last_election_year": 2022
 }

@@ -28,9 +28,6 @@ func validate(state: GameState, defs: Definitions) -> String:
 	var wait := FiscalRules.cooldown_left(state, c, "tax_" + tax_id)
 	if wait > 0:
 		return "%s wurde gerade erst geändert. Nächste Änderung in %d Monat%s möglich." % [t["name"], wait, "" if wait == 1 else "en"]
-	var block := Coalition.check_tax(c, tax_id, rate)
-	if block != "":
-		return block
 	var cost := FiscalRules.tax_cost(c, tax_id, rate, defs)
 	if cost > FiscalRules.capital(c) + 0.001:
 		return "Zu wenig politisches Kapital für diese Steueränderung (%d nötig)" % ceili(cost)
@@ -40,8 +37,14 @@ func validate(state: GameState, defs: Definitions) -> String:
 func execute(state: GameState, defs: Definitions) -> void:
 	var c := state.country(country_id)
 	var old: float = c.taxes[tax_id]
-	FiscalRules.pay(c, FiscalRules.tax_cost(c, tax_id, rate, defs))
 	FiscalRules.mark_changed(state, c, "tax_" + tax_id)
+	# Große Reform (neue Steuer, großer Sprung): braucht eine Mehrheit im Parlament
+	if Parliament.is_major_tax(defs, c, tax_id, rate) and Coalition.TAX_AXIS.has(tax_id):
+		var what := "%s %s %s %%" % [defs.tax_name(tax_id), "auf" if rate > 0.0 else "abschaffen,", Fmt.number(rate * 100.0, int(defs.tax_index[tax_id].get("decimals", 1)))]
+		if not Parliament.vote(state, c, what, Coalition.TAX_AXIS[tax_id][0], Coalition.tax_position(c, tax_id, old), Coalition.tax_position(c, tax_id, rate)):
+			return
+	FiscalRules.pay(c, FiscalRules.tax_cost(c, tax_id, rate, defs))
+	Coalition.apply_conflicts(state, c, Coalition.tax_conflicts(c, tax_id, rate), defs.tax_name(tax_id))
 	c.taxes[tax_id] = rate
 	# Verbrauchsteuern kommen über einige Monate in den Preisen an (Anteil am Warenkorb).
 	# Die Energiesteuer wirkt direkt über den Energiepreis im Warenkorb (IndicatorSystem).

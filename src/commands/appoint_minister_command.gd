@@ -32,6 +32,10 @@ func execute(state: GameState, _defs: Definitions) -> void:
 	var old: Dictionary = c.politics["cabinet"][ministry]
 	minister["months"] = 0
 	c.politics["cabinet"][ministry] = minister
+	# Verliert ein Koalitionspartner ein Ressort, ist er verärgert
+	var lost: String = old.get("party", "")
+	if lost != minister["party"] and lost in c.politics["government"]:
+		Coalition.apply_conflicts(state, c, [[lost, 3.0 * float(PoliticsSystem.MINISTRY_WEIGHT.get(ministry, 1.0))]], "das Ressort " + PoliticsSystem.MINISTRIES[ministry])
 	c.politics["capital"] = float(c.politics["capital"]) - COST
 	state.add_event(c.id, "%s übernimmt das Ministerium für %s von %s." % [
 		minister["name"], PoliticsSystem.MINISTRIES[ministry], old["name"]], 0)

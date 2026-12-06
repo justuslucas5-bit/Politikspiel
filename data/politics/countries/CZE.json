@@ -120,5 +120,8 @@
   "federalism": 0,
   "referendums": 0,
   "civil_service": 1
- }
+ },
+ "seat_method": "dhondt",
+ "turnout": 65.4,
+ "last_election_year": 2021
 }

@@ -8,16 +8,24 @@ extends RefCounted
 ## Wirtschaft und Bevölkerung lesen nur mods und kennen dieses System nicht.
 
 const MINISTRIES := {
-	"finance": "Finanzen", "economy": "Wirtschaft", "interior": "Inneres",
-	"labor": "Arbeit und Soziales", "health": "Gesundheit", "education": "Bildung und Forschung",
+	"finance": "Finanzen", "economy": "Wirtschaft", "interior": "Inneres", "foreign": "Äußeres",
+	"defense": "Verteidigung", "labor": "Arbeit und Soziales", "health": "Gesundheit und Pflege",
+	"education": "Bildung und Forschung", "transport": "Verkehr", "environment": "Umwelt und Klima",
 }
+## Wie wichtig ein Ressort ist (für die gerechte Verteilung in der Koalition)
+const MINISTRY_WEIGHT := {
+	"finance": 2.0, "economy": 1.5, "interior": 1.5, "foreign": 1.5, "defense": 1.0, "labor": 1.2,
+	"health": 1.0, "education": 1.0, "transport": 0.8, "environment": 0.8,
+}
+const MOOD_EXIT := 15.0          ## darunter droht ein Partner mit dem Ausstieg
+const MOOD_EXIT_MONTHS := 6      ## so viele Monate in Folge, bevor er die Koalition verlässt
 const LAW_COOLDOWN_MONTHS := 6
 const CAPITAL_MAX := 100.0
 const CAPITAL_START := 40.0
 const MOD_PHASE_IN := 0.15          ## Anteil pro Monat, mit dem Gesetze ihre volle Wirkung erreichen
 const SCALAR_MODS: PackedStringArray = [
 	"nat_unemp", "tfp", "invest", "consume", "labor", "trade", "inflation", "spend", "revenue", "risk",
-	"confidence", "okun", "pop_growth", "approval", "capital", "scandal", "unrest", "strike",
+	"confidence", "okun", "pop_growth", "approval", "capital", "scandal", "unrest", "strike", "mil_readiness",
 ]
 
 var defs: Definitions
@@ -50,6 +58,10 @@ func init_country(state: GameState, c: CountryState) -> void:
 	var p := {}
 	p["gov_type"] = src["government_type"]
 	p["system"] = src["electoral_system"]
+	p["method"] = String(src.get("seat_method", "dhondt"))
+	p["turnout"] = float(src.get("turnout", 70.0))
+	if src.has("seats_next"):
+		p["seats_next"] = int(src["seats_next"])
 	p["threshold"] = float(src["threshold"])
 	p["seat_power"] = float(src["seat_power"])
 	p["term"] = int(src["term_years"])
@@ -93,6 +105,9 @@ func init_country(state: GameState, c: CountryState) -> void:
 	p["sat0"] = sat0
 	c.politics = p
 	p["cabinet"] = _new_cabinet(c)
+	p["mood"] = Coalition.start_mood(c, p["government"])
+	p["exit_months"] = {}
+	p["dispute"] = 0.0
 	var comp0 := {}
 	for m in MINISTRIES:
 		comp0[m] = int(p["cabinet"][m]["competence"])
@@ -142,13 +157,16 @@ func _step_country(state: GameState, c: CountryState) -> void:
 	var majority := government_seats(c) * 2 > int(p["seats_total"])
 	var gain := 1.6 * float(gt["capital_rate"]) * (1.0 + mod(c, "capital")) * clampf(0.4 + c.approval / 60.0, 0.3, 1.6)
 	gain += 0.6 if majority else 0.0
+	# Hohe Wahlbeteiligung gibt der Regierung mehr Rückhalt
+	gain *= clampf(0.85 + 0.3 * (float(p.get("turnout", 70.0)) - 50.0) / 40.0, 0.8, 1.2)
 	p["capital"] = clampf(float(p["capital"]) + gain, 0.0, CAPITAL_MAX)
 
 	# 2) Umfragen
 	_update_polls(c)
 
-	# 3) Minister: Skandale und Streit
+	# 3) Minister: Skandale und Streit; Koalitionsklima
 	_cabinet_events(state, c)
+	_coalition_step(state, c)
 
 	# 4) Unruhe, Proteste, Streiks
 	_unrest(state, c)
@@ -162,6 +180,7 @@ func _step_country(state: GameState, c: CountryState) -> void:
 	if state.date.year * 12 + state.date.month >= int(ne[0]) * 12 + int(ne[1]):
 		hold_election(state, c)
 	c.push_history("capital", float(p["capital"]))
+	c.push_history("stability", Coalition.stability(c))
 	c.push_history("unrest", float(p["unrest"]))
 
 
@@ -217,6 +236,11 @@ func hold_election(state: GameState, c: CountryState) -> void:
 		sum += v
 	for pid in votes:
 		votes[pid] = votes[pid] / sum * 100.0
+	# Parlamentsgröße kann sich durch eine Wahlrechtsreform ändern (Deutschland ab 2025: 630 Sitze)
+	if p.has("seats_next"):
+		p["seats_total"] = int(p["seats_next"])
+		p.erase("seats_next")
+	p["turnout"] = clampf(float(p.get("turnout", 70.0)) + rng.randfn(0.0, 1.5) + (c.approval - 40.0) * 0.03, 35.0, 95.0)
 	var seats := allocate_seats(p, votes)
 	for pid in parties:
 		parties[pid]["seats"] = seats[pid]
@@ -248,6 +272,8 @@ func hold_election(state: GameState, c: CountryState) -> void:
 	if changed:
 		p["cabinet"] = _new_cabinet(c)
 		p["capital"] = maxf(float(p["capital"]), CAPITAL_START)
+	p["mood"] = Coalition.start_mood(c, (p["government"] as Array) + (p["support"] as Array))
+	p["exit_months"] = {}
 	if state.is_player(c.id):
 		c.flags["formation_until"] = state.date.month_index() + 2
 		formation_open.emit(c.id)
@@ -290,7 +316,7 @@ func allocate_seats(p: Dictionary, votes: Dictionary) -> Dictionary:
 			else:
 				quotas[pid] = weights[pid] / maxf(0.0001, other_sum) * (1.0 - reg_share) * total
 		return _largest_remainder(quotas, total)
-	# Verhältniswahl mit Sperrklausel (D'Hondt)
+	# Verhältniswahl mit Sperrklausel: D'Hondt, Sainte-Laguë oder Hare (größte Reste), je nach Land
 	var eligible := {}
 	for pid in votes:
 		var v := float(votes[pid])
@@ -300,11 +326,24 @@ func allocate_seats(p: Dictionary, votes: Dictionary) -> Dictionary:
 			eligible[pid] = v
 	if eligible.is_empty():
 		eligible = votes.duplicate()
+	var method := String(p.get("method", "dhondt"))
+	if method == "hare":
+		var esum := 0.0
+		for pid in eligible:
+			esum += float(eligible[pid])
+		var quotas := {}
+		for pid in eligible:
+			quotas[pid] = float(eligible[pid]) / esum * total
+		var hare := _largest_remainder(quotas, total)
+		for pid in hare:
+			seats[pid] = hare[pid]
+		return seats
 	for i in total:
 		var best := ""
 		var best_q := -1.0
 		for pid in eligible:
-			var q: float = float(eligible[pid]) / (seats[pid] + 1)
+			var div: float = (2.0 * seats[pid] + 1.0) if method == "sainte_lague" else (seats[pid] + 1.0)
+			var q: float = float(eligible[pid]) / div
 			if q > best_q:
 				best_q = q
 				best = pid
@@ -436,35 +475,9 @@ func schedule_early_election(state: GameState, c: CountryState, text: String) ->
 func tally(c: CountryState, law_id: String, new_level: int) -> Dictionary:
 	var p := c.politics
 	var law: Dictionary = defs.law_index[law_id]
-	var axis: String = law["axis"]
 	var old_pos := float(law["levels"][int(p["laws"][law_id])]["pos"])
 	var new_pos := float(law["levels"][new_level]["pos"])
-	var loyalty := clampf((c.approval - 25.0) / 40.0, 0.0, 1.0)
-	var yes := 0
-	var no := 0
-	var by_party := {}
-	for pid in p["parties"]:
-		var pa: Dictionary = p["parties"][pid]
-		var seats := int(pa["seats"])
-		if seats == 0:
-			continue
-		var x := float(pa[axis])
-		var u := absf(old_pos - x) - absf(new_pos - x)
-		var vote: bool
-		if pid == p["head"]:
-			vote = true
-		elif pid in p["government"]:
-			vote = u > -(0.3 + 0.35 * loyalty)
-		elif pid in p["support"]:
-			vote = u > -0.15
-		else:
-			vote = u > 0.2
-		by_party[pid] = vote
-		if vote:
-			yes += seats
-		else:
-			no += seats
-	return {"yes": yes, "no": no, "passed": yes * 2 > int(p["seats_total"]), "by_party": by_party}
+	return Parliament.tally_axis(c, law["axis"], old_pos, new_pos)
 
 
 func law_cost(c: CountryState, law_id: String) -> float:
@@ -523,7 +536,7 @@ func target_mods(c: CountryState) -> Dictionary:
 	# Minister: Kompetenz gegenüber dem Startkabinett
 	var cab: Dictionary = p["cabinet"]
 	var comp0: Dictionary = p["comp0"]
-	var dc := func(m: String) -> float: return float(cab[m]["competence"]) - float(comp0[m])
+	var dc := func(m: String) -> float: return float(cab[m]["competence"]) - float(comp0.get(m, cab[m]["competence"])) if cab.has(m) else 0.0
 	t["risk"] = float(t.get("risk", 0.0)) - 0.06 * dc.call("finance")
 	t["tfp"] = float(t.get("tfp", 0.0)) + 0.02 * dc.call("economy") + 0.012 * dc.call("education")
 	t["confidence"] = float(t.get("confidence", 0.0)) + 0.004 * dc.call("economy")
@@ -531,6 +544,10 @@ func target_mods(c: CountryState) -> Dictionary:
 	t["issues"]["security"] = float(t["issues"].get("security", 0.0)) + 0.04 * dc.call("interior")
 	t["issues"]["health"] = float(t["issues"].get("health", 0.0)) + 0.04 * dc.call("health")
 	t["issues"]["education"] = float(t["issues"].get("education", 0.0)) + 0.03 * dc.call("education")
+	t["trade"] = float(t.get("trade", 0.0)) + 0.4 * dc.call("foreign")
+	t["mil_readiness"] = float(t.get("mil_readiness", 0.0)) + 0.02 * dc.call("defense")
+	t["tfp"] = float(t["tfp"]) + 0.008 * dc.call("transport")
+	t["issues"]["environment"] = float(t["issues"].get("environment", 0.0)) + 0.04 * dc.call("environment")
 	# Unruhe drückt auf das Vertrauen der Wirtschaft
 	t["confidence"] = float(t["confidence"]) - 0.0015 * maxf(0.0, float(p["unrest"]) - 10.0)
 	return t
@@ -577,12 +594,126 @@ func new_cabinet(state: GameState, c: CountryState) -> Dictionary:
 
 
 func _new_cabinet(c: CountryState) -> Dictionary:
-	var p := c.politics
 	var cab := {}
-	var pool := _seat_pool(c)
+	var share := fair_allocation(c)
 	for m in MINISTRIES:
-		cab[m] = make_minister(c, pool[rng.randi() % pool.size()])
+		cab[m] = make_minister(c, share[m])
 	return cab
+
+
+## Ressorts nach Sitzen auf die Regierungsparteien verteilen (gewichtet nach Bedeutung, D'Hondt).
+## Die Partei des Regierungschefs bekommt zuerst die Finanzen oder das wichtigste freie Ressort.
+func fair_allocation(c: CountryState) -> Dictionary:
+	var p := c.politics
+	var gov: Array = p["government"]
+	var order: Array = MINISTRIES.keys()
+	order.sort_custom(func(a, b): return float(MINISTRY_WEIGHT[a]) > float(MINISTRY_WEIGHT[b]))
+	var got := {}
+	for pid in gov:
+		got[pid] = 0.0
+	var out := {}
+	for m in order:
+		var best: String = gov[0]
+		var best_q := -1.0
+		for pid in gov:
+			var q := float(maxi(1, int(p["parties"][pid]["seats"]))) / (1.0 + float(got[pid]))
+			if pid != p["head"] and m == "finance" and gov.size() > 1:
+				q *= 0.9
+			if q > best_q:
+				best_q = q
+				best = pid
+		out[m] = best
+		got[best] = float(got[best]) + float(MINISTRY_WEIGHT[m])
+	return out
+
+
+## Anteil der Ressorts (nach Bedeutung) je Regierungspartei im Verhältnis zu ihrem Sitzanteil
+## in der Koalition: 1 = gerecht, < 1 = benachteiligt.
+static func portfolio_fairness(c: CountryState) -> Dictionary:
+	var p := c.politics
+	var gov: Array = p["government"]
+	var seats := 0.0
+	for pid in gov:
+		seats += float(maxi(1, int(p["parties"][pid]["seats"])))
+	var weight := 0.0
+	var have := {}
+	for pid in gov:
+		have[pid] = 0.0
+	for m in p["cabinet"]:
+		var w := float(MINISTRY_WEIGHT.get(m, 1.0))
+		weight += w
+		var pid: String = p["cabinet"][m]["party"]
+		if have.has(pid):
+			have[pid] = float(have[pid]) + w
+	var out := {}
+	for pid in gov:
+		var fair := float(maxi(1, int(p["parties"][pid]["seats"]))) / seats
+		out[pid] = (float(have[pid]) / weight) / fair if fair > 0.0 else 1.0
+	return out
+
+
+## Koalitionsklima: erholt sich langsam, leidet unter ungerechter Ressortverteilung und schlechter
+## Zustimmung. Bleibt ein Partner lange unter MOOD_EXIT, verlässt er die Koalition.
+func _coalition_step(state: GameState, c: CountryState) -> void:
+	var p := c.politics
+	if not p.has("mood"):
+		p["mood"] = Coalition.start_mood(c, (p["government"] as Array) + (p.get("support", []) as Array))
+		p["exit_months"] = {}
+	var cab: Dictionary = p["cabinet"]
+	if cab.size() < MINISTRIES.size():
+		# Spielstände mit weniger Ressorts: fehlende Ministerien besetzen
+		var share := fair_allocation(c)
+		for m in MINISTRIES:
+			if not cab.has(m):
+				cab[m] = make_minister(c, share[m])
+				p["comp0"][m] = int(cab[m]["competence"])
+	var mood: Dictionary = p["mood"]
+	var fair := portfolio_fairness(c)
+	var members: Array = (p["government"] as Array) + (p.get("support", []) as Array)
+	for pid in mood.keys():
+		if not (pid in members):
+			mood.erase(pid)
+	var exits: Dictionary = p.get("exit_months", {})
+	var leaving := ""
+	for pid in members:
+		var m := float(mood.get(pid, 65.0))
+		var f := float(fair.get(pid, 1.0))
+		var target := 68.0 + 30.0 * clampf(f - 1.0, -0.8, 0.4) + 0.3 * (c.approval - 35.0)
+		if pid == p["head"]:
+			target += 12.0
+		m += (target - m) * 0.05
+		mood[pid] = clampf(m, 0.0, 100.0)
+		if pid != p["head"] and m < MOOD_EXIT:
+			exits[pid] = int(exits.get(pid, 0)) + 1
+			if int(exits[pid]) == 2 and state.is_player(c.id):
+				state.add_event(c.id, "%s droht mit dem Ende der Koalition. Ohne Zugeständnisse steigt die Partei aus." % p["parties"][pid]["name"], 2)
+			if int(exits[pid]) >= MOOD_EXIT_MONTHS:
+				leaving = pid
+		else:
+			exits[pid] = 0
+	p["exit_months"] = exits
+	p["dispute"] = float(p.get("dispute", 0.0)) * 0.85
+	if leaving != "":
+		_partner_leaves(state, c, leaving)
+
+
+func _partner_leaves(state: GameState, c: CountryState, pid: String) -> void:
+	var p := c.politics
+	var name: String = p["parties"][pid]["name"]
+	(p["government"] as Array).erase(pid)
+	(p.get("support", []) as Array).erase(pid)
+	p["mood"].erase(pid)
+	p["exit_months"].erase(pid)
+	# Ressorts des Partners gehen an die übrigen Regierungsparteien
+	var share := fair_allocation(c)
+	for m in p["cabinet"]:
+		if p["cabinet"][m]["party"] == pid:
+			p["cabinet"][m] = make_minister(c, share[m])
+	var majority := government_seats(c) * 2 > int(p["seats_total"])
+	state.add_event(c.id, "%s verlässt die Regierung. %s" % [name,
+		"Die Koalition hat weiter eine Mehrheit." if majority else "Die Regierung ist jetzt eine Minderheitsregierung."], 2 if state.is_player(c.id) else 0)
+	for gid in c.groups:
+		c.groups[gid]["satisfaction"] = maxf(0.0, float(c.groups[gid]["satisfaction"]) - 2.0)
 
 
 func _seat_pool(c: CountryState) -> Array:
@@ -616,9 +747,11 @@ func make_minister(c: CountryState, party: String) -> Dictionary:
 func candidates(state: GameState, c: CountryState, ministry: String) -> Array:
 	var saved := rng.state
 	rng.seed = hash([state.world.get("rng_seed", 0), c.id, ministry, state.date.month_index()])
-	var pool := _seat_pool(c)
 	var out := []
-	for i in 3:
+	for pid in c.politics["government"]:
+		out.append(make_minister(c, pid))
+	var pool := _seat_pool(c)
+	while out.size() < 3:
 		out.append(make_minister(c, pool[rng.randi() % pool.size()]))
 	rng.state = saved
 	return out

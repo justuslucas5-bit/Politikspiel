@@ -122,5 +122,8 @@
   "immigration": 1,
   "asylum": 0,
   "debt_brake": 1
- }
+ },
+ "seat_method": "dhondt",
+ "turnout": 63.9,
+ "last_election_year": 2022
 }

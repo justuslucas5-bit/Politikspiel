@@ -89,5 +89,8 @@
   "federalism": 2,
   "referendums": 0,
   "debt_brake": 1
- }
+ },
+ "seat_method": "dhondt",
+ "turnout": 66.6,
+ "last_election_year": 2023
 }

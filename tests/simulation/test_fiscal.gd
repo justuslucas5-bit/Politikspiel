@@ -10,6 +10,7 @@ func test_realistic_tax_cut_small_effect() -> String:
 	var defs := Definitions.load_all()
 	var a := Simulation.new_game(defs, "DEU")
 	var b := Simulation.new_game(defs, "DEU")
+	b.state.world["skip_votes"] = true   # Modelltest: ohne Abstimmung im Parlament
 	SetTaxCommand.new("DEU", "income", a.state.country("DEU").taxes["income"] - 0.03).execute(b.state, defs)
 	var gaps := []
 	for days in [90, 270, 720]:
@@ -31,6 +32,7 @@ func test_budget_is_executed_gradually() -> String:
 	var sim := _sim()
 	var c := sim.state.country("DEU")
 	var old: float = c.budget["infrastructure"]
+	sim.state.world["skip_votes"] = true
 	SetBudgetCommand.new("DEU", "infrastructure", old + 1.0).execute(sim.state, sim.defs)
 	sim.advance_days(31)
 	var after1 := float(c.budget_eff["infrastructure"])
@@ -52,16 +54,16 @@ func test_rules_limit_steps_and_frequency() -> String:
 	var inc: float = c.taxes["income"]
 	if sim.issue(SetTaxCommand.new("DEU", "income", 0.0)):
 		return "Einkommensteuer auf 0 % in einem Schritt erlaubt"
-	if not sim.issue(SetTaxCommand.new("DEU", "income", inc - 0.02)):
-		return "Kleine Steuersenkung abgelehnt"
-	if sim.issue(SetTaxCommand.new("DEU", "income", inc - 0.03)):
+	if not sim.issue(SetTaxCommand.new("DEU", "income", inc - 0.01)) or absf(float(c.taxes["income"]) - (inc - 0.01)) > 0.0001:
+		return "Kleine Steuersenkung nicht direkt umgesetzt"
+	if sim.issue(SetTaxCommand.new("DEU", "income", inc - 0.02)):
 		return "Zweite Änderung im selben Quartal erlaubt"
 	sim.advance_days(100)
 	# Nach der Bundestagswahl im Februar 2025 darf der Spieler neu bilden (Liberale scheitern an 5 %)
 	if not sim.issue(FormGovernmentCommand.new("DEU", ["CD"])):
 		return "Nach der Wahl keine Regierungsbildung möglich"
 	c.politics["capital"] = 100.0
-	if not sim.issue(SetTaxCommand.new("DEU", "income", inc - 0.04)):
+	if not sim.issue(SetTaxCommand.new("DEU", "income", inc - 0.02)) or absf(float(c.taxes["income"]) - (inc - 0.02)) > 0.0001:
 		return "Änderung nach Sperrfrist abgelehnt"
 	if c.politics["capital"] >= 100.0:
 		return "Steueränderung kostet kein politisches Kapital"
@@ -80,20 +82,27 @@ func test_coalition_blocks_against_profile() -> String:
 	c.flags["formation_until"] = sim.state.date.month_index()
 	if not sim.issue(FormGovernmentCommand.new("DEU", ["CD", "LIB"])):
 		return "Union und Liberale abgelehnt"
-	if Coalition.check_members(c, ["LI", "RP"]) == "":
-		return "Linke und Rechtspopulisten als Koalition erlaubt"
-	# Liberale blockieren mehr Sozialausgaben, aber nicht Kürzungen
+	# Freie Regierungsbildung: auch ungewöhnliche Bündnisse sind erlaubt, starten aber mit schlechtem Klima
+	if Coalition.check_members(c, ["LI", "RP"]) != "":
+		return "Linke und Rechtspopulisten nicht bildbar: " + Coalition.check_members(c, ["LI", "RP"])
+	if Coalition.warnings(c, ["LI", "RP"]).is_empty():
+		return "Keine Warnung bei Linke und Rechtspopulisten"
+	var odd: Dictionary = Coalition.start_mood(c, ["LI", "RP"])
+	var normal: Dictionary = Coalition.start_mood(c, ["CD", "LIB"])
+	if float(odd["LI"]) >= float(normal["LIB"]) - 10.0:
+		return "Ungewöhnliche Koalition startet nicht mit schlechterem Klima"
+	# Liberale blockieren nicht mehr, aber mehr Sozialausgaben kosten Koalitionsklima, Kürzungen nicht
 	c.politics["capital"] = 100.0
 	var soc: float = c.budget["social"]
-	var up := Coalition.check_budget(c, "social", soc * 1.15)
-	var down := Coalition.check_budget(c, "social", soc * 0.9)
-	print("    Union + Liberale: Sozialausgaben +15 %%: %s | -10 %%: %s" % [up if up != "" else "erlaubt", down if down != "" else "erlaubt"])
-	if up == "":
-		return "Wirtschaftsliberale Koalition lässt starken Ausbau des Sozialstaats zu"
-	if down != "":
-		return "Kürzung wird blockiert, obwohl sie zum Profil passt"
-	if Coalition.check_tax(c, "corporate", float(c.taxes["corporate"]) + 0.05) == "":
-		return "Liberale lassen höhere Unternehmenssteuern zu"
+	var up := Coalition.budget_conflicts(c, "social", soc * 1.15)
+	var down := Coalition.budget_conflicts(c, "social", soc * 0.9)
+	print("    Union + Liberale: Sozialausgaben +15 %%: %s | -10 %%: %s" % [Coalition.conflict_text(c, up), Coalition.conflict_text(c, down)])
+	if up.is_empty():
+		return "Ausbau des Sozialstaats kostet bei wirtschaftsliberaler Koalition kein Klima"
+	if not down.is_empty() and down.any(func(e): return e[0] == "LIB"):
+		return "Liberale verärgert über eine Kürzung, die zu ihrem Profil passt"
+	if Coalition.tax_conflicts(c, "corporate", float(c.taxes["corporate"]) + 0.05).is_empty():
+		return "Höhere Unternehmenssteuern ohne Streit mit den Liberalen"
 	return ""
 
 

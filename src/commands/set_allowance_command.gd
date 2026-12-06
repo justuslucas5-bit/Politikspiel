@@ -34,8 +34,17 @@ func validate(state: GameState, defs: Definitions) -> String:
 
 func execute(state: GameState, defs: Definitions) -> void:
 	var c := state.country(country_id)
-	FiscalRules.pay(c, FiscalRules.allowance_cost(defs, c, allowance_id, value))
 	FiscalRules.mark_changed(state, c, "allow_" + allowance_id)
+	var old := float(c.allowances.get(allowance_id, 0.0))
+	# Höhere Freibeträge sind Steuersenkungen: Position auf der Wirtschaftsachse
+	var scale := 1.0 / maxf(1.0, float(defs.allowance_index[allowance_id]["step"]) * 10.0)
+	var base := float(c.calib.get("base_allowances", {}).get(allowance_id, old))
+	if Parliament.is_major_allowance(defs, c, allowance_id, value):
+		var what := "%s auf %s €" % [defs.allowance_index[allowance_id]["name"], Fmt.number(value, 0)]
+		if not Parliament.vote(state, c, what, "econ", (old - base) * scale, (value - base) * scale):
+			return
+	FiscalRules.pay(c, FiscalRules.allowance_cost(defs, c, allowance_id, value))
+	Coalition.apply_conflicts(state, c, Coalition.conflicts(c, "econ", (old - base) * scale, (value - base) * scale), defs.allowance_index[allowance_id]["name"])
 	c.allowances[allowance_id] = value
 
 

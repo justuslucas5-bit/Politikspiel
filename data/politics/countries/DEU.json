@@ -118,5 +118,9 @@
   "debt_brake": 2,
   "school_system": 0,
   "gun_law": 0
- }
+ },
+ "seat_method": "sainte_lague",
+ "turnout": 76.4,
+ "last_election_year": 2021,
+ "seats_next": 630
 }

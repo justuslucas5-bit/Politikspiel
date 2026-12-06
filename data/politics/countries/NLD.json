@@ -135,5 +135,8 @@
   "referendums": 0,
   "immigration": 1,
   "civil_service": 0
- }
+ },
+ "seat_method": "dhondt",
+ "turnout": 77.8,
+ "last_election_year": 2023
 }

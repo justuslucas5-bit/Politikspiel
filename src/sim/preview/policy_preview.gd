@@ -51,6 +51,7 @@ func _sample(c: CountryState) -> Dictionary:
 
 func _run(with_commands: bool) -> Array:
 	var st := GameState.from_dict(snapshot.duplicate(true))
+	st.world["skip_votes"] = true   # die Vorschau zeigt die Wirkung, falls die Reform durchkommt
 	var sim := Simulation.new(defs, st)   # das eigene Land bleibt Spielerland: im Vorschaulauf entscheidet niemand dafür
 	if with_commands:
 		for cmd in commands:

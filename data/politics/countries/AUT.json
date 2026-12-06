@@ -98,5 +98,8 @@
   "gun_law": 1,
   "federalism": 2,
   "debt_brake": 1
- }
+ },
+ "seat_method": "dhondt",
+ "turnout": 77.7,
+ "last_election_year": 2024
 }

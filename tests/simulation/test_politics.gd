@@ -21,7 +21,7 @@ func test_start_matches_data() -> String:
 			poll_sum += float(c.politics["parties"][pid]["poll"])
 		if absf(poll_sum - 100.0) > 0.01:
 			return "%s: Umfragen ergeben %.2f %%" % [id, poll_sum]
-		if c.politics["cabinet"].size() != 6:
+		if c.politics["cabinet"].size() != PoliticsSystem.MINISTRIES.size():
 			return "%s: Kabinett unvollständig" % id
 		# Zum Start dürfen Gesetze die Wirtschaft nicht verschieben
 		for k in PoliticsSystem.SCALAR_MODS:
@@ -146,13 +146,13 @@ func test_german_election_2025() -> String:
 	var total := 0
 	for pid in c.politics["parties"]:
 		total += int(c.politics["parties"][pid]["seats"])
-	if total != 736:
-		return "Sitze nach der Wahl: %d" % total
+	if total != 630:
+		return "Sitze nach der Wahl: %d (Wahlrechtsreform: 630)" % total
 	if c.politics["head"] != "CD":
 		return "Stärkste Partei nach Umfragen (Union) führt nicht die Regierung, sondern %s" % c.politics["head"]
 	if "RP" in c.politics["government"]:
 		return "Isolierte Partei in der Regierung"
-	if PoliticsSystem.government_seats(c) * 2 <= 736:
+	if PoliticsSystem.government_seats(c) * 2 <= 630:
 		return "Keine Mehrheit gebildet: %s" % PoliticsSystem.coalition_text(c)
 	var ne: Array = c.politics["next_election"]
 	if int(ne[0]) != 2029:

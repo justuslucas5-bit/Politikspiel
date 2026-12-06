@@ -53,7 +53,7 @@ func test_wealth_tax() -> String:
 	var c := b.state.country("DEU")
 	c.politics["capital"] = 100.0
 	var err := SetTaxCommand.new("DEU", "wealth", 0.0025).validate(b.state, b.defs)
-	if err != "" and not err.contains("blockiert"):
+	if err != "":
 		return "Erster Schritt abgelehnt: " + err
 	c.taxes["wealth"] = 0.01
 	c.allowances["wealth"] = 2000000.0

@@ -113,5 +113,8 @@
   "surveillance": 2,
   "short_time": 0,
   "debt_brake": 1
- }
+ },
+ "seat_method": "majoritarian",
+ "turnout": 59.7,
+ "last_election_year": 2024
 }
