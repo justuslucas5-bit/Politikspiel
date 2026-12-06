@@ -102,7 +102,7 @@ func _synthesize(text: String, id: int) -> Dictionary:
 		"--vits-model=" + ProjectSettings.globalize_path(MODEL),
 		"--vits-tokens=" + ProjectSettings.globalize_path(TOKENS),
 		"--vits-data-dir=" + ProjectSettings.globalize_path(DATA),
-		"--vits-length-scale=1.05",   # etwas ruhiger, wie im Fernsehen
+		"--vits-length-scale=1.0",
 		"--num-threads=2",
 		"--output-filename=" + out,
 		text,
