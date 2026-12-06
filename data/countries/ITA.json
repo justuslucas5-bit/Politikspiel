@@ -1,0 +1,57 @@
+{
+  "id": "ITA",
+  "name": "Italien",
+  "color": "#5f9a6a",
+  "currency": "EUR",
+  "note": "Startwerte 2025, Näherungswerte nach öffentlichen Statistiken (ca. Stand 2024)",
+  "population_m": 58.9,
+  "population_growth": -0.2,
+  "gdp_bn_eur": 2190,
+  "trend_growth": 0.6,
+  "unemployment": 6.3,
+  "inflation": 1.7,
+  "debt_pct_gdp": 135,
+  "deficit_pct_gdp": 3.3,
+  "interest_pct_gdp": 3.9,
+  "policy_rate": 2.15,
+  "exports_pct_gdp": 34,
+  "imports_pct_gdp": 31,
+  "start_approval": 42,
+  "taxes": {
+    "income": 0.17,
+    "social": 0.18,
+    "corporate": 0.24,
+    "vat": 0.22
+  },
+  "budget_pct_gdp": {
+    "education": 5.48,
+    "health": 8.35,
+    "social": 9.4,
+    "pensions": 11.49,
+    "police": 1.83,
+    "infrastructure": 3.66,
+    "research": 1.31,
+    "administration": 6.79,
+    "defense": 1.5,
+    "development_aid": 0.3
+  },
+  "sectors_pct_gdp": {
+    "agriculture": 1.5,
+    "mining": 0.7,
+    "energy": 2.5,
+    "industry": 19.5,
+    "construction": 5.5,
+    "defense_industry": 0.8,
+    "services": 69.5
+  },
+  "population_groups_pct": {
+    "workers": 38,
+    "entrepreneurs": 7,
+    "pensioners": 28,
+    "students": 7,
+    "farmers": 1.5,
+    "civil_servants": 6,
+    "wealthy": 3,
+    "low_income": 12
+  }
+}

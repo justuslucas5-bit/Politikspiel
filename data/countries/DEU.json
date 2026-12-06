@@ -1,0 +1,57 @@
+{
+  "id": "DEU",
+  "name": "Deutschland",
+  "color": "#5b6f8f",
+  "currency": "EUR",
+  "note": "Startwerte 2025, Näherungswerte nach öffentlichen Statistiken (ca. Stand 2024)",
+  "population_m": 83.5,
+  "population_growth": 0.1,
+  "gdp_bn_eur": 4300,
+  "trend_growth": 0.7,
+  "unemployment": 3.4,
+  "inflation": 2.2,
+  "debt_pct_gdp": 63,
+  "deficit_pct_gdp": 2.6,
+  "interest_pct_gdp": 0.9,
+  "policy_rate": 2.15,
+  "exports_pct_gdp": 41,
+  "imports_pct_gdp": 37,
+  "start_approval": 38,
+  "taxes": {
+    "income": 0.16,
+    "social": 0.2,
+    "corporate": 0.3,
+    "vat": 0.19
+  },
+  "budget_pct_gdp": {
+    "education": 5.2,
+    "health": 7.92,
+    "social": 8.91,
+    "pensions": 10.89,
+    "police": 1.73,
+    "infrastructure": 3.47,
+    "research": 1.24,
+    "administration": 6.44,
+    "defense": 2.1,
+    "development_aid": 0.7
+  },
+  "sectors_pct_gdp": {
+    "agriculture": 1.5,
+    "mining": 0.7,
+    "energy": 2.5,
+    "industry": 23.0,
+    "construction": 5.5,
+    "defense_industry": 0.8,
+    "services": 66.0
+  },
+  "population_groups_pct": {
+    "workers": 38,
+    "entrepreneurs": 5,
+    "pensioners": 24,
+    "students": 7,
+    "farmers": 1.5,
+    "civil_servants": 6,
+    "wealthy": 3,
+    "low_income": 12
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "id": "POL",
+  "name": "Polen",
+  "color": "#b8606f",
+  "currency": "PLN",
+  "note": "Startwerte 2025, Näherungswerte nach öffentlichen Statistiken (ca. Stand 2024)",
+  "population_m": 36.6,
+  "population_growth": -0.3,
+  "gdp_bn_eur": 870,
+  "trend_growth": 3.0,
+  "unemployment": 2.9,
+  "inflation": 3.8,
+  "debt_pct_gdp": 57,
+  "deficit_pct_gdp": 6.5,
+  "interest_pct_gdp": 2.0,
+  "policy_rate": 4.75,
+  "exports_pct_gdp": 54,
+  "imports_pct_gdp": 50,
+  "start_approval": 40,
+  "taxes": {
+    "income": 0.08,
+    "social": 0.17,
+    "corporate": 0.19,
+    "vat": 0.23
+  },
+  "budget_pct_gdp": {
+    "education": 4.61,
+    "health": 7.03,
+    "social": 7.91,
+    "pensions": 9.67,
+    "police": 1.54,
+    "infrastructure": 3.08,
+    "research": 1.1,
+    "administration": 5.71,
+    "defense": 4.2,
+    "development_aid": 0.15
+  },
+  "sectors_pct_gdp": {
+    "agriculture": 2.7,
+    "mining": 0.7,
+    "energy": 2.5,
+    "industry": 22.0,
+    "construction": 5.5,
+    "defense_industry": 0.8,
+    "services": 65.8
+  },
+  "population_groups_pct": {
+    "workers": 34,
+    "entrepreneurs": 5,
+    "pensioners": 24,
+    "students": 7,
+    "farmers": 7,
+    "civil_servants": 6,
+    "wealthy": 3,
+    "low_income": 12
+  }
+}

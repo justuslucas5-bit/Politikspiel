@@ -1,0 +1,21 @@
+{
+  "_info": "Haushaltsposten. kind: purchase = Staat kauft Güter/Leistungen im Inland, transfer = Geld an Haushalte, abroad = fließt ins Ausland. lag_years = wie lange es dauert, bis die Wirkung voll da ist. max_pct = Obergrenze in Prozent des BIP.",
+  "items": [
+    {"id": "education", "name": "Bildung", "kind": "purchase", "lag_years": 8.0, "max_pct": 12.0, "effect": "Mehr Produktivität nach einigen Jahren, Zufriedenheit von Studenten"},
+    {"id": "health", "name": "Gesundheit", "kind": "purchase", "lag_years": 2.0, "max_pct": 15.0, "effect": "Arbeitskraft und Zufriedenheit, besonders Rentner"},
+    {"id": "social", "name": "Soziales", "kind": "transfer", "lag_years": 0.5, "max_pct": 20.0, "effect": "Einkommen von Arbeitslosen und Geringverdienern, steigt automatisch bei Arbeitslosigkeit"},
+    {"id": "pensions", "name": "Renten", "kind": "transfer", "lag_years": 0.5, "max_pct": 20.0, "effect": "Einkommen und Zufriedenheit der Rentner"},
+    {"id": "defense", "name": "Verteidigung", "kind": "purchase", "lag_years": 1.0, "max_pct": 10.0, "effect": "Rüstungsindustrie, später Streitkräfte"},
+    {"id": "police", "name": "Polizei und Justiz", "kind": "purchase", "lag_years": 1.0, "max_pct": 5.0, "effect": "Sicherheitsgefühl"},
+    {"id": "infrastructure", "name": "Infrastruktur", "kind": "purchase", "lag_years": 6.0, "max_pct": 10.0, "effect": "Bauwirtschaft sofort, Produktivität nach Jahren"},
+    {"id": "research", "name": "Forschung", "kind": "purchase", "lag_years": 5.0, "max_pct": 6.0, "effect": "Produktivitätswachstum nach Jahren"},
+    {"id": "administration", "name": "Verwaltung", "kind": "purchase", "lag_years": 1.0, "max_pct": 12.0, "effect": "Steuereintreibung und Gehälter der Beamten"},
+    {"id": "development_aid", "name": "Entwicklungshilfe", "kind": "abroad", "lag_years": 1.0, "max_pct": 3.0, "effect": "Fließt ins Ausland, später diplomatischer Einfluss"}
+  ],
+  "taxes": [
+    {"id": "income", "name": "Einkommensteuer", "hint": "Durchschnittlicher Steuersatz auf Arbeitseinkommen", "min": 0.0, "max": 0.6},
+    {"id": "social", "name": "Sozialabgaben", "hint": "Beiträge zu Renten-, Kranken- und Arbeitslosenversicherung", "min": 0.0, "max": 0.45},
+    {"id": "corporate", "name": "Körperschaftsteuer", "hint": "Steuer auf Unternehmensgewinne", "min": 0.0, "max": 0.6},
+    {"id": "vat", "name": "Mehrwertsteuer", "hint": "Steuer auf Konsum", "min": 0.0, "max": 0.4}
+  ]
+}

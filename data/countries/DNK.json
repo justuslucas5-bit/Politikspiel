@@ -1,0 +1,57 @@
+{
+  "id": "DNK",
+  "name": "Dänemark",
+  "color": "#8c6aa8",
+  "currency": "DKK",
+  "note": "Startwerte 2025, Näherungswerte nach öffentlichen Statistiken (ca. Stand 2024)",
+  "population_m": 6.0,
+  "population_growth": 0.4,
+  "gdp_bn_eur": 400,
+  "trend_growth": 1.6,
+  "unemployment": 6.2,
+  "inflation": 1.8,
+  "debt_pct_gdp": 30,
+  "deficit_pct_gdp": -2.0,
+  "interest_pct_gdp": 0.5,
+  "policy_rate": 1.75,
+  "exports_pct_gdp": 70,
+  "imports_pct_gdp": 60,
+  "start_approval": 45,
+  "taxes": {
+    "income": 0.25,
+    "social": 0.01,
+    "corporate": 0.22,
+    "vat": 0.25
+  },
+  "budget_pct_gdp": {
+    "education": 4.93,
+    "health": 7.51,
+    "social": 8.45,
+    "pensions": 10.32,
+    "police": 1.64,
+    "infrastructure": 3.28,
+    "research": 1.17,
+    "administration": 6.1,
+    "defense": 2.4,
+    "development_aid": 0.7
+  },
+  "sectors_pct_gdp": {
+    "agriculture": 1.5,
+    "mining": 1.5,
+    "energy": 2.5,
+    "industry": 15.0,
+    "construction": 5.5,
+    "defense_industry": 0.8,
+    "services": 73.2
+  },
+  "population_groups_pct": {
+    "workers": 38,
+    "entrepreneurs": 5,
+    "pensioners": 24,
+    "students": 7,
+    "farmers": 1.5,
+    "civil_servants": 9,
+    "wealthy": 3,
+    "low_income": 12
+  }
+}

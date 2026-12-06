@@ -1,0 +1,3032 @@
+{
+ "source": "Natural Earth 1:10m Admin 1 (gemeinfrei), Projektion EPSG:3035",
+ "size": [
+  2400,
+  2142
+ ],
+ "km_per_pixel": 1.397,
+ "provinces": [
+  {
+   "id": 1,
+   "name": "Burgenland",
+   "country": "AUT",
+   "area_km2": 3983,
+   "label": [
+    1708,
+    1176
+   ],
+   "neighbors": [
+    3,
+    6
+   ]
+  },
+  {
+   "id": 2,
+   "name": "Kärnten",
+   "country": "AUT",
+   "area_km2": 9646,
+   "label": [
+    1572,
+    1246
+   ],
+   "neighbors": [
+    5,
+    6,
+    7,
+    124,
+    138
+   ]
+  },
+  {
+   "id": 3,
+   "name": "Niederösterreich",
+   "country": "AUT",
+   "area_km2": 19099,
+   "label": [
+    1663,
+    1121
+   ],
+   "neighbors": [
+    1,
+    4,
+    6,
+    9,
+    49,
+    50
+   ]
+  },
+  {
+   "id": 4,
+   "name": "Oberösterreich",
+   "country": "AUT",
+   "area_km2": 11886,
+   "label": [
+    1569,
+    1138
+   ],
+   "neighbors": [
+    3,
+    5,
+    6,
+    49,
+    54
+   ]
+  },
+  {
+   "id": 5,
+   "name": "Salzburg",
+   "country": "AUT",
+   "area_km2": 7206,
+   "label": [
+    1524,
+    1199
+   ],
+   "neighbors": [
+    2,
+    4,
+    6,
+    7,
+    54,
+    136
+   ]
+  },
+  {
+   "id": 6,
+   "name": "Steiermark",
+   "country": "AUT",
+   "area_km2": 16440,
+   "label": [
+    1629,
+    1203
+   ],
+   "neighbors": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": 7,
+   "name": "Tirol",
+   "country": "AUT",
+   "area_km2": 12722,
+   "label": [
+    1439,
+    1218
+   ],
+   "neighbors": [
+    2,
+    5,
+    8,
+    22,
+    54,
+    136,
+    138
+   ]
+  },
+  {
+   "id": 8,
+   "name": "Vorarlberg",
+   "country": "AUT",
+   "area_km2": 2602,
+   "label": [
+    1352,
+    1215
+   ],
+   "neighbors": [
+    7,
+    22,
+    31,
+    33,
+    54
+   ]
+  },
+  {
+   "id": 9,
+   "name": "Wien",
+   "country": "AUT",
+   "area_km2": 410,
+   "label": [
+    1697,
+    1122
+   ],
+   "neighbors": [
+    3
+   ]
+  },
+  {
+   "id": 10,
+   "name": "Brüssel",
+   "country": "BEL",
+   "area_km2": 165,
+   "label": [
+    1074,
+    918
+   ],
+   "neighbors": [
+    11
+   ]
+  },
+  {
+   "id": 11,
+   "name": "Flandern",
+   "country": "BEL",
+   "area_km2": 13518,
+   "label": [
+    1067,
+    901
+   ],
+   "neighbors": [
+    10,
+    12,
+    95,
+    144,
+    145,
+    149
+   ]
+  },
+  {
+   "id": 12,
+   "name": "Wallonien",
+   "country": "BEL",
+   "area_km2": 16987,
+   "label": [
+    1103,
+    962
+   ],
+   "neighbors": [
+    11,
+    62,
+    63,
+    94,
+    95,
+    144
+   ]
+  },
+  {
+   "id": 13,
+   "name": "Aargau",
+   "country": "CHE",
+   "area_km2": 1425,
+   "label": [
+    1258,
+    1200
+   ],
+   "neighbors": [
+    16,
+    18,
+    24,
+    30,
+    37,
+    38,
+    53
+   ]
+  },
+  {
+   "id": 14,
+   "name": "Appenzell Ausserrhoden",
+   "country": "CHE",
+   "area_km2": 239,
+   "label": [
+    1322,
+    1205
+   ],
+   "neighbors": [
+    15,
+    31
+   ]
+  },
+  {
+   "id": 15,
+   "name": "Appenzell Innerrhoden",
+   "country": "CHE",
+   "area_km2": 166,
+   "label": [
+    1326,
+    1207
+   ],
+   "neighbors": [
+    14,
+    31
+   ]
+  },
+  {
+   "id": 16,
+   "name": "Basel-Landschaft",
+   "country": "CHE",
+   "area_km2": 549,
+   "label": [
+    1236,
+    1196
+   ],
+   "neighbors": [
+    13,
+    17,
+    23,
+    30,
+    53,
+    94
+   ]
+  },
+  {
+   "id": 17,
+   "name": "Basel-Stadt",
+   "country": "CHE",
+   "area_km2": 40,
+   "label": [
+    1228,
+    1187
+   ],
+   "neighbors": [
+    16,
+    53,
+    94
+   ]
+  },
+  {
+   "id": 18,
+   "name": "Bern",
+   "country": "CHE",
+   "area_km2": 5922,
+   "label": [
+    1228,
+    1246
+   ],
+   "neighbors": [
+    13,
+    19,
+    23,
+    24,
+    25,
+    26,
+    27,
+    30,
+    34,
+    35,
+    36
+   ]
+  },
+  {
+   "id": 19,
+   "name": "Freiburg",
+   "country": "CHE",
+   "area_km2": 1646,
+   "label": [
+    1198,
+    1253
+   ],
+   "neighbors": [
+    18,
+    25,
+    35
+   ]
+  },
+  {
+   "id": 20,
+   "name": "Genf",
+   "country": "CHE",
+   "area_km2": 278,
+   "label": [
+    1143,
+    1290
+   ],
+   "neighbors": [
+    35,
+    90
+   ]
+  },
+  {
+   "id": 21,
+   "name": "Glarus",
+   "country": "CHE",
+   "area_km2": 673,
+   "label": [
+    1306,
+    1235
+   ],
+   "neighbors": [
+    22,
+    29,
+    31,
+    34
+   ]
+  },
+  {
+   "id": 22,
+   "name": "Graubünden",
+   "country": "CHE",
+   "area_km2": 7020,
+   "label": [
+    1338,
+    1261
+   ],
+   "neighbors": [
+    7,
+    8,
+    21,
+    31,
+    32,
+    34,
+    129,
+    136
+   ]
+  },
+  {
+   "id": 23,
+   "name": "Jura",
+   "country": "CHE",
+   "area_km2": 848,
+   "label": [
+    1203,
+    1203
+   ],
+   "neighbors": [
+    16,
+    18,
+    25,
+    30,
+    91,
+    94
+   ]
+  },
+  {
+   "id": 24,
+   "name": "Luzern",
+   "country": "CHE",
+   "area_km2": 1463,
+   "label": [
+    1254,
+    1228
+   ],
+   "neighbors": [
+    13,
+    18,
+    26,
+    27,
+    29,
+    37
+   ]
+  },
+  {
+   "id": 25,
+   "name": "Neuenburg",
+   "country": "CHE",
+   "area_km2": 846,
+   "label": [
+    1182,
+    1231
+   ],
+   "neighbors": [
+    18,
+    19,
+    23,
+    35,
+    91
+   ]
+  },
+  {
+   "id": 26,
+   "name": "Nidwalden",
+   "country": "CHE",
+   "area_km2": 272,
+   "label": [
+    1270,
+    1239
+   ],
+   "neighbors": [
+    18,
+    24,
+    27,
+    29,
+    34
+   ]
+  },
+  {
+   "id": 27,
+   "name": "Obwalden",
+   "country": "CHE",
+   "area_km2": 483,
+   "label": [
+    1261,
+    1245
+   ],
+   "neighbors": [
+    18,
+    24,
+    26,
+    34
+   ]
+  },
+  {
+   "id": 28,
+   "name": "Schaffhausen",
+   "country": "CHE",
+   "area_km2": 329,
+   "label": [
+    1282,
+    1177
+   ],
+   "neighbors": [
+    33,
+    38,
+    53
+   ]
+  },
+  {
+   "id": 29,
+   "name": "Schwyz",
+   "country": "CHE",
+   "area_km2": 909,
+   "label": [
+    1289,
+    1228
+   ],
+   "neighbors": [
+    21,
+    24,
+    26,
+    31,
+    34,
+    37,
+    38
+   ]
+  },
+  {
+   "id": 30,
+   "name": "Solothurn",
+   "country": "CHE",
+   "area_km2": 773,
+   "label": [
+    1230,
+    1209
+   ],
+   "neighbors": [
+    13,
+    16,
+    18,
+    23,
+    94
+   ]
+  },
+  {
+   "id": 31,
+   "name": "St. Gallen",
+   "country": "CHE",
+   "area_km2": 2033,
+   "label": [
+    1318,
+    1216
+   ],
+   "neighbors": [
+    8,
+    14,
+    15,
+    21,
+    22,
+    29,
+    33,
+    38
+   ]
+  },
+  {
+   "id": 32,
+   "name": "Tessin",
+   "country": "CHE",
+   "area_km2": 2921,
+   "label": [
+    1292,
+    1290
+   ],
+   "neighbors": [
+    22,
+    34,
+    36,
+    129,
+    132
+   ]
+  },
+  {
+   "id": 33,
+   "name": "Thurgau",
+   "country": "CHE",
+   "area_km2": 943,
+   "label": [
+    1310,
+    1189
+   ],
+   "neighbors": [
+    8,
+    28,
+    31,
+    38,
+    53,
+    54
+   ]
+  },
+  {
+   "id": 34,
+   "name": "Uri",
+   "country": "CHE",
+   "area_km2": 1071,
+   "label": [
+    1282,
+    1252
+   ],
+   "neighbors": [
+    18,
+    21,
+    22,
+    26,
+    27,
+    29,
+    32,
+    36
+   ]
+  },
+  {
+   "id": 35,
+   "name": "Waadt",
+   "country": "CHE",
+   "area_km2": 3312,
+   "label": [
+    1174,
+    1265
+   ],
+   "neighbors": [
+    18,
+    19,
+    20,
+    25,
+    36,
+    90,
+    91
+   ]
+  },
+  {
+   "id": 36,
+   "name": "Wallis",
+   "country": "CHE",
+   "area_km2": 5299,
+   "label": [
+    1224,
+    1294
+   ],
+   "neighbors": [
+    18,
+    32,
+    34,
+    35,
+    90,
+    120,
+    132
+   ]
+  },
+  {
+   "id": 37,
+   "name": "Zug",
+   "country": "CHE",
+   "area_km2": 238,
+   "label": [
+    1278,
+    1220
+   ],
+   "neighbors": [
+    13,
+    24,
+    29,
+    38
+   ]
+  },
+  {
+   "id": 38,
+   "name": "Zürich",
+   "country": "CHE",
+   "area_km2": 1739,
+   "label": [
+    1285,
+    1200
+   ],
+   "neighbors": [
+    13,
+    28,
+    29,
+    31,
+    33,
+    37,
+    53
+   ]
+  },
+  {
+   "id": 39,
+   "name": "Karlovarský kraj",
+   "country": "CZE",
+   "area_km2": 3285,
+   "label": [
+    1497,
+    979
+   ],
+   "neighbors": [
+    46,
+    52,
+    54,
+    65
+   ]
+  },
+  {
+   "id": 40,
+   "name": "Kraj Vysočina",
+   "country": "CZE",
+   "area_km2": 6958,
+   "label": [
+    1652,
+    1031
+   ],
+   "neighbors": [
+    45,
+    48,
+    49,
+    50
+   ]
+  },
+  {
+   "id": 41,
+   "name": "Královéhradecký kraj",
+   "country": "CZE",
+   "area_km2": 4760,
+   "label": [
+    1656,
+    954
+   ],
+   "neighbors": [
+    42,
+    45,
+    48,
+    160
+   ]
+  },
+  {
+   "id": 42,
+   "name": "Liberecký kraj",
+   "country": "CZE",
+   "area_km2": 3198,
+   "label": [
+    1610,
+    931
+   ],
+   "neighbors": [
+    41,
+    48,
+    52,
+    65,
+    160
+   ]
+  },
+  {
+   "id": 43,
+   "name": "Mährisch-Schlesien",
+   "country": "CZE",
+   "area_km2": 5618,
+   "label": [
+    1767,
+    988
+   ],
+   "neighbors": [
+    44,
+    51,
+    161,
+    164
+   ]
+  },
+  {
+   "id": 44,
+   "name": "Olomoucký kraj",
+   "country": "CZE",
+   "area_km2": 4955,
+   "label": [
+    1727,
+    995
+   ],
+   "neighbors": [
+    43,
+    45,
+    50,
+    51,
+    160,
+    161
+   ]
+  },
+  {
+   "id": 45,
+   "name": "Pardubický kraj",
+   "country": "CZE",
+   "area_km2": 4385,
+   "label": [
+    1675,
+    990
+   ],
+   "neighbors": [
+    40,
+    41,
+    44,
+    48,
+    50,
+    160
+   ]
+  },
+  {
+   "id": 46,
+   "name": "Pilsen",
+   "country": "CZE",
+   "area_km2": 7856,
+   "label": [
+    1524,
+    1025
+   ],
+   "neighbors": [
+    39,
+    48,
+    49,
+    52,
+    54
+   ]
+  },
+  {
+   "id": 47,
+   "name": "Prag",
+   "country": "CZE",
+   "area_km2": 517,
+   "label": [
+    1586,
+    983
+   ],
+   "neighbors": [
+    48
+   ]
+  },
+  {
+   "id": 48,
+   "name": "Středočeský kraj",
+   "country": "CZE",
+   "area_km2": 10906,
+   "label": [
+    1591,
+    992
+   ],
+   "neighbors": [
+    40,
+    41,
+    42,
+    45,
+    46,
+    47,
+    49,
+    52
+   ]
+  },
+  {
+   "id": 49,
+   "name": "Südböhmen",
+   "country": "CZE",
+   "area_km2": 9980,
+   "label": [
+    1589,
+    1061
+   ],
+   "neighbors": [
+    3,
+    4,
+    40,
+    46,
+    48,
+    50,
+    54
+   ]
+  },
+  {
+   "id": 50,
+   "name": "Südmähren",
+   "country": "CZE",
+   "area_km2": 7091,
+   "label": [
+    1704,
+    1054
+   ],
+   "neighbors": [
+    3,
+    40,
+    44,
+    45,
+    49,
+    51
+   ]
+  },
+  {
+   "id": 51,
+   "name": "Zlín",
+   "country": "CZE",
+   "area_km2": 3932,
+   "label": [
+    1760,
+    1037
+   ],
+   "neighbors": [
+    43,
+    44,
+    50
+   ]
+  },
+  {
+   "id": 52,
+   "name": "Ústecký kraj",
+   "country": "CZE",
+   "area_km2": 5317,
+   "label": [
+    1552,
+    948
+   ],
+   "neighbors": [
+    39,
+    42,
+    46,
+    48,
+    65
+   ]
+  },
+  {
+   "id": 53,
+   "name": "Baden-Württemberg",
+   "country": "DEU",
+   "area_km2": 36123,
+   "label": [
+    1308,
+    1111
+   ],
+   "neighbors": [
+    13,
+    16,
+    17,
+    28,
+    33,
+    38,
+    54,
+    59,
+    63,
+    94
+   ]
+  },
+  {
+   "id": 54,
+   "name": "Bayern",
+   "country": "DEU",
+   "area_km2": 70024,
+   "label": [
+    1433,
+    1080
+   ],
+   "neighbors": [
+    4,
+    5,
+    7,
+    8,
+    33,
+    39,
+    46,
+    49,
+    53,
+    59,
+    65,
+    68
+   ]
+  },
+  {
+   "id": 55,
+   "name": "Berlin",
+   "country": "DEU",
+   "area_km2": 889,
+   "label": [
+    1523,
+    792
+   ],
+   "neighbors": [
+    56
+   ]
+  },
+  {
+   "id": 56,
+   "name": "Brandenburg",
+   "country": "DEU",
+   "area_km2": 30038,
+   "label": [
+    1526,
+    801
+   ],
+   "neighbors": [
+    55,
+    60,
+    61,
+    65,
+    66,
+    157,
+    165
+   ]
+  },
+  {
+   "id": 57,
+   "name": "Bremen",
+   "country": "DEU",
+   "area_km2": 386,
+   "label": [
+    1298,
+    742
+   ],
+   "neighbors": [
+    61
+   ]
+  },
+  {
+   "id": 58,
+   "name": "Hamburg",
+   "country": "DEU",
+   "area_km2": 774,
+   "label": [
+    1359,
+    713
+   ],
+   "neighbors": [
+    61,
+    67
+   ]
+  },
+  {
+   "id": 59,
+   "name": "Hessen",
+   "country": "DEU",
+   "area_km2": 21012,
+   "label": [
+    1309,
+    947
+   ],
+   "neighbors": [
+    53,
+    54,
+    61,
+    62,
+    63,
+    68
+   ]
+  },
+  {
+   "id": 60,
+   "name": "Mecklenburg-Vorpommern",
+   "country": "DEU",
+   "area_km2": 23208,
+   "label": [
+    1477,
+    694
+   ],
+   "neighbors": [
+    56,
+    61,
+    67,
+    165
+   ]
+  },
+  {
+   "id": 61,
+   "name": "Niedersachsen",
+   "country": "DEU",
+   "area_km2": 47596,
+   "label": [
+    1316,
+    774
+   ],
+   "neighbors": [
+    56,
+    57,
+    58,
+    59,
+    60,
+    62,
+    66,
+    67,
+    68,
+    139,
+    143,
+    147
+   ]
+  },
+  {
+   "id": 62,
+   "name": "Nordrhein-Westfalen",
+   "country": "DEU",
+   "area_km2": 34538,
+   "label": [
+    1236,
+    875
+   ],
+   "neighbors": [
+    12,
+    59,
+    61,
+    63,
+    142,
+    144,
+    147
+   ]
+  },
+  {
+   "id": 63,
+   "name": "Rheinland-Pfalz",
+   "country": "DEU",
+   "area_km2": 20096,
+   "label": [
+    1227,
+    1000
+   ],
+   "neighbors": [
+    12,
+    53,
+    59,
+    62,
+    64,
+    94
+   ]
+  },
+  {
+   "id": 64,
+   "name": "Saarland",
+   "country": "DEU",
+   "area_km2": 2654,
+   "label": [
+    1199,
+    1042
+   ],
+   "neighbors": [
+    63,
+    94
+   ]
+  },
+  {
+   "id": 65,
+   "name": "Sachsen",
+   "country": "DEU",
+   "area_km2": 18167,
+   "label": [
+    1526,
+    907
+   ],
+   "neighbors": [
+    39,
+    42,
+    52,
+    54,
+    56,
+    66,
+    68,
+    157,
+    160
+   ]
+  },
+  {
+   "id": 66,
+   "name": "Sachsen-Anhalt",
+   "country": "DEU",
+   "area_km2": 20665,
+   "label": [
+    1441,
+    834
+   ],
+   "neighbors": [
+    56,
+    61,
+    65,
+    68
+   ]
+  },
+  {
+   "id": 67,
+   "name": "Schleswig-Holstein",
+   "country": "DEU",
+   "area_km2": 15436,
+   "label": [
+    1350,
+    662
+   ],
+   "neighbors": [
+    58,
+    60,
+    61,
+    73
+   ]
+  },
+  {
+   "id": 68,
+   "name": "Thüringen",
+   "country": "DEU",
+   "area_km2": 16068,
+   "label": [
+    1409,
+    924
+   ],
+   "neighbors": [
+    54,
+    59,
+    61,
+    65,
+    66
+   ]
+  },
+  {
+   "id": 69,
+   "name": "Hovedstaden",
+   "country": "DNK",
+   "area_km2": 2530,
+   "label": [
+    1477,
+    545
+   ],
+   "neighbors": [
+    72
+   ]
+  },
+  {
+   "id": 70,
+   "name": "Midtjylland",
+   "country": "DNK",
+   "area_km2": 13191,
+   "label": [
+    1331,
+    497
+   ],
+   "neighbors": [
+    71,
+    73
+   ]
+  },
+  {
+   "id": 71,
+   "name": "Nordjylland",
+   "country": "DNK",
+   "area_km2": 7921,
+   "label": [
+    1346,
+    434
+   ],
+   "neighbors": [
+    70
+   ]
+  },
+  {
+   "id": 72,
+   "name": "Sjælland",
+   "country": "DNK",
+   "area_km2": 7176,
+   "label": [
+    1436,
+    574
+   ],
+   "neighbors": [
+    69
+   ]
+  },
+  {
+   "id": 73,
+   "name": "Syddanmark",
+   "country": "DNK",
+   "area_km2": 11879,
+   "label": [
+    1333,
+    569
+   ],
+   "neighbors": [
+    67,
+    70
+   ]
+  },
+  {
+   "id": 74,
+   "name": "Andalusien",
+   "country": "ESP",
+   "area_km2": 87697,
+   "label": [
+    433,
+    1901
+   ],
+   "neighbors": [
+    80,
+    83,
+    87
+   ]
+  },
+  {
+   "id": 75,
+   "name": "Aragonien",
+   "country": "ESP",
+   "area_km2": 47625,
+   "label": [
+    720,
+    1624
+   ],
+   "neighbors": [
+    82,
+    83,
+    84,
+    85,
+    88,
+    89,
+    98,
+    99
+   ]
+  },
+  {
+   "id": 76,
+   "name": "Asturias",
+   "country": "ESP",
+   "area_km2": 10678,
+   "label": [
+    434,
+    1429
+   ],
+   "neighbors": [
+    79,
+    81,
+    82
+   ]
+  },
+  {
+   "id": 77,
+   "name": "Balearen",
+   "country": "ESP",
+   "area_km2": 5117,
+   "label": [
+    918,
+    1803
+   ],
+   "neighbors": []
+  },
+  {
+   "id": 78,
+   "name": "Baskenland",
+   "country": "ESP",
+   "area_km2": 7062,
+   "label": [
+    624,
+    1486
+   ],
+   "neighbors": [
+    79,
+    82,
+    85,
+    88,
+    98
+   ]
+  },
+  {
+   "id": 79,
+   "name": "Cantabria",
+   "country": "ESP",
+   "area_km2": 5348,
+   "label": [
+    544,
+    1460
+   ],
+   "neighbors": [
+    76,
+    78,
+    82
+   ]
+  },
+  {
+   "id": 80,
+   "name": "Extremadura",
+   "country": "ESP",
+   "area_km2": 42105,
+   "label": [
+    361,
+    1747
+   ],
+   "neighbors": [
+    74,
+    82,
+    83
+   ]
+  },
+  {
+   "id": 81,
+   "name": "Galicien",
+   "country": "ESP",
+   "area_km2": 29593,
+   "label": [
+    316,
+    1446
+   ],
+   "neighbors": [
+    76,
+    82
+   ]
+  },
+  {
+   "id": 82,
+   "name": "Kastilien und León",
+   "country": "ESP",
+   "area_km2": 94782,
+   "label": [
+    479,
+    1564
+   ],
+   "neighbors": [
+    75,
+    76,
+    78,
+    79,
+    80,
+    81,
+    83,
+    85,
+    86
+   ]
+  },
+  {
+   "id": 83,
+   "name": "Kastilien-La Mancha",
+   "country": "ESP",
+   "area_km2": 79409,
+   "label": [
+    558,
+    1754
+   ],
+   "neighbors": [
+    74,
+    75,
+    80,
+    82,
+    86,
+    87,
+    89
+   ]
+  },
+  {
+   "id": 84,
+   "name": "Katalonien",
+   "country": "ESP",
+   "area_km2": 31971,
+   "label": [
+    853,
+    1619
+   ],
+   "neighbors": [
+    75,
+    89,
+    99
+   ]
+  },
+  {
+   "id": 85,
+   "name": "La Rioja",
+   "country": "ESP",
+   "area_km2": 5332,
+   "label": [
+    621,
+    1547
+   ],
+   "neighbors": [
+    75,
+    78,
+    82,
+    88
+   ]
+  },
+  {
+   "id": 86,
+   "name": "Madrid",
+   "country": "ESP",
+   "area_km2": 8001,
+   "label": [
+    526,
+    1675
+   ],
+   "neighbors": [
+    82,
+    83
+   ]
+  },
+  {
+   "id": 87,
+   "name": "Murcia",
+   "country": "ESP",
+   "area_km2": 11310,
+   "label": [
+    634,
+    1892
+   ],
+   "neighbors": [
+    74,
+    83,
+    89
+   ]
+  },
+  {
+   "id": 88,
+   "name": "Navarra",
+   "country": "ESP",
+   "area_km2": 10093,
+   "label": [
+    676,
+    1525
+   ],
+   "neighbors": [
+    75,
+    78,
+    85,
+    98
+   ]
+  },
+  {
+   "id": 89,
+   "name": "Valencia",
+   "country": "ESP",
+   "area_km2": 23267,
+   "label": [
+    706,
+    1791
+   ],
+   "neighbors": [
+    75,
+    83,
+    84,
+    87
+   ]
+  },
+  {
+   "id": 90,
+   "name": "Auvergne-Rhône-Alpes",
+   "country": "FRA",
+   "area_km2": 70923,
+   "label": [
+    1051,
+    1341
+   ],
+   "neighbors": [
+    20,
+    35,
+    36,
+    91,
+    93,
+    98,
+    99,
+    101,
+    120,
+    132
+   ]
+  },
+  {
+   "id": 91,
+   "name": "Bourgogne-Franche-Comté",
+   "country": "FRA",
+   "area_km2": 47998,
+   "label": [
+    1076,
+    1206
+   ],
+   "neighbors": [
+    23,
+    25,
+    35,
+    90,
+    93,
+    94,
+    102
+   ]
+  },
+  {
+   "id": 92,
+   "name": "Bretagne",
+   "country": "FRA",
+   "area_km2": 27339,
+   "label": [
+    677,
+    1080
+   ],
+   "neighbors": [
+    97,
+    100
+   ]
+  },
+  {
+   "id": 93,
+   "name": "Centre-Val de Loire",
+   "country": "FRA",
+   "area_km2": 39353,
+   "label": [
+    910,
+    1172
+   ],
+   "neighbors": [
+    90,
+    91,
+    97,
+    98,
+    100,
+    102
+   ]
+  },
+  {
+   "id": 94,
+   "name": "Grand Est",
+   "country": "FRA",
+   "area_km2": 57378,
+   "label": [
+    1126,
+    1093
+   ],
+   "neighbors": [
+    12,
+    16,
+    17,
+    23,
+    30,
+    53,
+    63,
+    64,
+    91,
+    95,
+    102
+   ]
+  },
+  {
+   "id": 95,
+   "name": "Hauts-de-France",
+   "country": "FRA",
+   "area_km2": 31987,
+   "label": [
+    987,
+    980
+   ],
+   "neighbors": [
+    11,
+    12,
+    94,
+    97,
+    102
+   ]
+  },
+  {
+   "id": 96,
+   "name": "Korsika",
+   "country": "FRA",
+   "area_km2": 8666,
+   "label": [
+    1304,
+    1618
+   ],
+   "neighbors": []
+  },
+  {
+   "id": 97,
+   "name": "Normandie",
+   "country": "FRA",
+   "area_km2": 30133,
+   "label": [
+    842,
+    1031
+   ],
+   "neighbors": [
+    92,
+    93,
+    95,
+    100,
+    102
+   ]
+  },
+  {
+   "id": 98,
+   "name": "Nouvelle-Aquitaine",
+   "country": "FRA",
+   "area_km2": 84991,
+   "label": [
+    806,
+    1342
+   ],
+   "neighbors": [
+    75,
+    78,
+    88,
+    90,
+    93,
+    99,
+    100
+   ]
+  },
+  {
+   "id": 99,
+   "name": "Occitanie",
+   "country": "FRA",
+   "area_km2": 73492,
+   "label": [
+    903,
+    1472
+   ],
+   "neighbors": [
+    75,
+    84,
+    90,
+    98,
+    101
+   ]
+  },
+  {
+   "id": 100,
+   "name": "Pays de la Loire",
+   "country": "FRA",
+   "area_km2": 32132,
+   "label": [
+    776,
+    1154
+   ],
+   "neighbors": [
+    92,
+    93,
+    97,
+    98
+   ]
+  },
+  {
+   "id": 101,
+   "name": "Provence-Alpes-Côte-d'Azur",
+   "country": "FRA",
+   "area_km2": 31345,
+   "label": [
+    1130,
+    1470
+   ],
+   "neighbors": [
+    90,
+    99,
+    128,
+    132
+   ]
+  },
+  {
+   "id": 102,
+   "name": "Île-de-France",
+   "country": "FRA",
+   "area_km2": 12106,
+   "label": [
+    963,
+    1078
+   ],
+   "neighbors": [
+    91,
+    93,
+    94,
+    95,
+    97
+   ]
+  },
+  {
+   "id": 103,
+   "name": "East Midlands",
+   "country": "GBR",
+   "area_km2": 15621,
+   "label": [
+    840,
+    725
+   ],
+   "neighbors": [
+    109,
+    111,
+    113,
+    116,
+    118
+   ]
+  },
+  {
+   "id": 104,
+   "name": "Highlands und Inseln",
+   "country": "GBR",
+   "area_km2": 40824,
+   "label": [
+    726,
+    333
+   ],
+   "neighbors": [
+    107,
+    110,
+    114
+   ]
+  },
+  {
+   "id": 105,
+   "name": "London",
+   "country": "GBR",
+   "area_km2": 1605,
+   "label": [
+    857,
+    841
+   ],
+   "neighbors": [
+    111,
+    113
+   ]
+  },
+  {
+   "id": 106,
+   "name": "Nordirland",
+   "country": "GBR",
+   "area_km2": 14251,
+   "label": [
+    593,
+    539
+   ],
+   "neighbors": []
+  },
+  {
+   "id": 107,
+   "name": "Nordost-Schottland",
+   "country": "GBR",
+   "area_km2": 6568,
+   "label": [
+    815,
+    371
+   ],
+   "neighbors": [
+    104,
+    110
+   ]
+  },
+  {
+   "id": 108,
+   "name": "Nordostengland",
+   "country": "GBR",
+   "area_km2": 8672,
+   "label": [
+    816,
+    551
+   ],
+   "neighbors": [
+    109,
+    110,
+    118
+   ]
+  },
+  {
+   "id": 109,
+   "name": "Nordwestengland",
+   "country": "GBR",
+   "area_km2": 14273,
+   "label": [
+    765,
+    621
+   ],
+   "neighbors": [
+    103,
+    108,
+    110,
+    114,
+    116,
+    117,
+    118
+   ]
+  },
+  {
+   "id": 110,
+   "name": "Ost-Schottland",
+   "country": "GBR",
+   "area_km2": 18122,
+   "label": [
+    767,
+    447
+   ],
+   "neighbors": [
+    104,
+    107,
+    108,
+    109,
+    114
+   ]
+  },
+  {
+   "id": 111,
+   "name": "Ostengland",
+   "country": "GBR",
+   "area_km2": 18965,
+   "label": [
+    897,
+    787
+   ],
+   "neighbors": [
+    103,
+    105,
+    113
+   ]
+  },
+  {
+   "id": 112,
+   "name": "Ostwales",
+   "country": "GBR",
+   "area_km2": 13217,
+   "label": [
+    677,
+    742
+   ],
+   "neighbors": [
+    117
+   ]
+  },
+  {
+   "id": 113,
+   "name": "Südostengland",
+   "country": "GBR",
+   "area_km2": 19065,
+   "label": [
+    834,
+    856
+   ],
+   "neighbors": [
+    103,
+    105,
+    111,
+    115,
+    116
+   ]
+  },
+  {
+   "id": 114,
+   "name": "Südwest-Schottland",
+   "country": "GBR",
+   "area_km2": 12787,
+   "label": [
+    721,
+    508
+   ],
+   "neighbors": [
+    104,
+    109,
+    110
+   ]
+  },
+  {
+   "id": 115,
+   "name": "Südwestengland",
+   "country": "GBR",
+   "area_km2": 23772,
+   "label": [
+    700,
+    857
+   ],
+   "neighbors": [
+    113,
+    116,
+    117
+   ]
+  },
+  {
+   "id": 116,
+   "name": "West Midlands",
+   "country": "GBR",
+   "area_km2": 12959,
+   "label": [
+    765,
+    748
+   ],
+   "neighbors": [
+    103,
+    109,
+    113,
+    115,
+    117
+   ]
+  },
+  {
+   "id": 117,
+   "name": "Westwales",
+   "country": "GBR",
+   "area_km2": 7578,
+   "label": [
+    713,
+    753
+   ],
+   "neighbors": [
+    109,
+    112,
+    115,
+    116
+   ]
+  },
+  {
+   "id": 118,
+   "name": "Yorkshire",
+   "country": "GBR",
+   "area_km2": 15502,
+   "label": [
+    834,
+    640
+   ],
+   "neighbors": [
+    103,
+    108,
+    109
+   ]
+  },
+  {
+   "id": 119,
+   "name": "Abruzzo",
+   "country": "ITA",
+   "area_km2": 10892,
+   "label": [
+    1585,
+    1607
+   ],
+   "neighbors": [
+    127,
+    130,
+    131
+   ]
+  },
+  {
+   "id": 120,
+   "name": "Aostatal",
+   "country": "ITA",
+   "area_km2": 3304,
+   "label": [
+    1211,
+    1332
+   ],
+   "neighbors": [
+    36,
+    90,
+    132
+   ]
+  },
+  {
+   "id": 121,
+   "name": "Apulien",
+   "country": "ITA",
+   "area_km2": 19453,
+   "label": [
+    1760,
+    1694
+   ],
+   "neighbors": [
+    122,
+    126,
+    131
+   ]
+  },
+  {
+   "id": 122,
+   "name": "Basilicata",
+   "country": "ITA",
+   "area_km2": 10061,
+   "label": [
+    1728,
+    1735
+   ],
+   "neighbors": [
+    121,
+    125,
+    126
+   ]
+  },
+  {
+   "id": 123,
+   "name": "Emilia-Romagna",
+   "country": "ITA",
+   "area_km2": 22509,
+   "label": [
+    1417,
+    1430
+   ],
+   "neighbors": [
+    128,
+    129,
+    130,
+    132,
+    135,
+    138
+   ]
+  },
+  {
+   "id": 124,
+   "name": "Friaul-Julisch Venetien",
+   "country": "ITA",
+   "area_km2": 7341,
+   "label": [
+    1527,
+    1298
+   ],
+   "neighbors": [
+    2,
+    138
+   ]
+  },
+  {
+   "id": 125,
+   "name": "Kalabrien",
+   "country": "ITA",
+   "area_km2": 15121,
+   "label": [
+    1753,
+    1847
+   ],
+   "neighbors": [
+    122,
+    134
+   ]
+  },
+  {
+   "id": 126,
+   "name": "Kampanien",
+   "country": "ITA",
+   "area_km2": 13512,
+   "label": [
+    1650,
+    1712
+   ],
+   "neighbors": [
+    121,
+    122,
+    127,
+    131
+   ]
+  },
+  {
+   "id": 127,
+   "name": "Latium",
+   "country": "ITA",
+   "area_km2": 17040,
+   "label": [
+    1522,
+    1630
+   ],
+   "neighbors": [
+    119,
+    126,
+    130,
+    131,
+    135,
+    137
+   ]
+  },
+  {
+   "id": 128,
+   "name": "Ligurien",
+   "country": "ITA",
+   "area_km2": 5491,
+   "label": [
+    1276,
+    1444
+   ],
+   "neighbors": [
+    101,
+    123,
+    132,
+    135
+   ]
+  },
+  {
+   "id": 129,
+   "name": "Lombardei",
+   "country": "ITA",
+   "area_km2": 23977,
+   "label": [
+    1344,
+    1344
+   ],
+   "neighbors": [
+    22,
+    32,
+    123,
+    132,
+    136,
+    138
+   ]
+  },
+  {
+   "id": 130,
+   "name": "Marche",
+   "country": "ITA",
+   "area_km2": 9451,
+   "label": [
+    1540,
+    1520
+   ],
+   "neighbors": [
+    119,
+    123,
+    127,
+    135,
+    137
+   ]
+  },
+  {
+   "id": 131,
+   "name": "Molise",
+   "country": "ITA",
+   "area_km2": 4525,
+   "label": [
+    1632,
+    1647
+   ],
+   "neighbors": [
+    119,
+    121,
+    126,
+    127
+   ]
+  },
+  {
+   "id": 132,
+   "name": "Piemont",
+   "country": "ITA",
+   "area_km2": 25511,
+   "label": [
+    1239,
+    1387
+   ],
+   "neighbors": [
+    32,
+    36,
+    90,
+    101,
+    120,
+    123,
+    128,
+    129
+   ]
+  },
+  {
+   "id": 133,
+   "name": "Sardinien",
+   "country": "ITA",
+   "area_km2": 24114,
+   "label": [
+    1298,
+    1782
+   ],
+   "neighbors": []
+  },
+  {
+   "id": 134,
+   "name": "Sizilien",
+   "country": "ITA",
+   "area_km2": 25867,
+   "label": [
+    1622,
+    1972
+   ],
+   "neighbors": [
+    125
+   ]
+  },
+  {
+   "id": 135,
+   "name": "Toskana",
+   "country": "ITA",
+   "area_km2": 22961,
+   "label": [
+    1423,
+    1516
+   ],
+   "neighbors": [
+    123,
+    127,
+    128,
+    130,
+    137
+   ]
+  },
+  {
+   "id": 136,
+   "name": "Trentino-Südtirol",
+   "country": "ITA",
+   "area_km2": 13517,
+   "label": [
+    1428,
+    1278
+   ],
+   "neighbors": [
+    5,
+    7,
+    22,
+    129,
+    138
+   ]
+  },
+  {
+   "id": 137,
+   "name": "Umbrien",
+   "country": "ITA",
+   "area_km2": 8500,
+   "label": [
+    1503,
+    1552
+   ],
+   "neighbors": [
+    127,
+    130,
+    135
+   ]
+  },
+  {
+   "id": 138,
+   "name": "Venetien",
+   "country": "ITA",
+   "area_km2": 18037,
+   "label": [
+    1461,
+    1341
+   ],
+   "neighbors": [
+    2,
+    7,
+    123,
+    124,
+    129,
+    136
+   ]
+  },
+  {
+   "id": 139,
+   "name": "Drenthe",
+   "country": "NLD",
+   "area_km2": 2637,
+   "label": [
+    1195,
+    764
+   ],
+   "neighbors": [
+    61,
+    141,
+    143,
+    147
+   ]
+  },
+  {
+   "id": 140,
+   "name": "Flevoland",
+   "country": "NLD",
+   "area_km2": 2396,
+   "label": [
+    1140,
+    785
+   ],
+   "neighbors": [
+    141,
+    142,
+    146,
+    147,
+    148
+   ]
+  },
+  {
+   "id": 141,
+   "name": "Friesland",
+   "country": "NLD",
+   "area_km2": 3925,
+   "label": [
+    1156,
+    743
+   ],
+   "neighbors": [
+    139,
+    140,
+    143,
+    146,
+    147
+   ]
+  },
+  {
+   "id": 142,
+   "name": "Gelderland",
+   "country": "NLD",
+   "area_km2": 5134,
+   "label": [
+    1159,
+    826
+   ],
+   "neighbors": [
+    62,
+    140,
+    144,
+    145,
+    147,
+    148,
+    150
+   ]
+  },
+  {
+   "id": 143,
+   "name": "Groningen",
+   "country": "NLD",
+   "area_km2": 2396,
+   "label": [
+    1201,
+    736
+   ],
+   "neighbors": [
+    61,
+    139,
+    141
+   ]
+  },
+  {
+   "id": 144,
+   "name": "Limburg",
+   "country": "NLD",
+   "area_km2": 2095,
+   "label": [
+    1154,
+    894
+   ],
+   "neighbors": [
+    11,
+    12,
+    62,
+    142,
+    145
+   ]
+  },
+  {
+   "id": 145,
+   "name": "Noord-Brabant",
+   "country": "NLD",
+   "area_km2": 5201,
+   "label": [
+    1119,
+    864
+   ],
+   "neighbors": [
+    11,
+    142,
+    144,
+    149,
+    150
+   ]
+  },
+  {
+   "id": 146,
+   "name": "Noord-Holland",
+   "country": "NLD",
+   "area_km2": 3486,
+   "label": [
+    1112,
+    778
+   ],
+   "neighbors": [
+    140,
+    141,
+    148,
+    150
+   ]
+  },
+  {
+   "id": 147,
+   "name": "Overijssel",
+   "country": "NLD",
+   "area_km2": 3345,
+   "label": [
+    1185,
+    797
+   ],
+   "neighbors": [
+    61,
+    62,
+    139,
+    140,
+    141,
+    142
+   ]
+  },
+  {
+   "id": 148,
+   "name": "Utrecht",
+   "country": "NLD",
+   "area_km2": 1395,
+   "label": [
+    1121,
+    820
+   ],
+   "neighbors": [
+    140,
+    142,
+    146,
+    150
+   ]
+  },
+  {
+   "id": 149,
+   "name": "Zeeland",
+   "country": "NLD",
+   "area_km2": 1897,
+   "label": [
+    1051,
+    867
+   ],
+   "neighbors": [
+    11,
+    145,
+    150
+   ]
+  },
+  {
+   "id": 150,
+   "name": "Zuid-Holland",
+   "country": "NLD",
+   "area_km2": 3195,
+   "label": [
+    1087,
+    831
+   ],
+   "neighbors": [
+    142,
+    145,
+    146,
+    148,
+    149
+   ]
+  },
+  {
+   "id": 151,
+   "name": "Woiwodschaft Ermland-Masuren",
+   "country": "POL",
+   "area_km2": 24549,
+   "label": [
+    1863,
+    651
+   ],
+   "neighbors": [
+    156,
+    159,
+    162,
+    163
+   ]
+  },
+  {
+   "id": 152,
+   "name": "Woiwodschaft Großpolen",
+   "country": "POL",
+   "area_km2": 29607,
+   "label": [
+    1711,
+    796
+   ],
+   "neighbors": [
+    156,
+    157,
+    160,
+    161,
+    163,
+    165,
+    166
+   ]
+  },
+  {
+   "id": 153,
+   "name": "Woiwodschaft Heiligkreuz",
+   "country": "POL",
+   "area_km2": 11191,
+   "label": [
+    1900,
+    896
+   ],
+   "neighbors": [
+    154,
+    155,
+    158,
+    159,
+    164,
+    166
+   ]
+  },
+  {
+   "id": 154,
+   "name": "Woiwodschaft Karpatenvorland",
+   "country": "POL",
+   "area_km2": 18008,
+   "label": [
+    1982,
+    946
+   ],
+   "neighbors": [
+    153,
+    155,
+    158
+   ]
+  },
+  {
+   "id": 155,
+   "name": "Woiwodschaft Kleinpolen",
+   "country": "POL",
+   "area_km2": 15617,
+   "label": [
+    1887,
+    971
+   ],
+   "neighbors": [
+    153,
+    154,
+    164
+   ]
+  },
+  {
+   "id": 156,
+   "name": "Woiwodschaft Kujawien-Pommern",
+   "country": "POL",
+   "area_km2": 17796,
+   "label": [
+    1765,
+    731
+   ],
+   "neighbors": [
+    151,
+    152,
+    159,
+    163,
+    166
+   ]
+  },
+  {
+   "id": 157,
+   "name": "Woiwodschaft Lebus",
+   "country": "POL",
+   "area_km2": 13962,
+   "label": [
+    1619,
+    811
+   ],
+   "neighbors": [
+    56,
+    65,
+    152,
+    160,
+    165
+   ]
+  },
+  {
+   "id": 158,
+   "name": "Woiwodschaft Lublin",
+   "country": "POL",
+   "area_km2": 24680,
+   "label": [
+    1999,
+    839
+   ],
+   "neighbors": [
+    153,
+    154,
+    159,
+    162
+   ]
+  },
+  {
+   "id": 159,
+   "name": "Woiwodschaft Masowien",
+   "country": "POL",
+   "area_km2": 34985,
+   "label": [
+    1896,
+    770
+   ],
+   "neighbors": [
+    151,
+    153,
+    156,
+    158,
+    162,
+    166
+   ]
+  },
+  {
+   "id": 160,
+   "name": "Woiwodschaft Niederschlesien",
+   "country": "POL",
+   "area_km2": 19659,
+   "label": [
+    1677,
+    895
+   ],
+   "neighbors": [
+    41,
+    42,
+    44,
+    45,
+    65,
+    152,
+    157,
+    161
+   ]
+  },
+  {
+   "id": 161,
+   "name": "Woiwodschaft Opole",
+   "country": "POL",
+   "area_km2": 9201,
+   "label": [
+    1756,
+    924
+   ],
+   "neighbors": [
+    43,
+    44,
+    152,
+    160,
+    164,
+    166
+   ]
+  },
+  {
+   "id": 162,
+   "name": "Woiwodschaft Podlachien",
+   "country": "POL",
+   "area_km2": 21079,
+   "label": [
+    1969,
+    680
+   ],
+   "neighbors": [
+    151,
+    158,
+    159
+   ]
+  },
+  {
+   "id": 163,
+   "name": "Woiwodschaft Pommern",
+   "country": "POL",
+   "area_km2": 18651,
+   "label": [
+    1733,
+    645
+   ],
+   "neighbors": [
+    151,
+    152,
+    156,
+    165
+   ]
+  },
+  {
+   "id": 164,
+   "name": "Woiwodschaft Schlesien",
+   "country": "POL",
+   "area_km2": 12249,
+   "label": [
+    1815,
+    943
+   ],
+   "neighbors": [
+    43,
+    153,
+    155,
+    161,
+    166
+   ]
+  },
+  {
+   "id": 165,
+   "name": "Woiwodschaft Westpommern",
+   "country": "POL",
+   "area_km2": 23652,
+   "label": [
+    1623,
+    699
+   ],
+   "neighbors": [
+    56,
+    60,
+    152,
+    157,
+    163
+   ]
+  },
+  {
+   "id": 166,
+   "name": "Woiwodschaft Łódź",
+   "country": "POL",
+   "area_km2": 18545,
+   "label": [
+    1823,
+    841
+   ],
+   "neighbors": [
+    152,
+    153,
+    156,
+    159,
+    161,
+    164
+   ]
+  }
+ ],
+ "foreign": [
+  {
+   "id": 167,
+   "name": "Aland"
+  },
+  {
+   "id": 168,
+   "name": "Albania"
+  },
+  {
+   "id": 169,
+   "name": "Algeria"
+  },
+  {
+   "id": 170,
+   "name": "Andorra"
+  },
+  {
+   "id": 171,
+   "name": "Belarus"
+  },
+  {
+   "id": 172,
+   "name": "Bosnia and Herzegovina"
+  },
+  {
+   "id": 173,
+   "name": "Bulgaria"
+  },
+  {
+   "id": 174,
+   "name": "Croatia"
+  },
+  {
+   "id": 175,
+   "name": "Egypt"
+  },
+  {
+   "id": 176,
+   "name": "Estonia"
+  },
+  {
+   "id": 177,
+   "name": "Faroe Islands"
+  },
+  {
+   "id": 178,
+   "name": "Finland"
+  },
+  {
+   "id": 179,
+   "name": "Gibraltar"
+  },
+  {
+   "id": 180,
+   "name": "Greece"
+  },
+  {
+   "id": 181,
+   "name": "Guernsey"
+  },
+  {
+   "id": 182,
+   "name": "Hungary"
+  },
+  {
+   "id": 183,
+   "name": "Iceland"
+  },
+  {
+   "id": 184,
+   "name": "Ireland"
+  },
+  {
+   "id": 185,
+   "name": "Isle of Man"
+  },
+  {
+   "id": 186,
+   "name": "Jersey"
+  },
+  {
+   "id": 187,
+   "name": "Kosovo"
+  },
+  {
+   "id": 188,
+   "name": "Latvia"
+  },
+  {
+   "id": 189,
+   "name": "Libya"
+  },
+  {
+   "id": 190,
+   "name": "Liechtenstein"
+  },
+  {
+   "id": 191,
+   "name": "Lithuania"
+  },
+  {
+   "id": 192,
+   "name": "Luxembourg"
+  },
+  {
+   "id": 193,
+   "name": "Macedonia"
+  },
+  {
+   "id": 194,
+   "name": "Malta"
+  },
+  {
+   "id": 195,
+   "name": "Moldova"
+  },
+  {
+   "id": 196,
+   "name": "Monaco"
+  },
+  {
+   "id": 197,
+   "name": "Montenegro"
+  },
+  {
+   "id": 198,
+   "name": "Morocco"
+  },
+  {
+   "id": 199,
+   "name": "Norway"
+  },
+  {
+   "id": 200,
+   "name": "Portugal"
+  },
+  {
+   "id": 201,
+   "name": "Republic of Serbia"
+  },
+  {
+   "id": 202,
+   "name": "Romania"
+  },
+  {
+   "id": 203,
+   "name": "Russia"
+  },
+  {
+   "id": 204,
+   "name": "San Marino"
+  },
+  {
+   "id": 205,
+   "name": "Slovakia"
+  },
+  {
+   "id": 206,
+   "name": "Slovenia"
+  },
+  {
+   "id": 207,
+   "name": "Sweden"
+  },
+  {
+   "id": 208,
+   "name": "Tunisia"
+  },
+  {
+   "id": 209,
+   "name": "Turkey"
+  },
+  {
+   "id": 210,
+   "name": "Ukraine"
+  },
+  {
+   "id": 211,
+   "name": "Vatican"
+  }
+ ],
+ "countries": {
+  "DEU": {
+   "name": "Deutschland",
+   "label": [
+    1376,
+    910
+   ]
+  },
+  "FRA": {
+   "name": "Frankreich",
+   "label": [
+    949,
+    1253
+   ]
+  },
+  "GBR": {
+   "name": "Vereinigtes Königreich",
+   "label": [
+    761,
+    617
+   ]
+  },
+  "ITA": {
+   "name": "Italien",
+   "label": [
+    1488,
+    1574
+   ]
+  },
+  "ESP": {
+   "name": "Spanien",
+   "label": [
+    538,
+    1687
+   ]
+  },
+  "POL": {
+   "name": "Polen",
+   "label": [
+    1819,
+    797
+   ]
+  },
+  "NLD": {
+   "name": "Niederlande",
+   "label": [
+    1141,
+    809
+   ]
+  },
+  "BEL": {
+   "name": "Belgien",
+   "label": [
+    1087,
+    935
+   ]
+  },
+  "CHE": {
+   "name": "Schweiz",
+   "label": [
+    1260,
+    1249
+   ]
+  },
+  "AUT": {
+   "name": "Österreich",
+   "label": [
+    1579,
+    1181
+   ]
+  },
+  "CZE": {
+   "name": "Tschechien",
+   "label": [
+    1632,
+    1006
+   ]
+  },
+  "DNK": {
+   "name": "Dänemark",
+   "label": [
+    1361,
+    521
+   ]
+  }
+ }
+}

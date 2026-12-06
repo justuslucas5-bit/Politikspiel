@@ -1,0 +1,57 @@
+{
+  "id": "BEL",
+  "name": "Belgien",
+  "color": "#a69255",
+  "currency": "EUR",
+  "note": "Startwerte 2025, Näherungswerte nach öffentlichen Statistiken (ca. Stand 2024)",
+  "population_m": 11.8,
+  "population_growth": 0.4,
+  "gdp_bn_eur": 625,
+  "trend_growth": 1.0,
+  "unemployment": 5.8,
+  "inflation": 3.0,
+  "debt_pct_gdp": 105,
+  "deficit_pct_gdp": 4.5,
+  "interest_pct_gdp": 2.1,
+  "policy_rate": 2.15,
+  "exports_pct_gdp": 80,
+  "imports_pct_gdp": 79,
+  "start_approval": 38,
+  "taxes": {
+    "income": 0.2,
+    "social": 0.14,
+    "corporate": 0.25,
+    "vat": 0.21
+  },
+  "budget_pct_gdp": {
+    "education": 5.81,
+    "health": 8.85,
+    "social": 9.95,
+    "pensions": 12.17,
+    "police": 1.94,
+    "infrastructure": 3.87,
+    "research": 1.38,
+    "administration": 7.19,
+    "defense": 1.3,
+    "development_aid": 0.45
+  },
+  "sectors_pct_gdp": {
+    "agriculture": 1.5,
+    "mining": 0.7,
+    "energy": 2.5,
+    "industry": 18.0,
+    "construction": 5.5,
+    "defense_industry": 0.8,
+    "services": 71.0
+  },
+  "population_groups_pct": {
+    "workers": 38,
+    "entrepreneurs": 5,
+    "pensioners": 24,
+    "students": 7,
+    "farmers": 1.5,
+    "civil_servants": 6,
+    "wealthy": 3,
+    "low_income": 12
+  }
+}

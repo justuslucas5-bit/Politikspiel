@@ -1,0 +1,57 @@
+{
+  "id": "AUT",
+  "name": "Österreich",
+  "color": "#c4777d",
+  "currency": "EUR",
+  "note": "Startwerte 2025, Näherungswerte nach öffentlichen Statistiken (ca. Stand 2024)",
+  "population_m": 9.2,
+  "population_growth": 0.4,
+  "gdp_bn_eur": 495,
+  "trend_growth": 0.8,
+  "unemployment": 5.5,
+  "inflation": 3.5,
+  "debt_pct_gdp": 82,
+  "deficit_pct_gdp": 4.3,
+  "interest_pct_gdp": 1.3,
+  "policy_rate": 2.15,
+  "exports_pct_gdp": 56,
+  "imports_pct_gdp": 54,
+  "start_approval": 33,
+  "taxes": {
+    "income": 0.14,
+    "social": 0.22,
+    "corporate": 0.23,
+    "vat": 0.2
+  },
+  "budget_pct_gdp": {
+    "education": 5.72,
+    "health": 8.72,
+    "social": 9.81,
+    "pensions": 11.99,
+    "police": 1.91,
+    "infrastructure": 3.81,
+    "research": 1.36,
+    "administration": 7.08,
+    "defense": 1.0,
+    "development_aid": 0.3
+  },
+  "sectors_pct_gdp": {
+    "agriculture": 1.5,
+    "mining": 0.7,
+    "energy": 2.5,
+    "industry": 21.0,
+    "construction": 5.5,
+    "defense_industry": 0.8,
+    "services": 68.0
+  },
+  "population_groups_pct": {
+    "workers": 38,
+    "entrepreneurs": 5,
+    "pensioners": 24,
+    "students": 7,
+    "farmers": 1.5,
+    "civil_servants": 6,
+    "wealthy": 3,
+    "low_income": 12
+  }
+}

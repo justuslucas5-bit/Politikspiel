@@ -1,0 +1,57 @@
+{
+  "id": "FRA",
+  "name": "Frankreich",
+  "color": "#4f7fb3",
+  "currency": "EUR",
+  "note": "Startwerte 2025, Näherungswerte nach öffentlichen Statistiken (ca. Stand 2024)",
+  "population_m": 68.4,
+  "population_growth": 0.3,
+  "gdp_bn_eur": 2920,
+  "trend_growth": 1.0,
+  "unemployment": 7.4,
+  "inflation": 1.0,
+  "debt_pct_gdp": 113,
+  "deficit_pct_gdp": 5.4,
+  "interest_pct_gdp": 2.0,
+  "policy_rate": 2.15,
+  "exports_pct_gdp": 34,
+  "imports_pct_gdp": 35,
+  "start_approval": 30,
+  "taxes": {
+    "income": 0.12,
+    "social": 0.25,
+    "corporate": 0.25,
+    "vat": 0.2
+  },
+  "budget_pct_gdp": {
+    "education": 5.95,
+    "health": 9.06,
+    "social": 10.2,
+    "pensions": 12.46,
+    "police": 1.98,
+    "infrastructure": 3.97,
+    "research": 1.42,
+    "administration": 7.36,
+    "defense": 2.1,
+    "development_aid": 0.5
+  },
+  "sectors_pct_gdp": {
+    "agriculture": 1.5,
+    "mining": 0.7,
+    "energy": 2.5,
+    "industry": 12.5,
+    "construction": 5.5,
+    "defense_industry": 1.2,
+    "services": 76.1
+  },
+  "population_groups_pct": {
+    "workers": 38,
+    "entrepreneurs": 5,
+    "pensioners": 24,
+    "students": 7,
+    "farmers": 2,
+    "civil_servants": 8,
+    "wealthy": 3,
+    "low_income": 12
+  }
+}

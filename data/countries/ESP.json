@@ -1,0 +1,57 @@
+{
+  "id": "ESP",
+  "name": "Spanien",
+  "color": "#c8a24a",
+  "currency": "EUR",
+  "note": "Startwerte 2025, Näherungswerte nach öffentlichen Statistiken (ca. Stand 2024)",
+  "population_m": 48.6,
+  "population_growth": 0.6,
+  "gdp_bn_eur": 1600,
+  "trend_growth": 2.0,
+  "unemployment": 10.5,
+  "inflation": 2.5,
+  "debt_pct_gdp": 102,
+  "deficit_pct_gdp": 2.8,
+  "interest_pct_gdp": 2.4,
+  "policy_rate": 2.15,
+  "exports_pct_gdp": 37,
+  "imports_pct_gdp": 34,
+  "start_approval": 36,
+  "taxes": {
+    "income": 0.13,
+    "social": 0.18,
+    "corporate": 0.25,
+    "vat": 0.21
+  },
+  "budget_pct_gdp": {
+    "education": 4.77,
+    "health": 7.27,
+    "social": 8.18,
+    "pensions": 10.0,
+    "police": 1.59,
+    "infrastructure": 3.18,
+    "research": 1.14,
+    "administration": 5.91,
+    "defense": 1.3,
+    "development_aid": 0.25
+  },
+  "sectors_pct_gdp": {
+    "agriculture": 1.5,
+    "mining": 0.7,
+    "energy": 2.5,
+    "industry": 18.0,
+    "construction": 5.5,
+    "defense_industry": 0.8,
+    "services": 71.0
+  },
+  "population_groups_pct": {
+    "workers": 38,
+    "entrepreneurs": 5,
+    "pensioners": 24,
+    "students": 7,
+    "farmers": 2.5,
+    "civil_servants": 6,
+    "wealthy": 3,
+    "low_income": 15
+  }
+}

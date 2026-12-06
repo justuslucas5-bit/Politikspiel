@@ -1,0 +1,57 @@
+{
+  "id": "GBR",
+  "name": "Vereinigtes Königreich",
+  "color": "#b35a5a",
+  "currency": "GBP",
+  "note": "Startwerte 2025, Näherungswerte nach öffentlichen Statistiken (ca. Stand 2024)",
+  "population_m": 68.3,
+  "population_growth": 0.6,
+  "gdp_bn_eur": 3250,
+  "trend_growth": 1.2,
+  "unemployment": 4.6,
+  "inflation": 3.3,
+  "debt_pct_gdp": 101,
+  "deficit_pct_gdp": 4.8,
+  "interest_pct_gdp": 3.0,
+  "policy_rate": 4.0,
+  "exports_pct_gdp": 30,
+  "imports_pct_gdp": 32,
+  "start_approval": 32,
+  "taxes": {
+    "income": 0.17,
+    "social": 0.1,
+    "corporate": 0.25,
+    "vat": 0.2
+  },
+  "budget_pct_gdp": {
+    "education": 4.45,
+    "health": 6.78,
+    "social": 7.63,
+    "pensions": 9.32,
+    "police": 1.48,
+    "infrastructure": 2.97,
+    "research": 1.06,
+    "administration": 5.51,
+    "defense": 2.3,
+    "development_aid": 0.5
+  },
+  "sectors_pct_gdp": {
+    "agriculture": 1.5,
+    "mining": 0.7,
+    "energy": 2.5,
+    "industry": 10.0,
+    "construction": 5.5,
+    "defense_industry": 0.8,
+    "services": 79.0
+  },
+  "population_groups_pct": {
+    "workers": 38,
+    "entrepreneurs": 5,
+    "pensioners": 24,
+    "students": 7,
+    "farmers": 1.5,
+    "civil_servants": 6,
+    "wealthy": 3,
+    "low_income": 14
+  }
+}

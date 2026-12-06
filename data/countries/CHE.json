@@ -1,0 +1,57 @@
+{
+  "id": "CHE",
+  "name": "Schweiz",
+  "color": "#a8504a",
+  "currency": "CHF",
+  "note": "Startwerte 2025, Näherungswerte nach öffentlichen Statistiken (ca. Stand 2024)",
+  "population_m": 9.0,
+  "population_growth": 0.8,
+  "gdp_bn_eur": 870,
+  "trend_growth": 1.5,
+  "unemployment": 4.4,
+  "inflation": 0.6,
+  "debt_pct_gdp": 37,
+  "deficit_pct_gdp": -0.3,
+  "interest_pct_gdp": 0.3,
+  "policy_rate": 0.25,
+  "exports_pct_gdp": 70,
+  "imports_pct_gdp": 60,
+  "start_approval": 55,
+  "taxes": {
+    "income": 0.14,
+    "social": 0.09,
+    "corporate": 0.196,
+    "vat": 0.081
+  },
+  "budget_pct_gdp": {
+    "education": 3.58,
+    "health": 5.45,
+    "social": 6.13,
+    "pensions": 7.49,
+    "police": 1.19,
+    "infrastructure": 2.38,
+    "research": 0.85,
+    "administration": 4.43,
+    "defense": 0.8,
+    "development_aid": 0.4
+  },
+  "sectors_pct_gdp": {
+    "agriculture": 1.5,
+    "mining": 0.7,
+    "energy": 2.5,
+    "industry": 19.0,
+    "construction": 5.5,
+    "defense_industry": 0.8,
+    "services": 70.0
+  },
+  "population_groups_pct": {
+    "workers": 38,
+    "entrepreneurs": 5,
+    "pensioners": 24,
+    "students": 7,
+    "farmers": 1.5,
+    "civil_servants": 6,
+    "wealthy": 5,
+    "low_income": 9
+  }
+}

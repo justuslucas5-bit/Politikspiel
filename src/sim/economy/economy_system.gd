@@ -1,0 +1,523 @@
+class_name EconomySystem
+extends RefCounted
+## Volkswirtschaft aller Länder, monatlich.
+##
+## Kurzfassung des Modells (Details in docs/ECONOMY.md):
+## - Angebot: Produktionspotenzial aus Kapital, Arbeitskräften und Produktivität.
+## - Nachfrage: Konsum + Investitionen + Staat + Exporte - Importe bestimmt das tatsächliche BIP.
+## - Liegt die Nachfrage über dem Potenzial, steigen Inflation und Beschäftigung, sonst umgekehrt.
+## - Steuern verändern Einkommen, Investitionen und Preise; Haushaltsposten wirken mit Verzögerung.
+## - Länder sind über den Handel verbunden: Importe des einen sind Exporte des anderen.
+
+const DT := 1.0 / 12.0
+const ALPHA := 0.35            ## Kapitalanteil in der Produktionsfunktion
+const DEPRECIATION := 0.06     ## Abschreibung pro Jahr
+const CAPITAL_OUTPUT := 3.0    ## Kapitalstock / BIP zu Beginn
+const LABOR_FORCE_SHARE := 0.5
+const WAGE_SHARE := 0.58
+const PROFIT_SHARE := 0.27
+const CONSUMPTION_SHARE := 0.52
+const INVESTMENT_SHARE := 0.21
+const VAT_BASE := 0.75         ## Anteil des Konsums, auf den der volle Satz fällt
+const TERM_PREMIUM := 0.8
+const INFLATION_TARGET := 2.0
+const STOCK_ITEMS: PackedStringArray = [
+	"education", "health", "social", "pensions", "defense", "police", "infrastructure",
+	"research", "administration", "development_aid",
+]
+const PURCHASE_ITEMS: PackedStringArray = [
+	"education", "health", "defense", "police", "infrastructure", "research", "administration",
+]
+
+var defs: Definitions
+
+
+func _init(p_defs: Definitions) -> void:
+	defs = p_defs
+
+
+# ---------------------------------------------------------------------------
+# Start: Werte aus data/countries übernehmen und das Modell so kalibrieren,
+# dass der erste Monat genau die echten Startwerte ergibt.
+# ---------------------------------------------------------------------------
+
+func initialize(state: GameState) -> void:
+	for id in state.country_ids:
+		_init_country(state.country(id))
+	_init_central_banks(state)
+	var total_imports := 0.0
+	for id in state.country_ids:
+		total_imports += state.country(id).imports
+	state.world["imports_start"] = total_imports
+	state.world["imports_prev"] = total_imports
+
+
+func _init_country(c: CountryState) -> void:
+	var src: Dictionary = defs.countries[c.id]
+	var y0 := float(src["gdp_bn_eur"])
+	c.population = float(src["population_m"])
+	c.population_growth = float(src["population_growth"])
+	c.gdp = y0
+	c.gdp_real = y0
+	c.price_level = 1.0
+	c.unemployment = float(src["unemployment"])
+	c.natural_unemployment = c.unemployment
+	c.inflation = float(src["inflation"])
+	c.underlying_inflation = c.inflation
+	c.expected_inflation = 0.75 * INFLATION_TARGET + 0.25 * c.inflation
+	c.policy_rate = float(src["policy_rate"])
+	c.debt = float(src["debt_pct_gdp"]) / 100.0 * y0
+	c.taxes = (src["taxes"] as Dictionary).duplicate()
+	c.budget = (src["budget_pct_gdp"] as Dictionary).duplicate()
+	c.sectors = (src["sectors_pct_gdp"] as Dictionary).duplicate()
+	c.investment_share = INVESTMENT_SHARE
+	c.confidence = 1.0
+	for item in STOCK_ITEMS:
+		c.stocks[item] = 1.0
+
+	var k := {}
+	k["base_taxes"] = c.taxes.duplicate()
+	k["base_budget"] = c.budget.duplicate()
+	k["u0"] = c.unemployment
+	k["y0"] = y0
+	k["pop0"] = c.population
+	k["trend_growth"] = float(src["trend_growth"])
+
+	# Zinsen: Durchschnittszins der Schulden so, dass die echte Zinslast herauskommt
+	var interest := float(src["interest_pct_gdp"]) / 100.0 * y0
+	c.avg_debt_rate = interest / c.debt * 100.0 if c.debt > 0.0 else 0.0
+	c.bond_yield = _bond_yield(c, float(src["deficit_pct_gdp"]))
+	k["r_real0"] = c.bond_yield - c.expected_inflation
+
+	# Angebotsseite: Kapital und Produktivität so, dass Potenzial = BIP
+	c.capital = CAPITAL_OUTPUT * y0
+	var labor := _labor(c)
+	c.tfp = y0 / (pow(c.capital, ALPHA) * pow(labor, 1.0 - ALPHA))
+	c.potential_real = y0
+	var capital_growth := INVESTMENT_SHARE / CAPITAL_OUTPUT - DEPRECIATION
+	k["trend_tfp"] = k["trend_growth"] / 100.0 - ALPHA * capital_growth - (1.0 - ALPHA) * c.population_growth / 100.0
+
+	# Nachfrageseite
+	c.calib = k
+	var parts := _spending_parts(c, y0)
+	var flows := _income_flows(c, y0, parts)
+	var c0 := CONSUMPTION_SHARE * y0
+	k["c_rate"] = c0 / flows["disposable"]
+	var i0 := INVESTMENT_SHARE * y0
+	var x0 := float(src["exports_pct_gdp"]) / 100.0 * y0
+	var m0 := float(src["imports_pct_gdp"]) / 100.0 * y0
+	k["x0"] = x0
+	k["m_share"] = m0 / (c0 + i0 + parts["purchases"])
+	k["auto_share"] = (y0 - (c0 + i0 + parts["purchases"] + x0 - m0)) / y0
+
+	# Einnahmen: ein Ausgleichsposten sorgt dafür, dass das echte Defizit herauskommt
+	var spend0: float = parts["purchases"] + parts["social"] + parts["pensions"] + parts["aid"] + interest
+	var deficit0 := float(src["deficit_pct_gdp"]) / 100.0 * y0
+	var vat0 := _vat_revenue(c, c0)
+	var modeled: float = flows["income_tax"] + flows["social_contrib"] + flows["corporate_tax"] + vat0
+	k["other_revenue_share"] = (spend0 - deficit0 - modeled) / y0
+
+	c.consumption = c0
+	c.investment = i0
+	c.government = parts["purchases"]
+	c.transfers = parts["social"] + parts["pensions"]
+	c.exports = x0
+	c.imports = m0
+	c.wages = flows["wages"]
+	c.profits = flows["profits"]
+	c.disposable_income = flows["disposable"]
+	_update_budget(c, parts, flows, vat0, interest)
+
+	# Verlauf der letzten 12 Monate rückwärts ergänzen, damit Jahresraten sofort stimmen
+	c.recent_real_gdp.clear()
+	c.recent_prices.clear()
+	for i in range(12, -1, -1):
+		c.recent_real_gdp.append(y0 / pow(1.0 + k["trend_growth"] / 100.0, i / 12.0))
+		c.recent_prices.append(1.0 / pow(1.0 + c.inflation / 100.0, i / 12.0))
+	c.growth = k["trend_growth"]
+	_record_history(c)
+
+
+func _init_central_banks(state: GameState) -> void:
+	var banks := {}
+	for area in _currency_areas(state):
+		var agg := _area_aggregate(state, area)
+		# neutraler Zins so, dass die Taylor-Regel zu Beginn den echten Leitzins liefert
+		var rate: float = agg["rate"]
+		var neutral: float = rate - agg["inflation"] - 0.5 * (agg["inflation"] - INFLATION_TARGET)
+		banks[area] = {"rate": rate, "neutral": neutral}
+	state.world["central_banks"] = banks
+
+
+# ---------------------------------------------------------------------------
+# Monatlicher Schritt
+# ---------------------------------------------------------------------------
+
+func monthly(state: GameState) -> void:
+	_update_central_banks(state)
+	var total_imports_prev: float = state.world["imports_prev"]
+	var p_world := _world_price(state)
+	for id in state.country_ids:
+		var c := state.country(id)
+		var others_prev := total_imports_prev - c.imports
+		var others_start: float = state.world["imports_start"] - _start_imports(c)
+		var partner_idx := others_prev / others_start if others_start > 0.0 else 1.0
+		_step_country(state, c, partner_idx, p_world)
+	var total := 0.0
+	for id in state.country_ids:
+		total += state.country(id).imports
+	state.world["imports_prev"] = total
+
+
+func _start_imports(c: CountryState) -> float:
+	var src: Dictionary = defs.countries[c.id]
+	return float(src["imports_pct_gdp"]) / 100.0 * float(src["gdp_bn_eur"])
+
+
+func _step_country(state: GameState, c: CountryState, partner_idx: float, p_world: float) -> void:
+	var k := c.calib
+	var ex := {}
+
+	# 1) Verzögerte Wirkung der Haushaltsposten
+	for item in STOCK_ITEMS:
+		var base: float = k["base_budget"].get(item, 0.0)
+		var ratio: float = c.budget[item] / base if base > 0.0 else 1.0
+		var lag := float(defs.budget_index[item]["lag_years"])
+		c.stocks[item] += (ratio - c.stocks[item]) * DT / lag
+
+	# 2) Angebot: Produktivität, Bevölkerung, Kapital
+	var edu := clampf(c.stocks["education"] - 1.0, -0.5, 1.0)
+	var res := clampf(c.stocks["research"] - 1.0, -0.5, 1.5)
+	var infra := clampf(c.stocks["infrastructure"] - 1.0, -0.5, 1.0)
+	var g_tfp: float = k["trend_tfp"] + 0.006 * edu + 0.008 * res + 0.004 * infra
+	c.tfp *= pow(1.0 + g_tfp, DT)
+	c.population *= pow(1.0 + c.population_growth / 100.0, DT)
+	c.capital += (c.investment / c.price_level - DEPRECIATION * c.capital) * DT
+	var health_factor := 1.0 + 0.04 * clampf(c.stocks["health"] - 1.0, -0.5, 1.0)
+	c.potential_real = c.tfp * pow(c.capital, ALPHA) * pow(_labor(c), 1.0 - ALPHA) * health_factor
+
+	# 3) Zinsen
+	c.policy_rate = state.world["central_banks"][_area_of(c)]["rate"]
+	c.bond_yield = _bond_yield(c, c.deficit_pct())
+	c.avg_debt_rate += (c.bond_yield - c.avg_debt_rate) * DT / 7.0
+	var real_rate := c.bond_yield - c.expected_inflation
+	var interest := c.avg_debt_rate / 100.0 * c.debt
+
+	# 4) Nachfrage: BIP als Gleichgewicht von Einkommen und Ausgaben (Multiplikator)
+	var ypot_n := c.potential_real * c.price_level
+	var parts := _spending_parts(c, ypot_n)
+	var export_market := 0.5 * partner_idx + 0.5 * ypot_n / float(k["y0"])
+	var x := float(k["x0"]) * export_market * pow(p_world / c.price_level, 0.8)
+	var rate_effect := exp(-0.01 * (real_rate - k["r_real0"]))
+	var conf_c := 1.0 + 0.5 * (c.confidence - 1.0)
+	var y := c.gdp
+	var flows := {}
+	var cons := 0.0
+	var inv := 0.0
+	var imp := 0.0
+	for i in 10:
+		flows = _income_flows(c, y, parts)
+		cons = float(k["c_rate"]) * flows["disposable"] * conf_c * rate_effect
+		inv = c.investment_share * y
+		imp = float(k["m_share"]) * (cons + inv + parts["purchases"]) * pow(c.price_level / p_world, 0.5)
+		var y_new: float = cons + inv + parts["purchases"] + x - imp + float(k["auto_share"]) * ypot_n
+		y = 0.5 * y + 0.5 * y_new
+	flows = _income_flows(c, y, parts)
+
+	c.gdp = y
+	c.consumption = cons
+	c.investment = inv
+	c.government = parts["purchases"]
+	c.transfers = parts["social"] + parts["pensions"]
+	c.exports = x
+	c.imports = imp
+	c.wages = flows["wages"]
+	c.profits = flows["profits"]
+	c.disposable_income = flows["disposable"]
+
+	# 5) Preise: zugrunde liegende Inflation plus Mehrwertsteuer-Effekt
+	var vat_part := c.vat_shock_pending * 0.2
+	c.vat_shock_pending -= vat_part
+	c.price_level *= pow(1.0 + c.underlying_inflation / 100.0, DT) * (1.0 + vat_part)
+	c.gdp_real = c.gdp / c.price_level
+	var gap := c.output_gap()
+
+	# 6) Investitionen passen sich langsam an Steuern, Zinsen und Vertrauen an
+	var t_corp: float = c.taxes["corporate"]
+	var t_corp0: float = k["base_taxes"]["corporate"]
+	var f_tax := pow((1.0 - t_corp) / (1.0 - t_corp0), 1.2)
+	var f_rate := exp(-0.04 * (real_rate - k["r_real0"]))
+	var f_conf := clampf(1.0 + 1.0 * (c.confidence - 1.0), 0.6, 1.3)
+	var inv_target := INVESTMENT_SHARE * f_tax * f_rate * f_conf
+	c.investment_share += (inv_target - c.investment_share) * 0.08
+	ex["investment"] = [
+		["Körperschaftsteuer", (f_tax - 1.0) * 100.0],
+		["Zinsniveau", (f_rate - 1.0) * 100.0],
+		["Wirtschaftsvertrauen", (f_conf - 1.0) * 100.0],
+	]
+
+	# 7) Arbeitsmarkt (Okun-Gesetz): Unterauslastung kostet Arbeitsplätze
+	var u_target := clampf(c.natural_unemployment - 0.45 * gap * 100.0, 1.0, 45.0)
+	c.unemployment += (u_target - c.unemployment) * 0.2
+	ex["unemployment"] = [
+		["Strukturelle Arbeitslosigkeit", c.natural_unemployment],
+		["Konjunktur", c.unemployment - c.natural_unemployment],
+	]
+
+	# 8) Inflation (Phillips-Kurve): Erwartungen + Auslastung
+	var pi_star := c.expected_inflation + 0.3 * gap * 100.0
+	c.underlying_inflation += (pi_star - c.underlying_inflation) * 0.12
+	c.expected_inflation += (0.75 * INFLATION_TARGET + 0.25 * c.inflation - c.expected_inflation) * 0.05
+	_push_recent(c.recent_prices, c.price_level)
+	_push_recent(c.recent_real_gdp, c.gdp_real)
+	c.inflation = (c.recent_prices[-1] / c.recent_prices[0] - 1.0) * 100.0
+	c.growth = (c.recent_real_gdp[-1] / c.recent_real_gdp[0] - 1.0) * 100.0
+	ex["inflation"] = [
+		["Inflationserwartung", c.expected_inflation],
+		["Auslastung der Wirtschaft", 0.3 * gap * 100.0],
+		["Mehrwertsteuer und Sondereffekte", c.inflation - c.underlying_inflation],
+	]
+	ex["growth"] = [
+		["Wachstum des Potenzials (Produktivität, Kapital, Arbeitskräfte)", _potential_growth(c)],
+		["Konjunktur (Änderung der Auslastung)", c.growth - _potential_growth(c)],
+	]
+
+	# 9) Staatshaushalt und Schulden
+	var vat := _vat_revenue(c, cons)
+	_update_budget(c, parts, flows, vat, interest)
+	c.debt = maxf(0.0, c.debt + c.deficit * DT)
+	ex["bond_yield"] = [
+		["Leitzins der Zentralbank", c.policy_rate],
+		["Laufzeitprämie", TERM_PREMIUM],
+		["Risikoaufschlag wegen Schulden und Defizit", c.bond_yield - c.policy_rate - TERM_PREMIUM],
+	]
+
+	# 10) Vertrauen
+	var conf_target := 1.0 + 1.5 * gap - 0.02 * maxf(0.0, c.inflation - 4.0) - 0.3 * maxf(0.0, c.debt_ratio() - 1.3)
+	c.confidence = clampf(c.confidence + (conf_target - c.confidence) * 0.1, 0.7, 1.2)
+
+	_update_sectors(c)
+	c.explain.merge(ex, true)
+	_record_history(c)
+	_check_warnings(state, c)
+
+
+# ---------------------------------------------------------------------------
+# Bausteine
+# ---------------------------------------------------------------------------
+
+func _labor(c: CountryState) -> float:
+	return c.population * LABOR_FORCE_SHARE * (1.0 - c.natural_unemployment / 100.0)
+
+
+func _bond_yield(c: CountryState, deficit_pct: float) -> float:
+	var risk := 3.0 * pow(maxf(0.0, c.debt_ratio() - 0.9), 1.5) + 0.15 * maxf(0.0, deficit_pct - 3.0)
+	return c.policy_rate + TERM_PREMIUM + risk
+
+
+## Staatsausgaben aus dem Haushalt. Basis ist das nominale Produktionspotenzial,
+## damit Ausgaben in einer Rezession nicht automatisch mitschrumpfen.
+func _spending_parts(c: CountryState, ypot_n: float) -> Dictionary:
+	var purchases := 0.0
+	var items := {}
+	for item in PURCHASE_ITEMS:
+		var v: float = c.budget[item] / 100.0 * ypot_n
+		items[item] = v
+		purchases += v
+	var u0: float = c.calib.get("u0", c.unemployment)
+	# Soziales steigt automatisch, wenn mehr Menschen arbeitslos sind
+	var social: float = c.budget["social"] / 100.0 * ypot_n * maxf(0.5, 1.0 + 0.04 * (c.unemployment - u0))
+	var pensions: float = c.budget["pensions"] / 100.0 * ypot_n
+	var aid: float = c.budget["development_aid"] / 100.0 * ypot_n
+	items["social"] = social
+	items["pensions"] = pensions
+	items["development_aid"] = aid
+	return {"purchases": purchases, "social": social, "pensions": pensions, "aid": aid, "items": items}
+
+
+## Einkommen, direkte Steuern und verfügbares Einkommen bei gegebenem BIP.
+func _income_flows(c: CountryState, y: float, parts: Dictionary) -> Dictionary:
+	var k := c.calib
+	var bt: Dictionary = k["base_taxes"]
+	var wages := WAGE_SHARE * y
+	var profits := PROFIT_SHARE * y
+	var t_inc: float = c.taxes["income"]
+	var t_soc: float = c.taxes["social"]
+	var t_corp: float = c.taxes["corporate"]
+	# Höhere Sätze verkleinern die Bemessungsgrundlage (Ausweichen, Abwanderung)
+	var income_tax := t_inc * wages * exp(-0.8 * (t_inc - bt["income"]))
+	var social_contrib := t_soc * wages
+	var corporate_tax := t_corp * profits * exp(-2.0 * (t_corp - bt["corporate"]))
+	var disposable: float = wages - income_tax - social_contrib + parts["social"] + parts["pensions"] \
+		+ 0.5 * (profits - corporate_tax)
+	return {
+		"wages": wages, "profits": profits, "income_tax": income_tax,
+		"social_contrib": social_contrib, "corporate_tax": corporate_tax, "disposable": disposable,
+	}
+
+
+func _vat_revenue(c: CountryState, cons: float) -> float:
+	var t: float = c.taxes["vat"]
+	var t0: float = c.calib["base_taxes"]["vat"]
+	return t / (1.0 + t) * cons * VAT_BASE * exp(-1.0 * (t - t0))
+
+
+func _update_budget(c: CountryState, parts: Dictionary, flows: Dictionary, vat: float, interest: float) -> void:
+	var admin := 1.0 + 0.1 * clampf(c.stocks.get("administration", 1.0) - 1.0, -0.5, 0.5)
+	c.revenue = {
+		"income": flows["income_tax"],
+		"social": flows["social_contrib"],
+		"corporate": flows["corporate_tax"],
+		"vat": vat,
+		"other": float(c.calib["other_revenue_share"]) * c.gdp * admin,
+	}
+	c.spending = (parts["items"] as Dictionary).duplicate()
+	c.spending["interest"] = interest
+	c.total_revenue = 0.0
+	for v in c.revenue.values():
+		c.total_revenue += v
+	c.total_spending = 0.0
+	for v in c.spending.values():
+		c.total_spending += v
+	c.deficit = c.total_spending - c.total_revenue
+
+
+func _potential_growth(c: CountryState) -> float:
+	var k := c.calib
+	var g_k := c.investment_share / (c.capital / c.gdp_real) - DEPRECIATION
+	var edu := clampf(c.stocks["education"] - 1.0, -0.5, 1.0)
+	var res := clampf(c.stocks["research"] - 1.0, -0.5, 1.5)
+	var infra := clampf(c.stocks["infrastructure"] - 1.0, -0.5, 1.0)
+	var g_tfp: float = k["trend_tfp"] + 0.006 * edu + 0.008 * res + 0.004 * infra
+	return (g_tfp + ALPHA * g_k + (1.0 - ALPHA) * c.population_growth / 100.0) * 100.0
+
+
+func _update_sectors(c: CountryState) -> void:
+	var y := c.gdp
+	var src: Dictionary = defs.countries[c.id]
+	var start: Dictionary = src["sectors_pct_gdp"]
+	# Wie stark ist jede Nachfragequelle heute im Vergleich zum Start (relativ zum BIP)?
+	var rel := {
+		"consumption": (c.consumption / y) / CONSUMPTION_SHARE,
+		"investment": c.investment_share / INVESTMENT_SHARE,
+		"government": (c.government / y) / maxf(0.01, _start_purchases_share(c)),
+		"exports": (c.exports / y) / (float(src["exports_pct_gdp"]) / 100.0),
+		"defense": c.budget["defense"] / maxf(0.01, float(c.calib["base_budget"]["defense"])),
+	}
+	var raw := {}
+	var total := 0.0
+	for s in defs.sectors:
+		var weight := 0.0
+		for key in (s["demand"] as Dictionary):
+			weight += float(s["demand"][key]) * float(rel[key])
+		var v: float = float(start.get(s["id"], 0.0)) * weight
+		raw[s["id"]] = v
+		total += v
+	for sid in raw:
+		c.sectors[sid] = raw[sid] / total * 100.0
+
+
+func _start_purchases_share(c: CountryState) -> float:
+	var s := 0.0
+	for item in PURCHASE_ITEMS:
+		s += float(c.calib["base_budget"][item]) / 100.0
+	return s
+
+
+func _push_recent(arr: Array, v: float) -> void:
+	arr.append(v)
+	while arr.size() > 13:
+		arr.pop_front()
+
+
+func _record_history(c: CountryState) -> void:
+	c.push_history("growth", c.growth)
+	c.push_history("inflation", c.inflation)
+	c.push_history("unemployment", c.unemployment)
+	c.push_history("debt", c.debt_ratio() * 100.0)
+	c.push_history("deficit", c.deficit_pct())
+	c.push_history("gdp", c.gdp)
+	c.push_history("bond_yield", c.bond_yield)
+
+
+# ---------------------------------------------------------------------------
+# Zentralbanken: eine pro Währungsraum, Taylor-Regel
+# ---------------------------------------------------------------------------
+
+func _area_of(c: CountryState) -> String:
+	return c.currency
+
+
+func _currency_areas(state: GameState) -> PackedStringArray:
+	var areas := PackedStringArray()
+	for id in state.country_ids:
+		var a := _area_of(state.country(id))
+		if not areas.has(a):
+			areas.append(a)
+	return areas
+
+
+func _area_aggregate(state: GameState, area: String) -> Dictionary:
+	var w := 0.0
+	var infl := 0.0
+	var gap := 0.0
+	var rate := 0.0
+	for id in state.country_ids:
+		var c := state.country(id)
+		if _area_of(c) != area:
+			continue
+		w += c.gdp
+		infl += c.inflation * c.gdp
+		gap += c.output_gap() * c.gdp
+		rate += c.policy_rate * c.gdp
+	return {"inflation": infl / w, "gap": gap / w, "rate": rate / w}
+
+
+func _update_central_banks(state: GameState) -> void:
+	var banks: Dictionary = state.world["central_banks"]
+	for area in banks:
+		var agg := _area_aggregate(state, area)
+		var bank: Dictionary = banks[area]
+		var target: float = bank["neutral"] + agg["inflation"] + 0.5 * (agg["inflation"] - INFLATION_TARGET) \
+			+ 0.5 * agg["gap"] * 100.0
+		target = maxf(-0.5, target)
+		bank["rate"] = bank["rate"] + (target - bank["rate"]) * 0.06
+
+
+func _world_price(state: GameState) -> float:
+	var w := 0.0
+	var p := 0.0
+	for id in state.country_ids:
+		var c := state.country(id)
+		w += c.gdp
+		p += c.price_level * c.gdp
+	var months := float(state.date.month_index() - 2025 * 12)
+	var rest_of_world := pow(1.0 + INFLATION_TARGET / 100.0, months / 12.0)
+	return 0.5 * p / w + 0.5 * rest_of_world
+
+
+# ---------------------------------------------------------------------------
+# Meldungen bei wichtigen Entwicklungen
+# ---------------------------------------------------------------------------
+
+func _check_warnings(state: GameState, c: CountryState) -> void:
+	_flag(state, c, "recession", c.growth < -0.5, c.growth > 0.5,
+		"%s rutscht in die Rezession." % c.name, "%s wächst wieder." % c.name, 2)
+	_flag(state, c, "inflation", c.inflation > 6.0, c.inflation < 4.0,
+		"Inflation in %s steigt über 6 %%." % c.name, "Inflation in %s ist wieder gesunken." % c.name, 2)
+	_flag(state, c, "unemployment", c.unemployment > 10.0, c.unemployment < 8.0,
+		"Arbeitslosigkeit in %s über 10 %%." % c.name, "Arbeitslosigkeit in %s sinkt wieder." % c.name, 1)
+	_flag(state, c, "debt", c.debt_ratio() > 1.5, c.debt_ratio() < 1.4,
+		"Schulden von %s übersteigen 150 %% des BIP. Die Zinsen steigen." % c.name,
+		"Schuldenquote von %s wieder unter 140 %%." % c.name, 2)
+
+
+func _flag(state: GameState, c: CountryState, key: String, on: bool, off: bool, text_on: String,
+		text_off: String, level: int) -> void:
+	var active: bool = c.flags.get(key, false)
+	if not active and on:
+		c.flags[key] = true
+		state.add_event(c.id, text_on, level)
+	elif active and off:
+		c.flags[key] = false
+		state.add_event(c.id, text_off, 0)

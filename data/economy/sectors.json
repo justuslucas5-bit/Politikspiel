@@ -1,0 +1,12 @@
+{
+  "_info": "Wirtschaftssektoren. demand = aus welchen Nachfragequellen der Sektor lebt (Summe 1). consumption, investment, government, exports, defense.",
+  "sectors": [
+    {"id": "agriculture", "name": "Landwirtschaft", "demand": {"consumption": 0.7, "exports": 0.3}},
+    {"id": "mining", "name": "Rohstoffe", "demand": {"investment": 0.3, "exports": 0.5, "consumption": 0.2}},
+    {"id": "energy", "name": "Energie", "demand": {"consumption": 0.6, "investment": 0.2, "exports": 0.2}},
+    {"id": "industry", "name": "Industrie", "demand": {"investment": 0.35, "exports": 0.5, "consumption": 0.15}},
+    {"id": "construction", "name": "Bau", "demand": {"investment": 0.7, "government": 0.3}},
+    {"id": "defense_industry", "name": "Rüstung", "demand": {"defense": 1.0}},
+    {"id": "services", "name": "Dienstleistungen", "demand": {"consumption": 0.7, "government": 0.2, "exports": 0.1}}
+  ]
+}
