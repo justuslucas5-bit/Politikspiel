@@ -81,11 +81,11 @@ func toggle_pause() -> void:
 
 
 func _process(delta: float) -> void:
-	if sim == null or paused or sim.state.player_country == "":
+	if sim == null or paused or sim.state.player_country == "" or sim.state.world.has("toppled"):
 		return
 	_accumulator += delta * DAYS_PER_SECOND[speed]
 	var days := 0
-	while _accumulator >= 1.0 and days < MAX_DAYS_PER_FRAME and not paused:
+	while _accumulator >= 1.0 and days < MAX_DAYS_PER_FRAME and not paused and not sim.state.world.has("toppled"):
 		_accumulator -= 1.0
 		days += 1
 		sim.advance_day()
@@ -109,7 +109,7 @@ func _set_sim(s: Simulation) -> void:
 
 func _on_month(d: GameDate) -> void:
 	EventBus.month_processed.emit(d)
-	if Settings.autosave_enabled and sim.state.player_country != "":
+	if Settings.autosave_enabled and sim.state.player_country != "" and not sim.state.world.has("toppled"):
 		SaveSystem.autosave(sim.state)
 
 

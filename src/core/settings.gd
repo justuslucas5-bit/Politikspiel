@@ -14,6 +14,7 @@ var scroll_sensitivity: float = 0.5
 const NEWS_VERSION := 2
 var news_enabled: bool = true
 var news_voice: bool = true   ## Sprecherin liest die Meldungen vor (Sprachausgabe des Systems)
+var cabinet_enabled: bool = true   ## Minister melden sich mit Lob und Kritik
 ## zuletzt eingegebener Name und Anrede (Vorschlag für das nächste Spiel)
 var player_name: String = ""
 var player_gender: String = "m"
@@ -30,6 +31,7 @@ func _ready() -> void:
 		scroll_sensitivity = cfg.get_value("input", "scroll_sensitivity", scroll_sensitivity)
 		news_enabled = cfg.get_value("game", "news", news_enabled)
 		news_voice = cfg.get_value("game", "news_voice", news_voice)
+		cabinet_enabled = cfg.get_value("game", "cabinet", cabinet_enabled)
 		# Neue Fassung der Nachrichten: einmal wieder einschalten, falls sie früher abgeschaltet wurden
 		if cfg.get_value("game", "news_version", 0) < NEWS_VERSION:
 			news_enabled = true
@@ -48,6 +50,7 @@ func save() -> void:
 	cfg.set_value("input", "scroll_sensitivity", scroll_sensitivity)
 	cfg.set_value("game", "news", news_enabled)
 	cfg.set_value("game", "news_voice", news_voice)
+	cfg.set_value("game", "cabinet", cabinet_enabled)
 	cfg.set_value("game", "news_version", NEWS_VERSION)
 	cfg.set_value("player", "name", player_name)
 	cfg.set_value("player", "gender", player_gender)

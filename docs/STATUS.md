@@ -315,6 +315,18 @@ höhere Zinsen und eine Schuldenquote von über 180 % nach drei Jahren. Einkomme
 | TV-Fenster: Leertaste schließt die Sendung nicht mehr sofort; „Letzte Nachrichten ansehen“ im Spielmenü (Archiv der letzten 5 Meldungen) | fertig |
 | `NewsDialog`: TV-Fenster mit Sprecherin (`NewsStudio`), Bauchbinde, Laufband mit Kennzahlen, Text läuft mit, Spiel pausiert; Weiter, Alle schließen, Nachrichten ausschalten (auch im Spielmenü) | fertig |
 
+## Minister melden sich, Regierungssturz (Wunsch vom 7.12.2026)
+
+| Bereich | Stand |
+| --- | --- |
+| `CabinetTalk` (src/sim/cabinet_talk.gd): Ministerinnen und Minister des eigenen Kabinetts sprechen den Regierungschef an („Herr Bundeskanzler, …“) und loben oder kritisieren konkrete Entscheidungen mit echten Zahlen: Finanzen (Defizit mit Ursache: Mehrausgaben, Steuerausfälle; Schulden, Zinsen, Rating; Lob bei Konsolidierung), Wohnen (Lob für Wohnungsbau-Beschlüsse, Warnung bei stark steigenden Mieten), Umwelt (Lob für Wind, Sonne, Netze; Warnung bei Rückschritt), Arbeit, Wirtschaft (Rezession, Inflation, Aufschwung), Gesundheit, Bildung, Inneres (Unruhen), Lebensqualität | fertig |
+| Nicht zu oft: in den ersten 3 Monaten nichts, sonst frühestens alle 70 Tage, dasselbe Thema frühestens nach 6–18 Monaten und nur, wenn es deutlich schlimmer wurde; Kritik nur im kritischen Bereich und gemessen am Startwert des Landes (keine Fehlalarme für Länder, die schon mit hohem Defizit starten). Warnung und Lob können zusammen kommen (Finanzminister warnt, Bauministerin lobt) | fertig |
+| Lebensqualität (0–100): Preise, Arbeit, Renten, Soziales, Gesundheit, Bildung, Sicherheit, Umwelt, Mieten und reales Einkommen seit Spielbeginn | fertig |
+| Regierungskrise: Druck aus Schulden, Defizit, Staatspleite, sinkender Lebensqualität, Zustimmung und Unruhen. Erst „Unruhe in der Koalition“, dann „Letzte Warnung: Misstrauensvotum“, dann Sturz mit Spielende (Bilanz, Spielstand laden, Hauptmenü). Beispiel: alle großen Steuern auf 0 % → Sturz nach gut 2 Jahren | fertig |
+| `CabinetDialog`: großes Fenster mit Porträt im Büro (Flagge, Fenster), Abzeichen Lob/Warnung/Letzte Warnung, Name, Partei, Amt, Text läuft mit, Mund bewegt sich; ausschaltbar im Spielmenü (Sturz-Warnungen kommen immer) | fertig |
+| 8 gemalte Porträts (4 Frauen, 4 Männer: Frisuren, Brille, Bart, Krawatte), eigene Grafik aus `tools/art/ministers.py` | fertig |
+| Stimmen (frei lizenziert, siehe `assets/voice/LIZENZEN.md`): Thorsten (Mann, CC0), Karlsson (Mann), Ramona (Frau), CSS10 (Frau, BSD-3). Zu groß für das Repository: `tools/voice/fetch_minister_voices.sh` lädt sie, der App-Build legt sie automatisch bei. Fehlt eine Stimme, liest Kerstin bzw. die Systemstimme | fertig, auf Windows/Mac noch ungetestet |
+
 ## Ganze Welt (Wunsch vom 6.12.2026)
 
 | Bereich | Stand |

@@ -115,6 +115,7 @@ func _monthly() -> void:
 	economy.monthly(state)
 	population.monthly(state)
 	politics.monthly(state)
+	CabinetTalk.monthly(state, defs)
 	military.monthly(state)
 	diplomacy.monthly(state)
 	for cmd in ai.monthly(state):

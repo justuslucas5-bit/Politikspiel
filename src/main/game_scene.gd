@@ -14,6 +14,8 @@ var pause_menu: PauseMenu
 var side_nav: SideNav
 var gov_dialog: GovernmentDialog
 var news_dialog: NewsDialog
+var cabinet_dialog: CabinetDialog
+var game_over: GameOverDialog
 var coalition_dialog: CoalitionDialog
 var military_layer: MilitaryLayer
 var unit_info: UnitInfo
@@ -134,6 +136,17 @@ func _ready() -> void:
 	EventBus.state_changed.connect(func(): _poll_news.call_deferred())
 	coalition_dialog.visibility_changed.connect(func(): _poll_news.call_deferred())
 	gov_dialog.visibility_changed.connect(func(): _poll_news.call_deferred())
+	# Minister melden sich (nach den Nachrichten), Spielende nach einem Sturz
+	cabinet_dialog = CabinetDialog.new()
+	ui.add_child(cabinet_dialog)
+	news_dialog.visibility_changed.connect(func(): _poll_news.call_deferred())
+	cabinet_dialog.visibility_changed.connect(func(): _poll_news.call_deferred())
+	game_over = GameOverDialog.new()
+	ui.add_child(game_over)
+	game_over.load_requested.connect(func():
+		game_over.hide()
+		pause_menu.open_load())
+	pause_menu.visibility_changed.connect(func(): _poll_news.call_deferred())
 
 	camera.fit_map()
 	map.set_zoom_level(camera.zoom.x)
@@ -198,6 +211,12 @@ func _poll_news() -> void:
 	if country_select.visible or coalition_dialog.visible or gov_dialog.visible or pause_menu.visible:
 		return
 	news_dialog.poll()
+	if news_dialog.visible:
+		return
+	cabinet_dialog.poll()
+	if cabinet_dialog.visible:
+		return
+	game_over.poll()
 
 
 func _focus_country(country_id: String) -> void:
@@ -242,7 +261,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			_toggle_panel("")
 		else:
 			pause_menu.open()
-	elif country_select.visible or pause_menu.visible or gov_dialog.visible or coalition_dialog.visible or news_dialog.visible:
+	elif country_select.visible or pause_menu.visible or gov_dialog.visible or coalition_dialog.visible or news_dialog.visible \
+			or cabinet_dialog.visible or game_over.visible:
 		return
 	elif k == KEY_SPACE:
 		Game.toggle_pause()

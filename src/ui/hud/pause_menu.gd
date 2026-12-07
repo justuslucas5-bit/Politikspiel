@@ -9,6 +9,7 @@ var _auto: CheckBox
 var _pause_box: CheckBox
 signal news_replay
 var _news_box: CheckBox
+var _cab_box: CheckBox
 var _voice_box: CheckBox
 var _voice_status: Label
 
@@ -57,6 +58,11 @@ func _init() -> void:
 	_news_box.tooltip_text = "Bei wichtigen Ereignissen meldet sich die Nachrichtensprecherin."
 	_news_box.toggled.connect(func(on): Settings.news_enabled = on; Settings.save())
 	col.add_child(_news_box)
+	_cab_box = CheckBox.new()
+	_cab_box.text = "Minister melden sich (Lob und Kritik)"
+	_cab_box.tooltip_text = "Ministerinnen und Minister sprechen dich zu deinen Entscheidungen an. Warnungen vor einem Sturz kommen immer."
+	_cab_box.toggled.connect(func(on): Settings.cabinet_enabled = on; Settings.save())
+	col.add_child(_cab_box)
 	_voice_box = CheckBox.new()
 	_voice_box.text = "Sprecherin liest vor"
 	_voice_box.tooltip_text = "Die Meldungen werden mit der deutschen Stimme deines Computers vorgelesen."
@@ -139,10 +145,18 @@ func open() -> void:
 	_auto.set_pressed_no_signal(Settings.autosave_enabled)
 	_pause_box.set_pressed_no_signal(Settings.pause_on_warnings)
 	_news_box.set_pressed_no_signal(Settings.news_enabled)
+	_cab_box.set_pressed_no_signal(Settings.cabinet_enabled)
 	_voice_box.set_pressed_no_signal(Settings.news_voice)
 	_box.show()
 	_dialog.hide()
 	show()
+
+
+## Direkt zum Laden (nach einem Sturz)
+func open_load() -> void:
+	open()
+	_box.hide()
+	_dialog.open(false)
 
 
 func close() -> void:

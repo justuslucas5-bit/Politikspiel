@@ -22,6 +22,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Ministerstimmen holen (zwischengespeichert)
+        uses: actions/cache@v4
+        with:
+          path: assets/voice/ministers
+          key: ministerstimmen-${{ hashFiles('tools/voice/fetch_minister_voices.sh') }}
+      - run: bash tools/voice/fetch_minister_voices.sh
+
       - name: Godot und Export-Vorlagen holen
         run: |
           V=${GODOT_VERSION}-stable
@@ -43,7 +50,7 @@ jobs:
           test -s build/windows/Mandat/Mandat.exe
           # Stimme Kerstin neben das Spiel legen
           mkdir -p build/windows/Mandat/voice
-          cp -r assets/voice/kerstin assets/voice/bin_windows assets/voice/*.md assets/voice/*.txt build/windows/Mandat/voice/
+          cp -r assets/voice/kerstin assets/voice/ministers assets/voice/bin_windows assets/voice/*.md assets/voice/*.txt build/windows/Mandat/voice/
           cp tools/export/LIES-MICH-Windows.txt build/windows/Mandat/LIES-MICH.txt
           cd build/windows && zip -qr9 ../Mandat-Windows.zip Mandat
 
@@ -74,12 +81,19 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: macos-roh
+      - name: Ministerstimmen holen (zwischengespeichert)
+        uses: actions/cache@v4
+        with:
+          path: assets/voice/ministers
+          key: ministerstimmen-${{ hashFiles('tools/voice/fetch_minister_voices.sh') }}
+      - run: bash tools/voice/fetch_minister_voices.sh
+
       - name: Stimme einfügen und neu signieren
         run: |
           mkdir out && ditto -x -k Mandat.zip out
           V=out/Mandat.app/Contents/Resources/voice
           mkdir -p "$V"
-          cp -R assets/voice/kerstin assets/voice/bin_macos "$V/"
+          cp -R assets/voice/kerstin assets/voice/ministers assets/voice/bin_macos "$V/"
           cp assets/voice/*.md assets/voice/*.txt "$V/"
           chmod +x "$V/bin_macos/sherpa-onnx-offline-tts"
           codesign --force --deep --sign - out/Mandat.app

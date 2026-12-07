@@ -4,3 +4,5 @@
 /build/
 # Python
 __pycache__/
+# Ministerstimmen werden geladen (tools/voice/fetch_minister_voices.sh), nicht eingecheckt
+/assets/voice/ministers/

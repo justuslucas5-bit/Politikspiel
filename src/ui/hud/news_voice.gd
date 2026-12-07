@@ -12,6 +12,16 @@ extends Node
 
 const VOICE_DIR := "res://assets/voice"
 const TEST_TEXT := "Guten Abend. Hier ist Mandat vierundzwanzig mit den Nachrichten."
+## Stimmen der Ministerinnen und Minister (assets/voice/ministers, geladen von tools/voice/fetch_minister_voices.sh).
+## "piper" = Piper-Stimme mit Ausspracheregeln (eSpeak-Daten von Kerstin), "coqui" = liest Buchstaben direkt,
+## Zahlen müssen dafür ausgeschrieben werden. length = Sprechtempo (größer = langsamer).
+const VOICES := {
+	"kerstin": {"kind": "piper", "female": true, "length": 1.0},
+	"thorsten": {"kind": "piper", "female": false, "length": 1.0},
+	"karlsson": {"kind": "piper", "female": false, "length": 1.0},
+	"ramona": {"kind": "piper", "female": true, "length": 1.0},
+	"css10": {"kind": "coqui", "female": true, "length": 1.0},
+}
 
 ## cp1252-Zeichen für die Bytes 0x80 bis 0x9F (Windows-Zeichensatz Westeuropa)
 const CP1252_80_9F := "€\u0081‚ƒ„…†‡ˆ‰Š‹Œ\u008DŽ\u008F\u0090‘’“”•–—˜™š›œ\u009DžŸ"
@@ -30,13 +40,16 @@ var _thread: Thread
 var _job_id := 0           ## Nummer des Auftrags, der gerade gerechnet wird
 var _want_id := 0          ## Nummer der Meldung, die gesprochen werden soll
 var _want_text := ""
+var _want_voice := "kerstin"
+var failed_voices := {}    ## Stimmen, die in dieser Sitzung nicht starten
 var _sys_voice := ""
 var _sys_searched := false
 static var _win_codepage := -1
 
 
 func _init() -> void:
-	instance = self
+	if instance == null:
+		instance = self
 	process_mode = Node.PROCESS_MODE_ALWAYS
 
 
@@ -94,14 +107,27 @@ static func kerstin_installed() -> bool:
 	return bin != "" and FileAccess.file_exists(bin)
 
 
-## Liest den Text vor; bricht eine laufende Meldung ab.
-func speak(text: String) -> void:
+## Ist die Stimme (Modell und Sprachprogramm) vorhanden?
+static func voice_installed(voice: String) -> bool:
+	if not kerstin_installed():
+		return false
+	if voice == "kerstin":
+		return true
+	return FileAccess.file_exists(voice_dir().path_join("ministers/%s/model.onnx" % voice))
+
+
+## Liest den Text vor; bricht eine laufende Meldung ab. voice: siehe VOICES.
+## Fehlt eine Ministerstimme, liest bei Frauen Kerstin, bei Männern die Systemstimme.
+func speak(text: String, voice: String = "kerstin") -> void:
 	stop()
 	if not Settings.news_voice or text.strip_edges() == "":
 		return
 	_want_id += 1
 	_want_text = text
-	if kerstin_installed() and not kerstin_failed:
+	if not voice_installed(voice) or failed_voices.has(voice):
+		voice = "kerstin" if bool(VOICES.get(voice, {}).get("female", true)) else ""
+	_want_voice = voice
+	if voice != "" and voice_installed(voice) and not kerstin_failed:
 		_start_job()
 	else:
 		_system_speak(text)
@@ -131,34 +157,50 @@ func _start_job() -> void:
 		return   # wenn der laufende Auftrag fertig ist, startet _process den gewünschten
 	_job_id = _want_id
 	_thread = Thread.new()
-	_thread.start(_synthesize.bind(_want_text, _job_id))
+	_thread.start(_synthesize.bind(_want_text, _job_id, _want_voice))
 
 
 ## Läuft im Hintergrund-Thread
-func _synthesize(text: String, id: int) -> Dictionary:
+func _synthesize(text: String, id: int, voice: String = "kerstin") -> Dictionary:
 	var out := ProjectSettings.globalize_path("user://news_voice_%d.wav" % (id % 4))
 	var bin := bin_path()
-	var dir := voice_dir().path_join("kerstin")
-	var args := PackedStringArray([
-		"--vits-model=" + dir.path_join("de_DE-kerstin-low.onnx"),
-		"--vits-tokens=" + dir.path_join("tokens.txt"),
-		"--vits-data-dir=" + dir.path_join("espeak-ng-data"),
-		"--vits-length-scale=1.0",
+	var kdir := voice_dir().path_join("kerstin")
+	var info: Dictionary = VOICES.get(voice, VOICES["kerstin"])
+	var args := PackedStringArray()
+	if voice == "kerstin":
+		args.append("--vits-model=" + kdir.path_join("de_DE-kerstin-low.onnx"))
+		args.append("--vits-tokens=" + kdir.path_join("tokens.txt"))
+	else:
+		var dir := voice_dir().path_join("ministers/" + voice)
+		args.append("--vits-model=" + dir.path_join("model.onnx"))
+		args.append("--vits-tokens=" + dir.path_join("tokens.txt"))
+	if info["kind"] == "piper":
+		args.append("--vits-data-dir=" + kdir.path_join("espeak-ng-data"))
+	else:
+		text = NumberWords.spell_out(_plain_text(text))
+	args.append_array(PackedStringArray([
+		"--vits-length-scale=%s" % str(info.get("length", 1.0)),
 		"--num-threads=2",
 		"--output-filename=" + out,
 		windows_arg(text) if OS.get_name() == "Windows" else text,
-	])
+	]))
 	var output := []
 	var code := OS.execute(bin, args, output, true)
 	var ok := code == 0 and FileAccess.file_exists(out)
-	return {"id": id, "ok": ok, "path": out, "code": code, "log": "\n".join(output).right(600)}
+	return {"id": id, "ok": ok, "path": out, "code": code, "log": "\n".join(output).right(600), "voice": voice}
 
 
 func _process(_delta: float) -> void:
 	if _thread and _thread.is_started() and not _thread.is_alive():
 		var res: Dictionary = _thread.wait_to_finish()
 		_thread = null
-		if not bool(res["ok"]):
+		if not bool(res["ok"]) and String(res.get("voice", "kerstin")) != "kerstin":
+			# nur diese Ministerstimme klappt nicht: beim nächsten Mal Ersatz nehmen
+			failed_voices[String(res["voice"])] = true
+			push_warning("[Stimme] %s startet nicht (Code %d)" % [res["voice"], int(res["code"])])
+			if int(res["id"]) == _want_id:
+				speak(_want_text, String(res["voice"]))
+		elif not bool(res["ok"]):
 			kerstin_failed = true
 			last_error = "Sprachprogramm startet nicht (Code %d). %s" % [int(res["code"]), String(res["log"])]
 			push_warning("[Nachrichten] Stimme Kerstin: " + last_error)
@@ -172,7 +214,7 @@ func _process(_delta: float) -> void:
 				_player.play()
 				Music.duck = true
 				status_changed.emit("Stimme Kerstin funktioniert.")
-		elif _want_text != "" and Settings.news_voice:
+		elif _want_text != "" and Settings.news_voice and _want_voice != "":
 			_start_job()   # inzwischen wurde eine andere Meldung gewünscht
 	if Music.duck and not _player.playing:
 		Music.duck = false
