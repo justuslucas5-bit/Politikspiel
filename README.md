@@ -18,7 +18,14 @@ Wahlen, Gesetze) und Militär (Divisionen, Produktion, Fronten, Krieg und Friede
 ![Sozialstaat mit konkreten Stellschrauben](docs/bilder/sozialstaat.png)
 ![Finanzkrise nach 0 % Steuern: Bonität D, Staatspleite](docs/bilder/finanzkrise.png)
 
-## Spiel starten
+## Spiel herunterladen (fertige App, ohne Godot)
+
+- **Windows:** [Mandat-Windows.zip](https://github.com/justuslucas5-bit/Politikspiel/releases/latest/download/Mandat-Windows.zip) – entpacken, `Mandat.exe` doppelklicken. Bei „Der Computer wurde durch Windows geschützt“: *Weitere Informationen → Trotzdem ausführen*.
+- **Mac:** [Mandat-Mac.zip](https://github.com/justuslucas5-bit/Politikspiel/releases/latest/download/Mandat-Mac.zip) – entpacken, beim ersten Mal Rechtsklick auf `Mandat.app` → *Öffnen*.
+
+Die Apps baut GitHub automatisch bei jeder Änderung auf `main` (`.github/workflows/export.yml`).
+
+## Spiel im Editor starten
 
 1. **Godot 4.7 (Standard-Version, nicht .NET)** von <https://godotengine.org/download> herunterladen und entpacken.
 2. Dieses Repository herunterladen: auf GitHub **Code → Download ZIP** und entpacken

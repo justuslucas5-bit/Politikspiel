@@ -8,9 +8,13 @@ Die Sprache wird während des Spiels auf dem eigenen Computer erzeugt (kein Inte
 | Stimme „Kerstin“ (Piper-Stimmmodell, niedrige Qualitätsstufe, 16 kHz) | `kerstin/de_DE-kerstin-low.onnx`, `tokens.txt`, `*.onnx.json`, `MODEL_CARD` | Piper-Stimme von rhasspy (Michael Hansen), trainiert auf dem Datensatz https://github.com/rhasspy/dataset-voice-kerstin; als sherpa-onnx-Paket `vits-piper-de_DE-kerstin-low` von https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models | Datensatz CC0; Piper-Stimmen MIT |
 | Ausspracheregeln (nur Deutsch und Grunddaten) | `kerstin/espeak-ng-data/` | eSpeak NG, https://github.com/espeak-ng/espeak-ng | GPL-3.0 (`LICENSE-espeak-ng.txt`); unverändert, Quelltext unter der genannten Adresse |
 | Sprachprogramm (macOS, Intel und Apple Silicon) | `bin_macos/sherpa-onnx-offline-tts` | sherpa-onnx v1.12.20, https://github.com/k2-fsa/sherpa-onnx (Datei `sherpa-onnx-v1.12.20-osx-universal2-static.tar.bz2`), unverändert | Apache-2.0 (`LICENSE-sherpa-onnx.txt`) |
+| Sprachprogramm (Windows, 64 Bit) | `bin_windows/sherpa-onnx-offline-tts.exe` | sherpa-onnx v1.12.20, gleiche Quelle (Datei `sherpa-onnx-v1.12.20-win-x64-static.tar.bz2`), unverändert | Apache-2.0 (`LICENSE-sherpa-onnx.txt`) |
 
 Das Spiel startet das Sprachprogramm als eigenen Prozess (`src/ui/hud/news_voice.gd`).
 Die Datei `.gdignore` sorgt dafür, dass Godot diesen Ordner nicht importiert.
 
-Auf anderen Systemen als macOS oder wenn das Programm nicht startet, nimmt das Spiel die
+In der fertigen App liegt dieser Ordner als „voice“ neben dem Spiel (Windows: neben `Mandat.exe`,
+Mac: in `Mandat.app/Contents/Resources`), weil Godot Programme nicht aus seiner Paketdatei starten kann.
+
+Auf anderen Systemen (z. B. Linux) oder wenn das Programm nicht startet, nimmt das Spiel die
 deutsche Systemstimme.

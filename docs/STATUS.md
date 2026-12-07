@@ -254,7 +254,7 @@ höhere Zinsen und eine Schuldenquote von über 180 % nach drei Jahren. Einkomme
 | Lohngesetze mit Wechselspiel: Mindestlohn (Kaufkraft unten, Lohnkosten, Preise, Gewinne, Investitionen, Einstiegsjobs), Gewerkschaften, Arbeitszeit; Mietendeckel senkt Mieten und Wohnungsbau | fertig |
 | Investitionen hängen jetzt auch von der Ertragslage der Unternehmen ab | fertig |
 | Regierungsprogramm zum Start | wieder entfernt (Lucas will die Regierung selbst zusammenstellen, siehe unten) |
-| Spieltempo: 1 / 2,5 / 5 / 10 / 20 Tage pro Sekunde (vorher bis 90) | fertig |
+| Spieltempo: 0,5 / 1,5 / 3 / 6 / 12 Tage pro Sekunde (07.12. verlangsamt; vorher 1 bis 20) | fertig |
 | Musik mit Stimmungen (Menü, Frieden, Krise, Krieg), gemeinfrei (FreePD), Lautstärke im Spielmenü, Taste M | fertig |
 | Titelbild „Europa bei Nacht“, aus den gemeinfreien Kartendaten gezeichnet | fertig |
 | Tests: Mindestlohn, Mietendeckel (72 Tests) | fertig |

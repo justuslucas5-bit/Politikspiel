@@ -1,18 +1,20 @@
 class_name NewsVoice
 extends Node
 ## Sprachausgabe der Nachrichtensprecherin.
-## Auf dem Mac: neuronale Frauenstimme „Kerstin“ (frei lizenziert, siehe assets/voice/LIZENZEN.md).
+## Auf Mac und Windows: neuronale Frauenstimme „Kerstin“ (frei lizenziert, siehe assets/voice/LIZENZEN.md).
 ## Das Sprachprogramm sherpa-onnx läuft als eigener Prozess in einem Hintergrund-Thread und schreibt
 ## eine WAV-Datei, die das Spiel abspielt. Startet das Programm nicht (anderes System, macOS-Sperre),
 ## liest die deutsche Systemstimme vor.
+##
+## Im Editor liegt alles unter res://assets/voice. In der fertigen App (Export) kann Godot keine
+## Programme aus seiner Paketdatei starten; dort liegt der Ordner „voice“ daher neben dem Spiel:
+## Windows: neben Mandat.exe, Mac: in Mandat.app/Contents/Resources (siehe .github/workflows/export.yml).
 
 const VOICE_DIR := "res://assets/voice"
-const BIN := VOICE_DIR + "/bin_macos/sherpa-onnx-offline-tts"
-const MODEL := VOICE_DIR + "/kerstin/de_DE-kerstin-low.onnx"
-const TOKENS := VOICE_DIR + "/kerstin/tokens.txt"
-const DATA := VOICE_DIR + "/kerstin/espeak-ng-data"
 const TEST_TEXT := "Guten Abend. Hier ist Mandat vierundzwanzig mit den Nachrichten."
 
+## cp1252-Zeichen für die Bytes 0x80 bis 0x9F (Windows-Zeichensatz Westeuropa)
+const CP1252_80_9F := "€\u0081‚ƒ„…†‡ˆ‰Š‹Œ\u008DŽ\u008F\u0090‘’“”•–—˜™š›œ\u009DžŸ"
 ## Bekannte weibliche deutsche Systemstimmen (Ersatz)
 const FEMALE_HINTS := ["anna", "petra", "helena", "marlene", "vicki", "hedda", "katja", "female", "frau", "sandy", "shelley", "flo"]
 const MALE_HINTS := ["markus", "yannick", "stefan", "hans", "male", "eddy", "reed", "rocko", "grandpa", "ralph"]
@@ -30,6 +32,7 @@ var _want_id := 0          ## Nummer der Meldung, die gesprochen werden soll
 var _want_text := ""
 var _sys_voice := ""
 var _sys_searched := false
+static var _win_codepage := -1
 
 
 func _init() -> void:
@@ -53,9 +56,11 @@ func _prepare() -> void:
 	if _prepared or not kerstin_installed():
 		return
 	_prepared = true
+	if OS.get_name() != "macOS":
+		return
 	var out := []
-	OS.execute("/usr/bin/xattr", PackedStringArray(["-dr", "com.apple.quarantine", ProjectSettings.globalize_path(VOICE_DIR)]), out, true)
-	OS.execute("/bin/chmod", PackedStringArray(["+x", ProjectSettings.globalize_path(BIN)]), out, true)
+	OS.execute("/usr/bin/xattr", PackedStringArray(["-dr", "com.apple.quarantine", voice_dir()]), out, true)
+	OS.execute("/bin/chmod", PackedStringArray(["+x", bin_path()]), out, true)
 
 
 func _exit_tree() -> void:
@@ -65,8 +70,28 @@ func _exit_tree() -> void:
 		instance = null
 
 
+## Ordner mit Sprachprogramm und Stimme (echter Pfad auf der Festplatte)
+static func voice_dir() -> String:
+	if OS.has_feature("editor"):
+		return ProjectSettings.globalize_path(VOICE_DIR)
+	var exe_dir := OS.get_executable_path().get_base_dir()
+	if OS.get_name() == "macOS":
+		return exe_dir.path_join("../Resources/voice").simplify_path()
+	return exe_dir.path_join("voice")
+
+
+static func bin_path() -> String:
+	match OS.get_name():
+		"macOS":
+			return voice_dir().path_join("bin_macos/sherpa-onnx-offline-tts")
+		"Windows":
+			return voice_dir().path_join("bin_windows/sherpa-onnx-offline-tts.exe")
+	return ""
+
+
 static func kerstin_installed() -> bool:
-	return OS.get_name() == "macOS" and FileAccess.file_exists(ProjectSettings.globalize_path(BIN))
+	var bin := bin_path()
+	return bin != "" and FileAccess.file_exists(bin)
 
 
 ## Liest den Text vor; bricht eine laufende Meldung ab.
@@ -112,15 +137,16 @@ func _start_job() -> void:
 ## Läuft im Hintergrund-Thread
 func _synthesize(text: String, id: int) -> Dictionary:
 	var out := ProjectSettings.globalize_path("user://news_voice_%d.wav" % (id % 4))
-	var bin := ProjectSettings.globalize_path(BIN)
+	var bin := bin_path()
+	var dir := voice_dir().path_join("kerstin")
 	var args := PackedStringArray([
-		"--vits-model=" + ProjectSettings.globalize_path(MODEL),
-		"--vits-tokens=" + ProjectSettings.globalize_path(TOKENS),
-		"--vits-data-dir=" + ProjectSettings.globalize_path(DATA),
+		"--vits-model=" + dir.path_join("de_DE-kerstin-low.onnx"),
+		"--vits-tokens=" + dir.path_join("tokens.txt"),
+		"--vits-data-dir=" + dir.path_join("espeak-ng-data"),
 		"--vits-length-scale=1.0",
 		"--num-threads=2",
 		"--output-filename=" + out,
-		text,
+		windows_arg(text) if OS.get_name() == "Windows" else text,
 	])
 	var output := []
 	var code := OS.execute(bin, args, output, true)
@@ -155,16 +181,64 @@ func _process(_delta: float) -> void:
 ## Mac-Sperre für das mitgelieferte Sprachprogramm aufheben (nur auf Knopfdruck des Spielers):
 ## Dateien aus dem Internet markiert macOS als „Quarantäne“ und blockiert dann den Start.
 func unlock_and_test() -> void:
-	if OS.get_name() != "macOS":
-		status_changed.emit("Die Stimme Kerstin gibt es nur auf dem Mac. Hier liest die Systemstimme vor.")
+	if not kerstin_installed():
+		status_changed.emit("Die Stimme Kerstin fehlt hier. Es liest die Systemstimme vor.")
 		return
-	var dir := ProjectSettings.globalize_path(VOICE_DIR)
-	var out := []
-	OS.execute("/usr/bin/xattr", PackedStringArray(["-dr", "com.apple.quarantine", dir]), out, true)
-	OS.execute("/bin/chmod", PackedStringArray(["+x", ProjectSettings.globalize_path(BIN)]), out, true)
+	_prepared = false
+	_prepare()
 	kerstin_failed = false
 	status_changed.emit("Freigegeben. Testansage läuft …")
 	speak(TEST_TEXT)
+
+
+# --- Windows: Umlaute heil zum Sprachprogramm bringen ---------------------------
+
+## Windows reicht Befehlszeilen an sherpa-onnx im alten Zeichensatz des Systems (meist cp1252) weiter,
+## sherpa-onnx erwartet aber UTF-8. Sonst würden ä, ö, ü und ß verstümmelt. Darum wird der Text so
+## verpackt, dass nach der Umwandlung durch Windows genau die UTF-8-Bytes ankommen.
+static func windows_arg(text: String) -> String:
+	text = _plain_text(text)
+	var cp := _windows_codepage()
+	if cp == 65001:
+		return text   # System nutzt schon UTF-8
+	if cp == 1252:
+		return utf8_as_cp1252(text)
+	# unbekannter Zeichensatz: Umlaute umschreiben, damit wenigstens nichts verstümmelt wird
+	for pair in [["ä", "ae"], ["ö", "oe"], ["ü", "ue"], ["Ä", "Ae"], ["Ö", "Oe"], ["Ü", "Ue"], ["ß", "ss"]]:
+		text = text.replace(pair[0], pair[1])
+	return text
+
+
+## Typografische Zeichen durch einfache ersetzen
+static func _plain_text(text: String) -> String:
+	for pair in [["„", "\""], ["“", "\""], ["”", "\""], ["‚", "'"], ["‘", "'"], ["’", "'"],
+			["–", "-"], ["—", "-"], ["…", "..."], [" €", " Euro"], ["€", " Euro"], ["\u00A0", " "]]:
+		text = text.replace(pair[0], pair[1])
+	return text
+
+
+## Jedes UTF-8-Byte als das cp1252-Zeichen mit demselben Wert
+static func utf8_as_cp1252(text: String) -> String:
+	var out := ""
+	for b in text.to_utf8_buffer():
+		if b >= 0x80 and b <= 0x9F:
+			out += CP1252_80_9F[b - 0x80]
+		else:
+			out += String.chr(b)
+	return out
+
+
+static func _windows_codepage() -> int:
+	if _win_codepage != -1:
+		return _win_codepage
+	_win_codepage = 1252
+	var out := []
+	var code := OS.execute("reg", PackedStringArray(["query", "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Nls\\CodePage", "/v", "ACP"]), out, true)
+	if code == 0 and out.size() > 0:
+		var parts := String(out[0]).strip_edges().split(" ", false)
+		if parts.size() > 0 and parts[-1].is_valid_int():
+			_win_codepage = parts[-1].to_int()
+	return _win_codepage
 
 
 # --- Systemstimme (Ersatz) ----------------------------------------------------
