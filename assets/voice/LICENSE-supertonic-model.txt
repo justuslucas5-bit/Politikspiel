@@ -1,0 +1,25 @@
+Supertonic 3 (Supertone Inc.) – Lizenz des Sprachmodells
+
+Das Modell (Dateien in ministers/supertonic/*.onnx, tts.json, unicode_indexer.bin, voice.bin) steht unter der
+BigScience Open RAIL-M License (Fassung vom 18. August 2022).
+Vollständiger Lizenztext: https://huggingface.co/Supertone/supertonic-3/blob/main/LICENSE
+Copyright (c) 2026 Supertone Inc.
+
+Die Lizenz erlaubt Nutzung, Veränderung und Weitergabe, auch kommerziell, unter der Bedingung, dass die
+Nutzungsbeschränkungen (Attachment A der Lizenz) weitergegeben und eingehalten werden. Wer dieses Spiel
+weitergibt, gibt diese Bedingungen mit weiter. Untersagt ist insbesondere, das Modell oder seine Ausgaben
+zu nutzen, um:
+ - gegen geltendes Recht zu verstoßen;
+ - Minderjährige auszubeuten oder ihnen zu schaden;
+ - nachweislich falsche Informationen zu verbreiten, um anderen zu schaden;
+ - personenbezogene Daten zu erzeugen oder zu verbreiten, die Personen schaden können;
+ - maschinell erzeugte Inhalte zu veröffentlichen, ohne sie als solche kenntlich zu machen;
+ - andere zu verleumden, herabzusetzen oder zu belästigen;
+ - sich ohne Zustimmung als eine andere Person auszugeben;
+ - vollautomatisch Entscheidungen zu treffen, die Rechte von Personen beeinträchtigen;
+ - Menschen aufgrund geschützter Merkmale zu diskriminieren;
+ - medizinischen Rat zu geben oder medizinische Ergebnisse zu deuten;
+ - Personen für Strafverfolgung, Einwanderung oder Justiz zu profilieren.
+Maßgeblich ist der englische Lizenztext unter der oben genannten Adresse.
+
+Hinweis im Spiel: Alle Ministerstimmen sind künstlich erzeugt (Sprachsynthese) und gehören keiner realen Person.

@@ -12,20 +12,25 @@ extends RefCounted
 ## Läuft einmal im Monat (nach der Politik), nur für das Spielerland. Zustand in state.world["cabinet_talk"],
 ## Meldungen in state.world["cabinet_queue"] (die Oberfläche CabinetDialog zeigt sie).
 
-const MIN_GAP_DAYS := 70          ## so lange mindestens zwischen zwei normalen Meldungen
-const URGENT_GAP_DAYS := 30       ## Warnungen vor dem Sturz dürfen öfter kommen
-const TOPIC_COOLDOWN := 10        ## Monate, bevor dasselbe Thema wiederkommt
+const MIN_GAP_DAYS := 45          ## so lange mindestens zwischen zwei normalen Meldungen
+const URGENT_GAP_DAYS := 20       ## Warnungen vor dem Sturz dürfen öfter kommen
+const TOPIC_COOLDOWN := 7         ## Monate, bevor dasselbe Thema wiederkommt
+const LAW_GAP_MONTHS := 2         ## höchstens alle zwei Monate eine Reaktion auf ein Gesetz
+const LAW_COOLDOWN := 18          ## dasselbe Gesetz frühestens nach anderthalb Jahren wieder
 const START_DELAY := 3            ## in den ersten Monaten nach Amtsantritt keine Meldungen
 const MAX_QUEUE := 2
-const CRISIS_WARN_1 := 40.0
-const CRISIS_WARN_2 := 70.0
+const CRISIS_WARN_1 := 30.0
+const CRISIS_WARN_2 := 55.0
+const CRISIS_WARN_3 := 78.0       ## „Die Leute sind auf den Straßen“: kurz vor dem Sturz
 const CRISIS_FALL := 100.0
 
-## Porträts (assets/images/ministers) und Stimmen (assets/voice/ministers)
+## Porträts (assets/images/ministers). Zu jedem Porträt gehört eine feste Stimme mit demselben Namen
+## (NewsVoice.VOICES): 8 Gesichter, 8 Stimmen.
 const PORTRAITS_F := ["w1", "w2", "w3", "w4"]
 const PORTRAITS_M := ["m1", "m2", "m3", "m4"]
-const VOICES_F := ["css10", "ramona"]
-const VOICES_M := ["thorsten", "karlsson"]
+## Reihenfolge, in der die Ressorts Gesichter bekommen: so haben die wichtigsten Minister je ein eigenes
+## Gesicht und eine eigene Stimme (der Finanzminister die Stimme, die Lucas am besten gefiel).
+const FACE_ORDER := ["finance", "economy", "interior", "labor", "health", "environment", "foreign", "transport", "education", "defense"]
 
 
 # ---------------------------------------------------------------------------
@@ -54,14 +59,27 @@ static func speaker(state: GameState, defs: Definitions, c: CountryState, minist
 	if name == "":
 		name = "Anna Becker"
 	var female := is_female(defs, c, name)
-	var h := absi(hash(name))
 	var office := _office(c, ministry, female)
+	var face := _face(defs, c, ministry, name, female)
 	return {
 		"name": name, "female": female, "office": office, "ministry": ministry,
 		"party": PoliticsSystem.party_name(c, party) if party != "" else "",
-		"portrait": (PORTRAITS_F if female else PORTRAITS_M)[h % 4],
-		"voice": (VOICES_F if female else VOICES_M)[(h / 4) % 2],
+		"portrait": face, "voice": face,
 	}
+
+
+## Gesicht (und damit Stimme) eines Kabinettsmitglieds: Frauen und Männer werden in der Reihenfolge
+## FACE_ORDER durchgezählt, damit sich bis zu vier Frauen und vier Männer nicht gleichen.
+static func _face(defs: Definitions, c: CountryState, ministry: String, name: String, female: bool) -> String:
+	var faces: Array = PORTRAITS_F if female else PORTRAITS_M
+	var cab: Dictionary = c.politics.get("cabinet", {})
+	var rank := 0
+	for m in FACE_ORDER:
+		if m == ministry:
+			return faces[rank % faces.size()]
+		if cab.has(m) and is_female(defs, c, String(cab[m].get("name", ""))) == female:
+			rank += 1
+	return faces[absi(hash(name)) % faces.size()]
 
 
 ## Sprecher für die Koalitionskrise: ein Minister des Koalitionspartners, sonst der/die Fraktionsvorsitzende
@@ -92,7 +110,7 @@ static func crisis_speaker(state: GameState, defs: Definitions, c: CountryState)
 		"name": name, "female": female, "office": "Fraktionsvorsitzende" if female else "Fraktionsvorsitzender",
 		"ministry": "", "party": PoliticsSystem.party_name(c, String(gov[0])) if not gov.is_empty() else "",
 		"portrait": (PORTRAITS_F if female else PORTRAITS_M)[(h / 3) % 4],
-		"voice": (VOICES_F if female else VOICES_M)[(h / 5) % 2],
+		"voice": (PORTRAITS_F if female else PORTRAITS_M)[(h / 3) % 4],
 	}
 
 
@@ -171,14 +189,17 @@ static func monthly(state: GameState, defs: Definitions) -> void:
 	# Regierungsbildung läuft noch: nichts sagen
 	if int(c.flags.get("formation_until", -1)) >= mi:
 		_mark_projects(c, st)
+		st["laws_prev"] = c.politics.get("laws", {}).duplicate()
 		return
 	_crisis_step(state, defs, c, st, snap)
 	if state.world.has("toppled"):
 		return
 	if mi - int(st["start_month"]) < START_DELAY:
 		_mark_projects(c, st)
+		st["laws_prev"] = c.politics.get("laws", {}).duplicate()
 		return
 	var cand := _candidates(state, defs, c, st, snap)
+	cand.append_array(_law_candidates(state, defs, c, st))
 	_mark_projects(c, st)
 	# Lob für einen Baubeschluss, der wegen einer wichtigeren Meldung warten musste, bleibt drei Monate gültig
 	var pending: Array = st.get_or_add("pending", [])
@@ -199,13 +220,18 @@ static func monthly(state: GameState, defs: Definitions) -> void:
 	push(state, c, best)
 	st["last_day"] = day
 	st["topics"][best["topic"]] = mi
+	if String(best["topic"]).begins_with("law_"):
+		st["topics"]["law_any"] = mi
 	cand.remove_at(0)
 	# Zweite Stimme mit anderer Sicht: nach einer Warnung ein Lob (oder umgekehrt) von jemand anderem,
 	# z. B. Finanzminister warnt vor dem Defizit, die Bauministerin lobt den Wohnungsbau
 	for it in cand:
-		if String(it["tone"]) != String(best["tone"]) and String(it["ministry"]) != String(best["ministry"]) and float(it["prio"]) >= 4.0:
+		if String(it["tone"]) != String(best["tone"]) and String(it["ministry"]) != String(best["ministry"]) and float(it["prio"]) >= 4.0 \
+				and not (String(it["topic"]).begins_with("law_") and String(best["topic"]).begins_with("law_")):
 			push(state, c, it)
 			st["topics"][it["topic"]] = mi
+			if String(it["topic"]).begins_with("law_"):
+				st["topics"]["law_any"] = mi
 			cand.erase(it)
 			break
 	_keep_pending(st, cand, mi)
@@ -311,7 +337,7 @@ static func _candidates(state: GameState, defs: Definitions, c: CountryState, st
 	var debt0 := float(start["debt"])
 	var def_up := def - float(y.get("deficit", def))
 	var def0 := float(start["deficit"])
-	if def > 3.5 and (def_up > 0.8 or def > maxf(6.0, def0 + 2.0)) and _topic_free(state, st, "fin_deficit", 12) \
+	if def > 3.0 and (def_up > 0.5 or def > maxf(5.0, def0 + 1.5)) and _topic_free(state, st, "fin_deficit", 12) \
 			and _worse(st, "fin_deficit", def, 1.0):
 		var sp := speaker(state, defs, c, "finance")
 		var why := _deficit_cause(defs, y, s)
@@ -326,8 +352,8 @@ static func _candidates(state: GameState, defs: Definitions, c: CountryState, st
 		t += _pick(state, "fin1", ["So kann es nicht weitergehen. Wir brauchen einen Plan, wie wir das gegenfinanzieren.",
 			"Ich bitte Sie: Lassen Sie uns gegensteuern, bevor die Märkte es für uns tun.",
 			"Wenn das so bleibt, stuft uns die nächste Ratingagentur herunter."])
-		out.append(_item(sp, "warn", "Das Defizit läuft aus dem Ruder", t, "fin_deficit", 7.0 + minf(3.0, def - 3.5)))
-	if debt > maxf(80.0, debt0 + 12.0) and debt - float(y.get("debt", debt)) > 2.5 and _topic_free(state, st, "fin_debt") \
+		out.append(_item(sp, "warn", "Das Defizit läuft aus dem Ruder", t, "fin_deficit", 7.0 + minf(3.0, def - 3.0)))
+	if debt > maxf(70.0, debt0 + 8.0) and debt - float(y.get("debt", debt)) > 1.5 and _topic_free(state, st, "fin_debt") \
 			and _worse(st, "fin_debt", debt, 5.0):
 		var sp := speaker(state, defs, c, "finance")
 		var t := "%s, die Staatsschulden sind seit Ihrem Amtsantritt von %s auf %s der Wirtschaftsleistung gestiegen. " % [adr, Fmt.pct(debt0, 0), Fmt.pct(debt, 0)]
@@ -359,7 +385,7 @@ static func _candidates(state: GameState, defs: Definitions, c: CountryState, st
 			t += " Insgesamt laufen jetzt %d Wohnungsbauprojekte." % int(s["homes_active"])
 		out.append(_item(sp, "praise", "Lob für den Wohnungsbau", t, "homes_start", 6.0).merged({"keep": true}))
 	var rent_up := (float(s["rent"]) / maxf(0.01, float(y.get("rent", s["rent"]))) - 1.0) * 100.0
-	if rent_up > 4.0 and int(s["homes_active"]) == 0 and _topic_free(state, st, "rents"):
+	if rent_up > 3.0 and int(s["homes_active"]) == 0 and _topic_free(state, st, "rents"):
 		var sp := speaker(state, defs, c, "transport")
 		var t := "%s, die Mieten sind im letzten Jahr real um %s gestiegen. Für viele Familien wird Wohnen unbezahlbar. " % [adr, Fmt.pct(rent_up)]
 		t += "Wir bauen im Moment keine einzige Wohnung selbst. Ich bitte Sie dringend um ein Wohnungsbauprogramm."
@@ -389,7 +415,7 @@ static func _candidates(state: GameState, defs: Definitions, c: CountryState, st
 		var sp := speaker(state, defs, c, "environment")
 		var t := "%s, Ihre Umweltpolitik wirkt. Die Menschen bewerten den Umweltschutz deutlich besser als vor einem Jahr. Danke, dass Sie hier Kurs halten." % adr
 		out.append(_item(sp, "praise", "Die Umweltpolitik wirkt", t, "env_good", 4.0))
-	if env < -0.35 and env - float(y.get("env", env)) < -0.1 and _topic_free(state, st, "env_bad"):
+	if env < -0.25 and env - float(y.get("env", env)) < -0.07 and _topic_free(state, st, "env_bad"):
 		var sp := speaker(state, defs, c, "environment")
 		var t := "%s, ich mache mir große Sorgen. Beim Umweltschutz gehen wir gerade rückwärts. Die Umweltverbände laufen Sturm, und ehrlich gesagt: Sie haben recht." % adr
 		out.append(_item(sp, "warn", "Rückschritt beim Klimaschutz", t, "env_bad", 5.0))
@@ -397,7 +423,7 @@ static func _candidates(state: GameState, defs: Definitions, c: CountryState, st
 	# --- Arbeit ---
 	var u := float(s["unemp"])
 	var du := u - float(y.get("unemp", u))
-	if du > 1.2 and u > 6.0 and _topic_free(state, st, "jobs_bad"):
+	if du > 0.8 and u > 5.0 and _topic_free(state, st, "jobs_bad"):
 		var sp := speaker(state, defs, c, "labor")
 		var t := "%s, die Arbeitslosigkeit ist innerhalb eines Jahres von %s auf %s gestiegen. " % [adr, Fmt.pct(u - du), Fmt.pct(u)]
 		t += "Das sind etwa %s Menschen mehr ohne Arbeit. " % _people(du / 100.0 * c.population * 0.5)
@@ -411,13 +437,13 @@ static func _candidates(state: GameState, defs: Definitions, c: CountryState, st
 
 	# --- Wirtschaft ---
 	var g := float(s["growth"])
-	if g < -1.0 and _topic_free(state, st, "recession"):
+	if g < -0.5 and _topic_free(state, st, "recession"):
 		var sp := speaker(state, defs, c, "economy")
 		var t := "%s, wir stecken in einer Rezession. Die Wirtschaft schrumpft um %s im Jahr. " % [adr, Fmt.pct(-g)]
 		t += "Die Unternehmen halten Investitionen zurück. Wir brauchen jetzt Impulse, keine neuen Belastungen."
 		out.append(_item(sp, "warn", "Die Wirtschaft schrumpft", t, "recession", 7.0))
 	var inf := float(s["infl"])
-	if inf > 5.0 and _topic_free(state, st, "inflation"):
+	if inf > 4.0 and _topic_free(state, st, "inflation"):
 		var sp := speaker(state, defs, c, "economy")
 		var t := "%s, die Preise steigen um %s im Jahr. Beim Einkaufen spüren das alle. Wir müssen aufpassen, dass das nicht außer Kontrolle gerät." % [adr, Fmt.pct(inf)]
 		out.append(_item(sp, "warn", "Die Inflation ist zu hoch", t, "inflation", 6.5))
@@ -436,15 +462,15 @@ static func _candidates(state: GameState, defs: Definitions, c: CountryState, st
 		elif typ == "schools" and _topic_free(state, st, "schools", 12):
 			var sp := speaker(state, defs, c, "education")
 			out.append(_item(sp, "praise", "Ein Schulbauprogramm", "%s, das Schulbauprogramm ist ein großer Schritt. Unsere Kinder lernen bald in modernen Gebäuden statt in maroden Klassenzimmern. Danke!" % adr, "schools", 4.0).merged({"keep": true}))
-	if float(s["health"]) < -0.4 and _topic_free(state, st, "health_bad"):
+	if float(s["health"]) < -0.3 and _topic_free(state, st, "health_bad"):
 		var sp := speaker(state, defs, c, "health")
 		out.append(_item(sp, "warn", "Kliniken schlagen Alarm", "%s, in den Krankenhäusern brennt es. Es fehlt an Geld und Personal, Notaufnahmen müssen schließen. So können wir die Versorgung nicht mehr garantieren." % adr, "health_bad", 6.0))
-	if float(s["edu"]) < -0.4 and _topic_free(state, st, "edu_bad"):
+	if float(s["edu"]) < -0.3 and _topic_free(state, st, "edu_bad"):
 		var sp := speaker(state, defs, c, "education")
 		out.append(_item(sp, "warn", "Schulen am Limit", "%s, an den Schulen fehlt es an allem. Lehrer, Gebäude, Ausstattung. Wenn wir hier sparen, zahlen wir in zwanzig Jahren doppelt." % adr, "edu_bad", 5.5))
 
 	# --- Inneres: Unruhen ---
-	if float(s["unrest"]) > maxf(20.0, float(start["unrest"]) + 8.0) and _topic_free(state, st, "unrest") \
+	if float(s["unrest"]) > maxf(15.0, float(start["unrest"]) + 5.0) and _topic_free(state, st, "unrest") \
 			and _worse(st, "unrest", float(s["unrest"]), 8.0):
 		var sp := speaker(state, defs, c, "interior")
 		out.append(_item(sp, "warn", "Unruhe im Land", "%s, die Stimmung im Land kippt. Es gibt Proteste und Streiks in mehreren Städten. Die Polizei ist im Dauereinsatz. Wir müssen den Menschen zeigen, dass wir sie hören." % adr, "unrest", 6.5))
@@ -452,12 +478,110 @@ static func _candidates(state: GameState, defs: Definitions, c: CountryState, st
 	# --- Lebensqualität sinkt deutlich (Sozialministerium) ---
 	var life := float(s["life"])
 	var life0 := float(start["life"])
-	if life0 - life > 6.0 and float(q.get("life", life)) - life > 1.0 and _topic_free(state, st, "life_bad"):
+	if life0 - life > 4.0 and float(q.get("life", life)) - life > 1.0 and _topic_free(state, st, "life_bad"):
 		var sp := speaker(state, defs, c, "labor")
 		var t := "%s, die Lebensqualität im Land sinkt. Unser Index ist seit Ihrem Amtsantritt von %s auf %s Punkte gefallen. " % [adr, Fmt.number(life0, 0), Fmt.number(life, 0)]
 		t += _life_cause(defs, c) + " Die Menschen merken das jeden Tag."
 		out.append(_item(sp, "warn", "Die Lebensqualität sinkt", t, "life_bad", 7.5))
 	return out
+
+
+# ---------------------------------------------------------------------------
+# Reaktionen auf größere Gesetzesänderungen (Texte: CabinetLines)
+# ---------------------------------------------------------------------------
+
+## Vergleicht die Gesetze mit dem Vormonat. Bei einer größeren Änderung meldet sich der zuständige
+## Minister: Lob, wenn das Gesetz jetzt näher an der Linie seiner Partei liegt, sonst Kritik.
+## Kleine Änderungen (eine Stufe, wenig Wirkung) lösen nichts aus.
+static func _law_candidates(state: GameState, defs: Definitions, c: CountryState, st: Dictionary) -> Array:
+	var out := []
+	var p := c.politics
+	var laws: Dictionary = p.get("laws", {})
+	var prev: Dictionary = st.get("laws_prev", laws)
+	st["laws_prev"] = laws.duplicate()
+	if not _topic_free(state, st, "law_any", LAW_GAP_MONTHS):
+		return out
+	var adr := address(state, c)
+	var gov: Array = p.get("government", [])
+	for id in laws:
+		var old := int(prev.get(id, laws[id]))
+		var new := int(laws[id])
+		if old == new or not defs.law_index.has(id):
+			continue
+		var law: Dictionary = defs.law_index[id]
+		var lv: Array = law["levels"]
+		var old_pos := float(lv[old]["pos"])
+		var new_pos := float(lv[new]["pos"])
+		var dpos := new_pos - old_pos
+		var big_group := 0.0
+		var best_g := ""
+		var best_d := 0.0
+		var g_old: Dictionary = lv[old]["effects"].get("groups", {})
+		var g_new: Dictionary = lv[new]["effects"].get("groups", {})
+		for g in CabinetLines.GROUPS:
+			var d := float(g_new.get(g, 0.0)) - float(g_old.get(g, 0.0))
+			if absf(d) > absf(best_d):
+				best_d = d
+				best_g = g
+			big_group = maxf(big_group, absf(d))
+		var important := int(law.get("cost", 10)) >= 15 or CabinetLines.LAW.has(id)
+		var big := absf(dpos) >= 0.45 or absi(new - old) >= 2 or big_group >= 6.0 or (important and absf(dpos) >= 0.25)
+		if not big or not _topic_free(state, st, "law_" + id, LAW_COOLDOWN):
+			continue
+		var ministry := String(law.get("ministry", ""))
+		var mi_data: Dictionary = p.get("cabinet", {}).get(ministry, {})
+		var party := String(mi_data.get("party", ""))
+		var pa: Dictionary = p.get("parties", {}).get(party, {})
+		if mi_data.is_empty() or pa.is_empty():
+			continue
+		var pp := float(pa.get(String(law["axis"]), 0.0))
+		var closer := absf(pp - old_pos) - absf(pp - new_pos)
+		if absf(closer) < 0.12:
+			continue   # dem Minister ziemlich egal
+		var tone := "praise" if closer > 0.0 else "warn"
+		var dir := "down" if dpos < 0.0 else "up"
+		var sp := speaker(state, defs, c, ministry)
+		var partner := not gov.is_empty() and party != String(gov[0]) and gov.has(party)
+		out.append(_item(sp, tone, _law_headline(law, tone), law_text(state, adr, id, law, old, new, tone, dir, best_g, best_d, partner),
+			"law_" + id, (5.5 if tone == "praise" else 6.0) + minf(2.0, absf(closer) * 2.0)).merged({"keep": true}))
+	return out
+
+
+static func _law_headline(law: Dictionary, tone: String) -> String:
+	var n := String(law["name"])
+	return ("Lob für den Beschluss: %s" if tone == "praise" else "Kritik am Beschluss: %s") % n
+
+
+## Stufenname ohne Klammerzusatz, zum Vorlesen
+static func _level_name(law: Dictionary, level: int) -> String:
+	return String(law["levels"][level]["name"]).get_slice(" (", 0)
+
+
+## Baut die Meldung aus Einstieg, Sachsatz, Reaktion der Menschen und Schluss
+static func law_text(state: GameState, adr: String, id: String, law: Dictionary, old: int, new: int, tone: String,
+		dir: String, group: String, group_d: float, partner: bool) -> String:
+	var salt := id + str(new)
+	var parts := []
+	parts.append(_pick(state, salt + "o", CabinetLines.OPEN[tone]).format({"a": adr, "law": String(law["name"]), "lvl": _level_name(law, new)}))
+	var lines: Array = []
+	if CabinetLines.LAW.has(id):
+		lines.append_array(CabinetLines.LAW[id][dir][tone])
+	var area: Dictionary = CabinetLines.AREA.get(String(law.get("category", "")), {})
+	if not area.is_empty():
+		lines.append_array(area[dir][tone])
+	if not lines.is_empty():
+		# eigene Sätze zum Gesetz haben Vorrang
+		parts.append(String(lines[0]) if CabinetLines.LAW.has(id) else _pick(state, salt + "s", lines))
+	# Menschen: passt die Wirkung auf die stärkste Gruppe zum Ton?
+	if group != "" and absf(group_d) >= 3.0 and ((group_d > 0.0) == (tone == "praise")):
+		var g: Array = CabinetLines.GROUPS[group]
+		var t := _pick(state, salt + "p", CabinetLines.PEOPLE[tone]).format({"d": g[0], "n": g[1]})
+		parts.append(t.left(1).to_upper() + t.substr(1))
+	var closes: Array = CabinetLines.CLOSE[tone]
+	if tone == "warn" and partner:
+		closes = CabinetLines.CLOSE["warn_partner"]
+	parts.append(_pick(state, salt + "c", closes))
+	return " ".join(parts)
 
 
 ## Wiederholung nur, wenn es seit der letzten Meldung zum Thema um mindestens step schlimmer wurde.
@@ -561,30 +685,31 @@ static func _life_cause(defs: Definitions, c: CountryState) -> String:
 # Regierungskrise und Sturz
 # ---------------------------------------------------------------------------
 
-## Druck je Monat aus den „Widersprüchen“ der Regierungspolitik. Ab 12 Punkten Dauerdruck wächst die Krise
-## (bei 25 Punkten etwa 4 Punkte im Monat: erste Warnung nach rund 10 Monaten, Sturz nach gut 2 Jahren).
+## Druck je Monat aus den „Widersprüchen“ der Regierungspolitik. Ab 8 Punkten Dauerdruck wächst die Krise
+## (Lucas' Wunsch 07.12.: härter und schneller). Bei 25 Punkten etwa 8,5 Punkte im Monat: erste Warnung nach
+## rund 4 Monaten, Sturz nach etwa einem Jahr; bei großen Fehlern (Staatspleite, Steuern auf null) in wenigen Monaten.
 static func pressure(st: Dictionary, s: Dictionary, c: CountryState) -> Dictionary:
 	var start: Dictionary = st["start"]
 	var parts := []
 	var debt := float(s["debt"])
-	var limit := maxf(90.0, float(start["debt"]) + 30.0)
+	var limit := maxf(75.0, float(start["debt"]) + 18.0)
 	if debt > limit:
-		parts.append(["Schulden", minf(30.0, (debt - limit) * 1.0)])
-	var def_limit := maxf(5.0, float(start["deficit"]) + 2.5)
+		parts.append(["Schulden", minf(35.0, (debt - limit) * 1.3)])
+	var def_limit := maxf(4.0, float(start["deficit"]) + 1.5)
 	if float(s["deficit"]) > def_limit:
-		parts.append(["Defizit", minf(30.0, (float(s["deficit"]) - def_limit) * 5.0)])
+		parts.append(["Defizit", minf(35.0, (float(s["deficit"]) - def_limit) * 6.0)])
 	var acc := String(c.finance.get("access", "open"))
 	if acc != "open" or bool(c.finance.get("default", false)):
-		parts.append(["Staatspleite", 30.0])
+		parts.append(["Staatspleite", 40.0])
 	var drop := float(start["life"]) - float(s["life"])
-	if drop > 8.0:
-		parts.append(["Lebensqualität", minf(35.0, (drop - 8.0) * 2.2)])
-	var appr_limit := minf(30.0, float(start["appr"]) - 5.0)
+	if drop > 5.0:
+		parts.append(["Lebensqualität", minf(40.0, (drop - 5.0) * 2.8)])
+	var appr_limit := minf(35.0, float(start["appr"]) - 3.0)
 	if float(s["appr"]) < appr_limit:
-		parts.append(["Zustimmung", minf(25.0, (appr_limit - float(s["appr"])) * 1.5)])
-	var unrest_limit := maxf(25.0, float(start["unrest"]) + 10.0)
+		parts.append(["Zustimmung", minf(30.0, (appr_limit - float(s["appr"])) * 2.0)])
+	var unrest_limit := maxf(20.0, float(start["unrest"]) + 7.0)
 	if float(s["unrest"]) > unrest_limit:
-		parts.append(["Unruhen", minf(15.0, (float(s["unrest"]) - unrest_limit) * 0.6)])
+		parts.append(["Unruhen", minf(25.0, (float(s["unrest"]) - unrest_limit) * 0.9)])
 	var total := 0.0
 	for p in parts:
 		total += float(p[1])
@@ -595,12 +720,15 @@ static func _crisis_step(state: GameState, defs: Definitions, c: CountryState, s
 	var pr := pressure(st, s, c)
 	var total := float(pr["total"])
 	var cr := float(st["crisis"])
-	# Druck über 15 Punkten lässt die Krise wachsen, darunter beruhigt sie sich langsam
-	cr = clampf(cr + (total - 12.0) * 0.3 if total > 12.0 else cr - 3.0, 0.0, CRISIS_FALL)
+	# Druck über 8 Punkten lässt die Krise wachsen, darunter beruhigt sie sich langsam
+	cr = clampf(cr + (total - 8.0) * 0.5 if total > 8.0 else cr - 2.0, 0.0, CRISIS_FALL)
+	# Nach der Warnung „Die Leute sind auf den Straßen“ geht es schnell, wenn nichts passiert
+	if int(st["warned"]) >= 3 and total > 8.0:
+		cr = minf(CRISIS_FALL, cr + 6.0)
 	# Eine Mehrheit im Parlament puffert etwas, eine Minderheitsregierung fällt schneller
 	var majority := PoliticsSystem.government_seats(c) * 2 > int(c.politics.get("seats_total", 1))
-	if not majority and total > 12.0:
-		cr = minf(CRISIS_FALL, cr + 1.5)
+	if not majority and total > 8.0:
+		cr = minf(CRISIS_FALL, cr + 2.5)
 	st["crisis"] = cr
 	st["crisis_parts"] = pr["parts"]
 	var warned := int(st["warned"])
@@ -609,35 +737,89 @@ static func _crisis_step(state: GameState, defs: Definitions, c: CountryState, s
 		warned = 0
 	var adr := address(state, c)
 	var why := _crisis_reasons(st, s)
+	var day := state.date.month_index() * 30 + state.date.day
 	if cr >= CRISIS_FALL:
 		_topple(state, defs, c, st, s, why)
+	elif cr >= CRISIS_WARN_3 and warned < 3:
+		var sp := crisis_speaker(state, defs, c)
+		var it := _item(sp, "alarm", "Die Leute sind auf den Straßen", street_warning(state, c, st, s, adr), "crisis3", 11.0)
+		push(state, c, it)
+		st["warned"] = 3
+		st["last_day"] = day
+		state.add_event(c.id, "Massenproteste im ganzen Land. Die Regierung steht kurz vor dem Sturz. %s" % why, 2)
+		News.add(state, c.id, "Massenproteste gegen die Regierung",
+			"Im ganzen Land gehen die Menschen auf die Straße. Allein in der Hauptstadt demonstrieren Zehntausende gegen die Regierung. %s In der Koalition wächst der Druck, ein Misstrauensvotum gilt als wahrscheinlich." % why, 2)
 	elif cr >= CRISIS_WARN_2 and warned < 2:
 		var sp := crisis_speaker(state, defs, c)
 		var t := "%s, ich sage es Ihnen ganz offen: Es reicht. %s " % [adr, why]
 		t += "Die Opposition bereitet ein Misstrauensvotum vor, und in unseren eigenen Reihen gibt es Abgeordnete, die mitstimmen wollen. "
-		t += "Wenn sich in den nächsten Monaten nichts ändert, sind Sie Ihr Amt los."
+		t += _pick(state, "cr2", ["Wenn sich nicht schnell etwas ändert, sind Sie Ihr Amt los.",
+			"Sie haben vielleicht noch ein paar Monate. Nutzen Sie sie.",
+			"Ich kann die Fraktion nicht mehr lange zusammenhalten."])
 		var it := _item(sp, "alarm", "Letzte Warnung: Misstrauensvotum droht", t, "crisis2", 10.0)
 		push(state, c, it)
 		st["warned"] = 2
-		st["last_day"] = state.date.month_index() * 30 + state.date.day
+		st["last_day"] = day
 		state.add_event(c.id, "Regierungskrise: Ein Misstrauensvotum droht. %s" % why, 2)
 	elif cr >= CRISIS_WARN_1 and warned < 1:
 		var sp := crisis_speaker(state, defs, c)
 		var t := "%s, in der Fraktion rumort es. %s " % [adr, why]
-		t += "Viele Abgeordnete fragen sich, wie lange wir das noch mittragen können. Bitte steuern Sie um, sonst verlieren Sie die Mehrheit."
+		t += _pick(state, "cr1", ["Viele Abgeordnete fragen sich, wie lange wir das noch mittragen können. Bitte steuern Sie um, sonst verlieren Sie die Mehrheit.",
+			"Ich höre in jeder Sitzung mehr Kritik. Wenn das so weitergeht, kann ich für nichts mehr garantieren.",
+			"Die Umfragen sind verheerend, und die Leute in den Wahlkreisen machen Druck. Wir müssen gegensteuern, und zwar bald."])
 		var it := _item(sp, "warn", "Unruhe in der Koalition", t, "crisis1", 9.0)
 		push(state, c, it)
 		st["warned"] = 1
-		st["last_day"] = state.date.month_index() * 30 + state.date.day
+		st["last_day"] = day
 
 
-static func _crisis_reasons(st: Dictionary, s: Dictionary) -> String:
+## Ausführliche Warnung kurz vor dem Sturz: Lage auf der Straße, alle Gründe mit Zahlen, was jetzt helfen würde
+static func street_warning(state: GameState, c: CountryState, st: Dictionary, s: Dictionary, adr: String) -> String:
+	var t := "%s, die Leute sind auf den Straßen. Wir müssen jetzt handeln. " % adr
+	t += _pick(state, "st1", [
+		"Allein heute demonstrieren in der Hauptstadt Zehntausende, und in fast jeder größeren Stadt gibt es Kundgebungen. ",
+		"Vor dem Parlament stehen seit Tagen Tausende Menschen, die Gewerkschaften rufen zum Generalstreik auf. ",
+		"Die Bilder von den Protesten laufen in allen Sendern, und die Polizei meldet die größten Demonstrationen seit Jahren. "])
+	t += _crisis_reasons(st, s, 4) + " "
+	if not t.contains("stehen hinter uns"):
+		t += "Nur noch %s der Menschen stehen hinter dieser Regierung. " % Fmt.pct(float(s["appr"]), 0)
+	t += "In der Fraktion sammeln die ersten schon Unterschriften für ein Misstrauensvotum, und ich kann sie nicht mehr aufhalten. "
+	var todo := _crisis_todo(st)
+	if todo != "":
+		t += "Was jetzt helfen würde: %s " % todo
+	t += _pick(state, "st2", ["Sie haben nur noch wenige Wochen. Danach ist es vorbei.",
+		"Wenn Sie jetzt nicht umsteuern, sind Sie in einem Monat nicht mehr im Amt.",
+		"Das ist keine Drohung, das ist die Lage. Handeln Sie, bitte."])
+	return t
+
+
+## Konkrete Vorschläge zu den größten Gründen der Krise
+static func _crisis_todo(st: Dictionary) -> String:
+	var parts: Array = (st.get("crisis_parts", []) as Array).duplicate()
+	parts.sort_custom(func(a, b): return float(a[1]) > float(b[1]))
+	var out := []
+	for p in parts.slice(0, 2):
+		match String(p[0]):
+			"Schulden", "Defizit":
+				out.append("ein glaubwürdiger Sparplan oder höhere Einnahmen, damit das Defizit sinkt")
+			"Staatspleite":
+				out.append("ein Notprogramm für den Haushalt, damit uns die Märkte wieder Geld leihen")
+			"Lebensqualität":
+				out.append("spürbare Entlastung bei Preisen, Mieten und Renten")
+			"Zustimmung":
+				out.append("ein Signal an die eigenen Wähler, dass wir ihre Sorgen ernst nehmen")
+			"Unruhen":
+				out.append("ein Gesprächsangebot an Gewerkschaften und Demonstranten")
+	return _join(out) + "." if not out.is_empty() else ""
+
+
+static func _crisis_reasons(st: Dictionary, s: Dictionary, count: int = 2) -> String:
 	var start: Dictionary = st["start"]
 	var parts: Array = st.get("crisis_parts", [])
 	parts = parts.duplicate()
 	parts.sort_custom(func(a, b): return float(a[1]) > float(b[1]))
 	var out := []
-	for p in parts.slice(0, 2):
+	for p in parts.slice(0, count):
 		match String(p[0]):
 			"Schulden":
 				out.append("Die Schulden liegen bei %s der Wirtschaftsleistung, zum Start waren es %s." % [Fmt.pct(float(s["debt"]), 0), Fmt.pct(float(start["debt"]), 0)])

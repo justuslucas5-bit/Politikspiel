@@ -1,6 +1,6 @@
 class_name NumberWords
 extends RefCounted
-## Zahlen in deutschen Wörtern, für Stimmen, die nur Buchstaben lesen können (z. B. die Stimme „css10“).
+## Zahlen in deutschen Wörtern, damit die Stimmen sie sicher richtig vorlesen (Ministerstimmen, Supertonic).
 ## "4,8 Prozent" -> "vier Komma acht Prozent", "1.250" -> "eintausendzweihundertfünfzig".
 
 const ONES := ["null", "eins", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun", "zehn",

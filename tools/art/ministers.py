@@ -95,6 +95,72 @@ SIDE_L = [((200, 336), (186, 290), (186, 230), (214, 172)), ((214, 172), (220, 1
 SIDE_R = [tuple((2 * CX - x, y) for x, y in s) for s in SIDE_L]
 
 
+def neck_shape(male):
+    """Natürlicher Hals: breiter als früher (wirkte zu dünn und zu lang)."""
+    w = 50 if male else 42
+    return path(((300 - w, 380), (300 - w + 2, 432), (300 - w - 2, 462), (300 - w - 26, 490)),
+                ((300 - w - 26, 490), (280, 512), (320, 512), (300 + w + 26, 490)),
+                ((300 + w + 26, 490), (300 + w + 2, 462), (300 + w - 2, 432), (300 + w, 380)))
+
+
+def body_shape(male):
+    """Schultern: flach abfallend wie bei einem echten Sakko, statt runder Ballonform."""
+    sh = 112 if male else 128      # x der Schulterspitze links
+    return path(((246, 470), (200, 486), (160, 496), (sh, 508)),
+                ((sh, 508), (84, 516), (66, 552), (60, 600)),
+                ((60, 600), (56, 650), (52, 690), (50, 720)),
+                ((50, 720), (200, 720), (400, 720), (550, 720)),
+                ((550, 720), (548, 690), (544, 650), (540, 600)),
+                ((540, 600), (534, 552), (516, 516), (600 - sh, 508)),
+                ((600 - sh, 508), (440, 496), (400, 486), (354, 470)))
+
+
+def lighting(img, face, SKIN_DARK, SKIN_LIGHT, male):
+    """Licht von links oben: rechte Gesichtshälfte im Schatten, Wangenknochen, Kieferlinie, Schläfen."""
+    yy, xx = np.mgrid[0:H * S, 0:W * S].astype(np.float32) / S
+    fa = np.asarray(face, dtype=np.float32) / 255.0
+    # weicher Verlauf von hell (links) nach dunkel (rechts)
+    side = np.clip((xx - 285) / 115, 0, 1) ** 1.3
+    img = paint(img, SKIN_DARK, Image.fromarray((side * fa * 255 * 0.42).astype(np.uint8)))
+    lit = np.clip((300 - xx) / 110, 0, 1) * np.clip(1 - np.abs(yy - 290) / 140, 0, 1)
+    img = paint(img, SKIN_LIGHT, Image.fromarray((lit * fa * 255 * 0.28).astype(np.uint8)))
+    # Wangenknochen und Kiefer
+    for cx_, a in ((236, 0.18), (366, 0.32)):
+        img = paint(img, SKIN_DARK, clip(soft(ellipse_mask(cx_, 372, 16, 34), 16), face), a)
+    jaw = 1 - np.asarray(soft(ellipse_mask(300, 318, 92, 104), 22), dtype=np.float32) / 255.0
+    img = paint(img, SKIN_DARK, Image.fromarray((jaw * fa * 255 * (0.35 if male else 0.25)).astype(np.uint8)))
+    # Schläfen
+    for cx_ in (212, 388):
+        img = paint(img, SKIN_DARK, clip(soft(ellipse_mask(cx_, 250, 16, 40), 14), face), 0.25)
+    # feine Hautstruktur
+    rnd = np.random.default_rng(11)
+    noise = rnd.normal(0, 1, (H * S // 4, W * S // 4)).astype(np.float32)
+    noise = np.asarray(Image.fromarray(((noise * 18) + 128).clip(0, 255).astype(np.uint8)).resize((W * S, H * S), Image.BILINEAR), dtype=np.float32)
+    dark = np.clip((128 - noise) / 40, 0, 1) * fa
+    img = paint(img, SKIN_DARK, Image.fromarray((dark * 255 * 0.12).astype(np.uint8)))
+    return img
+
+
+def nose(img, face, SKIN_DARK, SKIN_LIGHT, male):
+    """Nase mit Schattenseite, Lichtkante auf dem Rücken und Nasenflügeln."""
+    w = 1.12 if male else 1.0
+    ridge_shadow = path(((306, 290), (312, 318), (316, 340), (318, 356)), ((318, 356), (312, 352), (306, 330), (300, 292)))
+    img = paint(img, SKIN_DARK, clip(soft(mask_of(ridge_shadow), 5), face), 0.8)
+    img = paint(img, SKIN_LIGHT, clip(soft(mask_of(path(((296, 300), (294, 326), (294, 344), (298, 354)), ((298, 354), (300, 344), (300, 326), (300, 300)))), 3), face), 0.55)
+    # Nasenspitze, Flügel, Schatten darunter
+    img = paint(img, SKIN_DARK, clip(soft(ellipse_mask(302, 369, 22 * w, 7), 4), face), 0.75)
+    for nx, a in ((300 - 17 * w, 0.45), (300 + 17 * w, 0.75)):
+        img = paint(img, SKIN_DARK, clip(soft(ellipse_mask(nx, 358, 7 * w, 9), 3), face), a)
+    for nx in (300 - 8 * w, 300 + 8 * w):
+        img = paint(img, shade(SKIN_DARK, 0.55), clip(soft(ellipse_mask(nx, 364, 4.5 * w, 2.4), 1), face), 0.85)
+    img = paint(img, SKIN_LIGHT, clip(soft(ellipse_mask(298, 352, 7, 6), 3), face), 0.6)
+    # Nasolabialfalten, angedeutet
+    for side, a in ((-1, 0.18), (1, 0.28)):
+        img = strokes(img, [bez((300 + side * 24, 362), (300 + side * 34, 376), (300 + side * 36, 392), (300 + side * 34, 402), 20)],
+                      [SKIN_DARK], 3.0, blur=3.0, alpha=int(255 * a))
+    return img
+
+
 def build(pp, mouth_open=0.0, eyes_closed=False):
     SKIN, SKIN_DARK, SKIN_LIGHT = SKINS[pp["skin"]]
     HAIR, HAIR_DARK, HAIR_LIGHT = HAIRS[pp["hair"]]
@@ -114,12 +180,21 @@ def build(pp, mouth_open=0.0, eyes_closed=False):
                                                      [HAIR, HAIR_DARK, HAIR_LIGHT], 2.2, 150))
 
     # Körper
-    body = mask_of(BODY)
+    body = mask_of(body_shape(male))
     img = paint(img, suit, body)
-    img = paint(img, suit_light, grad_mask(soft(body, 6), 80, 520, 320, 700, 0.45, 0.0))
-    img = paint(img, suit_dark, grad_mask(soft(body, 6), 540, 560, 360, 700, 0.6, 0.0))
-    img = strokes(img, [bez((110, 560), (100, 610), (96, 660), (92, 720)), bez((490, 560), (500, 610), (504, 660), (508, 720))],
-                  [suit_dark, suit_dark], 6, blur=4, alpha=160)
+    img = paint(img, suit_light, grad_mask(clip(soft(body, 6), body), 90, 510, 300, 700, 0.35, 0.0))
+    img = paint(img, suit_dark, grad_mask(clip(soft(body, 6), body), 560, 540, 340, 700, 0.65, 0.0))
+    # Ärmelnähte und Falten
+    img = strokes(img, [bez((118, 512), (108, 580), (106, 650), (104, 720)), bez((482, 512), (492, 580), (494, 650), (496, 720))],
+                  [suit_dark, suit_dark], 5, blur=3, alpha=150)
+    img = strokes(img, [bez((150, 600), (180, 610), (210, 640), (226, 690)), bez((450, 600), (420, 612), (392, 640), (378, 690))],
+                  [suit_dark, suit_dark], 6, blur=6, alpha=90)
+    # Stoffstruktur
+    rnd_s = np.random.default_rng(seed)
+    tex = rnd_s.normal(0, 1, (H * S // 2, W * S // 2)).astype(np.float32)
+    tex = np.asarray(Image.fromarray(((tex * 20) + 128).clip(0, 255).astype(np.uint8)).resize((W * S, H * S), Image.BILINEAR), dtype=np.float32)
+    ba = np.asarray(body, dtype=np.float32) / 255.0
+    img = paint(img, suit_dark, Image.fromarray((np.clip((128 - tex) / 50, 0, 1) * ba * 255 * 0.25).astype(np.uint8)))
     # Ohren (bei Männern und kurzen Frisuren sichtbar)
     if male or style == "short_f":
         for side in (-1, 1):
@@ -128,9 +203,12 @@ def build(pp, mouth_open=0.0, eyes_closed=False):
             img = paint(img, SKIN_DARK, soft(em, 0.6))
             img = paint(img, SKIN, clip(soft(ellipse_mask(ex + side * 2, 314, 8, 20), 2), em), 0.9)
     # Hals
-    neck = mask_of(NECK)
+    neck = mask_of(neck_shape(male))
     img = paint(img, SKIN_DARK, neck)
-    img = paint(img, SKIN, grad_mask(soft(neck, 4), 300, 520, 300, 430, 0.9, 0.2))
+    img = paint(img, SKIN, grad_mask(clip(soft(neck, 4), neck), 300, 520, 300, 430, 0.9, 0.2))
+    img = paint(img, SKIN_DARK, grad_mask(clip(soft(neck, 6), neck), 360, 440, 300, 440, 0.5, 0.0))
+    if male:
+        img = paint(img, SKIN_DARK, clip(soft(ellipse_mask(304, 452, 10, 16), 8), neck), 0.3)   # Adamsapfel-Schatten
     # Hemd / Bluse
     v = path(((258, 490), (272, 540), (290, 590), (300, 640)), ((300, 640), (310, 590), (328, 540), (342, 490)),
              ((342, 490), (320, 504), (280, 504), (258, 490)))
@@ -180,6 +258,7 @@ def build(pp, mouth_open=0.0, eyes_closed=False):
     img = paint(img, SKIN_DARK, Image.fromarray(edge.astype(np.uint8)), 0.85)
     img = paint(img, SKIN_LIGHT, clip(soft(ellipse_mask(300, 225, 55, 40), 18), face), 0.55)
     img = paint(img, SKIN_LIGHT, clip(soft(ellipse_mask(302, 330, 8, 30), 6), face), 0.25)
+    img = lighting(img, face, SKIN_DARK, SKIN_LIGHT, male)
     blush = shade(SKIN_DARK, 1.15) if male else (226, 132, 122)
     for bx in (250, 350):
         img = paint(img, blush, clip(soft(ellipse_mask(bx, 342, 26, 18), 14), face), 0.3 if male else 0.4)
@@ -235,8 +314,8 @@ def build(pp, mouth_open=0.0, eyes_closed=False):
         white = path(((ex - 22, ey + 1), (ex - 12, ey - 11), (ex + 12, ey - 11), (ex + 22, ey - 1)),
                      ((ex + 22, ey - 1), (ex + 12, ey + 8), (ex - 12, ey + 8), (ex - 22, ey + 1)))
         wm = mask_of(white)
-        img = paint(img, (238, 232, 228), wm)
-        img = paint(img, (190, 170, 165), grad_mask(wm, ex, ey - 12, ex, ey + 4, 0.7, 0.0))
+        img = paint(img, (228, 218, 212), wm)
+        img = paint(img, (170, 145, 138), grad_mask(wm, ex, ey - 12, ex, ey + 6, 0.8, 0.0))
         ix = ex + side * -2
         iris = clip(ellipse_mask(ix, ey - 1, 10, 10), wm)
         img = paint(img, iris_col, iris)
@@ -260,11 +339,7 @@ def build(pp, mouth_open=0.0, eyes_closed=False):
         img = strokes(img, [lower], [SKIN_DARK], 1.4, blur=0.6, alpha=170)
 
     # Nase
-    img = paint(img, SKIN_DARK, clip(soft(mask_of(path(((290, 296), (284, 320), (278, 345), (282, 360)), ((282, 360), (288, 356), (292, 330), (296, 298)))), 4), face), 0.4)
-    img = paint(img, SKIN_DARK, clip(soft(ellipse_mask(300, 364, 19 if male else 18, 6), 3), face), 0.6)
-    for nx in (290, 310):
-        img = paint(img, shade(SKIN_DARK, 0.6), clip(soft(ellipse_mask(nx, 361, 4.5, 2.6), 1), face), 0.8)
-    img = paint(img, SKIN_LIGHT, clip(soft(ellipse_mask(302, 352, 6, 5), 2), face), 0.7)
+    img = nose(img, face, SKIN_DARK, SKIN_LIGHT, male)
 
     # Mund
     my = 394
@@ -272,21 +347,25 @@ def build(pp, mouth_open=0.0, eyes_closed=False):
     lip_up = shade(SKIN_DARK, 0.92) if male else (178, 86, 90)
     lip_lo = shade(SKIN_DARK, 1.05) if male else (196, 100, 104)
     if op > 0:
-        inner = path(((276, my), (288, my - 2), (312, my - 2), (324, my)),
-                     ((324, my), (314, my + 6 + 14 * op), (286, my + 6 + 14 * op), (276, my)))
+        inner = path(((270, my), (286, my - 2), (314, my - 2), (330, my)),
+                     ((330, my), (314, my + 6 + 14 * op), (286, my + 6 + 14 * op), (270, my)))
         img = paint(img, (70, 24, 28), mask_of(inner))
         img = paint(img, (240, 236, 230), clip(ellipse_mask(300, my + 1, 16, 3 + 1.5 * op), mask_of(inner)), 0.9)
-    upper = path(((272, my), (284, my - 9), (294, my - 7), (300, my - 5)), ((300, my - 5), (306, my - 7), (316, my - 9), (328, my)),
-                 ((328, my), (314, my + 1), (286, my + 1), (272, my)))
+    upper = path(((266, my), (280, my - 9), (294, my - 7), (300, my - 5)), ((300, my - 5), (306, my - 7), (320, my - 9), (334, my)),
+                 ((334, my), (314, my + 1), (286, my + 1), (266, my)))
     img = paint(img, lip_up, soft(mask_of(upper), 0.6))
     ly = my + 2 + 14 * op
-    lower = path(((274, ly - 1), (288, ly + 1), (312, ly + 1), (326, ly - 1)),
-                 ((326, ly - 1), (318, ly + (11 if male else 14)), (282, ly + (11 if male else 14)), (274, ly - 1)))
+    lower = path(((268, ly - 1), (286, ly + 1), (314, ly + 1), (332, ly - 1)),
+                 ((332, ly - 1), (318, ly + (12 if male else 15)), (282, ly + (12 if male else 15)), (268, ly - 1)))
     lm = soft(mask_of(lower), 0.6)
     img = paint(img, lip_lo, lm)
     img = paint(img, shade(lip_lo, 1.25), clip(soft(ellipse_mask(300, ly + 5, 10, 3), 2), lm), 0.5)
-    img = strokes(img, [bez((272, my), (288, my + 2), (312, my + 2), (328, my), 30)], [shade(SKIN_DARK, 0.55)], 1.6, blur=0.5)
+    img = strokes(img, [bez((266, my), (286, my + 2), (314, my + 2), (334, my), 30)], [shade(SKIN_DARK, 0.55)], 1.6, blur=0.5)
     img = paint(img, SKIN_DARK, clip(soft(ellipse_mask(300, ly + 22, 16, 5), 4), face), 0.4)
+
+    # Rinne über der Oberlippe
+    img = paint(img, SKIN_DARK, clip(soft(ellipse_mask(300, my - 18, 5, 9), 3), face), 0.3)
+    img = paint(img, SKIN_LIGHT, clip(soft(ellipse_mask(294, my - 16, 3, 7), 2), face), 0.3)
 
     # Ohrringe
     if not male and style != "long":

@@ -12,16 +12,27 @@ extends Node
 
 const VOICE_DIR := "res://assets/voice"
 const TEST_TEXT := "Guten Abend. Hier ist Mandat vierundzwanzig mit den Nachrichten."
-## Stimmen der Ministerinnen und Minister (assets/voice/ministers, geladen von tools/voice/fetch_minister_voices.sh).
-## "piper" = Piper-Stimme mit Ausspracheregeln (eSpeak-Daten von Kerstin), "coqui" = liest Buchstaben direkt,
-## Zahlen müssen dafür ausgeschrieben werden. length = Sprechtempo (größer = langsamer).
+## Stimmen der Ministerinnen und Minister: Supertonic 3 (assets/voice/ministers/supertonic, geladen von
+## tools/voice/fetch_minister_voices.sh). Ein Modell mit 10 Sprechern; das Spiel nutzt 8, je Porträt eine
+## feste Stimme (m1–m4 Männer, w1–w4 Frauen). Lucas' Wahl vom 07.12.2026 (Stimmproben „Runde 3“).
+## sid = Sprecher im Modell, speed = Sprechtempo (größer = schneller).
 const VOICES := {
-	"kerstin": {"kind": "piper", "female": true, "length": 1.0},
-	"thorsten": {"kind": "piper", "female": false, "length": 1.0},
-	"karlsson": {"kind": "piper", "female": false, "length": 1.0},
-	"ramona": {"kind": "piper", "female": true, "length": 1.0},
-	"css10": {"kind": "coqui", "female": true, "length": 1.0},
+	"kerstin": {"kind": "piper", "female": true},
+	"m1": {"kind": "supertonic", "female": false, "sid": 5, "speed": 1.05},
+	"m2": {"kind": "supertonic", "female": false, "sid": 9, "speed": 1.05},
+	"m3": {"kind": "supertonic", "female": false, "sid": 8, "speed": 1.05},
+	"m4": {"kind": "supertonic", "female": false, "sid": 7, "speed": 1.03},
+	"w1": {"kind": "supertonic", "female": true, "sid": 4, "speed": 1.05},
+	"w2": {"kind": "supertonic", "female": true, "sid": 0, "speed": 1.05},
+	"w3": {"kind": "supertonic", "female": true, "sid": 1, "speed": 1.05},
+	"w4": {"kind": "supertonic", "female": true, "sid": 3, "speed": 1.05},
 }
+## Stimmen aus älteren Spielständen
+const OLD_VOICES := {"thorsten": "m1", "karlsson": "m4", "ramona": "w3", "css10": "w2"}
+## Längste Pause in einer Ministerrede (ms). Supertonic setzt nach jedem Satz fast eine Sekunde Stille,
+## das klang Lucas zu zäh.
+const MAX_PAUSE_MS := 280
+const EDGE_PAUSE_MS := 80
 
 ## cp1252-Zeichen für die Bytes 0x80 bis 0x9F (Windows-Zeichensatz Westeuropa)
 const CP1252_80_9F := "€\u0081‚ƒ„…†‡ˆ‰Š‹Œ\u008DŽ\u008F\u0090‘’“”•–—˜™š›œ\u009DžŸ"
@@ -73,7 +84,7 @@ func _prepare() -> void:
 		return
 	var out := []
 	OS.execute("/usr/bin/xattr", PackedStringArray(["-dr", "com.apple.quarantine", voice_dir()]), out, true)
-	OS.execute("/bin/chmod", PackedStringArray(["+x", bin_path()]), out, true)
+	OS.execute("/bin/chmod", PackedStringArray(["+x", bin_path(), bin2_path()]), out, true)
 
 
 func _exit_tree() -> void:
@@ -102,6 +113,17 @@ static func bin_path() -> String:
 	return ""
 
 
+## Neueres Sprachprogramm (sherpa-onnx v2.0.3) für die Ministerstimmen (Supertonic). Kerstin braucht das
+## ältere (v1.12.20), weil v2 die mitgelieferten eSpeak-Ausspracheregeln nicht mehr nutzt.
+static func bin2_path() -> String:
+	match OS.get_name():
+		"macOS":
+			return voice_dir().path_join("bin_macos/sherpa-onnx-tts2")
+		"Windows":
+			return voice_dir().path_join("bin_windows/sherpa-onnx-tts2.exe")
+	return ""
+
+
 static func kerstin_installed() -> bool:
 	var bin := bin_path()
 	return bin != "" and FileAccess.file_exists(bin)
@@ -113,7 +135,9 @@ static func voice_installed(voice: String) -> bool:
 		return false
 	if voice == "kerstin":
 		return true
-	return FileAccess.file_exists(voice_dir().path_join("ministers/%s/model.onnx" % voice))
+	if String(VOICES.get(voice, {}).get("kind", "")) == "supertonic":
+		return FileAccess.file_exists(bin2_path()) and FileAccess.file_exists(voice_dir().path_join("ministers/supertonic/voice.bin"))
+	return false
 
 
 ## Liest den Text vor; bricht eine laufende Meldung ab. voice: siehe VOICES.
@@ -124,6 +148,7 @@ func speak(text: String, voice: String = "kerstin") -> void:
 		return
 	_want_id += 1
 	_want_text = text
+	voice = String(OLD_VOICES.get(voice, voice))
 	if not voice_installed(voice) or failed_voices.has(voice):
 		voice = "kerstin" if bool(VOICES.get(voice, {}).get("female", true)) else ""
 	_want_voice = voice
@@ -167,26 +192,38 @@ func _synthesize(text: String, id: int, voice: String = "kerstin") -> Dictionary
 	var kdir := voice_dir().path_join("kerstin")
 	var info: Dictionary = VOICES.get(voice, VOICES["kerstin"])
 	var args := PackedStringArray()
-	if voice == "kerstin":
+	var st := String(info["kind"]) == "supertonic"
+	if st:
+		bin = bin2_path()
+		var dir := voice_dir().path_join("ministers/supertonic")
+		args.append_array(PackedStringArray([
+			"--supertonic-duration-predictor=" + dir.path_join("duration_predictor.int8.onnx"),
+			"--supertonic-text-encoder=" + dir.path_join("text_encoder.int8.onnx"),
+			"--supertonic-vector-estimator=" + dir.path_join("vector_estimator.int8.onnx"),
+			"--supertonic-vocoder=" + dir.path_join("vocoder.int8.onnx"),
+			"--supertonic-tts-json=" + dir.path_join("tts.json"),
+			"--supertonic-unicode-indexer=" + dir.path_join("unicode_indexer.bin"),
+			"--supertonic-voice-style=" + dir.path_join("voice.bin"),
+			"--lang=de", "--num-steps=16", "--tts-max-num-sentences=-1",
+			"--sid=%d" % int(info["sid"]), "--speed=%s" % str(info.get("speed", 1.0)),
+			"--num-threads=4",
+		]))
+		# ganze Rede in einem Zug; Zahlen ausgeschrieben, damit sie sicher richtig gelesen werden
+		text = NumberWords.spell_out(_plain_text(text))
+	else:
 		args.append("--vits-model=" + kdir.path_join("de_DE-kerstin-low.onnx"))
 		args.append("--vits-tokens=" + kdir.path_join("tokens.txt"))
-	else:
-		var dir := voice_dir().path_join("ministers/" + voice)
-		args.append("--vits-model=" + dir.path_join("model.onnx"))
-		args.append("--vits-tokens=" + dir.path_join("tokens.txt"))
-	if info["kind"] == "piper":
 		args.append("--vits-data-dir=" + kdir.path_join("espeak-ng-data"))
-	else:
-		text = NumberWords.spell_out(_plain_text(text))
+		args.append("--num-threads=2")
 	args.append_array(PackedStringArray([
-		"--vits-length-scale=%s" % str(info.get("length", 1.0)),
-		"--num-threads=2",
 		"--output-filename=" + out,
 		windows_arg(text) if OS.get_name() == "Windows" else text,
 	]))
 	var output := []
 	var code := OS.execute(bin, args, output, true)
 	var ok := code == 0 and FileAccess.file_exists(out)
+	if ok and st:
+		tighten_pauses(out, MAX_PAUSE_MS, EDGE_PAUSE_MS)
 	return {"id": id, "ok": ok, "path": out, "code": code, "log": "\n".join(output).right(600), "voice": voice}
 
 
@@ -231,6 +268,94 @@ func unlock_and_test() -> void:
 	kerstin_failed = false
 	status_changed.emit("Freigegeben. Testansage läuft …")
 	speak(TEST_TEXT)
+
+
+# --- Pausen kürzen -------------------------------------------------------------
+
+## Kürzt in einer WAV-Datei (16 Bit, mono) jede Stille auf höchstens max_ms (am Anfang und Ende auf edge_ms).
+## Gemessen wird die Lautstärke in 10-ms-Stücken; aus langen Pausen wird die Mitte herausgeschnitten.
+static func tighten_pauses(path: String, max_ms: int, edge_ms: int, threshold: int = 150) -> bool:
+	var b := FileAccess.get_file_as_bytes(path)
+	if b.size() < 44 or b.slice(0, 4).get_string_from_ascii() != "RIFF":
+		return false
+	var channels := b.decode_u16(22)
+	var sr := b.decode_u32(24)
+	var bits := b.decode_u16(34)
+	if channels != 1 or bits != 16 or sr == 0:
+		return false
+	# Datenblock suchen
+	var pos := 12
+	var data_start := -1
+	var data_len := 0
+	while pos + 8 <= b.size():
+		var id := b.slice(pos, pos + 4).get_string_from_ascii()
+		var ln := b.decode_u32(pos + 4)
+		if id == "data":
+			data_start = pos + 8
+			data_len = mini(ln, b.size() - data_start)
+			break
+		pos += 8 + ln + (ln % 2)
+	if data_start < 0:
+		return false
+	var hop := sr / 100                     # 10 ms
+	var n := data_len / 2 / hop
+	var quiet := PackedByteArray()
+	quiet.resize(n)
+	var thr2 := threshold * threshold
+	for w in n:
+		var acc := 0
+		var cnt := 0
+		var off := data_start + w * hop * 2
+		for i in range(0, hop, 3):
+			var v := b.decode_s16(off + i * 2)
+			acc += v * v
+			cnt += 1
+		quiet[w] = 1 if acc < thr2 * cnt else 0
+	var keep := PackedByteArray()
+	keep.resize(n)
+	keep.fill(1)
+	var k := 0
+	while k < n:
+		if quiet[k] == 1:
+			var j := k
+			while j < n and quiet[j] == 1:
+				j += 1
+			var lim := (edge_ms if (k == 0 or j == n) else max_ms) / 10
+			if j - k > lim:
+				var a := k + lim / 2
+				var e := j - (lim - lim / 2)
+				for x in range(a, e):
+					keep[x] = 0
+			k = j
+		else:
+			k += 1
+	var pcm := PackedByteArray()
+	var run_start := -1
+	for x in n + 1:
+		var on := x < n and keep[x] == 1
+		if on and run_start < 0:
+			run_start = x
+		elif not on and run_start >= 0:
+			pcm.append_array(b.slice(data_start + run_start * hop * 2, data_start + x * hop * 2))
+			run_start = -1
+	var f := FileAccess.open(path, FileAccess.WRITE)
+	if f == null:
+		return false
+	f.store_buffer("RIFF".to_ascii_buffer())
+	f.store_32(36 + pcm.size())
+	f.store_buffer("WAVEfmt ".to_ascii_buffer())
+	f.store_32(16)
+	f.store_16(1)
+	f.store_16(1)
+	f.store_32(sr)
+	f.store_32(sr * 2)
+	f.store_16(2)
+	f.store_16(16)
+	f.store_buffer("data".to_ascii_buffer())
+	f.store_32(pcm.size())
+	f.store_buffer(pcm)
+	f.close()
+	return true
 
 
 # --- Windows: Umlaute heil zum Sprachprogramm bringen ---------------------------

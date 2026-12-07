@@ -16,3 +16,7 @@ Bedienung: Leertaste = Zeit starten/anhalten, Tasten 1 bis 5 = Tempo, F1 bis F7 
 Esc = Menü (Speichern/Laden). Spielstände liegen in %APPDATA%\Godot\app_userdata\Mandat.
 
 Lizenzen der Stimme: voice\LIZENZEN.md. Musik: gemeinfrei (CC0).
+
+Stimmen: Alle Stimmen im Spiel (Nachrichtensprecherin, Ministerinnen und Minister) sind künstlich erzeugt
+(Sprachsynthese auf deinem Computer, frei lizenziert). Sie gehören keiner echten Person.
+Lizenzen: Ordner "voice", Datei LIZENZEN.md.

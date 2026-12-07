@@ -11,3 +11,7 @@ So startest du das Spiel:
 
 Bedienung: Leertaste = Zeit starten/anhalten, Tasten 1 bis 5 = Tempo, F1 bis F7 = Bereiche,
 Esc = Menü (Speichern/Laden).
+
+Stimmen: Alle Stimmen im Spiel (Nachrichtensprecherin, Ministerinnen und Minister) sind künstlich erzeugt
+(Sprachsynthese auf deinem Computer, frei lizenziert). Sie gehören keiner echten Person.
+Lizenzen: Ordner "voice", Datei LIZENZEN.md.

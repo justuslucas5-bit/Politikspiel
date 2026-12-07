@@ -86,8 +86,16 @@ func test_toppled_when_contradictions_too_big() -> String:
 		return "nicht gestürzt (Krise %.0f, Schulden %.0f %%)" % [float(st["crisis"]), c.debt_ratio() * 100.0]
 	var t: Dictionary = sim.state.world["toppled"]
 	print("    gestürzt am %s nach %d Monaten: %s" % [t["date"], int(t["months"]), t["why"]])
-	if not topics.has("crisis1") or not topics.has("crisis2"):
+	if not topics.has("crisis1") or not topics.has("crisis2") or not topics.has("crisis3"):
 		return "Sturz ohne vorherige Warnungen"
+	for it in items:
+		if String(it["topic"]) == "crisis3":
+			print("    Warnung vor dem Sturz: " + String(it["text"]))
+			if not String(it["text"]).contains("auf den Straßen") or String(it["text"]).length() < 300:
+				return "Warnung vor dem Sturz zu knapp"
+	# Lucas: Absetzung soll schnell kommen
+	if int(t["months"]) > 24:
+		return "Sturz kommt zu spät (%d Monate)" % int(t["months"])
 	# Danach läuft nichts mehr weiter
 	var d := sim.state.date.format_long()
 	var q: Array = sim.state.world.get("cabinet_queue", [])
@@ -96,6 +104,51 @@ func test_toppled_when_contradictions_too_big() -> String:
 	if not (sim.state.world.get("cabinet_queue", []) as Array).is_empty():
 		return "nach dem Sturz kommen weitere Meldungen"
 	var _d := d
+	return ""
+
+
+## Größere Gesetzesänderung: der zuständige Minister meldet sich; kleine Änderungen lösen nichts aus
+func test_law_reactions() -> String:
+	var sim := _sim()
+	var c := sim.state.country("DEU")
+	var items := []
+	_run(sim, 6, items)
+	var laws: Dictionary = c.politics["laws"]
+	laws["federalism"] = 2      # kleine Änderung
+	_run(sim, 3, items)
+	for it in items:
+		if String(it["topic"]) == "law_federalism":
+			return "Meldung zu einer Kleinigkeit"
+	laws["immigration"] = 3     # Arbeitsmigration: Offen
+	laws["min_wage"] = 6        # Mindestlohn: 70 %
+	_run(sim, 8, items)
+	var found := 0
+	for it in items:
+		if String(it["topic"]).begins_with("law_"):
+			found += 1
+			print("    [%s] %s (%s, Stimme %s): %s" % [it["tone"], it["headline"], it["office"], it["voice"], it["text"]])
+			if not String(it["text"]).begins_with("Herr Bundeskanzler"):
+				return "Anrede fehlt"
+	if found == 0:
+		return "keine Reaktion auf große Gesetzesänderungen"
+	return ""
+
+
+## Jedes Kabinettsmitglied hat ein Gesicht und eine passende Stimme, die wichtigsten verschiedene
+func test_faces_and_voices() -> String:
+	var sim := _sim()
+	var c := sim.state.country("DEU")
+	var seen := {}
+	for m in CabinetTalk.FACE_ORDER.slice(0, 6):
+		if not c.politics["cabinet"].has(m):
+			continue
+		var sp := CabinetTalk.speaker(sim.state, sim.defs, c, m)
+		print("    %s: %s, %s, Gesicht/Stimme %s" % [m, sp["name"], sp["office"], sp["portrait"]])
+		if sp["portrait"] != sp["voice"]:
+			return "Stimme passt nicht zum Gesicht"
+		if seen.has(sp["portrait"]):
+			return "zwei wichtige Minister mit demselben Gesicht"
+		seen[sp["portrait"]] = true
 	return ""
 
 

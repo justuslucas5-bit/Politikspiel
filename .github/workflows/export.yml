@@ -95,7 +95,7 @@ jobs:
           mkdir -p "$V"
           cp -R assets/voice/kerstin assets/voice/ministers assets/voice/bin_macos "$V/"
           cp assets/voice/*.md assets/voice/*.txt "$V/"
-          chmod +x "$V/bin_macos/sherpa-onnx-offline-tts"
+          chmod +x "$V/bin_macos/sherpa-onnx-offline-tts" "$V/bin_macos/sherpa-onnx-tts2"
           codesign --force --deep --sign - out/Mandat.app
           codesign --verify --deep --strict out/Mandat.app
           cp tools/export/LIES-MICH-Mac.txt out/LIES-MICH.txt
