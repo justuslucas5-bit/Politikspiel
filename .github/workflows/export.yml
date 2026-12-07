@@ -1,0 +1,116 @@
+# Baut das Spiel als fertige App für Windows und Mac.
+# Bei jedem Stand auf "main" landen die Downloads unter "Releases":
+#   https://github.com/justuslucas5-bit/Politikspiel/releases/latest
+# Von Hand starten: Reiter "Actions" -> "App bauen" -> "Run workflow".
+name: App bauen
+
+on:
+  push:
+    branches: [main, "claude/**"]
+  workflow_dispatch:
+
+env:
+  GODOT_VERSION: 4.7.2
+
+permissions:
+  contents: write
+
+jobs:
+  export:
+    name: Export (Windows und Mac)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Godot und Export-Vorlagen holen
+        run: |
+          V=${GODOT_VERSION}-stable
+          curl -sSL -o godot.zip "https://github.com/godotengine/godot/releases/download/$V/Godot_v${V}_linux.x86_64.zip"
+          unzip -q godot.zip && mv "Godot_v${V}_linux.x86_64" /usr/local/bin/godot && rm godot.zip
+          curl -sSL -o tpl.tpz "https://github.com/godotengine/godot/releases/download/$V/Godot_v${V}_export_templates.tpz"
+          T=~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+          mkdir -p "$T"
+          unzip -q -j tpl.tpz templates/windows_release_x86_64.exe templates/windows_release_x86_64_console.exe templates/macos.zip templates/version.txt -d "$T"
+          rm tpl.tpz
+
+      - name: Projekt vorbereiten
+        run: godot --headless --import || true
+
+      - name: Windows exportieren
+        run: |
+          mkdir -p build/windows/Mandat
+          godot --headless --export-release "Windows" build/windows/Mandat/Mandat.exe
+          test -s build/windows/Mandat/Mandat.exe
+          # Stimme Kerstin neben das Spiel legen
+          mkdir -p build/windows/Mandat/voice
+          cp -r assets/voice/kerstin assets/voice/bin_windows assets/voice/*.md assets/voice/*.txt build/windows/Mandat/voice/
+          cp tools/export/LIES-MICH-Windows.txt build/windows/Mandat/LIES-MICH.txt
+          cd build/windows && zip -qr9 ../Mandat-Windows.zip Mandat
+
+      - name: Mac exportieren
+        run: |
+          mkdir -p build/macos
+          godot --headless --export-release "macOS" build/macos/Mandat.zip
+          test -s build/macos/Mandat.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: build/Mandat-Windows.zip
+          retention-days: 14
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos-roh
+          path: build/macos/Mandat.zip
+          retention-days: 3
+
+  mac:
+    name: Mac-App mit Stimme signieren
+    needs: export
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: macos-roh
+      - name: Stimme einfügen und neu signieren
+        run: |
+          mkdir out && ditto -x -k Mandat.zip out
+          V=out/Mandat.app/Contents/Resources/voice
+          mkdir -p "$V"
+          cp -R assets/voice/kerstin assets/voice/bin_macos "$V/"
+          cp assets/voice/*.md assets/voice/*.txt "$V/"
+          chmod +x "$V/bin_macos/sherpa-onnx-offline-tts"
+          codesign --force --deep --sign - out/Mandat.app
+          codesign --verify --deep --strict out/Mandat.app
+          cp tools/export/LIES-MICH-Mac.txt out/LIES-MICH.txt
+          cd out && ditto -c -k --keepParent Mandat.app ../Mandat-Mac.zip && cd ..
+          zip -q Mandat-Mac.zip -j out/LIES-MICH.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mac
+          path: Mandat-Mac.zip
+          retention-days: 14
+
+  release:
+    name: Downloads veröffentlichen
+    needs: [export, mac]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows
+      - uses: actions/download-artifact@v4
+        with:
+          name: mac
+      - name: Release "Neueste Version" erneuern
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release delete app-neueste --yes --cleanup-tag || true
+          gh release create app-neueste Mandat-Windows.zip Mandat-Mac.zip \
+            --title "Mandat – neueste Version" --latest \
+            --notes "Fertige App, kein Godot nötig. Windows: Mandat-Windows.zip. Mac: Mandat-Mac.zip. Anleitung steht in LIES-MICH.txt im ZIP. Stand: ${GITHUB_SHA::7}"

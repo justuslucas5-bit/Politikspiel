@@ -1,0 +1,13 @@
+MANDAT – Politiksimulation
+==========================
+
+So startest du das Spiel:
+
+1. "Mandat-Mac.zip" doppelklicken, dann liegt "Mandat.app" daneben (am besten in "Programme" ziehen).
+2. Beim ersten Mal: Rechtsklick (oder Control-Klick) auf "Mandat.app" -> "Öffnen" -> nochmal "Öffnen".
+3. Kommt stattdessen nur "kann nicht geöffnet werden": Systemeinstellungen -> "Datenschutz & Sicherheit"
+   -> ganz unten bei "Mandat" auf "Trotzdem öffnen" klicken.
+   (Das kommt, weil das Spiel nicht bei Apple registriert ist. Nur beim ersten Mal nötig.)
+
+Bedienung: Leertaste = Zeit starten/anhalten, Tasten 1 bis 5 = Tempo, F1 bis F7 = Bereiche,
+Esc = Menü (Speichern/Laden).

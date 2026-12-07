@@ -1,0 +1,18 @@
+MANDAT – Politiksimulation
+==========================
+
+So startest du das Spiel:
+
+1. Die ZIP-Datei zuerst entpacken: Rechtsklick auf "Mandat-Windows.zip" -> "Alle extrahieren..." -> "Extrahieren".
+2. Im entpackten Ordner "Mandat" doppelt auf "Mandat.exe" klicken.
+3. Beim ersten Start zeigt Windows evtl. "Der Computer wurde durch Windows geschützt".
+   Dann auf "Weitere Informationen" klicken und danach auf "Trotzdem ausführen".
+   (Das kommt, weil das Spiel kein gekauftes Herstellerzertifikat hat. Es ist nur beim ersten Mal nötig.)
+
+Wichtig: Der Ordner "voice" muss neben Mandat.exe bleiben, sonst spricht die Nachrichtensprecherin
+mit der Windows-Stimme statt mit "Kerstin".
+
+Bedienung: Leertaste = Zeit starten/anhalten, Tasten 1 bis 5 = Tempo, F1 bis F7 = Bereiche,
+Esc = Menü (Speichern/Laden). Spielstände liegen in %APPDATA%\Godot\app_userdata\Mandat.
+
+Lizenzen der Stimme: voice\LIZENZEN.md. Musik: gemeinfrei (CC0).
