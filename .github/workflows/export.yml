@@ -96,7 +96,7 @@ jobs:
   release:
     name: Downloads veröffentlichen
     needs: [export, mac]
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/claude/')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
