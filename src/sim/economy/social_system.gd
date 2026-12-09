@@ -21,7 +21,10 @@ extends RefCounted
 
 const LEVERS: PackedStringArray = ["retirement_age", "pension_level", "basic_rate", "basic_rules", "ub_rate", "ub_months", "child_benefit"]
 const PHASE_IN_PER_YEAR := 0.5      ## so schnell wird ein neues Rentenalter eingeführt (Jahre pro Jahr)
-const LABOR_PER_YEAR := 1.5         ## % mehr Arbeitskräfte je Jahr späterer Rente
+## % mehr Arbeitskräfte je Jahr späterer Rente. Studien: Ein höheres Rentenalter erhöht die Beschäftigung
+## der betroffenen Jahrgänge um 7 (Männer) bis 10 Punkte (Frauen) (Staubli/Zweimüller, IZA DP 5863);
+## viele wechseln in Arbeitslosigkeit oder Erwerbsminderung statt in Arbeit.
+const LABOR_PER_YEAR := 1.1
 const RULES_RECIPIENTS: Array = [1.15, 1.0, 0.88, 0.75]
 const RULES_UNEMP: Array = [0.3, 0.0, -0.25, -0.45]
 const RULES_UNEMPLOYED_PTS: Array = [6.0, 0.0, -8.0, -15.0]
@@ -125,8 +128,31 @@ func monthly(c: CountryState, ypot_n: float, month: int) -> void:
 		var f := 1.0 + maxf(0.0, c.inflation) / 100.0
 		law["basic_rate"] = float(law["basic_rate"]) * f
 		law["child_benefit"] = float(law["child_benefit"]) * f
+	_index_pensions(c)
 	_apply(c, ypot_n)
 	c.soc_mods = effects(c)
+
+
+## Rentenanpassung: Gesetzlich an die Löhne gebunden (Startwert) oder, per Gesetz, ganz oder teilweise an die
+## Preise. Bei Preisindexierung fällt das Rentenniveau langsam, wenn die Reallöhne steigen (und umgekehrt).
+func _index_pensions(c: CountryState) -> void:
+	var s := c.social
+	var wage := avg_wage(c)
+	var prev := float(s.get("wage_prev", wage))
+	s["wage_prev"] = wage
+	if prev <= 0.0:
+		return
+	var w := clampf(1.0 + c.mod("pension_index"), 0.0, 1.0)
+	if w >= 0.999:
+		return
+	var wg := wage / prev - 1.0
+	var pg := pow(1.0 + maxf(-50.0, c.inflation) / 100.0, 1.0 / 12.0) - 1.0
+	s["pen_index"] = clampf(float(s.get("pen_index", 1.0)) * (1.0 + w * wg + (1.0 - w) * pg) / (1.0 + wg), 0.5, 1.5)
+
+
+## Tatsächliches Rentenniveau in % (gesetzliches Niveau × Wirkung der Rentenanpassung)
+static func effective_pension_level(c: CountryState) -> float:
+	return float(c.social["law"]["pension_level"]) * float(c.social.get("pen_index", 1.0))
 
 
 ## Rechnet Empfänger und Kosten aus und schreibt sie in Haushalt und Unterposten.
@@ -177,7 +203,7 @@ func _raw_costs(c: CountryState) -> Dictionary:
 	var basic_people := basic_recipients(c)
 	var children := pop * float(s["child_share"]) / 100.0
 	return {
-		"pen": pensioners * float(law["pension_level"]) / 100.0 * wage * 12.0 / 1000.0,
+		"pen": pensioners * effective_pension_level(c) / 100.0 * wage * 12.0 / 1000.0,
 		"ub": ub_people * float(law["ub_rate"]) / 100.0 * wage * 12.0 / 1000.0,
 		"basic": basic_people * float(law["basic_rate"]) * 12.0 / 1000.0,
 		"fam": children * float(law["child_benefit"]) * 12.0 / 1000.0,
@@ -235,7 +261,7 @@ func effects(c: CountryState) -> Dictionary:
 	var base: Dictionary = s["base"]
 	var d_age := float(s["age_eff"]) - float(base["retirement_age"])
 	var d_age_law := float(law["retirement_age"]) - float(base["retirement_age"])
-	var d_level := float(law["pension_level"]) - float(base["pension_level"])
+	var d_level := effective_pension_level(c) - float(base["pension_level"])
 	var basic_rel := real_rel(c, "basic_rate")
 	var child_rel := real_rel(c, "child_benefit")
 	var d_ub := float(law["ub_rate"]) - float(base["ub_rate"])

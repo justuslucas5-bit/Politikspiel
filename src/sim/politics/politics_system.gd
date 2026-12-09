@@ -26,7 +26,7 @@ const MOD_PHASE_IN := 0.15          ## Anteil pro Monat, mit dem Gesetze ihre vo
 const SCALAR_MODS: PackedStringArray = [
 	"nat_unemp", "tfp", "invest", "consume", "labor", "trade", "inflation", "spend", "revenue", "risk",
 	"confidence", "okun", "pop_growth", "approval", "capital", "scandal", "unrest", "strike", "mil_readiness",
-	"low_wage", "labor_cost", "rent",
+	"low_wage", "labor_cost", "rent", "wage_push", "tax_index", "pension_index",
 ]
 
 var defs: Definitions
@@ -130,6 +130,17 @@ func monthly(state: GameState) -> void:
 	state.world["rng_state"] = rng.state
 
 
+## Ältere Spielstände: neu hinzugekommene Gesetze mit ihrer Standardstufe nachtragen
+static func ensure_laws(p_defs: Definitions, c: CountryState) -> void:
+	var p := c.politics
+	if p.is_empty() or not p.has("laws"):
+		return
+	for law in p_defs.laws:
+		if not p["laws"].has(law["id"]):
+			p["laws"][law["id"]] = int(law["default"])
+			p["law_start"][law["id"]] = int(law["default"])
+
+
 ## Befehle der Computerländer (Gesetze ändern, wenn genug Kapital da ist)
 func ai_commands(state: GameState) -> Array[Command]:
 	_load_rng(state)
@@ -155,6 +166,7 @@ func _load_rng(state: GameState) -> void:
 
 func _step_country(state: GameState, c: CountryState) -> void:
 	var p := c.politics
+	ensure_laws(defs, c)
 	var gt: Dictionary = defs.government_types[p["gov_type"]]
 	# 1) Politisches Kapital
 	var majority := government_seats(c) * 2 > int(p["seats_total"])
@@ -860,7 +872,8 @@ func _unrest(state: GameState, c: CountryState) -> void:
 			and rng.randf() < clampf(0.35 * (1.0 + mod(c, "strike")), 0.05, 0.9)
 		if is_strike:
 			# Streik: ein Teil der Produktion fällt in diesem Monat aus
-			c.mods["strike"] = clampf(0.002 + u / 2500.0, 0.0, 0.03)
+			# Ein großer Streik kostet in Deutschland etwa 0,1 % der Monatsleistung, Generalstreiks mehr
+			c.mods["strike"] = clampf(0.0004 + u / 25000.0, 0.0, 0.004)
 			if state.is_player(c.id):
 				state.add_event(c.id, "Streik: %s legen die Arbeit nieder. Die Wirtschaftsleistung sinkt in diesem Monat um %.1f %%." % [
 					gname, c.mods["strike"] * 100.0], 2)

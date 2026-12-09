@@ -40,6 +40,8 @@ func _init(p_defs: Definitions, p_state: GameState) -> void:
 				missing = true
 		if missing:
 			politics.initialize(state, int(state.world.get("rng_seed", 20250101)))
+		for c in state.countries.values():
+			PoliticsSystem.ensure_laws(defs, c as CountryState)
 		if not state.world.get("military_ready", false):
 			military.initialize(state)
 		if not state.world.has("diplomacy"):

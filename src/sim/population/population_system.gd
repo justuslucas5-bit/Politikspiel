@@ -120,7 +120,7 @@ func _issue_scores(c: CountryState) -> Dictionary:
 	var scores := {
 		"prices": clampf(-(c.inflation - 2.0) / 6.0, -1.0, 0.3),
 		"jobs": clampf(-(c.unemployment - 5.0) / 8.0, -1.0, 0.4),
-		"income_tax": clampf(-(c.taxes["income"] - bt["income"]) * 5.0 - (c.taxes["social"] - bt["social"]) * 4.0
+		"income_tax": clampf(-(c.taxes["income"] * float(c.calib.get("creep", 1.0)) - bt["income"]) * 5.0 - (c.taxes["social"] - bt["social"]) * 4.0
 			+ (float(c.allowances.get("income", 0.0)) - float(c.calib.get("base_allowances", {}).get("income", 0.0))) / 10000.0, -1.0, 1.0),
 		"corporate_tax": clampf(-(c.taxes["corporate"] - bt["corporate"]) * 4.0
 			- (float(c.taxes.get("capital_gains", 0.0)) - float(bt.get("capital_gains", 0.0))) * 1.5

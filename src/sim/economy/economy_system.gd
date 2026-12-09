@@ -32,6 +32,22 @@ const CONVERGENCE := 0.025      ## Aufholwachstum: Pp. Produktivitätswachstum j
 const QUALITY_ITEMS: PackedStringArray = ["education", "research", "infrastructure", "transport", "administration", "police"]
 const BUDGET_EXECUTION := 0.18  ## Anteil pro Monat, mit dem Ministerien neue Haushaltsbeschlüsse umsetzen
 const INFLATION_TARGET := 2.0
+## Lohnbildung (Lohn-Phillips-Kurve, EZB Occasional Paper 232: −0,32 bis −0,36 Pp. Lohnwachstum je Pp.
+## Arbeitslosigkeit über dem Gleichgewicht; Anteil vergangener Inflation 0,4)
+const WAGE_SLACK := 0.35        ## Pp. reales Lohnwachstum (über Produktivität) je Pp. Arbeitslosenlücke
+const WAGE_CATCHUP := 0.6       ## Anteil einer Inflationsüberraschung, den Löhne im Jahr nachholen
+const WAGE_REVERSION := 0.15    ## so schnell kehrt die Lohnquote pro Jahr zum Normalwert zurück (Margen, Kapitaleinsatz)
+const WAGE_GAP_MAX := 0.08      ## Lohnquote höchstens 8 Punkte über oder unter dem Normalwert
+const ULC_PASS := 0.4           ## Anteil steigender Lohnstückkosten, der in die Preise geht
+const WAGE_JOBS := 0.4          ## Pp. mehr Arbeitslosigkeit je Punkt höherer Lohnquote (teurere Arbeit)
+## Produktivität durch Politik: abnehmende Erträge. Studien finden Niveaueffekte (öffentliche Forschung:
+## Elastizität 0,17, OECD 2001; öffentliches Kapital 0,08, Bom/Ligthart), kein dauerhaft höheres Wachstum.
+const TFP_POLICY_LIMIT := 0.20  ## höchstens 20 % mehr Produktivitätsniveau als ohne die Politik
+## Einkommensteuer: Elastizität des zu versteuernden Einkommens 0,25 (Saez, Slemrod, Giertz 2012)
+const ETI := 0.25
+const ETI_SOCIAL := 0.1
+const INVEST_ACCEL := 1.2       ## Investitionen schwanken stärker als das BIP (je Punkt Auslastung)
+const BRACKET_CREEP := 0.9      ## kalte Progression: Steueraufkommen steigt je Pp. Inflation ohne Anpassung um 0,9 %
 const STOCK_ITEMS: PackedStringArray = [
 	"education", "health", "social", "pensions", "defense", "police", "infrastructure",
 	"research", "administration", "development_aid", "environment", "economy_support", "transport", "care",
@@ -144,6 +160,8 @@ func _init_country(c: CountryState) -> void:
 	k["x0"] = x0
 	k["m_share"] = m0 / (c0 + i0 + parts["purchases"])
 	k["auto_share"] = (y0 - (c0 + i0 + parts["purchases"] + x0 - m0)) / y0
+	# Wirkung der Selbstkorrektur je Einheit: auf Konsum und Investitionen umgelegt, abzüglich Importanteil
+	k["adj_scale"] = 1.0 / maxf(0.3, (c0 + i0) / y0 * (1.0 - float(k["m_share"])))
 
 	# Einnahmen: ein Ausgleichsposten sorgt dafür, dass das echte Defizit herauskommt
 	programs.init_country(c)
@@ -294,11 +312,12 @@ func _step_country(state: GameState, c: CountryState, partner_idx: float, p_worl
 
 	# 2) Angebot: Produktivität, Bevölkerung, Kapital
 	k["catch_up"] = _catch_up(state, c)
-	var g_tfp: float = k["trend_tfp"] + c.mod("tfp") / 100.0 + float(k["catch_up"])
+	var g_tfp: float = k["trend_tfp"] + _policy_tfp(c) + float(k["catch_up"])
 	c.tfp *= pow(1.0 + g_tfp, DT)
 	c.population *= pow(1.0 + (c.population_growth + c.mod("pop_growth")) / 100.0, DT)
 	# Gesetze verschieben die strukturelle Arbeitslosigkeit langsam
-	var u_nat_target := float(k.get("u0", c.natural_unemployment)) + c.mod("nat_unemp")
+	# Untergrenze: Jobwechsel und Saison sorgen immer für etwas Arbeitslosigkeit (friktionell)
+	var u_nat_target := maxf(minf(2.0, float(k.get("u0", 2.0))), float(k.get("u0", c.natural_unemployment)) + c.mod("nat_unemp"))
 	c.natural_unemployment += (u_nat_target - c.natural_unemployment) * 0.04
 	c.capital += (c.investment / c.price_level - DEPRECIATION * c.capital) * DT
 	c.potential_real = c.tfp * pow(c.capital, ALPHA) * pow(_labor(c), 1.0 - ALPHA) \
@@ -340,16 +359,18 @@ func _step_country(state: GameState, c: CountryState, partner_idx: float, p_worl
 	var inv := 0.0
 	var imp := 0.0
 	var consume_mod := 1.0 + c.mod("consume") / 100.0
+	# Selbstkorrektur (Löhne, Preise, Zinsen bringen die Wirtschaft zum Potenzial zurück) wirkt über die
+	# private Nachfrage, nicht als eigener Posten: So ergeben die BIP-Anteile zusammen wirklich 100 %.
+	var priv_adj := maxf(0.5, 1.0 + c.demand_adjustment * float(k.get("adj_scale", 2.0)))
 	# Kleinere Länder: weniger Rechenschritte (Startwert ist das Vormonats-BIP, das Gleichgewicht ändert sich kaum)
 	for i in (12 if is_detail(state, c.id) else 5):
 		flows = _income_flows(c, y, parts)
 		var disp_q := HouseholdModel.disposable(flows, parts["social"] + parts["pensions"])
 		var cons_target: float = float(k["c_scale"]) * HouseholdModel.consumption(disp_q) * conf_c * rate_effect * consume_mod
-		cons = cons_prev + (cons_target - cons_prev) * CONSUMPTION_SMOOTHING
-		inv = c.investment_share * y
+		cons = cons_prev + (cons_target * priv_adj - cons_prev) * CONSUMPTION_SMOOTHING
+		inv = c.investment_share * y * priv_adj
 		imp = float(k["m_share"]) * (cons + inv + parts["purchases"]) * pow(c.price_level / p_world, 0.3)
-		var y_new: float = cons + inv + parts["purchases"] + x - imp \
-			+ (float(k["auto_share"]) + c.demand_adjustment) * ypot_n
+		var y_new: float = cons + inv + parts["purchases"] + x - imp + float(k["auto_share"]) * ypot_n
 		y = 0.5 * y + 0.5 * y_new
 
 	# Kapazität: Über das Potenzial hinaus kann nur produziert werden, solange es freie Arbeitskräfte
@@ -402,23 +423,36 @@ func _step_country(state: GameState, c: CountryState, partner_idx: float, p_worl
 	var f_profit := clampf(1.0 + 0.8 * (flows["profits"] / maxf(1.0, PROFIT_SHARE * y) - 1.0), 0.7, 1.3)
 	f_law *= f_profit
 	f_tax *= TaxBases.investment_factor(c)
-	var inv_target: float = INVESTMENT_SHARE * f_tax * f_rate * f_conf * f_law
+	# Akzelerator: Bei ausgelasteten Kapazitäten bauen Firmen aus, bei leeren Hallen nicht
+	var f_acc := clampf(1.0 + INVEST_ACCEL * gap, 0.85, 1.12)
+	# Abnehmender Kapitalertrag: Je mehr Kapital je Produktion schon da ist, desto weniger lohnt sich
+	# jede weitere Maschine (neoklassisch: Grenzprodukt des Kapitals sinkt). Hält die Quote realistisch.
+	var ky := c.capital / maxf(1.0, c.potential_real)
+	var f_mpk := pow(maxf(0.5, ky / CAPITAL_OUTPUT), -1.2)
+	f_acc *= f_mpk
+	var inv_target: float = INVESTMENT_SHARE * f_tax * f_rate * f_conf * f_law * f_acc
 	c.investment_share += (inv_target - c.investment_share) * 0.08
 	ex["investment"] = [
 		["Unternehmens-, Gewerbe-, Vermögen-, Kapital- und Energiesteuern", (f_tax - 1.0) * 100.0],
 		["Zinsniveau", (f_rate - 1.0) * 100.0],
 		["Wirtschaftsvertrauen", (f_conf - 1.0) * 100.0],
 		["Gesetze und Ertragslage der Unternehmen", (f_law - 1.0) * 100.0],
+		["Auslastung und vorhandener Kapitalbestand", (f_acc - 1.0) * 100.0],
 	]
 
 	# 7) Arbeitsmarkt (Okun-Gesetz): Unterauslastung kostet Arbeitsplätze
 	var okun := 0.45 * maxf(0.2, 1.0 + c.mod("okun"))
-	var u_target := clampf(c.natural_unemployment - okun * gap * 100.0, 1.0, 45.0)
+	var wage_jobs := WAGE_JOBS * float(k.get("ws_gap", 0.0)) * 100.0
+	var u_target := clampf(c.natural_unemployment - okun * gap * 100.0 + wage_jobs, 1.0, 45.0)
 	c.unemployment += (u_target - c.unemployment) * 0.2
 	ex["unemployment"] = [
 		["Strukturelle Arbeitslosigkeit", c.natural_unemployment],
-		["Konjunktur", c.unemployment - c.natural_unemployment],
+		["Lohnkosten (Lohnquote über normal)", wage_jobs],
+		["Konjunktur", c.unemployment - c.natural_unemployment - wage_jobs],
 	]
+	# 7b) Lohnbildung: knapper Arbeitsmarkt treibt die Löhne über die Produktivität hinaus,
+	#     Inflationsüberraschungen holen Löhne mit Verzögerung nach.
+	_update_wages(c)
 
 	# 8) Inflation (Phillips-Kurve): Erwartungen + Auslastung
 	var pressure := float(k.get("demand_pressure", 0.0))
@@ -431,7 +465,9 @@ func _step_country(state: GameState, c: CountryState, partner_idx: float, p_worl
 	if not k.has("stance0"):
 		k["stance0"] = stance
 	var monetary := -0.25 * (stance - float(k["stance0"]))
-	var pi_star := c.expected_inflation + 0.3 * gap * 100.0 + 0.25 * pressure * 100.0 + c.mod("inflation") + printing + monetary
+	# Lohnstückkosten: Steigt die Lohnquote, geben Firmen einen Teil über die Preise weiter
+	var ulc := ULC_PASS * float(k.get("ws_growth", 0.0))
+	var pi_star := c.expected_inflation + 0.3 * gap * 100.0 + 0.25 * pressure * 100.0 + c.mod("inflation") + printing + monetary + ulc
 	# Löhne und Preise sinken nur widerwillig: Deflation bleibt schwach
 	if pi_star < 0.0:
 		pi_star *= 0.35
@@ -455,12 +491,17 @@ func _step_country(state: GameState, c: CountryState, partner_idx: float, p_worl
 		["Übernachfrage (mehr Nachfrage als Produktion)", 0.25 * pressure * 100.0],
 		["Gelddrucken der Zentralbank für den Staat", printing],
 		["Geldpolitik (Wechselkurs, Erwartungen)", monetary],
+		["Lohnstückkosten (Löhne steigen schneller als die Produktivität)", ulc],
 		["Mehrwertsteuer und Sondereffekte", c.inflation - c.underlying_inflation],
 	]
 	ex["growth"] = [
 		["Wachstum des Potenzials (Produktivität, Kapital, Arbeitskräfte)", _potential_growth(c)],
 		["Konjunktur (Änderung der Auslastung)", c.growth - _potential_growth(c)],
 	]
+
+	# 8b) Kalte Progression: Ohne Anpassung des Tarifs rutschen Einkommen durch Inflation in höhere Stufen
+	var indexed := clampf(1.0 + c.mod("tax_index"), 0.0, 1.0)
+	k["creep"] = float(k.get("creep", 1.0)) * (1.0 + BRACKET_CREEP * maxf(0.0, c.inflation) / 100.0 * (1.0 - indexed) * DT)
 
 	# 9) Staatshaushalt und Schulden
 	var vat := _vat_revenue(c, cons)
@@ -498,6 +539,43 @@ func _step_country(state: GameState, c: CountryState, partner_idx: float, p_worl
 func _labor(c: CountryState) -> float:
 	return c.population * LABOR_FORCE_SHARE * (1.0 - c.natural_unemployment / 100.0) * (1.0 + c.mod("labor") / 100.0) \
 		* float(c.calib.get("labor_tax_factor", 1.0))
+
+
+## Produktivitätswachstum durch Politik (Gesetze, Programme, Bauprojekte, Minister, Abwanderung ...)
+## mit abnehmenden Erträgen: Je näher der aufgebaute Vorsprung an TFP_POLICY_LIMIT, desto weniger
+## bringt jede weitere Maßnahme. Verschlechterungen wirken voll.
+func _policy_tfp(c: CountryState) -> float:
+	var k := c.calib
+	var g := c.mod("tfp") / 100.0
+	var boost := float(k.get("tfp_boost", 0.0))
+	if g > 0.0:
+		g *= clampf(1.0 - boost / TFP_POLICY_LIMIT, 0.0, 1.0)
+	k["tfp_boost"] = boost + g * DT
+	k["tfp_policy_eff"] = g
+	return g
+
+
+## Lohnquote (Abweichung vom Normalwert) und ihr Wachstum in Pp. pro Jahr
+func _update_wages(c: CountryState) -> void:
+	var k := c.calib
+	var ws_gap := float(k.get("ws_gap", 0.0))
+	var u_gap := c.unemployment - c.natural_unemployment
+	# Gemessen am Start, damit Länder mit schon hoher Inflation (Türkei, Argentinien) nicht sofort kippen
+	if not k.has("wage_surprise0"):
+		k["wage_surprise0"] = c.expected_inflation - c.inflation
+	var surprise := c.expected_inflation - c.inflation - float(k["wage_surprise0"])
+	# reales Lohnwachstum über der Produktivität, Pp. pro Jahr
+	var push := -WAGE_SLACK * u_gap + WAGE_CATCHUP * clampf(surprise, -10.0, 10.0) + c.mod("wage_push")
+	var growth := push - WAGE_REVERSION * ws_gap / (WAGE_SHARE + ws_gap) * 100.0
+	var new_gap := clampf(ws_gap + (WAGE_SHARE + ws_gap) * growth / 100.0 * DT, -WAGE_GAP_MAX, WAGE_GAP_MAX)
+	k["ws_growth"] = (new_gap - ws_gap) / (WAGE_SHARE + ws_gap) * 100.0 / DT
+	k["ws_gap"] = new_gap
+	c.explain["wages"] = [
+		["Arbeitsmarkt (Arbeitslosigkeit über/unter dem Gleichgewicht)", -WAGE_SLACK * u_gap],
+		["Nachholen der Inflation", WAGE_CATCHUP * clampf(surprise, -10.0, 10.0)],
+		["Lohnpolitik (Gesetze)", c.mod("wage_push")],
+		["Rückkehr zur normalen Lohnquote", -WAGE_REVERSION * ws_gap / (WAGE_SHARE + ws_gap) * 100.0],
+	]
 
 
 ## Wie weit die Wirtschaft kurzfristig über ihr Potenzial hinaus produzieren kann (Anteil)
@@ -573,8 +651,11 @@ func _spending_parts(c: CountryState, ypot_n: float) -> Dictionary:
 func _income_flows(c: CountryState, y: float, parts: Dictionary) -> Dictionary:
 	var k := c.calib
 	var bt: Dictionary = k["base_taxes"]
-	var wages := WAGE_SHARE * y
-	var profits := PROFIT_SHARE * y
+	# Lohnquote: Normalwert plus Abweichung aus der Lohnbildung (Arbeitsmarkt, Inflation, Lohnpolitik).
+	# Höhere Lohnquote geht zulasten der Gewinne; die Preiswirkung läuft über die Inflation (Lohnstückkosten).
+	var ws_gap := float(k.get("ws_gap", 0.0))
+	var wages := (WAGE_SHARE + ws_gap) * y
+	var profits := (PROFIT_SHARE - ws_gap) * y
 	# Lohngesetze (Mindestlohn, Tarifbindung, Arbeitszeit): höhere Löhne sind Kaufkraft für die Beschäftigten
 	# und Kosten für die Unternehmen. Etwa 30 % geben Unternehmen über höhere Preise weiter (Gesetzeswirkung
 	# "price_level"), den Rest tragen die Gewinne. Beschäftigungsverluste wirken über die strukturelle Arbeitslosigkeit.
@@ -587,8 +668,12 @@ func _income_flows(c: CountryState, y: float, parts: Dictionary) -> Dictionary:
 	var t_corp: float = c.taxes["corporate"]
 	# Höhere Sätze verkleinern die Bemessungsgrundlage (Ausweichen, Abwanderung)
 	var scale: float = k.get("tax_scale", 1.0)
-	var income_tax := scale * t_inc * wages * exp(-0.8 * (t_inc - bt["income"]))
-	var social_contrib := scale * t_soc * wages
+	# Ausweichen: Das zu versteuernde Einkommen hängt am Netto-Anteil (1 − Steuer − Abgaben), Elastizität 0,25.
+	# Ertragsmaximum damit bei etwa (1 − Abgaben) / 1,25, also rund 60 bis 65 % Einkommensteuer.
+	# Weich abgerundet: Liegen Steuer und Abgaben zusammen bei 100 % oder mehr, bricht die Grundlage weg
+	var net_rel := _net_share(1.0 - t_inc - t_soc) / _net_share(1.0 - float(bt["income"]) - float(bt["social"]))
+	var income_tax := scale * t_inc * wages * pow(net_rel, ETI) * float(k.get("creep", 1.0))
+	var social_contrib := scale * t_soc * wages * pow(net_rel, ETI_SOCIAL)
 	var corporate_tax := scale * t_corp * PROFIT_TAX_BASE * y * exp(-2.0 * (t_corp - bt["corporate"]))
 	# Steuern mit eigener Bemessungsgrundlage (Gewerbe, Vermögen, Erbschaft, Grund) und Grundfreibetrag
 	var own := TaxBases.revenues(c, y)
@@ -602,6 +687,11 @@ func _income_flows(c: CountryState, y: float, parts: Dictionary) -> Dictionary:
 		"social_contrib": social_contrib, "corporate_tax": corporate_tax, "disposable": disposable,
 		"trade_tax": own["trade"], "asset_taxes": own, "income_relief": relief, "low_wage": low_extra,
 	}
+
+
+## Netto-Anteil vom Bruttolohn, weich auf über 0 begrenzt (verhält sich darüber wie 1 − Abgabenquote)
+static func _net_share(x: float) -> float:
+	return 0.05 * log(1.0 + exp(clampf(x, -2.0, 2.0) / 0.05))
 
 
 func _vat_revenue(c: CountryState, cons: float) -> float:
@@ -727,7 +817,7 @@ func _migrate(c: CountryState) -> void:
 			if not c.budget_eff.has(item):
 				c.budget_eff[item] = c.budget[item]
 	# Arbeitsangebot reagiert langsam auf die Abgabenlast (Steuern und Sozialabgaben auf Arbeit)
-	var wedge: float = c.taxes["income"] + c.taxes["social"] - bt["income"] - bt["social"]
+	var wedge: float = c.taxes["income"] * float(c.calib.get("creep", 1.0)) + c.taxes["social"] - bt["income"] - bt["social"]
 	var target := clampf(1.0 - 0.2 * wedge, 0.92, 1.06)
 	c.calib["labor_tax_factor"] = float(c.calib.get("labor_tax_factor", 1.0)) + (target - float(c.calib.get("labor_tax_factor", 1.0))) * 0.03
 
@@ -740,7 +830,7 @@ func _bud(c: CountryState, item: String) -> float:
 func _potential_growth(c: CountryState) -> float:
 	var k := c.calib
 	var g_k := c.investment_share / (c.capital / c.gdp_real) - DEPRECIATION
-	var g_tfp: float = k["trend_tfp"] + c.mod("tfp") / 100.0 + float(k.get("catch_up", 0.0))
+	var g_tfp: float = k["trend_tfp"] + float(k.get("tfp_policy_eff", 0.0)) + float(k.get("catch_up", 0.0))
 	return (g_tfp + ALPHA * g_k + (1.0 - ALPHA) * c.population_growth / 100.0) * 100.0
 
 

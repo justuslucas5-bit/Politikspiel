@@ -68,6 +68,7 @@ func _build_overview() -> void:
 		["investment", "Investitionen", "Investitionen der Unternehmen (Betrag und Anteil am BIP)"],
 		["exports", "Exporte", "Summe der Exporte aller Branchen"],
 		["imports", "Importe", ""],
+		["other_demand", "Lager und Abgleich", "Lagerveränderungen und der Unterschied zwischen Haushaltsstatistik und Volkswirtschaftlicher Gesamtrechnung (der Staatshaushalt zählt z. B. Subventionen und öffentliche Investitionen mit, die dort anders verbucht sind). Beim Start geeicht. Mit Konsum, Staat, Investitionen und Außenhandel ergibt das 100 % des BIP."],
 		["trade", "Handelsbilanz", "Exporte minus Importe"],
 		["consumer_climate", "Konsumklima", "Stimmung der Verbraucher (100 = normal): Vertrauen, reale Einkommen, Jobsorgen, Inflation"],
 		["investment_climate", "Investitionsklima", "Stimmung der Unternehmen (100 = normal): Vertrauen, Gewinnmargen, Zinsen, Unternehmensteuern"],
@@ -119,6 +120,8 @@ func refresh() -> void:
 	_kpi["government"].text = "%s  (%s)" % [Fmt.bn(c.government), Fmt.pct(c.government / c.gdp * 100.0, 0)]
 	_kpi["exports"].text = "%s  (%s)" % [Fmt.bn(c.exports), Fmt.pct(c.exports / c.gdp * 100.0, 0)]
 	_kpi["imports"].text = "%s  (%s)" % [Fmt.bn(c.imports), Fmt.pct(c.imports / c.gdp * 100.0, 0)]
+	var other := c.gdp - c.consumption - c.government - c.investment - c.exports + c.imports
+	_kpi["other_demand"].text = "%s  (%s)" % [Fmt.bn(other), Fmt.pct(other / c.gdp * 100.0, 0)]
 	for key in ["consumer_climate", "investment_climate", "competitiveness"]:
 		var v := float(ind.get(key, 100.0))
 		_set_kpi(key, Fmt.number(v, 0), GameTheme.GOOD if v >= 105.0 else (GameTheme.BAD if v <= 90.0 else GameTheme.TEXT), _kpi[key].tooltip_text)

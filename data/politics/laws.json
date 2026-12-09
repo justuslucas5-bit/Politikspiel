@@ -1,5 +1,5 @@
 {
- "_info": "Gesetze. Jede Stufe hat eine Position (pos) auf der Achse econ oder social und Wirkungen. Wirkungen zählen immer relativ zur Startstufe des Landes, damit der Spielstart den echten Zahlen entspricht. Schlüssel: nat_unemp (Prozentpunkte strukturelle Arbeitslosigkeit), tfp (Prozentpunkte Produktivitätswachstum pro Jahr), invest/consume/labor/trade (% Änderung), inflation (Prozentpunkte), price_level (% einmalig), spend/revenue (% des BIP), risk (Prozentpunkte Anleihezins), confidence, okun (Anteil), pop_growth (Prozentpunkte), strike/unrest/scandal/capital (Faktoren), approval (Punkte), groups (Zufriedenheitspunkte je Gruppe), issues (Themenbewertung). sector (Zuschlag auf die Nachfrage nach Exporten einer Branche als Anteil; Schlüssel mit _cap begrenzt die Produktionskapazität). ministry: zuständiges Ressort (Abschnitt im Gesetzesfenster). cond: lageabhängige Wirkung je Schlüssel (slack: zusätzliche Arbeitskräfte wirken weniger, wenn Jobs fehlen; health: Gesundheit der Älteren; margin: dünne Gewinnmargen verstärken Jobverluste; confidence: Investitionen reagieren stärker bei gutem Wirtschaftsklima). politics_set (je Stufe): setzt beim Beschluss Werte der Politik (threshold, term, compulsory), wirksam ab der nächsten Wahl.",
+ "_info": "Gesetze. Jede Stufe hat eine Position (pos) auf der Achse econ oder social und Wirkungen. Wirkungen zählen immer relativ zur Startstufe des Landes, damit der Spielstart den echten Zahlen entspricht. Schlüssel: nat_unemp (Prozentpunkte strukturelle Arbeitslosigkeit), tfp (Prozentpunkte Produktivitätswachstum pro Jahr), invest/consume/labor/trade (% Änderung), inflation (Prozentpunkte), price_level (% einmalig), spend/revenue (% des BIP), risk (Prozentpunkte Anleihezins), confidence, okun (Anteil), pop_growth (Prozentpunkte), strike/unrest/scandal/capital (Faktoren), wage_push (Pp. reales Lohnwachstum pro Jahr über der Produktivität), tax_index (Änderung des Anteils der Inflation, um den der Einkommensteuertarif angepasst wird; Start: voll angepasst), pension_index (Anteil der Rentenanpassung nach Löhnen, Start 1 = voll), approval (Punkte), groups (Zufriedenheitspunkte je Gruppe), issues (Themenbewertung). sector (Zuschlag auf die Nachfrage nach Exporten einer Branche als Anteil; Schlüssel mit _cap begrenzt die Produktionskapazität). ministry: zuständiges Ressort (Abschnitt im Gesetzesfenster). cond: lageabhängige Wirkung je Schlüssel (slack: zusätzliche Arbeitskräfte wirken weniger, wenn Jobs fehlen; health: Gesundheit der Älteren; margin: dünne Gewinnmargen verstärken Jobverluste; confidence: Investitionen reagieren stärker bei gutem Wirtschaftsklima). politics_set (je Stufe): setzt beim Beschluss Werte der Politik (threshold, term, compulsory), wirksam ab der nächsten Wahl.",
  "laws": [
   {
    "id": "min_wage",
@@ -8,14 +8,14 @@
    "axis": "econ",
    "cost": 10,
    "default": 3,
-   "desc": "Gesetzliche Lohnuntergrenze, gemessen am mittleren Lohn (Deutschland 2025: 12,82 € je Stunde, etwa 50 %). Ein höherer Mindestlohn gibt Geringverdienern mehr Kaufkraft (sie geben fast alles aus), erhöht aber die Lohnkosten. Betriebe geben einen Teil über die Preise weiter, verdienen weniger, investieren weniger, und bei sehr hohem Mindestlohn fallen Einstiegsjobs weg. Jede Stufe darüber kostet mehr Jobs als die vorige. Besonders betroffen: Handel, Gastgewerbe, Landwirtschaft.",
+   "desc": "Gesetzliche Lohnuntergrenze, gemessen am mittleren Lohn (Deutschland 2025: 12,82 € je Stunde, etwa 50 %). Ein höherer Mindestlohn gibt Geringverdienern mehr Kaufkraft (sie geben fast alles aus), erhöht aber die Lohnkosten. Betriebe geben einen Teil über die Preise weiter, verdienen weniger, investieren weniger, und bei sehr hohem Mindestlohn fallen Einstiegsjobs weg. Jede Stufe darüber kostet mehr Jobs als die vorige. Studien zur Einführung 2015 fanden nur kleine Jobverluste (insgesamt etwa −0,5 %, vor allem Minijobs, dazu weniger Arbeitsstunden), deshalb sind die Wirkungen bis 60 % mäßig und erst darüber deutlich. Besonders betroffen: Handel, Gastgewerbe, Landwirtschaft.",
    "levels": [
     {
      "name": "Kein Mindestlohn",
      "pos": 0.8,
      "effects": {
       "low_wage": -1.0,
-      "nat_unemp": -0.3,
+      "nat_unemp": 0.05,
       "price_level": -0.3,
       "groups": {
        "low_income": -12,
@@ -31,7 +31,7 @@
      "pos": 0.4,
      "effects": {
       "low_wage": -0.55,
-      "nat_unemp": 0.05,
+      "nat_unemp": 0.2,
       "price_level": -0.17,
       "groups": {
        "low_income": -6,
@@ -47,7 +47,7 @@
      "pos": 0.1,
      "effects": {
       "low_wage": -0.25,
-      "nat_unemp": 0.2,
+      "nat_unemp": 0.3,
       "price_level": -0.08,
       "groups": {
        "low_income": -3,
@@ -70,7 +70,7 @@
      "pos": -0.4,
      "effects": {
       "low_wage": 0.45,
-      "nat_unemp": 0.65,
+      "nat_unemp": 0.55,
       "price_level": 0.14,
       "groups": {
        "low_income": 4,
@@ -86,7 +86,7 @@
      "pos": -0.6,
      "effects": {
       "low_wage": 0.9,
-      "nat_unemp": 1.0,
+      "nat_unemp": 0.75,
       "price_level": 0.3,
       "groups": {
        "low_income": 7,
@@ -102,7 +102,7 @@
      "pos": -0.9,
      "effects": {
       "low_wage": 1.8,
-      "nat_unemp": 2.1,
+      "nat_unemp": 1.5,
       "price_level": 0.65,
       "groups": {
        "low_income": 10,
@@ -6626,6 +6626,178 @@
       "capital": -0.05,
       "scandal": 0.15,
       "approval": 0.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "tax_indexation",
+   "name": "Inflationsausgleich bei der Einkommensteuer",
+   "category": "Steuern",
+   "axis": "econ",
+   "cost": 10,
+   "default": 1,
+   "desc": "Ob der Einkommensteuertarif an die Inflation angepasst wird. Ohne Anpassung rutschen Lohnerhöhungen, die nur die Preise ausgleichen, in höhere Steuerstufen (kalte Progression): Der Staat nimmt jedes Jahr etwas mehr ein, die Steuerzahler werden still belastet. Je Prozentpunkt Inflation steigt das Aufkommen dann um etwa 0,9 % (Aufkommenselastizität der Lohnsteuer knapp 2).",
+   "ministry": "finance",
+   "levels": [
+    {
+     "name": "Keine Anpassung",
+     "pos": 0.3,
+     "effects": {
+      "tax_index": -1.0,
+      "groups": {
+       "workers": -2,
+       "wealthy": -1
+      }
+     }
+    },
+    {
+     "name": "Regelmäßig per Gesetz (etwa alle 2 Jahre)",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Automatisch jedes Jahr (Tarif auf Rädern)",
+     "pos": -0.1,
+     "effects": {
+      "revenue": -0.03,
+      "confidence": 0.002,
+      "groups": {
+       "workers": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "pension_indexation",
+   "name": "Rentenanpassung",
+   "category": "Rente",
+   "axis": "econ",
+   "cost": 15,
+   "default": 0,
+   "desc": "Woran die Renten jedes Jahr angepasst werden. An die Löhne: Rentner wachsen mit dem Wohlstand mit, das kostet bei steigenden Reallöhnen mehr. An die Preise: Die Kaufkraft bleibt gleich, das Rentenniveau sinkt aber langsam, wenn die Reallöhne steigen. Das spart viel Geld, ist bei Rentnern sehr unbeliebt und wirkt erst über Jahre.",
+   "ministry": "labor",
+   "levels": [
+    {
+     "name": "An die Löhne",
+     "pos": -0.2,
+     "effects": {}
+    },
+    {
+     "name": "Mischindex (halb Löhne, halb Preise)",
+     "pos": 0.2,
+     "effects": {
+      "pension_index": -0.5,
+      "groups": {
+       "pensioners": -4,
+       "workers": 1
+      }
+     }
+    },
+    {
+     "name": "An die Preise",
+     "pos": 0.5,
+     "effects": {
+      "pension_index": -1.0,
+      "groups": {
+       "pensioners": -8,
+       "workers": 1,
+       "wealthy": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "wage_pact",
+   "name": "Lohnpolitik",
+   "category": "Arbeit",
+   "axis": "econ",
+   "cost": 15,
+   "default": 0,
+   "desc": "Wie Löhne zustande kommen. Normal verhandeln Gewerkschaften und Arbeitgeber frei. Ein Bündnis für Arbeit mit Lohnleitlinien bremst Lohnerhöhungen in Boomzeiten: weniger Inflation und mehr Jobs, aber Arbeiter sind unzufrieden. Staatliche Lohnkontrolle bremst stärker, führt aber zu Streit und Schwarzarbeit. Automatischer Inflationsausgleich der Löhne schützt die Kaufkraft, macht Inflation aber hartnäckig (Lohn-Preis-Spirale).",
+   "ministry": "labor",
+   "levels": [
+    {
+     "name": "Freie Tarifverhandlungen",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Bündnis für Arbeit (Lohnleitlinien)",
+     "pos": 0.2,
+     "effects": {
+      "wage_push": -0.5,
+      "confidence": 0.004,
+      "strike": -0.2,
+      "groups": {
+       "workers": -3,
+       "civil_servants": -2,
+       "entrepreneurs": 3
+      }
+     }
+    },
+    {
+     "name": "Staatliche Lohnkontrolle",
+     "pos": 0.6,
+     "effects": {
+      "wage_push": -1.2,
+      "strike": 0.4,
+      "tfp": -0.02,
+      "confidence": -0.004,
+      "groups": {
+       "workers": -8,
+       "civil_servants": -5,
+       "entrepreneurs": -2,
+       "wealthy": 2
+      }
+     }
+    },
+    {
+     "name": "Automatischer Inflationsausgleich der Löhne",
+     "pos": -0.6,
+     "effects": {
+      "wage_push": 0.3,
+      "inflation": 0.3,
+      "strike": -0.2,
+      "groups": {
+       "workers": 5,
+       "civil_servants": 4,
+       "low_income": 2,
+       "entrepreneurs": -5
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ip_box",
+   "name": "Patentbox",
+   "category": "Steuern",
+   "axis": "econ",
+   "cost": 10,
+   "default": 0,
+   "desc": "Niedriger Steuersatz auf Gewinne aus Patenten und Lizenzen. Lockt forschende Firmen und Gewinne ins Land, kostet aber Steuereinnahmen. Studien finden vor allem verlagerte Gewinne und nur kleine Effekte auf echte Forschung.",
+   "ministry": "finance",
+   "levels": [
+    {
+     "name": "Keine",
+     "pos": 0.0,
+     "effects": {}
+    },
+    {
+     "name": "Patentbox (10 % auf Lizenzerträge)",
+     "pos": 0.3,
+     "effects": {
+      "revenue": -0.08,
+      "tfp": 0.015,
+      "invest": 0.5,
+      "groups": {
+       "entrepreneurs": 3,
+       "wealthy": 1,
+       "workers": -1
+      }
      }
     }
    ]
