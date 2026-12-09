@@ -544,7 +544,7 @@ func _protests(state: GameState, c: CountryState, reac: Array, rng: RandomNumber
 		var heat := -s * float(r["militancy"])
 		p["unrest"] = float(p["unrest"]) + 3.0 * heat
 		if bool(r["strike"]) and rng.randf() < 0.6 * heat:
-			c.mods["strike"] = maxf(float(c.mods.get("strike", 0.0)), clampf(0.004 * heat, 0.0, 0.012))
+			c.mods["strike"] = maxf(float(c.mods.get("strike", 0.0)), clampf(0.0006 * heat, 0.0, 0.002))
 			if state.is_player(c.id):
 				state.add_event(c.id, "%s rufen zum Streik auf. Die Wirtschaftsleistung sinkt in diesem Monat um %.1f %%." % [
 					r["name"], float(c.mods["strike"]) * 100.0], 2)

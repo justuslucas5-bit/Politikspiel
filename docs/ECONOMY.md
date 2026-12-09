@@ -159,3 +159,24 @@ Beispiel Deutschland, Einkommen- und Körperschaftsteuer je +12 Pp.: nach 2 Jahr
 | Schwaches Kartellrecht | −0,2 % | Inflation im 1. Jahr +0,4 Pp. |
 | Fachkräfteeinwanderung erleichtern | +0,65 % | Bevölkerung +0,15 % |
 | 30 Tage Urlaub | −0,9 % | Investitionen −1,6 % |
+
+## Überarbeitung Realismus (09.12.2026)
+
+Geprüft mit `tools/econ/reform_probe.gd` (Deutschland, 10 Jahre, Abweichung zur Basis) und `tests/simulation/test_realism.gd`.
+
+| Baustein | Umsetzung | Quelle |
+| --- | --- | --- |
+| Lohnbildung | Lohnquote reagiert: −0,35 Pp. reales Lohnwachstum je Pp. Arbeitslosigkeit über dem Gleichgewicht, 60 % einer Inflationsüberraschung werden nachgeholt, Rückkehr zur normalen Lohnquote mit 15 % pro Jahr, höchstens ±8 Punkte. Steigende Lohnquote: 40 % gehen über Lohnstückkosten in die Inflation, +0,4 Pp. Arbeitslosigkeit je Punkt Lohnquote, Gewinne sinken entsprechend. | ECB Occasional Paper 232 (Panel: −0,32 bis −0,36, vergangene Inflation 0,4) |
+| Produktivität durch Politik | Abnehmende Erträge: Wachstumsbeitrag × (1 − Vorsprung / 20 %). Verschlechterungen wirken voll. | OECD STI WP 2001/3 (öffentliche Forschung: Elastizität 0,17), Bom/Ligthart (öffentliches Kapital 0,08) |
+| Einkommensteuer | Bemessung × (Netto-Anteil / Start)^0,25, Netto-Anteil = 1 − Steuer − Sozialbeiträge (weich begrenzt). Ertragsmaximum für Deutschland bei etwa 60 % Durchschnittssatz. Sozialbeiträge mit 0,1. | Saez/Slemrod/Giertz 2012 (0,25 als Mittelwert) |
+| Kalte Progression | Ohne Anpassung steigt das Einkommensteueraufkommen um 0,9 % je Pp. Inflation (Gesetz `tax_indexation`). | Aufkommenselastizität der Lohnsteuer knapp 2 |
+| Investitionen | Akzelerator 1,2 × Auslastung (0,85 bis 1,12) und abnehmender Kapitalertrag (Kapital/Potenzial im Verhältnis zu 3)^−1,2. | Neoklassische Investitionstheorie; Nutzerkosten-Elastizität −2,1 (Chodorow-Reich u. a., NBER TPE 40) als Obergrenze für die Steuerwirkung |
+| BIP-Anteile | Die Selbstkorrektur zum Potenzial wirkt über Konsum und Investitionen statt als eigener Posten. Der Rest „Lager und Abgleich“ ist beim Start geeicht und bleibt konstant. | |
+| Streiks | 0,04 % + Unruhe/25.000 des Monats, höchstens 0,4 % (vorher bis 3 %). | |
+| Arbeitslosigkeit | Strukturelle Arbeitslosigkeit mindestens 2 % (friktionell). | |
+| Mindestlohn | Strukturelle Arbeitslosigkeit je Stufe 0,05 / 0,2 / 0,3 / 0,4 / 0,55 / 0,75 / 1,5. | IZA Policy Paper 145: Einführung 2015 insgesamt −0,5 % Beschäftigung, vor allem Minijobs |
+| Rentenalter | 1,1 % mehr Arbeitskräfte je Jahr (vorher 1,5). | Staubli/Zweimüller, IZA DP 5863: +7 / +10 Pp. Beschäftigung der Betroffenen |
+| Rentenanpassung | Gesetz `pension_indexation`: Löhne, Mischindex, Preise. Bei Preisindexierung sinkt das tatsächliche Rentenniveau mit dem Reallohnwachstum. | |
+| Neue Gesetze | `tax_indexation`, `pension_indexation`, `wage_pact` (Bündnis für Arbeit, Lohnkontrolle, Lohnindexierung), `ip_box` (Patentbox). 152 Gesetze. | |
+
+Prüfwerte nach 5 Jahren (Deutschland): Mindestlohn 70 % BIP −1,0 %, Arbeitslosigkeit +1,0; Lohnleitlinien BIP +0,3 %, Arbeitslosigkeit −0,3; keine Tarifanpassung Einnahmen +1,2 %; Infrastruktur +3 % des BIP BIP +1,7 %.

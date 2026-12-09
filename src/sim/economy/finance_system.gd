@@ -181,7 +181,7 @@ func monthly(state: GameState, c: CountryState, cut_amount: float) -> void:
 		after_default = exp(-float(dm) / 24.0)
 	mods["tfp"] = -1.5 * after_default
 	mods["approval"] = -25.0 * float(f["cut"]) - 10.0 * after_default - (4.0 if float(f.get("rescue_pct", 0.0)) > 0.0 else 0.0)
-	mods["strike"] = 0.12 * float(f["cut"])
+	mods["strike"] = 0.012 * float(f["cut"])
 	mods["confidence"] = -0.25 * after_default - 0.003 * maxf(0.0, 40.0 - float(f["score"]))
 	f["mods"] = mods
 
